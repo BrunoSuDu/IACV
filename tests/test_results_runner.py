@@ -1,4 +1,4 @@
-"""Output safety and orchestration mocks; no feature extraction or models. NOT RUN."""
+"""Output safety and orchestration mocks; no feature extraction or models."""
 import sys
 import json
 import tempfile

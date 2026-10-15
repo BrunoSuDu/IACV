@@ -13,6 +13,19 @@ BOOTSTRAP = {"replicates": 2000, "seed": 0, "confidence": 0.95,
              "synthetic_unit": "source_image; eight fixed sources, descriptive uncertainty only"}
 
 
+def observed_statistics(values):
+    """Keep undefined summaries as NaN without reducing an all-missing series.
+
+    Nonempty series use the original pandas reductions (sample std, ddof=1).
+    This does not fill missing measurements or change bootstrap sampling.
+    """
+    count = int(values.count())
+    if count == 0:
+        return {"valid_count": 0, "mean": np.nan, "median": np.nan, "std": np.nan}
+    return {"valid_count": count, "mean": values.mean(), "median": values.median(),
+            "std": values.std()}
+
+
 def cluster_summary(frame, keys, metrics, cluster, replicates=2000, seed=0):
     if replicates < 1:
         raise ValueError("Positive bootstrap replicate count required")
@@ -43,8 +56,7 @@ def cluster_summary(frame, keys, metrics, cluster, replicates=2000, seed=0):
             finite_loo = leave_one_out[np.isfinite(leave_one_out)]
             rows.append({**dict(zip(keys, labels)), "metric": metric, "cluster_unit": cluster,
                          "cluster_count": len(units), "valid_cluster_count": valid_units,
-                         "row_count": len(group), "valid_count": int(values.count()),
-                         "mean": values.mean(), "median": values.median(), "std": values.std(),
+                         "row_count": len(group), **observed_statistics(values),
                          "ci95_low": low, "ci95_high": high,
                          "leave_one_cluster_out_min": finite_loo.min() if len(finite_loo) else np.nan,
                          "leave_one_cluster_out_max": finite_loo.max() if len(finite_loo) else np.nan,

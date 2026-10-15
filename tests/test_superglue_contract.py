@@ -1,6 +1,6 @@
 """Small tensor/provenance tests; no extraction, matcher forward or model loading.
 
-Status: NOT RUN — requires manual execution.
+Execution status is recorded in docs/FINAL_CODE_RESULTS_AUDIT.md.
 """
 import hashlib
 import importlib.util

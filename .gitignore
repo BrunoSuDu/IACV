@@ -4,6 +4,7 @@ __pycache__/
 /models/
 data/
 tmp/
+/archive/
 .env
 .ipynb_checkpoints/
 .pdf

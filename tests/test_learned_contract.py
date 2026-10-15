@@ -1,4 +1,4 @@
-"""Tensor/API tests and opt-in real inference tests. NOT RUN during authoring."""
+"""Tensor/API tests and opt-in real inference tests; see final audit for execution status."""
 import importlib.util
 import os
 import sys

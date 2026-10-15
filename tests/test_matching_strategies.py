@@ -1,4 +1,4 @@
-"""Small array tests; no dataset or learned model. NOT RUN during authoring."""
+"""Small array tests; no dataset or learned model."""
 import sys
 import unittest
 from pathlib import Path

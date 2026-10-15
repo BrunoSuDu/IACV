@@ -1,4 +1,4 @@
-"""Known answers, optional masks and estimator separation; NOT RUN."""
+"""Known answers, optional masks and estimator separation."""
 import sys
 import unittest
 from pathlib import Path

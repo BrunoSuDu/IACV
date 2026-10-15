@@ -1,0 +1,216 @@
+{
+  "protocol": "part1-17x40-v1",
+  "analysis_seed": 0,
+  "bootstrap_replicates": 2000,
+  "bootstrap": "sequence-cluster; overall HP stratified I/V; synthetic whole source within type/level or endpoint pair",
+  "estimand": "arithmetic mean of valid saved rows; paired deltas use common valid rows",
+  "interval": "95% percentile, descriptive, unadjusted for multiplicity; no CI with <2 valid clusters",
+  "identity": "one saved identity per source/config; curve reference only; excluded from endpoint selection",
+  "rank_directions": {
+    "viewpoint_accuracy_5px_mean": 1,
+    "viewpoint_accuracy_3px_mean": 1,
+    "overall_failure_rate_mean": -1,
+    "overall_n_correct_mean": 1,
+    "viewpoint_n_correct_mean": 1,
+    "overall_pair_stage_total_ms_mean": -1,
+    "viewpoint_pair_stage_total_ms_mean": -1,
+    "overall_descriptor_pair_bytes_mean": -1,
+    "endpoint_rotation_accuracy_5px_mean": 1,
+    "endpoint_scale_accuracy_5px_mean": 1
+  },
+  "pareto_view_objectives": [
+    [
+      "viewpoint_accuracy_5px_mean",
+      1
+    ],
+    [
+      "viewpoint_pair_stage_total_ms_mean",
+      -1
+    ]
+  ],
+  "pareto_broad_objectives": [
+    [
+      "viewpoint_accuracy_5px_mean",
+      1
+    ],
+    [
+      "viewpoint_pair_stage_total_ms_mean",
+      -1
+    ],
+    [
+      "overall_failure_rate_mean",
+      -1
+    ],
+    [
+      "viewpoint_n_correct_mean",
+      1
+    ],
+    [
+      "endpoint_rotation_accuracy_5px_mean",
+      1
+    ],
+    [
+      "endpoint_scale_accuracy_5px_mean",
+      1
+    ]
+  ],
+  "primary_inventory": [
+    {
+      "dataset": "hpatches",
+      "primary_records": 9860,
+      "auxiliary_records": 1160,
+      "units_per_config": 580
+    },
+    {
+      "dataset": "synthetic",
+      "primary_records": 5440,
+      "auxiliary_records": 640,
+      "units_per_config": 320
+    },
+    {
+      "dataset": "graf",
+      "primary_records": 34,
+      "auxiliary_records": 4,
+      "units_per_config": 2
+    }
+  ],
+  "git_head": "33a0cb01ef2dbf6f6a24419f89738dca6262a55b",
+  "git_status_at_completion": " M README.md\n M docs/PART1_IMPLEMENTATION.md\n M src/experiments/build_report.py\n M src/experiments/uncertainty.py\n M tests/test_evaluation_protocol.py\n M tests/test_learned_contract.py\n M tests/test_matching_strategies.py\n M tests/test_results_runner.py\n M tests/test_superglue_contract.py\n M tests/test_synthetic_geometry.py\n?? docs/FINAL_CODE_RESULTS_AUDIT.md\n?? docs/audit/\n?? docs/part2_selection/\n?? tests/test_report_regressions.py\n",
+  "python": "3.10.11",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "matplotlib": "3.10.9",
+  "raw_inputs": {
+    "results/part1-17x40-v1/crosscheck/graf/part1_raw_results.csv": "7fc1cf9fdd63c05709c353a1e30dd65d40617f37de3679e4d00b182980358d77",
+    "results/part1-17x40-v1/crosscheck/hpatches_classical/part1_raw_results.csv": "83062a3332a9f3690002f2b08cd793e7e065da9ae5c3d41cbd382e08aee51ab5",
+    "results/part1-17x40-v1/crosscheck/hpatches_superpoint/part1_raw_results.csv": "94068f8a6e39089cef01e8ac357dfd63b78627f51bc5e4870945308462f03846",
+    "results/part1-17x40-v1/lightglue/graf/part1_raw_results.csv": "c0ad12cc9273ac7d907ab8d00c365c729dd2902a935142ef7324348e05ca74aa",
+    "results/part1-17x40-v1/lightglue/graf_control/part1_raw_results.csv": "39623922afc0bf3ad293a67bbbb0f8f400fb19c586acf5559b92c2190830e213",
+    "results/part1-17x40-v1/lightglue/hpatches_sift/part1_raw_results.csv": "698037b1180c7f0aac92b620a8170eedb3c44cdd3da7b431a720c70b373164eb",
+    "results/part1-17x40-v1/lightglue/hpatches_sift_control/part1_raw_results.csv": "50c8eeb9a4a112e0cf0488a670395321c76e9d5fd4cc656b452554d23b3a56ef",
+    "results/part1-17x40-v1/lightglue/hpatches_superpoint/part1_raw_results.csv": "113d66aec6ada91816e8643b4285df79033acab7aade13784e2142a2e0d8478e",
+    "results/part1-17x40-v1/ratio/graf/part1_raw_results.csv": "c68d32b4956f5ea6105a806615ff8d927f74f486d25ebe2d981723ad84a9cb92",
+    "results/part1-17x40-v1/ratio/hpatches_classical/part1_raw_results.csv": "afa913fdfd3c63f39ac5dd1b70ab1b8e95aab47b1b7b3892f1e76082d2df26c6",
+    "results/part1-17x40-v1/ratio/hpatches_superpoint/part1_raw_results.csv": "5995aeb7a51bd2db24650bf5c0f672d2421e587c7d3156a6912dbf60806a5eb8",
+    "results/part1-17x40-v1/superglue/graf/part1_raw_results.csv": "baafe80426f8fb82785b242f68105ef9b179bd3106ee99242494d67245ab05a4",
+    "results/part1-17x40-v1/superglue/hpatches_superpoint/part1_raw_results.csv": "f6fd2362d02228f5ba275e59f0763d2c3b9dca7ee1f713aa6b30ce1249423f75",
+    "results/part1-17x40-v1/synthetic/raw/part1_raw_results.csv": "ec7d870d2d45d8e6e92229ce2e2f04b407d7bfaec9d38e8d08e058571c354e0d"
+  },
+  "official_comparison_inputs": {
+    "results/part1-17x40-v1/comparison/brief_summary.csv": "07080dd7be36b1627f95037fc6a1afd8206f884a7a07bd02f2e857e8ad2590f9",
+    "results/part1-17x40-v1/comparison/fast_summary.csv": "d58fe6897407a01a8c96c5763b4874ca91633ad518098a38aaff1ec281da030c",
+    "results/part1-17x40-v1/comparison/graf_descriptor_schema.csv": "1f5629df63e1392c35cb29d68ec81dd0c7b1f980b7adbc0b31855d7ce24df091",
+    "results/part1-17x40-v1/comparison/graf_homography.csv": "2e78c7fa736037418f52b33d58878f6e0673a2f28aa42b2528695409319282fc",
+    "results/part1-17x40-v1/comparison/graf_learned_comparisons.csv": "a66afb4b195be62a39d45a054aeb0b13a8787be197fb3f48c6797f0f046f02d5",
+    "results/part1-17x40-v1/comparison/graf_matcher_controls_paired.csv": "183cf8f8bf2e1342cc7b293a7f19c6b668b932152ac6a78cff4f311ed4fe55a6",
+    "results/part1-17x40-v1/comparison/graf_runtime_by_device.csv": "1a499bd37a9d01c87a2b8e2768ed0e76f218a3db117b0aebecfefacdd498ce34",
+    "results/part1-17x40-v1/comparison/graf_sift_compatible_bf_control.csv": "6a0344a5c331b4d34b9099fedd74d5b415ca00dd0060b3ff87a3f5c66d8fa0cd",
+    "results/part1-17x40-v1/comparison/graf_summary.csv": "16b81e2567cb93c9ef1e873af0a5e71e809442bab92f533efd2942e415fd9635",
+    "results/part1-17x40-v1/comparison/graf_unique_extraction_measurements.csv": "6ece06d21620ae9ccea1dfeaae0c200cc39fbcf90c3f88cdaf4c570f9a6c5752",
+    "results/part1-17x40-v1/comparison/hpatches_cluster_uncertainty.csv": "0fe5b6b25935df40d895b0778fe5f63995f499dcbab33621ec14f1d0ad52b7a4",
+    "results/part1-17x40-v1/comparison/hpatches_descriptor_schema.csv": "a32147bfddd1689554170b675504a8b63fab31267a0b41b79f075409d4ddb95e",
+    "results/part1-17x40-v1/comparison/hpatches_homography.csv": "d2abde1eadd26d38177426b1f7a9fc575c919d3b37e8a7080f90229800bcf0da",
+    "results/part1-17x40-v1/comparison/hpatches_matcher_control_uncertainty.csv": "b24bbd2daae7f1b477b785ec34f9ffdbe8901aefcfa373bae49979f00b0abf5d",
+    "results/part1-17x40-v1/comparison/hpatches_matcher_controls_paired.csv": "1f3a604d75b9123571a1617e5eb0b7f8530c9ba197fc0e5f68ba4775ffbc7bc9",
+    "results/part1-17x40-v1/comparison/hpatches_ratio_crosscheck_cluster_ci.csv": "bada17fac9d9bbdd33470dfcd788255a8517fc28f6cec9ddff289ec207da2d72",
+    "results/part1-17x40-v1/comparison/hpatches_runtime_by_device.csv": "84497c0a2e561a0e034bf07f140303c85520eae9d0e6a2c4016eeed8918b4701",
+    "results/part1-17x40-v1/comparison/hpatches_summary.csv": "5a0fa67c9c0868824dc41b4488857f7e1d38336564f709f249581c50a44d6394",
+    "results/part1-17x40-v1/comparison/hpatches_unique_extraction_measurements.csv": "6eaa6ab68a7213bba589ae99c18b0b5a54f797d387bc922500ab73668137be98",
+    "results/part1-17x40-v1/comparison/learned_comparisons.csv": "13f6c45d1793dba1b9f582cfdfe1cd0cb98b2de306c3d0c41771a948805aa69c",
+    "results/part1-17x40-v1/comparison/ratio_crosscheck_paired.csv": "39509d894cde1559ac673ef05c215d0744d883b1919010cb393e33b5a86d9c7a",
+    "results/part1-17x40-v1/comparison/ratio_crosscheck_summary.csv": "39821c4d8b2a67eaec6f596d29be9dbe1413b4b5800f9132823fcf277e0e8172",
+    "results/part1-17x40-v1/comparison/runtime_memory.csv": "e91f037b8853d47621cb905c5bad7f7631d14160e5ec26818b7eb2a7bc0afe06",
+    "results/part1-17x40-v1/comparison/sift_compatible_bf_control.csv": "53d79738b6c7c7fa804c5db6dedbf92e88ae6f21dce7614f406bcf7946bbf3a6",
+    "results/part1-17x40-v1/comparison/synthetic_cluster_uncertainty.csv": "9b7957c974f5caefd0a3c519414cc0ef264d76877c9f0cd22c319e642119979a",
+    "results/part1-17x40-v1/comparison/synthetic_descriptor_schema.csv": "4819d5863c84649c46ea70210f164aa538e4b0ef2359c496a036e8fc97893630",
+    "results/part1-17x40-v1/comparison/synthetic_geometry_curves.csv": "2df82503eca3a542fc5ea90d37e32a1af23ca68f7768f2f86a069a4cd0d8dc82",
+    "results/part1-17x40-v1/comparison/synthetic_homography.csv": "d61fe4bff1559581073faa35f80ea5cffbd3fb58573459a7b5bf0018baa2dfe4",
+    "results/part1-17x40-v1/comparison/synthetic_learned_comparisons.csv": "299271be1cb1333890ddd4b35502fdc12c32639e6ff120b3b6c5b42d35dbd5f6",
+    "results/part1-17x40-v1/comparison/synthetic_matcher_control_uncertainty.csv": "dd282384b136c4cbccf5fd68013911dca4dd5a04ad220ab605b22a3b0e8a61c6",
+    "results/part1-17x40-v1/comparison/synthetic_matcher_controls_paired.csv": "68af43f92b9b02065154b0b0fc027a935e2faffde1ebb510dd329664dd83ccfb",
+    "results/part1-17x40-v1/comparison/synthetic_photometric_curves.csv": "baaef68c874fb7face611a8507bf750ada1b1ab78d5e94b08420a924333a70be",
+    "results/part1-17x40-v1/comparison/synthetic_ratio_crosscheck_curves.csv": "500e2870fb373ad4f092654049b06e4bc97df12258290cb67ff8312785128c8b",
+    "results/part1-17x40-v1/comparison/synthetic_ratio_crosscheck_paired.csv": "858da71a68c5853f10815bc614085da02d6d8a979d54bca3ca4d50d4c31db9db",
+    "results/part1-17x40-v1/comparison/synthetic_ratio_crosscheck_source_uncertainty.csv": "d7b0b2dbe7a4b88fc390d446225f58a8314042bd2a441e73ff165a173cd2414c",
+    "results/part1-17x40-v1/comparison/synthetic_runtime_by_device.csv": "072fa3e0b2fb4f8004d1889f88c7dd4af1c94e625bfad3851dc7567f788a1716",
+    "results/part1-17x40-v1/comparison/synthetic_sift_controls.csv": "609c68cb797f62b5f2777aad02741fd5bbaaf97f83fa344c063bcdbaf0285203",
+    "results/part1-17x40-v1/comparison/synthetic_sift_controls_homography.csv": "be46fee3b595210cc0df4452f47020a5480d740654d3f097e207c8338382fd42",
+    "results/part1-17x40-v1/comparison/synthetic_source_descriptions.csv": "21553964549c33de8cdd5efd0f81718f2d338b65ad848c667943951a48668a6f",
+    "results/part1-17x40-v1/comparison/synthetic_summary.csv": "3f0329a77b77877033a91bf2ffcee3ed6e2504b4c3c62ba7980fc3c45929be79",
+    "results/part1-17x40-v1/comparison/synthetic_unique_extraction_measurements.csv": "26774bc7ec353985563793059aeee0ab28745837857e30ec6c505ee53754e8f0"
+  },
+  "metadata_inputs": {
+    "results/part1-17x40-v1/crosscheck/graf/metadata.json": "67d1b1a6899a4d1b48680f9133a199b9eb659a64e50177292fcc688f13dcd40d",
+    "results/part1-17x40-v1/crosscheck/hpatches_classical/metadata.json": "1448369bfb4c4cd14c24103f13d933687931e0542c361ec9249d31ad8b332b79",
+    "results/part1-17x40-v1/crosscheck/hpatches_superpoint/metadata.json": "f859cb467310b186c327a7bfd29da85fc11519c70b89364f92c08ca8857743d1",
+    "results/part1-17x40-v1/lightglue/graf/metadata.json": "0a71c78450b964f4fb73dd8904cc6839779936f902a77427797dc358ecf7e8a5",
+    "results/part1-17x40-v1/lightglue/graf_control/metadata.json": "a6f381c5643f8a6fd5eeaea74b969e301c2c4dd47e772e5191aeb4e2abd0f859",
+    "results/part1-17x40-v1/lightglue/hpatches_sift/metadata.json": "1980dea8a87b8dc680480dd7496163755853862954663f95c0f5374d8c142dc1",
+    "results/part1-17x40-v1/lightglue/hpatches_sift_control/metadata.json": "3f237007a666bedaf2e523b7f45195ea77dc4685ada1e9260e2ba05637e110d1",
+    "results/part1-17x40-v1/lightglue/hpatches_superpoint/metadata.json": "0363ac627c2f366bbc05236d02604c3ddbbb7acfae6d6dfb4081311e9266b08f",
+    "results/part1-17x40-v1/ratio/graf/metadata.json": "7652f9371670c3c2aa0ee9eb1c148327a4f60d0c2c34cb78035ac3261975c5ea",
+    "results/part1-17x40-v1/ratio/hpatches_classical/metadata.json": "27347fb81ee9ec5c252e3b4c031efe1127a8a669af7867b1f27c9b7146535e0f",
+    "results/part1-17x40-v1/ratio/hpatches_superpoint/metadata.json": "68574ceee22c1604b9c4de69fd838bff85038220ccc9b45e11e73da4d6c687b3",
+    "results/part1-17x40-v1/superglue/graf/metadata.json": "3b197cba6a8a5587514ed81cdeb72fbf4e6d3eb422ab56d8fef79955855916bc",
+    "results/part1-17x40-v1/superglue/hpatches_superpoint/metadata.json": "770e491c287f9c4aa57a87ec7c8777e7e26a356d2477bca79fd2208c2e22bf1c",
+    "results/part1-17x40-v1/supplementary/metadata.json": "e4ae30ca6810229fb96966ff6315f97c1e42a93473ba5813033f7739ef6d3925",
+    "results/part1-17x40-v1/synthetic/raw/metadata.json": "8fdad5ec65274badf1bdbb752251d2e72082ffd7845d654d16511c8941f2e583"
+  },
+  "protected_files_verified": 3591,
+  "protected_changes": [],
+  "preexisting_workspace_changes": [],
+  "analysis_artifact_sha256": {
+    "analyze_saved_results.py": "db6323b32f154039b7e89dcd83c5156e6ab7d9e283b171ef6a1f79c31b4016e3",
+    "bf_paired_accuracy.png": "12572fbb2255ea15f86f82b805b7935f1a3dc0f84a5cba6d86391b1659ced684",
+    "bf_paired_differences.csv": "fca21c409772cd280dc66f0d1ff6e8bb9bf027245ad938c24fcfc4ad393765f4",
+    "BF_STRATEGY_RECOMMENDATIONS.csv": "28c60fb56a50711d27554a64d6cbfb3ff23fcbed15e150d9941480bdaee9c514",
+    "confidence_interval_reconciliation.csv": "7046a6ce426203b3f1b59e4aef70e36e88148f9cdcac7907654adc0af99cc3c5",
+    "CONFIGURATION_RANKING.csv": "49f2e3641d8dbac66d8f581e4810878d9e16b661ca681babe93f84e0251555ca",
+    "graf_metrics.csv": "544390dac3413de1728a46980aeed9b21f5b7d1cc2088794fc5f1ff8e035fad4",
+    "hpatches_accuracy.png": "b4ef2388cf58d6eae6abb46643502c4e1ccbb5b0a6d829a8806ee198c82a3152",
+    "hpatches_metrics.csv": "b559f11024b2e08a6605010e449cb1b1c13353663a50914aa0f4006686493922",
+    "learned_matcher_controls.csv": "099fc15cd9086c3eec40d0623caeae2d1de430d5b4f173db61a0226e65f22315",
+    "METRIC_DEFINITIONS.md": "e4cdbf146832f4bd72de3f9069e3969fecb68b90d783a3d246262e77f48ddeb0",
+    "official_summary_reconciliation.csv": "a91754b16b1f094b46ea3ac31b8521ce6aa8997257f1809a2ed39dfcde594380",
+    "pareto_viewpoint_cost.png": "86d3113bdc7ccf08caebb5ec3edff769657d74755a6fb18a32a70b0ddc108282",
+    "PART1_TO_PART2_SELECTION.md": "9fb547d4a794dde2f27a6ae2d173947603f78315a8ecc57f694a72a4bf9fd1a1",
+    "PART2_RECOMMENDED_CONFIGS.md": "d7e784949e11d7d110db26305086e35da0858c7cd74a5502fb2a4e4a48ec6cbd",
+    "pipeline_paired_differences.csv": "a9c545ebf81ceeaf7ab2d92cad8f2ad85d233e7e6cd803823164f8f2c88df59a",
+    "pre_analysis_workspace_hashes.json": "f203ebe7268ca0b3c195114f70b9b0412fd14e7b7fcd6de7e7226c0ca5c979ee",
+    "selection_decisions.csv": "318915bc871f4b5ccd6c0e0617a6fd39d3b0d986bd43ab76b95af60d72456868",
+    "synthetic_endpoint_accuracy.png": "229739a3f2584fa6f0b3c345ab3e2f3372dd672988a1ff2c2dcc1d84b8882de8",
+    "synthetic_endpoint_metrics.csv": "8401de5dfa40e93bed934f551c7c5ea2684089a7509a1e29faeebf01c2bc8d8a",
+    "synthetic_level_metrics.csv": "eeb237ed175468c34a06b29ca9ca3801fb94bdfc7593c66454dbe8ebb215e3df",
+    "synthetic_matching_curves.png": "f477b5823522eb8d6f52227e000c7e6a989955428471d8f7c1317fe58a2427b1",
+    "synthetic_paired_endpoint_differences.csv": "d4b7887f945321713071d3c3eb72d4134e41baf4905aa8d76c38be58eb462f5a",
+    "synthetic_source_endpoint_means.csv": "857e05fc33945d71371c18e181b6deba3afc959e49e56b9b460ccd7950f93af5",
+    "unique_extraction_measurements.csv": "77c5b766ea95483021f7622ed4ce0618c5215650ce89fc9af5ec37b34641d9c3",
+    "write_selection_reports.py": "e330c53bd08ee3e83f98d36b28f97b6ea36c4705550d3a2fc18e8e33f0687b04"
+  },
+  "selection_primary_configs": [
+    "sift/bf_crosscheck",
+    "orb/bf_crosscheck",
+    "fast_freak/bf_crosscheck",
+    "superpoint_lightglue/lightglue",
+    "superpoint_superglue/superglue"
+  ],
+  "selection_feature_families": [
+    "sift",
+    "orb",
+    "fast_freak",
+    "superpoint"
+  ],
+  "delivery_row_counts": {
+    "CONFIGURATION_RANKING.csv": 17,
+    "hpatches_metrics.csv": 57,
+    "synthetic_level_metrics.csv": 760,
+    "synthetic_endpoint_metrics.csv": 171,
+    "synthetic_source_endpoint_means.csv": 1368,
+    "bf_paired_differences.csv": 336,
+    "learned_matcher_controls.csv": 432,
+    "pipeline_paired_differences.csv": 6528,
+    "synthetic_paired_endpoint_differences.csv": 2304,
+    "graf_metrics.csv": 19,
+    "confidence_interval_reconciliation.csv": 608
+  }
+}

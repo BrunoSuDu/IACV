@@ -1,99 +1,103 @@
-# Part 1 实现交付与静态审查记录
+# Part 1 最终实现状态与审查记录
 
-状态：代码与文档已准备；所有 unit/integration/smoke tests **NOT RUN**；所有 benchmark **NOT RUN**。
-语法检查仅解析 Python AST 与 JSON，没有导入项目、提取特征、运行匹配/RANSAC或加载模型。
-完整人工执行命令及前置条件见项目 README。
+更新日期：2026-10-08。正式 benchmark 已由用户手动完成；结果库存验证通过，报告已成功生成。
+本次 Codex 只读审查源码、结果与 provenance，并修复后处理及文档；未执行真实图像实验、模型推理或正式报告重生成。
+完整审计、问题等级、测试与证据已归档到 `archive/history/part1_audit/`。本文件保留 Part 1 的实现记录；当前两部分的导航和入口见根目录 README。
 
-## 修改文件与职责
+## 最终协议与库存
 
-| 文件 | 变更职责 |
+协议为 `part1-17x40-v1`，正式目录为 `results/part1-17x40-v1/`，已有报告为 `comparison/`。
+10种主要方法组成17种主要 method/matcher combinations：7种BF方法各用Ratio与Cross-check，
+另有SuperPoint+LightGlue、SIFT+LightGlue、SuperPoint+SuperGlue。
+
+| 集合 | 实验单位 | Primary records | Auxiliary controls |
+|---|---|---:|---:|
+| HPatches | 116 sequences / 580 pairs；illumination285、viewpoint295 | 9,860 | 1,160 |
+| Synthetic Geometry | 固定8来源 × 28 settings（含唯一identity） | 3,808 | 448 |
+| Synthetic Photometric | 固定8来源 × 12 settings | 1,632 | 192 |
+| Synthetic 总计 | 320 unique source/settings pairs | 5,440 | 640 |
+| HPatches + Synthetic | 两个分开报告的benchmark | 15,300 | 1,800 |
+| GRAF | 2 pairs | 34 | 4 |
+| Auxiliary 合计（含GRAF） | SIFT-compatible BF Ratio/Cross-check | 不计入主组合 | 1,804 |
+
+HPatches和Synthetic均运行Ratio/Cross-check。FAST/BRIEF另有12选定pairs上的84/24条记录。
+主表、compatible controls、GRAF与supplementary分开统计，不能把auxiliary计入15,300。
+
+## 模块与调用路径
+
+| 模块 | 当前职责与确认内容 |
 |---|---|
-| run_part1.py | 顺序正式入口；all/experiments/bf/ratio/crosscheck/lightglue/superglue/synthetic/supplementary/report；预检查输入、模型、输出 |
-| src/main.py | 独立数据集入口；ratio默认、显式不支持组合报错、bf-shared与smoke输出 |
-| src/features.py | 十种方法注册、BF/LightGlue/SuperGlue分组、独立SIFT-compatible control |
-| src/matching.py | 沿用ratio定义，加入真正mutual NN crosscheck，空结果与一对一 |
-| src/classical_pipeline.py | 策略参数传递与独立matching计时；原检测/描述参数保留 |
-| src/learned_features.py | 官方pinned SIFT/SuperPoint适配、空SIFT输出、RootSIFT、scale/ori、device、manifest、checkpoint本地预检查与参数覆盖 |
-| src/evaluation.py | 可选source/target masks，双向co-visibility，索引范围检查；无mask原协议保留 |
-| src/homography.py | 统一RANSAC参数、估计异常/退化失败原因及NaN，不使用GT估计 |
-| src/timing.py | 将函数默认重复次数统一为5；保留CPU/GPU同步计时边界 |
-| src/experiments/runner.py | 按feature source共享提取、reference缓存、分别match/evaluate、hash/测量ID、逐行progress与完整性 |
-| src/experiments/reporting.py | 策略分组、synthetic分组、代码身份、参数/计时语义metadata |
-| src/experiments/build_report.py | 新路径库存/配置/模型/配对校验，真实CSV统计，learned control对比，synthetic曲线，pending而非假报告 |
-| src/experiments/run_supplementary.py | 接入新runner、统一参数、输出保护、输入manifest；保留FAST/BRIEF范围 |
-| src/visualization.py | 新增original/transformed/valid-mask context；完整数量与100条展示上限 |
-| .gitignore | models/改为/models/，保留实验model manifests |
-| README.md | 完整实验设计、结果目录、计数、限制、人工PowerShell步骤 |
+| `run_part1.py` | 正式参数约束；all/experiments及各诊断阶段；report分支在实验入口之前返回；非空输出拒绝 |
+| `src/main.py` | 独立数据集入口；显式BF策略与learned组合不兼容时拒绝；不用于拼接严格matcher-only正式对照 |
+| `src/features.py` | 10配置、7BF方法、learned matcher注册、独立compatible BF control、共同features接口 |
+| `src/detectors.py`, `src/descriptors.py`, `src/classical_pipeline.py` | OpenCV detector/descriptor参数、cap2048、descriptor-retained点与dtype/维度、分开计时 |
+| `src/matching.py` | 严格ratio<0.8、k=2、greedy一对一；crosscheck真正mutual NN；binary Hamming / float L2 |
+| `src/learned_features.py` | pinned SuperPoint/SIFT-compatible；RootSIFT、scales/oris与device；共享native features、local checkpoints、模型manifest |
+| `src/superglue_adapter.py` | 固定官方源码/权重Git blob校验；outdoor；scores/像素坐标保留、描述子布局转置、mutual输出校验 |
+| `src/evaluation.py`, `src/homography.py` | GT correctness及精确分母、最大一对一GT对应；RANSAC使用raw matches，GT仅用于评价；失败留行和NaN |
+| `src/transformations.py`, `src/photometric.py` | 28 geometry + 12 photometric settings；原图到target的float64 H；fixed canvas；独立强度公式 |
+| `src/feature_masks.py` | cap后统一support后过滤；native字段与索引同步；不补点；fingerprint含scores/image_size |
+| `src/datasets/` | GRAF/HPatches路径、116序列、冻结8源图与缺输入拒绝 |
+| `src/experiments/runner.py`, `run_synthetic.py` | 按feature source共享提取；reference缓存；分别计时matching；hash/ID与progress/complete |
+| `src/experiments/protocol.py`, `inventory.py`, `reporting.py` | 正式参数、输出保护、input/code身份、精确组合库存、raw与分组摘要 |
+| `src/experiments/build_report.py` | 只读校验已完成结果、primary/control分离、paired tables、source/sequence统计、curves与设备计时 |
+| `src/experiments/uncertainty.py` | 2,000次seed0 cluster bootstrap、valid counts、leave-one-out；全NaN无警告 |
+| `src/experiments/run_supplementary.py`, `src/brief.py` | FAST threshold/nonmax与SIFT对照；教学BRIEF uniform/Gaussian，固定seed与patch |
+| `src/timing.py`, `src/image_io.py`, `src/visualization.py` | 同步阶段计时、中文路径、定性match展示上限不影响定量统计 |
+| `tests/` | 已知数值/数组、tensor契约、mock orchestration、输出保护、库存与新报告回归；opt-in推理/smoke不执行 |
 
-## 新增文件
+SuperPoint BF Ratio/Cross-check、LightGlue、SuperGlue共用同一份features和实际extraction measurement。
+Compatible RootSIFT BF两策略与SIFT+LightGlue也共用同一次提取，真正隔离matcher差异。
+原SIFT BF与SIFT+LightGlue的detector参数和normalization不同，必须作为不同完整配置比较。
+正式CSV中每个相应配对的hash与extraction ID校验通过。
 
-| 文件 | 职责 |
-|---|---|
-| configs/synthetic_sources.json | 固定4+4 reference paths与独立选图规则，视觉多样性待人工确认 |
-| src/transformations.py | 28 unique settings；float64 original→transformed H；有效角点/polygon；fixed canvas和valid mask |
-| src/feature_masks.py | 统一support过滤并同步native索引；evaluation安全区域、特征内容SHA-256 |
-| src/datasets/synthetic.py | manifest读取、缺图失败、SyntheticPair与配置计数 |
-| src/experiments/protocol.py | 正式参数、stage目录、保护源文件/非空输出、输入/code hashes、正式pair库存 |
-| src/experiments/run_synthetic.py | 224pairs/2240主记录、共享SuperPoint、identity去重、progress/raw/summary/pair metadata/context |
-| tests/test_matching_strategies.py | ratio兼容、k=2、strict threshold、一对一、crosscheck mutual NN/空描述子/norm/共享输入 |
-| tests/test_synthetic_geometry.py | 已知点投影、六种H、逆矩阵、corner rule、mask/canvas/overlap、support/native alignment、co-visibility、28与固定sources |
-| tests/test_learned_contract.py | batched shapes、device、RootSIFT/pinned参数、LightGlue索引、无下载、拒绝BF；真实模型测试opt-in |
-| tests/test_evaluation_protocol.py | PMR/precision/recall/score、<=3px、空分母、错误索引、RANSAC输入方向与失败 |
-| tests/test_results_runner.py | 十方法/17组合/12100计数、output隔离/保护、pending、共享runner mocks、paired feature hash |
-| src/superglue_adapter.py | 固定官方源码/权重 Git blob 校验；真实scores、转置descriptors、尺寸与像素坐标、mutual输出检查 |
-| tests/test_superglue_contract.py | 文件身份、缺文件拒绝、输入布局/原值、空输出、索引/一对一、scores/image_size哈希；无推理 |
-| tests/test_smoke_experiments.py | 默认skip；显式opt-in才运行BF、两种LightGlue、SuperGlue和synthetic小样本，输出unique tmp |
-| docs/PART1_IMPLEMENTATION.md | 本交付记录 |
+## 后处理修复与统计语义
 
-原 detectors/descriptors/brief/image_io/datasets/hpatches/graf 及原 tests 保留，不进行不必要重写。
-requirements 保持原有版本与约束；requirements-learned.txt 只增加 SuperGlue 手动安装来源注释，没有升级或增加 pip 依赖。
+全NaN timing分组是联合提取与分开计时之间的预期缺失，不能填0。
+`observed_statistics`先检查有效观测数；没有观测时mean/median/std保持NaN、valid_count=0，
+否则仍调用原pandas reductions（sample std）。Bootstrap的cluster权重、seed、分子/分母和CI规则没有改变。
+同一保护也用于全失败homography与全缺失paired delta的median，避免无效reduction警告。
 
-## 静态检查要点
+Matcher comparison的first/second mean分别按各自有效值计算，paired delta只按双方同时有效的行计算。
+修复后另给每方valid count及paired means，避免把不同分母的两个mean之差误读为paired delta。
+Homography error是有效估计的条件统计；失败必须结合success rate、failure count、3/5px accuracy解释。
 
-- Ratio仍是两个最近邻的严格比值测试加greedy one-to-one；crosscheck是match互查，不混用ratio。
-- full/bf共享同一ImageFeatures；matching分别计时；内容hash和extraction ID区分同内容与同测量。
-- 原SIFT不改；官方compatible SIFT的threshold/octaves/RootSIFT不同，新增独立BF control隔离matcher。
-- 官方输入keypoints/128D RootSIFT/scales/oris/image_size在同设备，索引过滤同步，输出索引检查。
-- float64 H精确保存，warp直接使用该H；没有GT估计器。固定canvas导致裁切，overlap单独记录。
-- 有效mask与warp同坐标，constant-zero coverage避免反射padding算真内容；共同support后过滤。
-- GT只在评价可见性/正确性/最大一对一几何对应中使用；RANSAC继续用未GT过滤的raw matches。
-- 零分母NaN、H失败保留行；report列valid/failure/success及mean/median，threshold accuracy将NaN算失败。
-- HPatches 9860、synthetic 2240严格分开；control不改变主配置计数；GRAF只有两对。
-- progress逐行flush；complete标记只在库存校验后写；非空目录拒绝，没有resume/隐式覆盖。
-- 本轮已检查并清理旧results的21 CSV、8 JSON、144 PNG及旧根目录生成报告；未动data/models。
+HPatches按sequence在illumination/viewpoint内bootstrap；Synthetic按固定source在每个type/level内bootstrap。
+category在Synthetic中就是transformation_type，参数相同但type不同不会合并。Identity只在curve中引用，
+不新增raw测量，不把40个设置当作40个独立场景。
 
-## 具体未确认事项
+Runtime排除I/O、detector/descriptor和模型初始化、主要transfer、GT、mask、RANSAC与画图。
+BF matching外层计时包含BFMatcher对象创建与输出整理，learned matching测forward，输入适配/输出转换在外；
+设备和边界必须注明，不能据此声称相同硬件的end-to-end加速比。Descriptor memory仅数组载荷。
 
-1. 当前本地缺少 sift_lightglue_v0-1_arxiv.pth，以及 SuperGlue 固定官方源码、LICENSE、outdoor checkpoint；README 提供手动准备命令，runner不会代为下载。
-2. 仅静态核对官方安装commit和API，没有运行模型或验证checkpoint与本机推理性能。
-3. frozen sources按稳定名称选择，未视觉确认texture/architecture/nature等场景覆盖。
-4. 后过滤不是完全消除padding artifacts的证明；尺度空间、CNN和top-k仍可能受影响，README说明该限制。
-5. full-resolution的显存、CUDA确定性kernel及时间成本尚未运行验证；不静默改变分辨率或device。
-6. 没有找到单独Slides，也未打开demo的远程Colab notebook；只读取了两份本地课程PDF。
-7. AST语法通过不代表unit、smoke、模型兼容性、实际CSV生成或全实验完成。所有这些状态均NOT RUN。
+## 版本、结果管理与完成状态
 
-请按README的unit→BF smoke→learned smoke→synthetic smoke→output validation→full experiment→report顺序手动执行。
+实验HEAD：`33a0cb01ef2dbf6f6a24419f89738dca6262a55b`。
+实验code/config SHA-256：`67084e64d568b688944f4bf628c86dcb71e06c72ffacf2eb0e220dae32c5dd5d`。
+审查开始时工作区干净，该源码身份与全部正式metadata一致；修复后源码身份另记在审计证据中。
+未来独立新报告的validation.json保留原code_sha256，并另列experiment_code_sha256与report_code_sha256。
+现有metadata/validation.json不改写，不自动commit/push。
 
-## 本次恢复工作后的重新审查与修复
+`.gitignore`已包含`/results/`、`/models/`、`data/`、`.venv/`与`tmp/`；正式产物在磁盘保留。
+本次没有删除、覆盖、清空、迁移原结果；没有取消任何文件的Git跟踪。
 
-- 第十主配置 `superpoint_superglue` 已并入同一 registry/feature grouping/HPatches/GRAF/synthetic runners；不是另建实验框架。
-- 官方 SuperGlue 固定 commit `ddcf11f42e7e0732a0c4607648f9448ea8d73590`，outdoor/MegaDepth 权重，参数保持官方默认（100 Sinkhorn、.2 threshold）。选择是预先设定，未作最优性或性能声称。
-- 仅在线读取官方源码、README、LICENSE 与 Git tree metadata；没有下载模型或将第三方源码复制进项目。
-- 已只读哈希确认现有 SuperPoint checkpoint 与官方 SuperGlue 所用文件一致。BF/LG/SG 共用现有 pinned extractor 的原始 scores、像素 keypoints、L2 descriptors；SG只转置描述子。官方归一化保留在模型内部。
-- 特征指纹原先遗漏 native scores/image_size，现已覆盖，且包含字段名、形状、dtype；report可拒绝表面相同、实际matcher输入不同的对照。
-- 补齐 runner mock 缺少的 n_correct/n_putative/homography_error_px 字段，避免日志格式化导致测试提前 KeyError；增加三matcher共享提取的纯mock测试，没有降低断言。
-- RANSAC metadata 改为记录 options 中的实际 max_iters/confidence；以前会对自定义轻量运行错误记录正式默认值。
-- report 增加 SG版本/权重/文件身份检查，更新十方法、17组合、9860/2240/12100库存，GRAF为34主行。
-- 三组SuperPoint matcher配对比较覆盖三个数据集；检查完整配对、特征内容和提取ID，记录quality/H success/error/median/accuracy及matching时间。布尔success差值显式转float，避免布尔减法错误。
-- report 补强指标精确分母、整型计数、布尔值、实际stage组合、设备/环境、synthetic逐pair方法集合、BF策略、类别前缀和补充实验逐设置库存；FAST mixed boolean/NaN列显式解析。
-- GRAF的SIFT-compatible BF control现在也纳入独立验收与对比；不改变主计数。
-- 拒绝重复/空methods、非有限几何阈值；处理OpenCV descriptor空keypoints的返回形式。
-- synthetic metadata明确仅BF ratio、不包含SIFT control，避免继承主入口的额外策略标记。
+只读库存校验：
 
-静态检查：38个Python文件的AST解析与内存中语法编译通过，1个JSON配置解析通过；没有执行或导入这些项目模块。
-`git diff --check`通过（Git仅提示已有LF/CRLF策略）；新文件另外做空白与冲突标记检查。
-所有单元、integration、smoke、HPatches、GRAF、synthetic、FAST/BRIEF运行状态仍是 **NOT RUN — requires manual execution**。
-没有Git commit/push，没有修改原始data、checkpoint或课程PDF。
+```powershell
+.\.venv\Scripts\python.exe src/experiments/build_report.py --validate-only
+```
 
-运行限制仍需人工检查：官方旧版SuperGlue与本地torch/CUDA实际加载，full-resolution/2048点的显存，CUDA确定性kernel，图像/CSV/figure实际产物。
-不确定性不能由静态语法检查消除。下一步先按README准备缺失文件，再由用户自行运行测试和正式入口。
+输出为 `graf=34, hpatches=9860, synthetic=5440; auxiliary={'graf': 4, 'hpatches': 1160, 'synthetic': 640}`。
+正式报告`comparison/`已由用户成功生成。本次仅在内存核对统计，不创建comparison_reviewed。
+需要独立重生成时必须先由用户明确同意，再使用全新目录，命令和环境复现细节保留在README。
+
+## 未验证事项与分析准备
+
+本地所有所需checkpoint与官方SuperGlue源码/LICENSE已存在，且只读identity校验通过；不再声称缺模型。
+实验完成与库存完整已有证据，但本次没有重新做模型推理或跨机器复现。
+八图视觉多样性、所有PNG逐张视觉质量、训练数据与测试场景的潜在重叠仍为UNVERIFIED。
+Mask属于有限支持近似，不能证明完全去除scale-space/CNN/padding/top-k影响。
+Part 2、panorama、blending和RANSAC threshold sweep仍在本次范围之外。
+
+没有发现必须重跑现有实验的科学有效性BLOCKER；可以开始Part 1结果分析与Assignment报告的对应章节。
+请结合有效观测数、失败率、median与极大有限error，并区分CPU/GPU及不同计时边界。

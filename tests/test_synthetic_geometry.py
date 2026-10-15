@@ -1,4 +1,4 @@
-"""Known-coordinate geometry and mask tests. NOT RUN during authoring."""
+"""Known-coordinate geometry and mask tests on handmade arrays."""
 import json
 import sys
 import tempfile

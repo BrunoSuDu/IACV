@@ -11,12 +11,12 @@ import cv2
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from evaluation import validate_metrics
-from experiments.protocol import FORMAL, PROTOCOL_VERSION, RESULTS_ROOT, control_combinations, check_output, primary_combinations, reserve_outputs, result_folder
+from experiments.protocol import FORMAL, PROTOCOL_VERSION, RESULTS_ROOT, code_identity, control_combinations, check_output, primary_combinations, reserve_outputs, result_folder
 from features import BF_METHODS, CONFIGS, CONTROL_CONFIG, MAIN_METHODS, LEARNED_MATCHERS
 from transformations import CURVE_VALUES, homography_for, Transformation, transformation_grid
 from photometric import PHOTOMETRIC_VALUES, PHOTOMETRIC_PROTOCOL
 from experiments.inventory import validate_synthetic_inventory
-from experiments.uncertainty import BOOTSTRAP, cluster_summary
+from experiments.uncertainty import BOOTSTRAP, cluster_summary, observed_statistics
 
 
 PAIRED_METRICS = ["n_correct", "precision", "recall", "pmr", "matching_score", "ransac_inliers",
@@ -252,9 +252,10 @@ def homography_table(frame, keys):
         if not isinstance(labels, tuple):
             labels = (labels,)
         errors = group.homography_error_px
+        stats = observed_statistics(errors)
         row = dict(zip(keys, labels))
-        row.update({"pair_count": len(group), "mean_error_px": errors.mean(), "median_error_px": errors.median(),
-                    "valid_count": int(errors.count()), "failure_count": int((~group.homography_success).sum()),
+        row.update({"pair_count": len(group), "mean_error_px": stats["mean"], "median_error_px": stats["median"],
+                    "valid_count": stats["valid_count"], "failure_count": int((~group.homography_success).sum()),
                     "invalid_error_count": int(errors.isna().sum()), "success_rate": group.homography_success.mean(),
                     "accuracy_3px": errors.le(3).mean(), "accuracy_5px": errors.le(5).mean(),
                     "mean_inliers": group.ransac_inliers.mean(),
@@ -395,13 +396,19 @@ def learned_comparison(frame, control=None, return_pairs=False):
             for metric in PAIRED_METRICS:
                 a, b = group[metric + "_first"].astype(float), group[metric + "_second"].astype(float)
                 delta = b - a
-                row.update({metric + "_first_mean": a.mean(), metric + "_second_mean": b.mean(),
-                            metric + "_delta_mean": delta.mean(), metric + "_delta_median": delta.median(), metric + "_delta_std": delta.std(),
-                            metric + "_paired_valid_count": int(delta.count())})
+                a_stats, b_stats, delta_stats = map(observed_statistics, (a, b, delta))
+                paired_valid = delta.notna()
+                row.update({metric + "_first_mean": a_stats["mean"], metric + "_second_mean": b_stats["mean"],
+                            metric + "_first_valid_count": a_stats["valid_count"], metric + "_second_valid_count": b_stats["valid_count"],
+                            metric + "_first_paired_mean": observed_statistics(a[paired_valid])["mean"],
+                            metric + "_second_paired_mean": observed_statistics(b[paired_valid])["mean"],
+                            metric + "_delta_mean": delta_stats["mean"], metric + "_delta_median": delta_stats["median"], metric + "_delta_std": delta_stats["std"],
+                            metric + "_paired_valid_count": delta_stats["valid_count"]})
             for suffix in ("first", "second"):
                 errors = group["homography_error_px_" + suffix]
-                row.update({f"homography_error_px_{suffix}_median": errors.median(),
-                            f"homography_error_px_{suffix}_valid_count": int(errors.count()),
+                stats = observed_statistics(errors)
+                row.update({f"homography_error_px_{suffix}_median": stats["median"],
+                            f"homography_error_px_{suffix}_valid_count": stats["valid_count"],
                             f"homography_failure_count_{suffix}": int((~group["homography_success_" + suffix]).sum()),
                             f"homography_accuracy_3px_{suffix}": errors.le(3).mean(),
                             f"homography_accuracy_5px_{suffix}": errors.le(5).mean()})
@@ -645,9 +652,12 @@ def build_report(results_root, output=None, scope="all", validate_only=False):
         brief.groupby("strategy")[["pmr", "precision", "recall", "matching_score", "description_ms_image1", "description_ms_image2", "matching_ms"]].agg(["mean", "median", "std", "count"]).to_csv(output / "brief_summary.csv")
         notes.append("FAST/BRIEF supplementary studies cover twelve selected pairs, not full HPatches.")
     notes.append("Homography mean, median, valid error count, failure count and success rate are separate. NaN estimates count as failures in threshold accuracy; RANSAC inliers do not imply GT-correct correspondences.")
+    notes.append("Matcher comparison first/second means use each method's valid observations separately. Paired means and deltas use only rows valid for both methods; their paired valid count may be smaller. Homography error summaries condition on finite estimates; use success rate and threshold accuracy alongside them.")
     (output / "PART1_RESULTS.md").write_text("\n\n".join(notes) + "\n", encoding="utf-8")
     (output / "validation.json").write_text(json.dumps({"counts": {key: len(frame) for key, frame in datasets.items()},
                                                         "code_sha256": metadata[0]["code_sha256"],
+                                                        "experiment_code_sha256": metadata[0]["code_sha256"],
+                                                        "report_code_sha256": code_identity(),
                                                         "control_counts": {key: len(frame) for key, frame in controls.items()},
                                                         "primary_hpatches_plus_synthetic": sum(len(datasets.get(key, [])) for key in ("hpatches", "synthetic")),
                                                         "synthetic_family_counts": datasets["synthetic"].transformation_family.value_counts().to_dict() if "synthetic" in datasets else {},

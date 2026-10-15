@@ -1,0 +1,8 @@
+﻿method,recommendation,reason,view_accuracy_5px_delta_CC_minus_R,ci95_low,ci95_high
+sift,两者均比较；主用Cross-check,viewpoint CC明确更好，illumination Ratio更好；保留场景交互,0.0779661016949,0.0372033898305,0.125423728814
+orb,两者均比较；主用Cross-check,5px增益不明确，但3px与正确点支持CC；严格延迟任务Ratio有价值,0.0101694915254,-0.0338983050847,0.0542372881356
+kaze,Cross-check,viewpoint5px区间支持CC；matching额外成本远小于提取成本,0.0576271186441,0.00338983050847,0.108474576271
+fast_brief,Cross-check（严格延迟可Ratio）,更多正确点、少失败、viewpoint3px改善；两策略旋转/尺度都脆弱,0.0372881355932,0.0,0.0745762711864
+fast_brisk,两者均比较,illumination Ratio优势明确；viewpoint CC5px证据不足，不能统一宣称,0.0169491525424,-0.0305084745763,0.071186440678
+fast_freak,两者均比较；主用Cross-check,viewpoint CC5px支持改善，illumination Ratio优势明确,0.0406779661017,0.00677966101695,0.0779661016949
+superpoint,Cross-check（若使用BF）,viewpoint正确点、accuracy与失败均支持CC；主learned候选另比较,0.0610169491525,0.0135593220339,0.11186440678
