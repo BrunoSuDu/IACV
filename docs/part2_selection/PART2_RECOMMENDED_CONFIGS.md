@@ -1,6 +1,6 @@
 # Part 2 配置与实验交接规格
 
-日期2026-10-08；此文是未来实现规格，当前任务未实现/运行Part2。预选来源为`part1-17x40-v1`；全部论证见 [PART1_TO_PART2_SELECTION.md](D:/桌面/IACV/Assigment1/docs/part2_selection/PART1_TO_PART2_SELECTION.md)，参数遵守已审计Part1，实现时复用现有feature/matcher契约，新增独立Part2模块与输出目录。
+日期2026-10-08；此文是未来实现规格，当前任务未实现/运行Part2。预选来源为`part1-17x40-v1`；全部论证见 [PART1_TO_PART2_SELECTION.md](PART1_TO_PART2_SELECTION.md)，参数遵守已审计Part1，实现时复用现有feature/matcher契约，新增独立Part2模块与输出目录。
 
 ## 主配置（5组合/4特征家族）
 
@@ -12,7 +12,7 @@
 | superpoint_lightglue/lightglue | 官方SuperPoint / 256 float32 | 官方LightGlue SP defaults | 76.95%,3/295,77.35ms | 主要learned质量/成本候选；旋转1/16风险 |
 | superpoint_superglue/superglue | 完全同一SuperPoint features | 官方SuperGlue outdoor | 78.31%,4/295,197.07ms | matcher鲁棒性对照；scale15/16 vsLG11/16 |
 
-证据均来自 [hpatches_metrics.csv](D:/桌面/IACV/Assigment1/docs/part2_selection/hpatches_metrics.csv) `scope=viewpoint,N295/59sequences`；阶段时间是extraction pair+matching，排除RANSAC/I/O/warp等。Synthetic是每endpoint16pairs/8sources，不能作独立16场景。SG−LG V5px差+1.36pp CI[−3.74,6.10]，尚不能称SG普遍更好。ORB−FREAK V5px差−1.36pp CI[−8.47,6.10]，二者同样难分；ORB正确matches多153.6/pair且scale5/16 vs1/16，FREAKoverall44.90ms vsORB56.98ms。主配置预算3个时选SIFT CC、ORB CC、SP+LG；SG/FREAK为扩展。
+证据均来自 [hpatches_metrics.csv](hpatches_metrics.csv) `scope=viewpoint,N295/59sequences`；阶段时间是extraction pair+matching，排除RANSAC/I/O/warp等。Synthetic是每endpoint16pairs/8sources，不能作独立16场景。SG−LG V5px差+1.36pp CI[−3.74,6.10]，尚不能称SG普遍更好。ORB−FREAK V5px差−1.36pp CI[−8.47,6.10]，二者同样难分；ORB正确matches多153.6/pair且scale5/16 vs1/16，FREAKoverall44.90ms vsORB56.98ms。主配置预算3个时选SIFT CC、ORB CC、SP+LG；SG/FREAK为扩展。
 
 ## 固定参数
 

@@ -2,15 +2,15 @@
 
 日期：2026-10-08。最终建议 **5 个主配置、4 类特征**：SIFT+BF Cross-check、ORB+BF Cross-check、FAST+FREAK+BF Cross-check、SuperPoint+LightGlue、SuperPoint+SuperGlue。前三者提供完整 CPU baseline 与资源/几何取舍，LightGlue 为主要 learned 候选，SuperGlue 为同一 SuperPoint 特征上的鲁棒性对照。该结论是进入 Part 2 的预选，尚无实际 panorama 优劣结论。
 
-选择依据是失败计入分母的 Homography accuracy、困难 viewpoint/独立几何变换、可靠对应数量、阶段成本与特征多样性。没有归一化加权总分，也没有把单个方法称为所有条件下的赢家。至少三种实质不同特征及 learned 方法的课程要求见 [Assignment_1_Python_Keypoints_Descriptors_Stitching.pdf](D:/桌面/IACV/Assigment1/Assignment_1_Python_Keypoints_Descriptors_Stitching.pdf) §3–5、§12（PDF pp.7–9,12–13）。
+选择依据是失败计入分母的 Homography accuracy、困难 viewpoint/独立几何变换、可靠对应数量、阶段成本与特征多样性。没有归一化加权总分，也没有把单个方法称为所有条件下的赢家。至少三种实质不同特征及 learned 方法的课程要求见 [Assignment_1_Python_Keypoints_Descriptors_Stitching.pdf](../../Assignment_1_Python_Keypoints_Descriptors_Stitching.pdf) §3–5、§12（PDF pp.7–9,12–13）。
 
-实现交接见 [PART2_RECOMMENDED_CONFIGS.md](D:/桌面/IACV/Assigment1/docs/part2_selection/PART2_RECOMMENDED_CONFIGS.md)；所有原始指标/分母/方向排名见 [CONFIGURATION_RANKING.csv](D:/桌面/IACV/Assigment1/docs/part2_selection/CONFIGURATION_RANKING.csv)。
+实现交接见 [PART2_RECOMMENDED_CONFIGS.md](PART2_RECOMMENDED_CONFIGS.md)；所有原始指标/分母/方向排名见 [CONFIGURATION_RANKING.csv](CONFIGURATION_RANKING.csv)。
 
 ## 1. 数据身份、阅读范围与复现
 
-正式实验：`part1-17x40-v1`，根目录 `D:/桌面/IACV/Assigment1/results/part1-17x40-v1`。原实验 Git HEAD `33a0cb01ef2dbf6f6a24419f89738dca6262a55b`；原 code/config SHA-256 `67084e64d568b688944f4bf628c86dcb71e06c72ffacf2eb0e220dae32c5dd5d`；审计后当前代码身份 `4f83841321629f0eb687ac1d50827856065721a62de015db33a4f93d3400c9e4`，差异只在两个后处理模块。分析未改变上述源码。
+正式实验：`part1-17x40-v1`，根目录 `D:/桌面/IACV/Assigment1/results/part1-17x40-v1`。原实验 Git HEAD `33a0cb01ef2dbf6f6a24419f89738dca6262a55b`；原 code/config SHA-256 `67084e64d568b688944f4bf628c86dcb71e06c72ffacf2eb0e220dae32c5dd5d`。既有实验身份保留在 metadata 和 provenance；后续整理不改写这些记录。
 
-已阅读 Assignment Part 1 指标与 Part 2、[README.md](D:/桌面/IACV/Assigment1/README.md)、[docs/PART1_IMPLEMENTATION.md](D:/桌面/IACV/Assigment1/docs/PART1_IMPLEMENTATION.md)、[docs/FINAL_CODE_RESULTS_AUDIT.md](D:/桌面/IACV/Assigment1/docs/FINAL_CODE_RESULTS_AUDIT.md)、协议/匹配/评价/Homography/计时/mask 实现，以及正式 comparison 的质量、几何、运行时、paired、learned controls、cluster uncertainty 和 synthetic curves 表。只读重新聚合 **14 个正式 raw CSV**；原有 comparison 未覆盖。原 raw 文件列表、各文件 SHA-256、41 个已有 comparison CSV 身份与环境记录在 [analysis_provenance.json](D:/桌面/IACV/Assigment1/docs/part2_selection/analysis_provenance.json)。
+已阅读 Assignment Part 1 指标与 Part 2、[README.md](../../README.md)、[docs/PART1_IMPLEMENTATION.md](../../docs/PART1_IMPLEMENTATION.md)、协议/匹配/评价/Homography/计时/mask 实现，以及正式 comparison 的质量、几何、运行时、paired、learned controls、cluster uncertainty 和 synthetic curves 表。只读重新聚合 **14 个正式 raw CSV**；原有 comparison 未覆盖。原 raw 文件列表、各文件 SHA-256、41 个已有 comparison CSV 身份与环境记录在 [analysis_provenance.json](analysis_provenance.json)。
 
 | 数据集 | 每个 primary 配置 | Primary 总行数 | Auxiliary 行数 | 独立分组单位 |
 | --- | --- | --- | --- | --- |
@@ -21,16 +21,8 @@
 
 HPatches+Synthetic=15,300 primary；auxiliary 含 GRAF=1,804。RootSIFT controls 单独分组，未混入 17 配置。FAST/BRIEF supplementary 为 12 选定 pairs 的 84/24 行，不扩增主实验场景数。
 
-只读核验：精确 primary/auxiliary 数量、每配置单位数、重复键、Inf、共享特征哈希与 extraction IDs；**612 项正式摘要数值**与重算相符，见 [official_summary_reconciliation.csv](D:/桌面/IACV/Assigment1/docs/part2_selection/official_summary_reconciliation.csv)；既有 category cluster CI的**608个区间边界值**也一致，见 [confidence_interval_reconciliation.csv](D:/桌面/IACV/Assigment1/docs/part2_selection/confidence_interval_reconciliation.csv)。3,591 个既有 results/data/models 文件的 SHA-256 与审计 baseline 一致；分析开始时 src/tests/configs/docs/README/入口文件的哈希也保持一致。未发现新的科学有效性阻断项。
 
-在仓库根目录顺序运行下面两条命令即可重建本目录统计/图表和报告；脚本只写本分析目录，不导入实验 pipeline、不加载模型、不估计 H。
-
-```powershell
-./.venv/Scripts/python.exe -X utf8 docs/part2_selection/analyze_saved_results.py
-./.venv/Scripts/python.exe -X utf8 docs/part2_selection/write_selection_reports.py
-```
-
-[analyze_saved_results.py](D:/桌面/IACV/Assigment1/docs/part2_selection/analyze_saved_results.py) 计算统计；[write_selection_reports.py](D:/桌面/IACV/Assigment1/docs/part2_selection/write_selection_reports.py) 将这些统计与显式选型判断生成报告；`pre_analysis_workspace_hashes.json` 保存既有工作区身份。CSV 使用 UTF-8 BOM，空单元格表示 NaN。
+从保存的结果重算统计使用 `tools/analyze_part1_results.py`，默认写入新的 `results/part1-17x40-v1/analysis/`；从本目录已有统计画图使用 `tools/plot_part1_results.py`。两个程序都不重新运行图像实验。选择结论属于人工判断，现有说明保留；使用方式见项目 README。CSV 为空表示 NaN。
 
 ## 2. 指标语义与不确定性
 
@@ -42,11 +34,11 @@ RANSAC 使用 **raw putative matches**，不使用 GT 筛选；inlier ratio 分�
 
 Bootstrap：2,000 次、seed=0、95% percentile；HPatches 在 sequence 内保留五个 pairs，illumination/viewpoint 各自重采样；overall 分层保持 57/59 sequence 比例。Synthetic 在每个 type/level 或同一 type 的两端点组内重采样 **8 source clusters**，不把不同 levels 当独立图像。估计量是有效保存行均值，配对差仅用共同有效行，同时保存两侧 marginal/paired means、各自分母与 paired 分母。全 NaN 或少于2有效 clusters 不给 CI。GRAF 1 cluster 无可用 CI。
 
-现有正式 category CI 使用同类 cluster 原理；本目录新增 overall 分层 CI、threshold-accuracy paired CI、136 个 primary 配对（每组3个 scope、16个指标），见 [pipeline_paired_differences.csv](D:/桌面/IACV/Assigment1/docs/part2_selection/pipeline_paired_differences.csv)。这些是探索性、未作多重比较校正的区间，不能解读为经独立测试集确认的显著性；CI 含0表示数据不足以明确方向，而不是两方法等价。全成功的 `[100,100]` bootstrap 区间只反映这8来源的观测，不能证明总体100%可靠。
+现有正式 category CI 使用同类 cluster 原理；本目录新增 overall 分层 CI、threshold-accuracy paired CI、136 个 primary 配对（每组3个 scope、16个指标），见 [pipeline_paired_differences.csv](pipeline_paired_differences.csv)。这些是探索性、未作多重比较校正的区间，不能解读为经独立测试集确认的显著性；CI 含0表示数据不足以明确方向，而不是两方法等价。全成功的 `[100,100]` bootstrap 区间只反映这8来源的观测，不能证明总体100%可靠。
 
 ## 3. 全部17配置：HPatches matching quality
 
-来源：[hpatches_metrics.csv](D:/桌面/IACV/Assigment1/docs/part2_selection/hpatches_metrics.csv)，`scope=overall,is_primary=True`，每行 N=580 pairs/116 sequences；precision 的不同分母见后续误差/有效性说明。检测与描述子维度/设备来自 raw 行，映射见 ranking CSV。
+来源：[hpatches_metrics.csv](hpatches_metrics.csv)，`scope=overall,is_primary=True`，每行 N=580 pairs/116 sequences；precision 的不同分母见后续误差/有效性说明。检测与描述子维度/设备来自 raw 行，映射见 ranking CSV。
 
 | 配置 | Precision | Recall | PMR | Matching score | Correct /pair | Putative /pair |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -142,7 +134,7 @@ SuperPoint+SuperGlue overall Correct=853.5/pair、score=.4879，LightGlue=837.9/
 | SuperPoint+LightGlue | 75.17% | 87.24% | 97.89% | 76.95 [70.85, 82.71] | 3/580 | 0/3 |
 | SuperPoint+SuperGlue | 76.72% | 87.76% | 97.54% | 78.31 [71.19, 84.75] | 4/580 | 0/4 |
 
-![HPatches accuracy with sequence CI](D:/桌面/IACV/Assigment1/docs/part2_selection/hpatches_accuracy.png)
+![HPatches accuracy with sequence CI](hpatches_accuracy.png)
 
 Illumination 的最佳观测5px准确率为 LightGlue 97.89%、SuperGlue97.54%；viewpoint 为 SuperGlue78.31%、LightGlue76.95%、SIFT CC76.27%。差异需看配对区间：LightGlue−SIFT CC 为 +0.68 [-4.75, 5.77] 个百分点，不能宣布两者明确分出高下；SuperGlue−LightGlue 为 +1.36 [-3.74, 6.10]，同样不能。SIFT CC 的viewpoint≤3px为62.03%，LightGlue61.02%，阈值改变会改变观测排序。
 
@@ -204,7 +196,7 @@ SIFT CC residual .848px 低于 LightGlue1.277px，但它的角点误差并未在
 
 ## 5. Ratio 与 Cross-check：七种特征逐一推荐
 
-以下全部为 **Cross-check−Ratio** 的同pair差，N295/59 viewpoint sequence clusters，表中 `[low,high]` 为95% descriptive CI。Accuracy用百分点；Precision原始0–1差；时间为ms。共同有效precision：FAST+BRISK N293、SuperPoint N294，其余295；correct/accuracy/time全部295。来源 [bf_paired_differences.csv](D:/桌面/IACV/Assigment1/docs/part2_selection/bf_paired_differences.csv)。
+以下全部为 **Cross-check−Ratio** 的同pair差，N295/59 viewpoint sequence clusters，表中 `[low,high]` 为95% descriptive CI。Accuracy用百分点；Precision原始0–1差；时间为ms。共同有效precision：FAST+BRISK N293、SuperPoint N294，其余295；correct/accuracy/time全部295。来源 [bf_paired_differences.csv](bf_paired_differences.csv)。
 
 | 特征 | V5px Δpp [CI] | Correct Δ [CI] | Precision Δ [CI] | Match ms Δ [CI] | V失败 R→CC | 推荐 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -216,7 +208,7 @@ SIFT CC residual .848px 低于 LightGlue1.277px，但它的角点误差并未在
 | FAST+FREAK | +4.07 [0.68, 7.80] | +85.12 [73.99, 96.12] | -0.17 [-0.19, -0.16] | +9.64 [9.37, 9.87] | 2→3 | 两者均比较；主用Cross-check |
 | SuperPoint | +6.10 [1.36, 11.19] | +139.15 [126.12, 152.20] | -0.16 [-0.18, -0.14] | +35.17 [33.33, 36.69] | 8→0 | Cross-check（若使用BF） |
 
-![BF paired accuracy](D:/桌面/IACV/Assigment1/docs/part2_selection/bf_paired_accuracy.png)
+![BF paired accuracy](bf_paired_accuracy.png)
 
 所有七方法CC都增加正确点、Recall和Matching score，且降低Precision、增加BF时间。viewpoint Recall差依次为 SIFT+.0871、ORB+.1192、KAZE+.1108、BRIEF+.1059、BRISK+.0862、FREAK+.0894、SuperPoint+.1633（共同有效N295；详见CSV）。高Precision的Ratio不必然产生更稳定H。
 
@@ -236,7 +228,7 @@ SuperPoint BF：V5px +6.10pp [1.36,11.19]、失败8→0、正确点+139.2；BF�
 
 ## 6. Synthetic：逐物理类型的鲁棒性
 
-来源 [synthetic_level_metrics.csv](D:/桌面/IACV/Assigment1/docs/part2_selection/synthetic_level_metrics.csv)（19配置含2controls×40settings=760行）与 [synthetic_endpoint_metrics.csv](D:/桌面/IACV/Assigment1/docs/part2_selection/synthetic_endpoint_metrics.csv)。每个level N8，端点组N16/8 source clusters；8来源是i_ajuntament/i_autannes/i_bologna/i_books/v_abstract/v_adam/v_apprentices/v_artisans的第一帧，按事先冻结字典序规则选取，不是额外独立测试集。端点在看表现前按协议极值定义，不按结果挑最坏level。
+来源 [synthetic_level_metrics.csv](synthetic_level_metrics.csv)（19配置含2controls×40settings=760行）与 [synthetic_endpoint_metrics.csv](synthetic_endpoint_metrics.csv)。每个level N8，端点组N16/8 source clusters；8来源是i_ajuntament/i_autannes/i_bologna/i_books/v_abstract/v_adam/v_apprentices/v_artisans的第一帧，按事先冻结字典序规则选取，不是额外独立测试集。端点在看表现前按协议极值定义，不按结果挑最坏level。
 
 rotation 使用±degrees；scale中心缩放因子，severity可用abs(log s)且.5/2对称；translation为±fraction×W/H；shear为独立dimensionless参数；perspective为上下角向内/外移动±s(W−1)；brightness为像素加法；contrast为127.5中心乘法；gamma为`255*(x/255)^gamma`指数，0.6/1.6并非互为倒数。各类型不共用strength轴，不求跨类型平均排名。
 
@@ -262,7 +254,7 @@ rotation 使用±degrees；scale中心缩放因子，severity可用abs(log s)且
 | SuperPoint+LightGlue | 6.2% | 68.8% | 100.0% | 100.0% | 100.0% | 100.0% |
 | SuperPoint+SuperGlue | 31.2% | 93.8% | 100.0% | 100.0% | 100.0% | 100.0% |
 
-![Synthetic endpoint heatmap](D:/桌面/IACV/Assigment1/docs/part2_selection/synthetic_endpoint_accuracy.png)
+![Synthetic endpoint heatmap](synthetic_endpoint_accuracy.png)
 
 **Rotation：** SIFT两BF、RootSIFT+LG、KAZE、ORB、FAST+BRISK/FREAK均16/16端点≤5px；BRIEF两策略0/16且Correct=0；SuperPoint BF两策略0/16，LG1/16，SG5/16。LG端点15/16的正确matches少于4，SG10/16；matcher无法在所有旋转下补救不足特征。SIFT CC rotation endpoint score=.8123，FAST+FREAK CC=.7913、ORB CC=.5090，见endpoint CSV，不能只按H命中率忽略可靠对应数量。
 
@@ -298,7 +290,7 @@ rotation 使用±degrees；scale中心缩放因子，severity可用abs(log s)且
 
 KAZE在亮度/对比度端点15/16准确，其余配置16/16；gamma全部16/16。强gamma下SP+LG/SG score=.8892/.8907高于SIFT CC .6201；brightness端点BRIEF CC .8566甚至高于SP+SG .8280。learned方法并非所有photometric指标最好，且H=I组准确率已接近饱和，更多matches不能直接证明更好panorama。亮度−60与+60亦不对称，例如BRIEF Ratio score=.7379/.9597；应按符号看clip/saturation而非假定同等严重度。
 
-![Per-type curves; identity is reference only](D:/桌面/IACV/Assigment1/docs/part2_selection/synthetic_matching_curves.png)
+![Per-type curves; identity is reference only](synthetic_matching_curves.png)
 
 每level置信区间、source endpoint means与leave-one-source-out范围均已保存；identity只画参考叉号，未加入任何端点排名或重复追加原始观测。
 
@@ -321,7 +313,7 @@ SIFT CC旋转/尺度endpoint均16/16，八图LOO也全100%；FREAK CC scale1/16�
 
 ## 7. Learned matcher-only controls 与完整pipeline
 
-共享验证同时要求两图feature hash和extraction ID相同；SuperPoint四分支、RootSIFT三分支全部配对通过。来源 [learned_matcher_controls.csv](D:/桌面/IACV/Assigment1/docs/part2_selection/learned_matcher_controls.csv)，以下viewpoint N295/59sequences，raw means（error/precision用自身有效分母时不能直接相减）。SP features提取CUDA，BF matching CPU，LG/SG matching CUDA；RootSIFT extraction CPU、LG matching CUDA。
+共享验证同时要求两图feature hash和extraction ID相同；SuperPoint四分支、RootSIFT三分支全部配对通过。来源 [learned_matcher_controls.csv](learned_matcher_controls.csv)，以下viewpoint N295/59sequences，raw means（error/precision用自身有效分母时不能直接相减）。SP features提取CUDA，BF matching CPU，LG/SG matching CUDA；RootSIFT extraction CPU、LG matching CUDA。
 
 | 同特征配置 | Correct | Recall | Score | H success | H≤5px | Match ms |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -351,7 +343,7 @@ RootSIFT CC→LG：V Correct+181.61 [164.31,199.03]、recall+.3186 [.2910,.3453]
 
 ## 8. 运行成本与内存：本地部署取舍
 
-HPatches overall N580/116clusters；表为每pair stage均值，Detect/Describe/Joint均是两图之和。Pair stage total=extraction pair+matching；不是完整stitching时间。来源 [hpatches_metrics.csv](D:/桌面/IACV/Assigment1/docs/part2_selection/hpatches_metrics.csv)，实际唯一测量见 [unique_extraction_measurements.csv](D:/桌面/IACV/Assigment1/docs/part2_selection/unique_extraction_measurements.csv)。
+HPatches overall N580/116clusters；表为每pair stage均值，Detect/Describe/Joint均是两图之和。Pair stage total=extraction pair+matching；不是完整stitching时间。来源 [hpatches_metrics.csv](hpatches_metrics.csv)，实际唯一测量见 [unique_extraction_measurements.csv](unique_extraction_measurements.csv)。
 
 | 配置 | Detect ms | Describe ms | Joint ms | Match ms | Pair stages ms | Dim/bytes每条 | Pair desc MiB |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -383,13 +375,13 @@ Cap2048；baseline SIFT128 float32=512bytes/descriptor，KAZE64 float32=256，SP
 
 ## 9. 排名与 Pareto：不构造任意总分
 
-[CONFIGURATION_RANKING.csv](D:/桌面/IACV/Assigment1/docs/part2_selection/CONFIGURATION_RANKING.csv) 每个 primary组合一行，共17行；overall/I/V原始mean/median/std、valid counts、failure rates、accuracy CI、error尾部、stage时长与descriptor payload全部保留。单指标rank=1为该指标方向最优，tie用`min`，不把不同rank相加。指标方向：accuracy/correct越大越好，failure/time/descriptor bytes越小越好；mean H error仅描述，不作单独总排名。单位、范围与方向详见 [METRIC_DEFINITIONS.md](D:/桌面/IACV/Assigment1/docs/part2_selection/METRIC_DEFINITIONS.md) 和 provenance JSON。
+[CONFIGURATION_RANKING.csv](CONFIGURATION_RANKING.csv) 每个 primary组合一行，共17行；overall/I/V原始mean/median/std、valid counts、failure rates、accuracy CI、error尾部、stage时长与descriptor payload全部保留。单指标rank=1为该指标方向最优，tie用`min`，不把不同rank相加。指标方向：accuracy/correct越大越好，failure/time/descriptor bytes越小越好；mean H error仅描述，不作单独总排名。单位、范围与方向详见 [METRIC_DEFINITIONS.md](METRIC_DEFINITIONS.md) 和 provenance JSON。
 
 1. **本地quality-cost二维front**：最大化V5px，最小化V pair-stage ms，使用点估计；front为 FAST+BRIEF CC, FAST+BRIEF Ratio, FAST+FREAK CC, FAST+FREAK Ratio, ORB Ratio, SuperPoint+LightGlue, SuperPoint+SuperGlue。
 2. **全CPU同设备front**：同两目标，限定extractor/matcher均CPU；front为 FAST+BRIEF CC, FAST+BRIEF Ratio, FAST+FREAK CC, FAST+FREAK Ratio, ORB Ratio, SIFT CC, SIFT Ratio。
 3. **扩展geometry/reliability front**：在二维目标上增加overall failure率（低）、V correct（高）、±90旋转/scale(.5,2)准确率（高）；front保留12/17。高维front较宽，不能当成唯一选择规则。每个被支配组合及支配者均保存，全部是当前点估计关系，未作统计支配声明。
 
-![Viewpoint accuracy / local stage cost Pareto](D:/桌面/IACV/Assigment1/docs/part2_selection/pareto_viewpoint_cost.png)
+![Viewpoint accuracy / local stage cost Pareto](pareto_viewpoint_cost.png)
 
 ORB CC在二维点front上被FREAK CC支配（49.23ms/56.61% vs47.99ms/57.97%），却在扩展front保留：scale端点5/16 vs1/16、V Correct407.1 vs253.5、descriptor32 vs64bytes。二者V5px paired ORB−FREAK=-1.36 [-8.47, 6.10]pp，无法明确谁几何更好；Correct差+153.59 [125.27, 184.94]，则更明确。选择两个速度候选是保留局部成本、覆盖/尺度/内存取舍，而不是制造冠军。
 
@@ -438,13 +430,13 @@ SIFT CC被SP+LG二维点支配，却是全CPUfront并有rotation/scale16/16；�
 
 Auxiliary RootSIFT BF Ratio/CC是matcher controls，不是原SIFT，不能凭其overall5px82.59/82.76%混入17排名。完整pipelines的metadata/device必须一起说明。
 
-GRAF N2/1sequence，全部primary成功返回H；SIFT CC/Ratio mean1.61/1.09px，LG RootSIFT .77px、SP LG1.32px、SP SG .66px，而BRIEF两策略mean约114–115px，ORB CC3.68px、SP BF CC2.36px。N太小，只作课程几何例子，不决定选型，见 [graf_metrics.csv](D:/桌面/IACV/Assigment1/docs/part2_selection/graf_metrics.csv)。
+GRAF N2/1sequence，全部primary成功返回H；SIFT CC/Ratio mean1.61/1.09px，LG RootSIFT .77px、SP LG1.32px、SP SG .66px，而BRIEF两策略mean约114–115px，ORB CC3.68px、SP BF CC2.36px。N太小，只作课程几何例子，不决定选型，见 [graf_metrics.csv](graf_metrics.csv)。
 
 FAST supplementary threshold10/noNMS keypoints1均9293、repeatability .4658；threshold10/NMS均3161.4/.4119，each N12，并未直接评价正式cap2048的H。教学BRIEF Gaussian vs uniform各N12，matching score .07453 vs .06758、precision .52769 vs .50611（正式comparison `brief_summary.csv` 多层表头）；它们不是正式OpenCV BRIEF descriptor。两小集不能支持重调主配置参数，也不新增场景独立性。
 
 ## 12. Part 2 实验衔接（规格，不实现）
 
-详细参数与验收见 [PART2_RECOMMENDED_CONFIGS.md](D:/桌面/IACV/Assigment1/docs/part2_selection/PART2_RECOMMENDED_CONFIGS.md)。建议固定一个包含足够重叠的两图集合和三图序列集合，预先记录平面/近似纯旋转、曝光差、旋转、尺度、viewpoint、低纹理及重复纹理场景；对所有配置使用相同图像、分辨率、cap、seed、RANSAC和baseline blend，并保留所有失败。数据选择不能参照哪个算法拼得好。
+详细参数与验收见 [PART2_RECOMMENDED_CONFIGS.md](PART2_RECOMMENDED_CONFIGS.md)。建议固定一个包含足够重叠的两图集合和三图序列集合，预先记录平面/近似纯旋转、曝光差、旋转、尺度、viewpoint、低纹理及重复纹理场景；对所有配置使用相同图像、分辨率、cap、seed、RANSAC和baseline blend，并保留所有失败。数据选择不能参照哪个算法拼得好。
 
 两图：载入color/gray，独立提取/合理matcher，全部raw matches→RANSAC，记录总matches、inliers、ratio、mean/median/P95 residual，显示keypoints/raw/inlier matches，估计目标→reference的H，四角warp边界求canvas，显式有效mask，baseline overlap arithmetic averaging。
 

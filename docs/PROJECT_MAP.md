@@ -1,6 +1,6 @@
 # 代码阅读与文件用途
 
-日常使用从项目根目录 README 进入；只想看实验结论，直接打开 notebook 或 HTML 即可。
+日常使用从项目根目录 README 进入；实验结论见 comparison 中的结果说明；报告图表使用 tools 中的普通 Python 程序生成。
 
 ## 先理解完整流程
 
@@ -33,11 +33,12 @@ detector 找关键点，descriptor 描述局部外观，matcher 建立对应。S
 | `src/experiments/run_synthetic.py` | 运行几何、光度变换实验 |
 | `src/experiments/run_supplementary.py` | FAST 参数与教学 BRIEF 的补充实验 |
 | `src/experiments/build_report.py` | 验证并汇总 Part 1 已有 CSV；生成统计表、曲线和配对比较 |
-| `src/experiments/report_part2.py` | 验证 Part 2 已有 CSV/PNG；生成分析 notebook 和 HTML |
+| `src/experiments/report_part2.py` | 验证 Part 2 已有 CSV/PNG；生成汇总表并调用 PNG/CSV 图表导出 |
 | `src/experiments/reporting.py` | 单次 Part 1 运行的基础摘要表 |
 | `src/experiments/protocol.py`、`inventory.py` | 固定参数、输出保护、身份和完整库存规则 |
 | `src/experiments/uncertainty.py` | 按 sequence/source 分组的 bootstrap 与敏感性统计 |
-| `tools/` | 从现有结果构建分析文档的辅助脚本，不是正式实验入口 |
+| `src/experiments/plot_part2.py`、`plot_outputs.py` | Part 2 静态图表和两部分共用的 PNG/CSV 保存工具 |
+| `tools/` | 从现有结果计算统计与生成报告图表的入口 |
 
 `build_report.py` 被 Part 1 主入口和测试直接引用。删除或随意移动它会使报告命令失效；它属于完整实验交付的一部分。
 
@@ -53,13 +54,12 @@ detector 找关键点，descriptor 描述局部外观，matcher 建立对应。S
 | `src/timing.py` | 预热、重复测量和 GPU 同步 |
 | `src/visualization.py` | 关键点、匹配和变换示意图 |
 | `src/main.py` | 单独运行 HPatches/GRAF 的底层 CLI，也是 smoke 验证入口 |
-| `src/run_supplementary.py` | 保留的补充实验 CLI，实际实现位于 `experiments/` |
 | `tests/` | 检验几何、指标分母、共享特征、库存和失败语义 |
 
-## 哪些属于历史或临时材料
+## 报告素材与本地文件
 
-`archive/development/` 保存旧 smoke、PDF 页渲染、图表预览、临时检查和缓存；`archive/history/` 保存当时的审计、选型脚本及旧 README。它们用于追溯，不是当前应执行的入口。
+`docs/part2_selection/` 保留 Part 1 选型统计、图表和指标说明，是 Part 1 画图程序的输入。说明中的“尚未实现 Part 2”描述当时的预选状态；当前 Part 2 结论见 `results/part2-v1/comparison/PART2_RESULTS.md`。
 
-`docs/part2_selection/` 保留选型报告和统计 CSV，属于当前 notebook 的输入。报告里“尚未实现 Part 2”等表述描述的是预选当时的状态；当前实际结果见 `results/part2-v1/comparison/PART2_RESULTS.md`。
+`results/` 保存受控实验的原始记录、匹配图、panorama、mask 和 crop。图表程序在各结果目录的 `visualizations/` 中保存新图和表；不能把失败记录或不同阈值/参考/融合的输出当作重复垃圾。
 
-`results/` 内按方法、场景、阈值分开的图片较多，是受控比较的完整输出，不是重复垃圾。正式 CSV 中保存了这些相对路径，因此本次整理保持该结构。
+`.venv` 是本地运行环境，`.git` 是版本记录，提交时通常不打包。实际运行仍会产生可再生的 Python 或 Matplotlib 缓存。

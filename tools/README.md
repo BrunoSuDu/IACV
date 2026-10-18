@@ -1,23 +1,26 @@
-# 辅助分析工具
+# 报告统计与图表程序
 
-正式实验使用根目录 `run_part1.py`、`run_part2.py`；这里只放从现有结果构建分析文档的工具。
+这些程序读取已有结果。报告图由普通 Python/Matplotlib 生成，输出 PNG 和 CSV。
 
-| 脚本 | 输入 | 输出与用途 |
+| 程序 | 用途 | 默认输出 |
 | --- | --- | --- |
-| `build_part1_visual_notebook.py` | 固定分析单元与已有结果路径 | 构建 `notebooks/PART1_RESULTS_ANALYSIS.ipynb` |
-| `execute_part1_visual_notebook.py` | 上述 notebook、正式 Part 1 CSV 和选型统计 | 执行只读分析并导出 HTML |
-| `analyze_part2_case_study.py` | 正式 Part 2 CSV、特征与匹配数组 | 解释额外 c→a 边的冲突，保存诊断表、匹配图和结论说明 |
+| `plot_part1_results.py` | Part 1 的检测、匹配、几何、变换、耗时、内存、FAST/BRIEF 和定性图表 | `results/part1-17x40-v1/visualizations/` |
+| `plot_part2_results.py` | Part 2 的几何、阈值、panorama、crop、参考、融合、耗时与显存图表 | 输入结果目录的 `visualizations/` |
+| `analyze_part1_results.py` | 从完整 17×40 协议 raw CSV 重算分组统计、cluster bootstrap、配对比较及五张概览图 | `results/part1-17x40-v1/analysis/` |
+| `analyze_part2_case_study.py` | 从已保存特征、边和拼接矩阵分析额外 c→a 边冲突，输出诊断表与匹配图 | `results/part2-v1/comparison/` |
 
-Part 1 的 build/execute 会改写对应 notebook/HTML，平时直接看已经执行的文件即可。Part 2 反例分析已有产物时会拒绝覆盖。以上脚本都不重新运行 detector/matcher/RANSAC 实验。
-
-只有需要重建分析文档时，才在项目根目录使用：
+在项目根目录使用：
 
 ```powershell
-.\.venv\Scripts\python.exe -X utf8 -B tools/build_part1_visual_notebook.py
-.\.venv\Scripts\python.exe -X utf8 -B tools/execute_part1_visual_notebook.py
-.\.venv\Scripts\python.exe -X utf8 -B tools/analyze_part2_case_study.py
+.\.venv\Scripts\python.exe -X utf8 -B tools/plot_part1_results.py
+.\.venv\Scripts\python.exe -X utf8 -B tools/plot_part2_results.py
+.\.venv\Scripts\python.exe -X utf8 -B tools/plot_part2_results.py --results-root results/part2-my-photos-v1
 ```
 
-最后一条与 Part 1 的两条命令相互独立。Part 2 主 notebook 的生成在 `src/experiments/report_part2.py`，由 Part 2 主入口调用。
+画图程序的 `figures/` 保存 PNG，`tables/` 保存完整精度 CSV，按主题编号。已有非空输出拒绝覆盖；可用 `--output` 指定全新目录。画图代码只读取 CSV/JSON/已有 PNG。
 
-旧的、绑定历史哈希清单的审计和选型脚本已归档到 `archive/`，不作为当前重建入口。归档脚本中的相对路径与冻结的旧清单也按原样保留。
+Part 1 默认使用 `docs/part2_selection/` 的既有统计表。仅在需要重算统计时执行 `analyze_part1_results.py`，之后向画图程序传 `--analysis-root results/part1-17x40-v1/analysis`。该统计程序仅支持完整正式库存，不用于任意 3–5 序列的子集。
+
+Part 2 图表的实现在 `src/experiments/plot_part2.py`，也由实验完成后的汇总入口调用；验证与 comparison 汇总表保留在 `src/experiments/report_part2.py`。
+
+`analyze_part2_case_study.py` 不重新提取特征、匹配或估计 H；它会根据已保存的 H 对图像做 warp 来检查重叠。该脚本绑定正式 `part2-v1`，已有产物时拒绝覆盖，目前可以直接阅读已有结果。

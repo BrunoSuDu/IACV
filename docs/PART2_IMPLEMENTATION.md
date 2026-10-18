@@ -10,7 +10,7 @@ Part 2 使用现有 GRAF 与 Keble 图像完成两图、三图彩色 panorama。
 .\.venv\Scripts\python.exe -X utf8 -B run_part2.py --output results/part2-reproduction-v1
 ```
 
-默认顺序运行全部配置并生成执行过的 notebook 和 HTML。CUDA 用于 learned 模型；经典方法在 CPU 上运行。没有 CUDA 时需显式传 `--device cpu`，其计时不能与本次 GPU 测量等同。
+默认顺序运行全部配置并生成 comparison 汇总表与 PNG/CSV 图表。CUDA 用于 learned 模型；经典方法在 CPU 上运行。没有 CUDA 时需显式传 `--device cpu`，其计时不能与本次 GPU 测量等同。
 
 只运行实验或只从完整结果生成报告：
 
@@ -19,7 +19,7 @@ Part 2 使用现有 GRAF 与 Keble 图像完成两图、三图彩色 panorama。
 .\.venv\Scripts\python.exe -X utf8 -B run_part2.py --only report --output results/part2-new-v1
 ```
 
-`--only report` 要求实验已有 `complete.json`，且尚无 `comparison` 目录；它验证 CSV、输入身份及输出图片，不重新推理。生成后的 notebook 可反复执行，仅读取原结果，不修改 CSV。
+`--only report` 要求实验已有 `complete.json`，且尚无 `comparison` 目录；它验证 CSV、输入身份及输出图片，不重新推理。已有 comparison 时，使用 `tools/plot_part2_results.py --results-root results/part2-v1` 单独补画图。每次使用新的 `--output` 可保留不同版本图表。
 
 ## 2. 数据与库存
 
@@ -111,9 +111,10 @@ Keble 没有 GT，因此不填写 GT precision/recall/score/H error。保存 raw
 | shared_feature_validation.csv | matcher 对照共享特征校验 |
 | keypoints/、matches/ | 关键点、raw/inlier/GT correct/incorrect 匹配图 |
 | panoramas/ | 每配置/scene/reference/threshold 的 PNG、mask 与固定位置 crop |
-| comparison/ | 汇总 CSV、融合配对、validation、执行后的 notebook 与 HTML |
+| comparison/ | 汇总 CSV、融合配对、validation 与正式结论说明 |
+| visualizations/ | 普通 Python 画图程序输出的 figures/PNG 和 tables/CSV |
 
-notebook 含库存、GT 几何、阈值曲线、所有主配置 panorama、同位置局部图、两种参考、独立边诊断、失败、融合、实际时间、显存和共享特征对照。报告会验证库存、GT 空值语义、特征身份和成功 PNG，不只检查文件存在。
+`tools/plot_part2_results.py` 生成库存表、GT 几何、阈值曲线、所有主配置 panorama、同位置局部图、两种参考、独立边诊断、失败、融合、实际时间、显存和共享特征对照。报告会验证库存、GT 空值语义、特征身份和成功 PNG，不只检查文件存在。
 
 正式运行后的结论说明见 `results/part2-v1/comparison/PART2_RESULTS.md`；其中保留额外 c→a 边在重复建筑纹理上的冲突反例。该只读后续分析由 `tools/analyze_part2_case_study.py` 生成 `unused_edge_diagnostics.csv`、匹配对比图及 provenance，不修改原 CSV。它使用同一主图解做一致性检查，未将其当作独立 GT。首次完成本次正式输出后，可运行一次：
 
@@ -159,4 +160,4 @@ HPatches 或其他已有图像可通过新 manifest 添加 scene，并传 `--man
 .\.venv\Scripts\python.exe -X utf8 -B -m unittest discover -s tests -p "test_part2*.py" -v
 ```
 
-Part 2 开始前的原有文件清单与 SHA-256 已归档至 `archive/development/tmp/part2_preexisting_integrity.json`。正式交付时已逐个核对这些文件，确认新增实现没有改动 Part 1 及既有数据、模型、报告。后续目录整理另有 `archive/organization/` 的路径映射与哈希验证，历史清单保留原样。
+图表导出测试使用 mock figure，不运行正式实验或生成报告图片。已有实验的 metadata、完成记录和模型 provenance 保留在对应结果目录。

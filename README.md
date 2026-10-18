@@ -1,81 +1,160 @@
 # IACV Assignment 1：特征匹配与 Panorama
 
-作业有两个主要入口：**`run_part1.py` 做特征实验，`run_part2.py` 做 panorama**。两部分正式实验和可视化已经完成，查看结果不需要重新运行实验。
+`run_part1.py` 运行特征实验，`run_part2.py` 运行彩色 panorama 实验。已有正式结果保存在 `results/`；补画报告图表使用独立的 Python 程序，读取已有结果即可。
 
-## 先看这些文件
+## 从现有结果生成报告图表
 
-| 目的 | 文件 |
-| --- | --- |
-| 老师的原始要求 | [Assignment PDF](Assignment_1_Python_Keypoints_Descriptors_Stitching.pdf) |
-| Part 1 结果与完整可视化 | [Notebook](notebooks/PART1_RESULTS_ANALYSIS.ipynb) · [HTML](notebooks/PART1_RESULTS_ANALYSIS.html) |
-| Part 2 结果与完整可视化 | [Notebook](results/part2-v1/comparison/PART2_RESULTS_ANALYSIS.ipynb) · [HTML](results/part2-v1/comparison/PART2_RESULTS_ANALYSIS.html) |
-| Part 2 的实际结论、局限与反例 | [PART2_RESULTS.md](results/part2-v1/comparison/PART2_RESULTS.md) |
-| Part 1 实验与参数说明 | [PART1_IMPLEMENTATION.md](docs/PART1_IMPLEMENTATION.md) |
-| Part 2 复现、手机照片和指标说明 | [PART2_IMPLEMENTATION.md](docs/PART2_IMPLEMENTATION.md) |
-| 不熟悉代码时的阅读顺序 | [PROJECT_MAP.md](docs/PROJECT_MAP.md) |
+在项目根目录使用现有环境执行：
 
-## 目录怎么分
-
-```text
-Assigment1/
-├── Assignment_1_...pdf  老师的作业要求
-├── run_part1.py        Part 1 正式入口
-├── run_part2.py        Part 2 正式入口
-├── src/                算法、实验调度、结果汇总
-├── configs/            固定实验图像与场景配置
-├── data/               当前实验使用的 GRAF、HPatches、Keble 图像
-├── models/             本地权重与固定版本的官方 SuperGlue 源码
-├── results/
-│   ├── part1-17x40-v1/ Part 1 正式 CSV、匹配图、统计表
-│   └── part2-v1/       Part 2 正式 CSV、panorama、mask、分析报告
-├── notebooks/          Part 1 的完整分析 Notebook 与 HTML
-├── docs/               两部分实现说明、选型依据、课程参考材料
-├── tools/              从已有结果生成分析文档的辅助脚本
-├── tests/              算法与实验协议的回归测试
-└── archive/            历史审计、临时测试、预览图、旧图及未使用的数据
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B tools/plot_part1_results.py
+.\.venv\Scripts\python.exe -X utf8 -B tools/plot_part2_results.py
+.\.venv\Scripts\python.exe -X utf8 -B tools/plot_part2_results.py --results-root results/part2-my-photos-v1
 ```
 
-Part 2 notebook 留在自己的 `results/part2-v1/comparison/`，与输入 CSV、PNG 保持配套。`docs/part2_selection/` 是 Part 1 结果导出的选型依据，Part 1 notebook 会读取其中的统计 CSV，因此保留在原路径。
+分别写入：
 
-`.venv/` 是现有 Python 环境；三个 requirements 文件分别记录普通依赖、learned 依赖和完整环境版本。它们都有用途。后续工具运行时可能重新生成 `tmp/` 和 `__pycache__/`，属于可再生的运行缓存。
+- `results/part1-17x40-v1/visualizations/`
+- `results/part2-v1/visualizations/`
+- `results/part2-my-photos-v1/visualizations/`
 
-## build_report 是干嘛的
+每个目录的 `figures/` 放 PNG，`tables/` 放 CSV。文件名按主题编号，例如 `06_homography_01.png`。CSV 保留完整数值、配置标识与缺失值，适合整理进最终报告。这些命令不需要 Jupyter，不运行特征提取、匹配或新的 RANSAC，也不重新拼接图片。
 
-`src/experiments/build_report.py` 是 **Part 1 的结果汇总器**，由 `run_part1.py` 调用：
+已有非空输出目录会拒绝覆盖。再次画图时指定新目录，例如：
 
-1. 读取已经完成的实验 CSV、metadata 和模型身份记录。
-2. 检查配置、记录数量、指标公式和共享特征是否符合实验协议。
-3. 生成质量/时间/内存汇总表、变换曲线、配对比较与按序列或源图分组的统计区间。
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B tools/plot_part1_results.py --output results/part1-17x40-v1/visualizations-v2
+```
 
-它不提取特征、不运行匹配模型、不生成新的实验观测。这里的 build 是“生成汇总报告”，不是安装依赖或编译工程。
+Part 1 默认读取 `docs/part2_selection/` 中已保存的统计表和 provenance，校验其与原始 CSV 的身份一致。若需要重新计算完整 17×40 协议的统计表及五张概览图：
 
-`src/experiments/report_part2.py` 做 **Part 2 的结果验证和分析报告**，还负责生成、执行 notebook 并导出 HTML。`src/experiments/reporting.py` 则是单次 Part 1 实验的基础汇总函数。三者的范围不同，均被现有入口使用。
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B tools/analyze_part1_results.py
+.\.venv\Scripts\python.exe -X utf8 -B tools/plot_part1_results.py --analysis-root results/part1-17x40-v1/analysis --output results/part1-17x40-v1/visualizations-recomputed
+```
 
-## 常用命令
+统计重算默认写到 `results/part1-17x40-v1/analysis/`，不会覆盖原有选型统计。只需要报告图时，执行最前面的三条画图命令即可。
 
-在项目根目录使用现有 `.venv`。下面的验证只读正式结果，不重新推理：
+## 文件用途
+
+| 内容 | 位置 |
+| --- | --- |
+| 课题原文 | [Assignment PDF](Assignment_1_Python_Keypoints_Descriptors_Stitching.pdf) |
+| 实验入口 | `run_part1.py`、`run_part2.py` |
+| 算法、评价、实验调度和汇总 | `src/` |
+| 固定源图和拼接场景 | `configs/` |
+| 实验数据和 GT | `data/` |
+| 本地模型、官方 SuperGlue 源码及许可证 | `models/` |
+| 报告统计和画图入口 | [tools/README.md](tools/README.md) |
+| 正式原始 CSV、统计表、匹配图、panorama、mask 和 crop | `results/` |
+| 实现与指标说明 | [Part 1](docs/PART1_IMPLEMENTATION.md)、[Part 2](docs/PART2_IMPLEMENTATION.md) |
+| Part 1 → Part 2 的选型依据 | [选型说明](docs/part2_selection/PART1_TO_PART2_SELECTION.md) |
+| Part 2 正式结果解释 | [PART2_RESULTS.md](results/part2-v1/comparison/PART2_RESULTS.md) |
+| 代码阅读顺序 | [PROJECT_MAP.md](docs/PROJECT_MAP.md) |
+| 几何、指标、共享特征、输出保护等测试 | `tests/` |
+
+Part 1 正式协议含 HPatches 9,860、Synthetic 5,440、GRAF 34 条主记录，以及 1,804 条兼容 RootSIFT 辅助记录；FAST/BRIEF 补充实验另列。默认 Part 2 有 432 条 panorama 记录，手机照片结果另存在 `part2-my-photos-v1`。失败记录也是结果，不能当作无效文件丢弃。
+
+## 实验与汇总入口
+
+检查现有 Part 1 结果，不重跑实验：
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -B src/experiments/build_report.py --validate-only
 ```
 
-需要重新做实验时，指定全新目录；这些命令会运行真实实验：
+重新运行实验需指定全新目录：
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -B run_part1.py --results-root results/part1-new-run
 .\.venv\Scripts\python.exe -X utf8 -B run_part2.py --output results/part2-new-run
 ```
 
-手机三图是 Part 2 的可选扩展，按左、中、右顺序提供实际照片：
+Part 1 默认执行完整正式协议；单独挑选 HPatches 序列可使用 `src/main.py --sequences`，属于独立子集实验。已有正式结果和配置不随之改变。
+
+Part 2 默认在实验后生成 `comparison/` 汇总表和 `visualizations/` 图表。`--only experiments` 跳过汇总；`--only report` 用于尚无 comparison 的完整新实验。已有正式 comparison 时，补画图请使用 `tools/plot_part2_results.py`。
+
+自己的三张照片按左、中、右顺序传入：
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -B run_part2.py --images "D:\photos\left.jpg" "D:\photos\centre.jpg" "D:\photos\right.jpg" --scene-id phone_triplet --output results/part2-phone-v1
 ```
 
-已有正式输出拒绝覆盖。更多参数见两份 implementation 文档；辅助分析脚本见 [tools/README.md](tools/README.md)。
+完整参数、评价边界与失败原因见两份实现说明。
 
-## 已完成的结果与整理记录
+## 环境和数据准备
 
-Part 1 正式主记录为 HPatches 9,860、Synthetic 5,440、GRAF 34，兼容 SIFT 辅助对照 1,804 条。Part 2 为 5 个主配置、4 个辅助对照，共 432 条 panorama 记录及 25 组完整请求计时。具体科学结论以 notebook 和结果说明为准。
+Python 3.10；三个依赖文件分别是普通运行依赖、learned 方法依赖、原实验完整环境快照。`requirements-lock.txt` 保留原环境版本，其中也包含当时安装的开发工具，并非最小安装清单。
 
-本次整理保留实验算法、正式结果、输入图像、模型和 notebook 的当前内容与路径。旧 smoke 输出、检查脚本、预览图、历史审计和未使用的素材集中到 `archive/`，没有永久删除。移动清单与逐文件哈希验证见 [archive/README.md](archive/README.md)。原来的长 README 也保存在其中，环境与模型准备记录可追溯。
+在其他机器重建环境时，可参考原实验记录的版本；PyTorch 的 CPU/CUDA wheel 必须适合目标机器：
+
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install torch==2.14.1+cu126 torchvision==0.29.1+cu126 --index-url https://download.pytorch.org/whl/cu126
+.\.venv\Scripts\python.exe -m pip install --no-deps -r requirements-learned.txt
+```
+
+OpenCV 使用 `opencv-contrib-python` 提供 BRIEF/FREAK。LightGlue 固定 commit `eb42fee2d71449efb0aa5c10549752b5d75384d8`；使用 `--no-deps` 安装该依赖文件，避免上游的 `opencv-python` 覆盖 contrib。无 CUDA 时运行实验需显式传 `--device cpu`。
+
+数据布局：
+
+```text
+data/graf/img1.ppm img2.ppm img4.ppm H1to2p.txt H1to4p.txt
+data/hpatches/i_*/1.ppm ... 6.ppm H_1_2 ... H_1_6
+data/hpatches/v_*/1.ppm ... 6.ppm H_1_2 ... H_1_6
+data/Panorama/keble_a.jpg keble_b.jpg keble_c.jpg
+```
+
+HPatches 使用完整图像序列，正式协议要求 57 个 illumination、59 个 viewpoint 序列。数据中的 attribution/readme 保留。手机照片需另行提供；已有手机实验 metadata 记录了当次实际输入路径。
+
+## 本地模型准备
+
+实验只从本地加载模型，缺失时报错。LightGlue/SuperPoint 使用官方 release：
+
+```powershell
+New-Item -ItemType Directory -Force models/checkpoints | Out-Null
+$release = 'https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv'
+$modelFiles = @(
+  @('superpoint_v1.pth', 'superpoint_v1.pth'),
+  @('superpoint_lightglue.pth', 'superpoint_lightglue_v0-1_arxiv.pth'),
+  @('sift_lightglue.pth', 'sift_lightglue_v0-1_arxiv.pth')
+)
+foreach ($modelFile in $modelFiles) {
+  $destination = Join-Path 'models/checkpoints' $modelFile[1]
+  if (-not (Test-Path -LiteralPath $destination)) {
+    Invoke-WebRequest -Uri "$release/$($modelFile[0])" -OutFile $destination
+  }
+}
+```
+
+SuperGlue 使用 [Magic Leap 官方实现](https://github.com/magicleap/SuperGluePretrainedNetwork)，固定 commit `ddcf11f42e7e0732a0c4607648f9448ea8d73590`，outdoor 权重，100 次 Sinkhorn、匹配阈值 0.2。保留其 [官方许可证](https://github.com/magicleap/SuperGluePretrainedNetwork/blob/ddcf11f42e7e0732a0c4607648f9448ea8d73590/LICENSE)。
+
+```powershell
+$sgCommit = 'ddcf11f42e7e0732a0c4607648f9448ea8d73590'
+$sgBase = "https://raw.githubusercontent.com/magicleap/SuperGluePretrainedNetwork/$sgCommit"
+$sgFiles = @('models/superglue.py', 'models/weights/superglue_outdoor.pth', 'LICENSE')
+foreach ($sgFile in $sgFiles) {
+  $sgDestination = Join-Path 'models/superglue_official' $sgFile
+  if (-not (Test-Path -LiteralPath $sgDestination)) {
+    New-Item -ItemType Directory -Force (Split-Path -Parent $sgDestination) | Out-Null
+    Invoke-WebRequest -Uri "$sgBase/$sgFile" -OutFile $sgDestination
+  }
+}
+```
+
+适配器加载前检查固定官方文件的 Git blob SHA-1，并把实际 SHA-256 记入每次模型 manifest：
+
+| 文件 | Git blob SHA-1 |
+| --- | --- |
+| models/superglue.py | 5a89b0348075bcb918eab123bc988c7102137a3d |
+| models/weights/superglue_outdoor.pth | 5ca3392bd5349790d7bc1c246961fc041b88c1e8 |
+| LICENSE | afc1ed1db5d14d18e546de546762dd45fc78ef1d |
+
+## 验证与提交
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m unittest discover -s tests -v
+```
+
+真实模型集成和图像 smoke 测试默认跳过，须显式启用；普通测试使用数组、已知几何或 mock。`.venv/` 与 `.git/` 保留在本机，不放进提交包。原题和课程 demo PDF 可供核对，最终报告仍需单独编写。模型、数据是否随作业上传应遵循课程提交要求；运行所需下载来源与路径如上。

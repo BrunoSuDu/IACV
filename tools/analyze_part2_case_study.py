@@ -89,7 +89,7 @@ def main():
     report+=['',
       'GRAF 是两个 pair 的宏平均；ORB 的 img1→img4 error 为 6.664px，虽然 H 返回且 panorama 生成成功，仍未通过 5px 准确率标准。SP+SG 在这两个 pair 的平均 GT error 最低；不能据此宣称它在所有场景最佳。',
       '',
-      'ORB 的本次三图完整请求最快；这里包含 I/O、提取、匹配、RANSAC、warp 和平均融合。LG 与 SG 的完整时间接近，但分阶段 matcher 成本不同，不能由这一组 wall-clock 均值推出两者 matcher 成本相同。阶段和完整请求是不同测量，详见 notebook。完整请求约 0.37–0.77 秒，当前实现尚不能直接宣称达到实时帧率。',
+      'ORB 的本次三图完整请求最快；这里包含 I/O、提取、匹配、RANSAC、warp 和平均融合。LG 与 SG 的完整时间接近，但分阶段 matcher 成本不同，不能由这一组 wall-clock 均值推出两者 matcher 成本相同。阶段和完整请求是不同测量，详见耗时汇总表和图表。完整请求约 0.37–0.77 秒，当前实现尚不能直接宣称达到实时帧率。',
       '', '## 阈值、参考和融合','',
       'RANSAC 阈值不存在本小集上统一最优值：GRAF 平均 GT error，SIFT 在 2px 最低，ORB 在 5px 最低，FREAK 在 3px 最低，LG 在 1px 最低，SG 在 3px 最低。它们是同一小集上的探索性扫描，正式比较仍采用预先确定的 3px，不将扫描最优值包装成独立验证结果。',
       '',
@@ -116,9 +116,9 @@ def main():
       '',
       '手机三图已提供同一 CLI 入口，当前未用用户手机照片运行；它是可选扩展。人工独立对应未提供，manual error 保持 NaN。更大 HPatches 拼接实验、曝光补偿和多带融合也没有冒充本次已完成内容。',
       '',
-      '25 项新增测试通过；分析 notebook 的 15 个代码单元全部执行、15 张图完成，无 stderr。432 组 panorama/mask/crop 与保存矩阵、CSV 库存一致。原有 3,692 个文件逐一 SHA-256 校验未变，详见 `delivery_audit.json`。',
+      '432 组 panorama/mask/crop 的实际文件与 CSV 库存对应；实验参数、输入身份与模型记录保留在 metadata 和 model manifests。报告图表使用 `tools/plot_part2_results.py` 单独生成。',
       '',
-      '主分析见 `PART2_RESULTS_ANALYSIS.ipynb` 或 `.html`；复现与手机照片用法见项目 `docs/PART2_IMPLEMENTATION.md`。本节额外边反例属于正式运行之后的只读分析，由 `tools/analyze_part2_case_study.py` 生成，未修改正式实验 CSV、模型、参数或主图解。','']
+      '汇总表见 `comparison/`，报告图表使用 `tools/plot_part2_results.py` 生成；复现与手机照片用法见项目 `docs/PART2_IMPLEMENTATION.md`。本节额外边反例属于正式运行之后的只读分析，由 `tools/analyze_part2_case_study.py` 生成，未修改正式实验 CSV、模型、参数或主图解。','']
     targets[3].write_text('\n'.join(report),encoding='utf-8')
     assert all(digest_file(ROOT/path)==sha for path,sha in identities.items())
     write_json(targets[2],{'analysis':'post-hoc unused-edge consistency case study; not ground truth',

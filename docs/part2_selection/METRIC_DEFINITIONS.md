@@ -14,8 +14,6 @@
 | pipeline_paired_differences | 136 primary配对×3 scopes×16指标=6528行，不自动表示matcher-only |
 | synthetic_paired_endpoint_differences | 7 BF+9control配对×9types×16指标=2304行，source cluster |
 | graf_metrics | 17 primary+2controls=19行，各2pairs/1cluster，无CI |
-| official_summary_reconciliation | 612项数值检查，原comparison值与本目录值 |
-| confidence_interval_reconciliation | 608个原category cluster CI边界值与本目录值一致 |
 | unique_extraction_measurements | dataset内按extraction_id去重；reused_row_sides指CSV复用次数，非独立replicates |
 | selection_decisions / BF_STRATEGY_RECOMMENDATIONS | 明示判断与角色，不是新增计算指标 |
 

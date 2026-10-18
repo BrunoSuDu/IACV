@@ -2,7 +2,6 @@
 
 更新日期：2026-10-08。正式 benchmark 已由用户手动完成；结果库存验证通过，报告已成功生成。
 本次 Codex 只读审查源码、结果与 provenance，并修复后处理及文档；未执行真实图像实验、模型推理或正式报告重生成。
-完整审计、问题等级、测试与证据已归档到 `archive/history/part1_audit/`。本文件保留 Part 1 的实现记录；当前两部分的导航和入口见根目录 README。
 
 ## 最终协议与库存
 
@@ -70,26 +69,23 @@ Runtime排除I/O、detector/descriptor和模型初始化、主要transfer、GT�
 BF matching外层计时包含BFMatcher对象创建与输出整理，learned matching测forward，输入适配/输出转换在外；
 设备和边界必须注明，不能据此声称相同硬件的end-to-end加速比。Descriptor memory仅数组载荷。
 
-## 版本、结果管理与完成状态
+## 结果管理与图表
 
-实验HEAD：`33a0cb01ef2dbf6f6a24419f89738dca6262a55b`。
-实验code/config SHA-256：`67084e64d568b688944f4bf628c86dcb71e06c72ffacf2eb0e220dae32c5dd5d`。
-审查开始时工作区干净，该源码身份与全部正式metadata一致；修复后源码身份另记在审计证据中。
-未来独立新报告的validation.json保留原code_sha256，并另列experiment_code_sha256与report_code_sha256。
-现有metadata/validation.json不改写，不自动commit/push。
-
-`.gitignore`已包含`/results/`、`/models/`、`data/`、`.venv/`与`tmp/`；正式产物在磁盘保留。
-本次没有删除、覆盖、清空、迁移原结果；没有取消任何文件的Git跟踪。
+原始 CSV、metadata、模型 manifest 和完成记录保存在正式 results 中。源代码整理后的身份与原实验身份可以不同，不改写已有实验记录。正式 `comparison/` 已有统计结果。
 
 只读库存校验：
 
 ```powershell
-.\.venv\Scripts\python.exe src/experiments/build_report.py --validate-only
+.\.venv\Scripts\python.exe -X utf8 -B src/experiments/build_report.py --validate-only
 ```
 
-输出为 `graf=34, hpatches=9860, synthetic=5440; auxiliary={'graf': 4, 'hpatches': 1160, 'synthetic': 640}`。
-正式报告`comparison/`已由用户成功生成。本次仅在内存核对统计，不创建comparison_reviewed。
-需要独立重生成时必须先由用户明确同意，再使用全新目录，命令和环境复现细节保留在README。
+从已有统计生成 PNG 与 CSV：
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B tools/plot_part1_results.py
+```
+
+默认写入 `results/part1-17x40-v1/visualizations/figures` 和 `tables`。重算完整正式协议的选型统计用 `tools/analyze_part1_results.py`；其默认输出为新的 `results/part1-17x40-v1/analysis/`。已有统计和图片均不覆盖，命令详见 README。
 
 ## 未验证事项与分析准备
 
