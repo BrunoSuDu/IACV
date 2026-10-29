@@ -1,0 +1,11 @@
+# Pastas a ignorar
+results/
+wheel/
+.venv/
+
+# Ficheiros temporários Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
