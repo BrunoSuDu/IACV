@@ -9,3 +9,6 @@ __pycache__/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Encodings Fisher Vector gerados
+data/encodings/fv_K32_C80/*.npz
