@@ -19,14 +19,25 @@ def load_npz(file_path):
         encoder_cfg = {key: data[key] for key in data.files}
     return encoder_cfg
 
-def train_svm(x, y, C, max_iter=100, tol=0.001, seed=42):
+def train_svm(x, y, C, max_iter=5000, tol=0.001, seed=42):
+    clf, _ = fit_svm(x, y, C, max_iter=max_iter, tol=tol, seed=seed)
+    W = clf.coef_.copy().ravel()
+    b = clf.intercept_.copy()[0]
+    return W, b
+
+def fit_svm(x, y, C, max_iter=5000, tol=0.001, seed=42):
+    """
+    Train the linear SVM configuration shared by every experiment.
+
+    Returns:
+        clf, converged: The fitted classifier and whether it converged.
+    """
     clf = LinearSVC(C=C, max_iter=max_iter, dual=True, loss="hinge", tol=tol, random_state=seed)
     with warnings.catch_warnings(record=True) as recorded_warnings:
         warnings.simplefilter("always", ConvergenceWarning)
         clf.fit(x, y)
-    W = clf.coef_.copy().ravel()
-    b = clf.intercept_.copy()[0]
-    return W, b
+    converged = not any(issubclass(w.category, ConvergenceWarning) for w in recorded_warnings)
+    return clf, converged
 
 def selectTrainSamples(x, y, names, fraction=np.inf, random_state=42):
     """
@@ -132,6 +143,56 @@ def loadEncodingSubset(category, encoding, subset="train", root_dir="data"):
     labels = np.concatenate([p_label, n_label], axis=0)
     
     return hist, labels, names
+
+def makeInnerValSplit(root_dir="data", val_fraction=0.2, seed=42):
+    """
+    Carve a fixed model-selection set out of the supplied train split.
+
+    The dataset has no test split, so the supplied val split is held out as the
+    test set. Images are stratified by their rarest category, which keeps an
+    image with several labels on one side of the split for every category.
+
+    Args:
+        root_dir (str): Data directory containing splits/.
+        val_fraction (float): Fraction of each stratum moved to the inner val set.
+        seed (int): Random seed for reproducibility.
+    Returns:
+        Path: The written file, with one image ID per line.
+    """
+    train_files = sorted(Path(root_dir, "splits").glob("*_train.txt"))
+    ids_by_cat = {p.name.split("_")[0]: p.read_text().split() for p in train_files}
+
+    strata = {}
+    for cat in sorted(ids_by_cat, key=lambda c: (len(ids_by_cat[c]), c), reverse=True):
+        for image_id in ids_by_cat[cat]:
+            strata[image_id] = cat  # smaller categories overwrite larger ones
+
+    rng = np.random.default_rng(seed)
+    selected = []
+    for cat in sorted(ids_by_cat):
+        ids = sorted(i for i, s in strata.items() if s == cat)
+        num_selected = int(round(val_fraction * len(ids)))
+        selected.extend(rng.choice(ids, size=num_selected, replace=False).tolist())
+
+    output_file = Path(root_dir, "protocol", "inner_val_ids.txt")
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+    output_file.write_text("\n".join(sorted(selected)) + "\n")
+    return output_file
+
+def loadDevSubset(category, encoding, subset="train", root_dir="data"):
+    """
+    Load the model-selection view of the data, with the signature of loadEncodingSubset.
+
+    Here "train" is the supplied train split without the inner val images and
+    "val" is the inner val set. Use loadEncodingSubset only for final fitting
+    (its "train") and final reporting (its "val", held out as the test set).
+    """
+    assert subset in ["train", "val"], "subset must be 'train' or 'val'"
+    hist, labels, names = loadEncodingSubset(category, encoding, "train", root_dir)
+    inner_val_ids = Path(root_dir, "protocol", "inner_val_ids.txt").read_text().split()
+    in_inner_val = np.isin(names, inner_val_ids)
+    keep = in_inner_val if subset == "val" else ~in_inner_val
+    return hist[keep], labels[keep], names[keep]
 
 
 # To Verify

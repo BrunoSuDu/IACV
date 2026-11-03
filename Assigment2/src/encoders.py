@@ -20,6 +20,7 @@ from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
 from skimage.feature import learn_gmm, fisher_vector
 from sklearn.mixture import GaussianMixture
+from sklearn.preprocessing import normalize
 
 from cyvlfeat.vlad import vlad
 from cyvlfeat.fisher import fisher as vl_fisher
@@ -65,7 +66,55 @@ def removeSpatialInformation(histograms: np.ndarray) -> np.ndarray:
         Array of shape ``(N, num_words)`` with the tile dimension averaged.
     """
     N = histograms.shape[0]
-    return np.mean(np.reshape(histograms, (N, -1, 4)), axis=2)
+    # Tiles are concatenated, so each row is laid out as [tile0 words, tile1 words, ...].
+    return np.mean(np.reshape(histograms, (N, 4, -1)), axis=1)
+
+def toRepresentation(histograms: np.ndarray, representation: str) -> np.ndarray:
+    """Convert four spatially tiled histograms to the requested representation.
+
+    Args:
+        histograms: Array of shape ``(N, num_words * 4)``.
+        representation: ``Spatial 2x2``, ``Global``, or ``Pyramid 1+2x2``. The
+            pyramid concatenates the averaged histogram and the four tiles, so
+            each of its five blocks has about the same mass.
+
+    Returns:
+        Array with one row per image.
+    """
+    if representation == "Spatial 2x2":
+        return histograms
+    if representation == "Global":
+        return removeSpatialInformation(histograms)
+    if representation == "Pyramid 1+2x2":
+        return np.hstack([removeSpatialInformation(histograms), histograms])
+    raise ValueError(f"Unknown representation: {representation}")
+
+def hellinger(histograms: np.ndarray) -> np.ndarray:
+    """Return the Hellinger feature map: L1 normalization, then square root."""
+    return np.sqrt(normalize(np.maximum(histograms, 0), norm="l1"))
+
+def applyNormalization(X: np.ndarray, normalization: str, block_size: int = 80) -> np.ndarray:
+    """Apply a named normalization pipeline to VLAD or Fisher vectors.
+
+    Args:
+        X: Array of shape ``(N, F)``, converted to float32.
+        normalization: ``L2``, ``Signed sqrt + L2``, ``Intra + L2``, or
+            ``Signed sqrt + intra + L2``. Intra-normalization is meaningful only
+            for VLAD, whose vectors are stored as consecutive per-word residuals.
+        block_size: Residual length per visual word, used by intra-normalization.
+
+    Returns:
+        Array of shape ``(N, F)`` with unit L2 norm per row.
+    """
+    X = X.astype(np.float32)
+    if normalization.startswith("Signed sqrt"):
+        X = np.sign(X) * np.sqrt(np.abs(X))
+    if "ntra" in normalization:
+        blocks = X.reshape(X.shape[0], -1, block_size)
+        norms = np.linalg.norm(blocks, axis=2, keepdims=True)
+        blocks = np.divide(blocks, norms, out=np.zeros_like(blocks), where=norms > 0)
+        X = blocks.reshape(X.shape)
+    return normalize(X, norm="l2")
 
 def load_npz(file_path: Union[str, Path]) -> Dict[str, np.ndarray]:
     """Load an encoder configuration from an ``.npz`` file.

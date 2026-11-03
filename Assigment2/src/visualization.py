@@ -66,8 +66,8 @@ class RelevantVisualWordsDisplay:
         hist = hist / (np.sum(hist**2) + 1e-10)**0.5 # L2 normalize
     
         # fold the w vetor, which may have been computed with spatial subdivisions
-        w_ = w.reshape(hist.shape[0],-1)
-        w_ = np.mean(w_, axis=1) # average the weights for each visual word
+        w_ = w.reshape(-1, hist.shape[0]) # tiles are concatenated: (tiles, words)
+        w_ = np.mean(w_, axis=0) # average the weights for each visual word
         weights = w_ * hist # get weights for each visual word
 
         self.img = img
@@ -107,7 +107,7 @@ class RelevantVisualWordsDisplay:
 
         return canvas
     
-    def plot(self, rank, figsize=(8, 6)):
+    def plot(self, rank, figsize=(8, 6), save_path=None):
         idx = self.perm[rank]
         score = self.scores[rank]
         inds = np.flatnonzero(self.words == idx)
@@ -141,6 +141,8 @@ class RelevantVisualWordsDisplay:
         axes[1].set_title("Keypoints on original image")
         axes[1].axis('off')
         plt.tight_layout()
+        if save_path is not None:
+            fig.savefig(save_path, dpi=200, bbox_inches="tight")
         plt.show()
 
     def __len__(self):

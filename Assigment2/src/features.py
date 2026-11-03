@@ -56,7 +56,8 @@ def standarizeImage(im, max_size=480, dtype=np.float32):
     if isinstance(im, (str, Path)):
         fullPath = im
         assert Path(fullPath).is_file(), f"File {fullPath} does not exist."
-        im = cv2.imread(fullPath)
+        # cv2.imread fails on Windows paths with non-ASCII characters
+        im = cv2.imdecode(np.fromfile(fullPath, dtype=np.uint8), cv2.IMREAD_COLOR)
         assert im is not None, f"Failed to read image {fullPath}."
         # convert to RGB if the image is in BGR format (OpenCV default)
         if len(im.shape) == 3 and im.shape[2] == 3:
