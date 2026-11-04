@@ -1,4 +1,103 @@
-# Image Encoding Assignment
+# Assignment 2: Object Recognition and Image Retrieval
+
+Handcrafted encodings (BoVW, VLAD, Fisher Vector), pretrained representations
+(ResNet-18, ViT-B/32, DINOv2, CLIP) and image retrieval on five categories. The
+experiments are in `experiments/`, one notebook per part. Each one changes one
+component at a time, to show what that component does, and answers the questions
+of the assignment next to the evidence.
+
+The sections from "Image Encoding" onwards are the course's original instructions.
+
+## Reproduce the results
+
+Run every command from this folder, after installing the environment described
+below.
+
+### 1. Prepare the data
+
+The images, splits, encoders and encodings for `bovw_K512_C0`, `vlad_K32_C80` and
+`fv_K32_C80` come with the course materials. The fixed inner validation split is
+in `data/protocol/inner_val_ids.txt` (created by `utils.makeInnerValSplit`).
+
+The remaining BoVW encodings must be created once. The extraction of all images
+takes several minutes per encoding on a CPU:
+
+```bash
+python -m src.train -e bovw -k 256 -c 0
+python -m src.train -e bovw -k 1024 -c 0
+python -m src.train -e bovw -k 32 -c 80
+python -m src.extract -e data/encoders/bovw_K256_C0.npz --cache-dir ""
+python -m src.extract -e data/encoders/bovw_K1024_C0.npz --cache-dir ""
+python -m src.extract -e data/encoders/bovw_K32_C80.npz --cache-dir ""
+```
+
+Part 4 extracts the deep features the first time it runs and caches them in
+`data/encodings/`. They can also be extracted with `python -m src.deep_features`.
+Pretrained weights are downloaded automatically and are not included.
+
+### 2. Run the experiments
+
+```bash
+python run_experiments.py
+```
+
+This runs Parts 1 to 5 in order and saves the outputs inside the notebooks. Tables
+and figures go to `results/tables/` and `results/figures/`.
+
+| Notebook | Topic | Needs tables from |
+|---|---|---|
+| `experiments/part1_bovw.ipynb` | BoVW, normalization, layout, Hellinger, data amount | none |
+| `experiments/part2_vlad_fv.ipynb` | VLAD and Fisher Vector | Part 1 |
+| `experiments/part3_pca.ipynb` | Large vocabularies and PCA | Parts 1, 2 |
+| `experiments/part4_pretrained.ipynb` | CNN, ViT, DINOv2, CLIP; required comparison table | Parts 1, 2 |
+| `experiments/part5_retrieval.ipynb` | Retrieval without a classifier | Parts 2, 4 and Part 1 timings |
+
+To run some parts only, once the tables they need exist, use for example
+`python run_experiments.py 4 5`.
+
+## Protocol and deviations
+
+- **Splits.** The dataset has `train` and `val`. As in the course notebook, `val` is
+  the test set. There is no separate validation split, so 20% of `train` (494
+  images, stratified) is a fixed inner validation set.
+- **Selection.** Every setting that is chosen uses inner-validation AP. The final
+  comparison uses one configuration per method. Differences between categories are
+  reported separately as analysis and do not reach the test set.
+- **Limit of the inner validation set.** Vocabularies, descriptor PCA and the GMM
+  were fitted from `train` before the inner split was applied, so these unsupervised
+  components have seen inner-validation images. Selection is therefore supervised
+  selection on fixed representations, not a validation of the whole pipeline. The
+  test set is not affected.
+- **Test set use.** `val` had already been inspected during early exploration by
+  the group, so it is not a completely untouched test set.
+- **Negatives.** Positives are ranked against background images only, as Stage B
+  specifies. AP does not measure confusion between the five categories.
+- **Preprocessing.** Handcrafted encodings see the whole image. Deep models see a
+  central crop, and Part 4 measures the effect of this for DINOv2.
+- **Timing.** Part 1 to 5 timings come from one machine and are described in each
+  notebook, including whether they cover preprocessing. CPU values are comparable
+  between all methods; GPU values are reported separately.
+
+## Code reused
+
+- Course code: `src/train.py`, `src/extract.py`, `src/encoders.py`, `src/features.py`,
+  `src/visualization.py`, `src/deep_models.py` and parts of `src/utils.py`. Our changes:
+  - `encoders.py`: `removeSpatialInformation` averaged over the wrong axis; added
+    `toRepresentation`, `hellinger` and `applyNormalization`.
+  - `visualization.py`: corrected how `RelevantVisualWordsDisplay` folds tile weights;
+    added `save_path`.
+  - `utils.py`: added `fit_svm`, `makeInnerValSplit` and `loadDevSubset`.
+  - `features.py`: images can be read from Windows paths with non-ASCII characters.
+  - `deep_models.py`: official bicubic DINOv2 preprocessing, xFormers disabled so the
+    model runs on the CPU and the GPU alike, and CLIP loaded for the requested device.
+- Written for this work: `src/experiments.py`, `src/deep_features.py`,
+  `run_experiments.py` and the notebooks in `experiments/`.
+- Models: TorchVision ResNet-18 (`IMAGENET1K_V1`) and ViT-B/32 (`IMAGENET1K_V1`),
+  DINOv2 ViT-S/14 through Torch Hub, and OpenAI CLIP ViT-B/32 (commit in
+  `requirements.txt`). Torch Hub uses the `main` branch of the DINOv2 repository,
+  which is not pinned to a commit; the weights file is `dinov2_vits14_pretrain.pth`.
+
+# Image Encoding
 
 This project trains visual encoders from local image descriptors and extracts
 one global embedding per image. The supported encoders are:

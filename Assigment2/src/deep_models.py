@@ -10,6 +10,9 @@ import os
 import warnings
 from typing import Any, Callable, Dict, Tuple
 
+# xFormers attention has no CPU version, so it is disabled to run DINOv2 the same way on CPU and GPU.
+os.environ["XFORMERS_DISABLED"] = "1"
+
 warnings.filterwarnings("ignore", message="xFormers is available")
 warnings.filterwarnings("ignore", message="xFormers is disabled")
 warnings.filterwarnings("ignore", message="xFormers is not available")
@@ -44,8 +47,6 @@ def getModel(
     Raises:
         ValueError: If ``model_name`` is not supported.
     """
-    # os.environ["XFORMERS_DISABLED"] = "0"
-
     device = torch.device(device)
     if model_name == "resnet18":
         weights = ResNet18_Weights.DEFAULT
@@ -62,13 +63,15 @@ def getModel(
     elif model_name == "dinov2_vits14":
         model = torch.hub.load('facebookresearch/dinov2', 'dinov2_vits14')
         preprocess = transforms.Compose([
-            transforms.Resize(256),
+            # Official DINOv2 evaluation transform (bicubic resize, then center crop).
+            transforms.Resize(256, interpolation=transforms.InterpolationMode.BICUBIC),
             transforms.CenterCrop(224),
             transforms.ToTensor(),
             transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
         ])
     elif model_name == "clip_vit_b_32":
-        model, preprocess = clip.load("ViT-B/32")
+        # Without an explicit device, clip.load uses half precision on the GPU even for CPU use.
+        model, preprocess = clip.load("ViT-B/32", device=device)
     else:
         raise ValueError(f"Unknown model name: {model_name}")
     model.eval() # avoid training mode, we just want to extract features

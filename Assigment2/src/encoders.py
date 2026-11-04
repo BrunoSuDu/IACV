@@ -322,8 +322,8 @@ class FisherVectorEncoder:
     """Encode ``(N, D)`` descriptors as a flattened Fisher vector.
 
     With ``G`` Gaussian components and projected descriptor dimension ``C``,
-    the first- and second-order statistics produce an output of shape
-    ``(2 * G * C,)``. Without PCA, ``C`` equals ``D``.
+    the mixture-weight, first- and second-order statistics produce an output
+    of shape ``(G + 2 * G * C,)``. Without PCA, ``C`` equals ``D``.
     """
 
     def __init__(self, cfg: Dict[str, Any]) -> None:
@@ -359,7 +359,7 @@ class FisherVectorEncoder:
 
         Returns:
             A one-dimensional Fisher feature vector with shape
-            ``(2 * G * C,)``.
+            ``(G + 2 * G * C,)``.
         """
         # Reduce descriptor dimensionality before estimating the Fisher vector.
         descriptors = self.proj.transform(descriptors)
