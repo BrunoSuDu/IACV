@@ -12,3 +12,9 @@ __pycache__/
 
 # Encodings Fisher Vector gerados
 data/encodings/
+
+# Características extraídas dos modelos pretrained
+data/pretrained_features/
+
+# Modelos treinados
+models/
