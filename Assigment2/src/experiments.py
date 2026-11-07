@@ -10,10 +10,12 @@ Every notebook follows the same protocol:
   report configurations fixed beforehand.
 """
 
+from contextlib import contextmanager
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from PIL import Image
 from sklearn.metrics import average_precision_score
 
@@ -27,7 +29,7 @@ def load_features(category, encoding, stage, root_dir, transform=None):
 
     Returns:
         A dict with ``X_train``, ``y_train``, ``names_train``, ``X_eval``,
-        ``y_eval`` and ``names_eval``.
+        ``y_eval``, ``names_eval`` and ``stage``.
     """
     if stage not in ("dev", "final"):
         raise ValueError(f"Unknown stage: {stage}")
@@ -37,6 +39,7 @@ def load_features(category, encoding, stage, root_dir, transform=None):
     if transform is not None:
         X_train, X_eval = transform(X_train), transform(X_eval)
     return {
+        "stage": stage,
         "X_train": X_train,
         "y_train": y_train,
         "names_train": names_train.astype(str),
@@ -46,9 +49,12 @@ def load_features(category, encoding, stage, root_dir, transform=None):
     }
 
 
-def run_svm(data, C, seed=42):
+def run_svm(data, C, seed=42, *, max_iter=utils.SVM_MAX_ITER):
     """Fit the shared SVM and return its scores, AP values and convergence flag."""
-    model, converged = utils.fit_svm(data["X_train"], data["y_train"], C, seed=seed)
+    model, converged = utils.fit_svm(
+        data["X_train"], data["y_train"], C, seed=seed, max_iter=max_iter,
+        require_convergence=data.get("stage") == "final",
+    )
     train_scores = model.decision_function(data["X_train"])
     eval_scores = model.decision_function(data["X_eval"])
     return {
@@ -59,6 +65,50 @@ def run_svm(data, C, seed=42):
         "train_AP": average_precision_score(data["y_train"], train_scores),
         "AP": average_precision_score(data["y_eval"], eval_scores),
     }
+
+
+def evaluate_svm_grid(cases, setting_cols, *, seed=42):
+    """Fit a validation grid and retry if no setting converged on every category.
+
+    ``cases()`` yields (data, settings) pairs. The settings include the SVM's C
+    and the fields needed to identify each fit in the returned table.
+    """
+    def evaluate(max_iter):
+        rows = []
+        for data, settings in cases():
+            result = run_svm(data, settings["C"], seed, max_iter=max_iter)
+            rows.append({**settings, "AP": result["AP"], "train_AP": result["train_AP"],
+                         "converged": result["converged"]})
+        return pd.DataFrame(rows)
+
+    results = evaluate(utils.SVM_MAX_ITER)
+    if results.groupby(list(setting_cols), dropna=False)["converged"].all().any():
+        return results
+    print(f"No setting fully converged. Retrying the grid with {utils.SVM_RETRY_MAX_ITER:,} iterations.")
+    return evaluate(utils.SVM_RETRY_MAX_ITER)
+
+
+def select_best(summary, *, group_cols=(), score_col="mAP_dev", converged_col="all_converged",
+                tie_cols=("C",), allow_unconverged=False):
+    """Select one configuration per group from its aggregated validation scores.
+
+    Use the supplied ascending tie order for scores within 1e-9 of the best.
+    Unconverged configurations can only be returned for explicit diagnostics.
+    """
+    groups = summary.groupby(list(group_cols), sort=False, dropna=False) if group_cols else [(None, summary)]
+    selected = []
+    for name, group in groups:
+        group = group.dropna(subset=[score_col])
+        if group.empty:
+            raise ValueError(f"No validation scores for {name or 'the grid'}")
+        converged = group[group[converged_col].eq(True)]
+        if converged.empty and not allow_unconverged:
+            raise RuntimeError(f"No fully converged configuration for {name or 'the grid'}")
+        candidates = group if converged.empty else converged
+        tied = candidates[candidates[score_col].max() - candidates[score_col] <= 1e-9]
+        best = tied.sort_values(list(tie_cols), kind="stable").head(1)
+        selected.append(best.assign(selected_all_converged=not converged.empty))
+    return pd.concat(selected, ignore_index=True)
 
 
 def precision_at_k(labels, scores, k):
@@ -186,6 +236,49 @@ def apply_plot_style():
         "savefig.bbox": "tight",
         "savefig.dpi": 200,
     })
+
+
+@contextmanager
+def cpu_thread_limit(limit):
+    """Set and restore the CPU thread limits used during feature timing."""
+    if limit is None:
+        yield
+        return
+
+    import cv2
+    import torch
+    from threadpoolctl import threadpool_limits
+
+    opencv_threads = cv2.getNumThreads()
+    torch_threads = torch.get_num_threads()
+    with threadpool_limits(limits=limit):
+        try:
+            cv2.setNumThreads(limit)
+            torch.set_num_threads(limit)
+            yield
+        finally:
+            torch.set_num_threads(torch_threads)
+            cv2.setNumThreads(opencv_threads)
+
+
+def cpu_thread_settings():
+    """Record the configured thread counts for a CPU timing row."""
+    import cv2
+    import torch
+    from threadpoolctl import threadpool_info
+
+    pools = threadpool_info()
+
+    def thread_counts(api):
+        counts = sorted({pool["num_threads"] for pool in pools if pool["user_api"] == api})
+        return "/".join(str(count) for count in counts)
+
+    return {
+        "torch_threads": torch.get_num_threads(),
+        "opencv_threads": cv2.getNumThreads(),
+        "blas_threads": thread_counts("blas"),
+        "openmp_threads": thread_counts("openmp"),
+    }
 
 
 def hardware_info():

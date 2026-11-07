@@ -93,27 +93,51 @@ def hellinger(histograms: np.ndarray) -> np.ndarray:
     """Return the Hellinger feature map: L1 normalization, then square root."""
     return np.sqrt(normalize(np.maximum(histograms, 0), norm="l1"))
 
-def applyNormalization(X: np.ndarray, normalization: str, block_size: int = 80) -> np.ndarray:
+PER_TILE_NORMALIZATION = "Per-tile signed sqrt + L2"
+
+
+def _l2_blocks(blocks: np.ndarray) -> np.ndarray:
+    norms = np.linalg.norm(blocks, axis=2, keepdims=True)
+    return np.divide(blocks, norms, out=np.zeros_like(blocks), where=norms > 0)
+
+
+def _normalized_tiles(X: np.ndarray, n_tiles: int) -> np.ndarray:
+    if X.ndim != 2 or n_tiles < 1 or X.shape[1] == 0 or X.shape[1] % n_tiles != 0:
+        raise ValueError(f"Expected a matrix of equal-width tiles, got {X.shape} and {n_tiles} tiles")
+    tiles = X.astype(np.float32, copy=False).reshape(X.shape[0], n_tiles, X.shape[1] // n_tiles)
+    return _l2_blocks(np.sign(tiles) * np.sqrt(np.abs(tiles)))
+
+
+def averageTiles(X: np.ndarray, n_tiles: int = 4) -> np.ndarray:
+    """Average the same signed square-root and L2 normalized tiles used for concatenation."""
+    return normalize(_normalized_tiles(X, n_tiles).mean(axis=1), norm="l2")
+
+
+def applyNormalization(X: np.ndarray, normalization: str, block_size: int = 80, *, n_tiles: int = 4) -> np.ndarray:
     """Apply a named normalization pipeline to VLAD or Fisher vectors.
 
     Args:
         X: Array of shape ``(N, F)``, converted to float32.
-        normalization: ``L2``, ``Signed sqrt + L2``, ``Intra + L2``, or
-            ``Signed sqrt + intra + L2``. Intra-normalization is meaningful only
-            for VLAD, whose vectors are stored as consecutive per-word residuals.
+        normalization: ``L2``, ``Signed sqrt + L2``, ``Intra + L2``,
+            ``Signed sqrt + intra + L2``, or ``Per-tile signed sqrt + L2``.
+            Intra-normalization applies to VLAD's consecutive per-word residuals.
         block_size: Residual length per visual word, used by intra-normalization.
+        n_tiles: Number of spatial tiles for per-tile normalization.
 
     Returns:
         Array of shape ``(N, F)`` with unit L2 norm per row.
     """
+    if normalization == PER_TILE_NORMALIZATION:
+        return normalize(_normalized_tiles(X, n_tiles).reshape(X.shape), norm="l2")
+    if normalization not in {"L2", "Signed sqrt + L2", "Intra + L2", "Signed sqrt + intra + L2"}:
+        raise ValueError(f"Unknown normalization: {normalization}")
+
     X = X.astype(np.float32)
     if normalization.startswith("Signed sqrt"):
         X = np.sign(X) * np.sqrt(np.abs(X))
     if "ntra" in normalization:
         blocks = X.reshape(X.shape[0], -1, block_size)
-        norms = np.linalg.norm(blocks, axis=2, keepdims=True)
-        blocks = np.divide(blocks, norms, out=np.zeros_like(blocks), where=norms > 0)
-        X = blocks.reshape(X.shape)
+        X = _l2_blocks(blocks).reshape(X.shape)
     return normalize(X, norm="l2")
 
 def load_npz(file_path: Union[str, Path]) -> Dict[str, np.ndarray]:

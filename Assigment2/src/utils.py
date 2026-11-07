@@ -5,6 +5,9 @@ from sklearn.svm import LinearSVC
 from pathlib import Path
 import pandas as pd
 
+SVM_MAX_ITER = 5_000
+SVM_RETRY_MAX_ITER = 50_000
+
 def load_npz(file_path):
     """
     Load an encoder configuration from a .npz file and return it as a dictionary.
@@ -25,19 +28,27 @@ def train_svm(x, y, C, max_iter=5000, tol=0.001, seed=42):
     b = clf.intercept_.copy()[0]
     return W, b
 
-def fit_svm(x, y, C, max_iter=5000, tol=0.001, seed=42):
+def fit_svm(x, y, C, max_iter=SVM_MAX_ITER, tol=0.001, seed=42, *, require_convergence=False):
     """
     Train the linear SVM configuration shared by every experiment.
+
+    For a final fit, retry with a higher iteration limit before reporting an error.
 
     Returns:
         clf, converged: The fitted classifier and whether it converged.
     """
-    clf = LinearSVC(C=C, max_iter=max_iter, dual=True, loss="hinge", tol=tol, random_state=seed)
-    with warnings.catch_warnings(record=True) as recorded_warnings:
-        warnings.simplefilter("always", ConvergenceWarning)
-        clf.fit(x, y)
-    converged = not any(issubclass(w.category, ConvergenceWarning) for w in recorded_warnings)
-    return clf, converged
+    limits = [max_iter]
+    if require_convergence and max_iter < SVM_RETRY_MAX_ITER:
+        limits.append(SVM_RETRY_MAX_ITER)
+    for limit in limits:
+        clf = LinearSVC(C=C, max_iter=limit, dual=True, loss="hinge", tol=tol, random_state=seed)
+        with warnings.catch_warnings(record=True) as recorded_warnings:
+            warnings.simplefilter("always", ConvergenceWarning)
+            clf.fit(x, y)
+        converged = not any(issubclass(w.category, ConvergenceWarning) for w in recorded_warnings)
+        if converged or not require_convergence:
+            return clf, converged
+    raise RuntimeError(f"Final SVM fit with C={C} did not converge in {limits[-1]} iterations")
 
 def selectTrainSamples(x, y, names, fraction=np.inf, random_state=42):
     """
