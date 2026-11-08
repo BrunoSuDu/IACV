@@ -23,5 +23,12 @@ scikit-learn==1.9.1
 transformers==5.17.0
 accelerate==1.15.0
 
-# OpenAI CLIP
+# Imported directly; versions used for the reported results.
+numpy==2.4.6
+scipy==1.17.1
+pillow==12.3.0
+tqdm==4.66.5
+threadpoolctl==3.7.0
+
+# OpenAI CLIP (installing it needs Git)
 git+https://github.com/openai/CLIP.git@d05afc436d78f1c48dc0dbf8e5980a9d471f35f6

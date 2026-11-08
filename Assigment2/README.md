@@ -19,16 +19,15 @@ The images, splits, encoders and encodings for `bovw_K512_C0`, `vlad_K32_C80` an
 `fv_K32_C80` come with the course materials. The fixed inner validation split is
 in `data/protocol/inner_val_ids.txt` (created by `utils.makeInnerValSplit`).
 
-The remaining BoVW encodings must be created once. The extraction of all images
-takes several minutes per encoding on a CPU:
+The remaining BoVW encodings must be created once. The encoders we trained for
+them (`bovw_K256_C0`, `bovw_K1024_C0`, `bovw_K32_C80`) are already in
+`data/encoders/`, so only the extraction is needed. It takes several minutes per
+encoding on a CPU:
 
 ```bash
-python -m src.train -e bovw -k 256 -c 0
-python -m src.train -e bovw -k 1024 -c 0
-python -m src.train -e bovw -k 32 -c 80
-python -m src.extract -e data/encoders/bovw_K256_C0.npz --cache-dir ""
-python -m src.extract -e data/encoders/bovw_K1024_C0.npz --cache-dir ""
-python -m src.extract -e data/encoders/bovw_K32_C80.npz --cache-dir ""
+python -m src.extract -e data/encoders/bovw_K256_C0.npz --cache-dir=
+python -m src.extract -e data/encoders/bovw_K1024_C0.npz --cache-dir=
+python -m src.extract -e data/encoders/bovw_K32_C80.npz --cache-dir=
 ```
 
 Part 4 extracts the deep features the first time it runs and caches them in
@@ -68,8 +67,6 @@ To run some parts only, once the tables they need exist, use for example
   components have seen inner-validation images. Selection is therefore supervised
   selection on fixed representations, not a validation of the whole pipeline. The
   test set is not affected.
-- **Test set use.** `val` had already been inspected during early exploration by
-  the group, so it is not a completely untouched test set.
 - **Negatives.** Positives are ranked against background images only, as Stage B
   specifies. AP does not measure confusion between the five categories.
 - **Preprocessing.** Handcrafted encodings see the whole image. Deep models see a
@@ -83,13 +80,20 @@ To run some parts only, once the tables they need exist, use for example
 - Course code: `src/train.py`, `src/extract.py`, `src/encoders.py`, `src/features.py`,
   `src/visualization.py`, `src/deep_models.py` and parts of `src/utils.py`. Our changes:
   - `encoders.py`: `removeSpatialInformation` averaged over the wrong axis; added
-    `toRepresentation`, `hellinger` and `applyNormalization`.
+    `toRepresentation`, `averageTiles`, `hellinger` and `applyNormalization`.
   - `visualization.py`: corrected how `RelevantVisualWordsDisplay` folds tile weights;
     added `save_path`.
-  - `utils.py`: added `fit_svm`, `makeInnerValSplit` and `loadDevSubset`.
+  - `utils.py`: added `fit_svm`, `makeInnerValSplit` and `loadDevSubset`; the default
+    `max_iter` of `train_svm` went from 100 to 5,000 (and up to 50,000 when a final
+    model has not converged).
   - `features.py`: images can be read from Windows paths with non-ASCII characters.
   - `deep_models.py`: official bicubic DINOv2 preprocessing, xFormers disabled so the
     model runs on the CPU and the GPU alike, and CLIP loaded for the requested device.
+- Libraries: dense SIFT (`dsift`, used for every handcrafted encoding), the
+  colour conversions and the VLAD encoding come from VLFeat (Vedaldi and Fulkerson,
+  BSD licence) through its Python binding cyvlfeat 0.7.1. k-means, the GMM and the
+  Fisher Vector use scikit-learn and scikit-image. The Windows build of cyvlfeat
+  supplied with the course is included in `wheel/`.
 - Written for this work: `src/experiments.py`, `src/deep_features.py`,
   `run_experiments.py` and the notebooks in `experiments/`.
 - Models: TorchVision ResNet-18 (`IMAGENET1K_V1`) and ViT-B/32 (`IMAGENET1K_V1`),
@@ -118,8 +122,8 @@ On Linux, run:
 conda env create -f env.yml
 ```
 
-On Windows, download the `wheel` folder from the OneDrive materials and copy it
-to the project root. It should contain:
+On Windows, the `wheel` folder must be in the project root (it is included in
+this submission; it also comes with the OneDrive materials). It should contain:
 
 ```text
 wheel/cyvlfeat-0.7.1-cp311-cp311-win_amd64.whl
@@ -152,20 +156,25 @@ installation or execution does not work on your machine, edit
 ```text
 .
 ├── data/
-│   ├── images/                 # Dataset images.
+│   ├── images/                 # Dataset images (course materials, not included).
 │   ├── splits/                 # Train/validation split text files.
+│   ├── protocol/               # Fixed inner validation split.
 │   ├── encoders/               # Trained encoder configurations (*.npz).
-│   └── encodings/              # Per-image embeddings grouped by encoder.
+│   └── encodings/              # Per-image embeddings (course materials / extracted).
 ├── src/
 │   ├── train.py                # Train BoVW, VLAD, or Fisher encoders.
 │   ├── extract.py              # Extract embeddings using a trained encoder.
 │   ├── encoders.py             # Encoder implementations and image aggregation.
 │   ├── deep_models.py          # Pretrained models and intermediate features.
+│   ├── deep_features.py        # Extract and cache deep features; timing.
+│   ├── experiments.py          # Shared helpers for the experiment notebooks.
 │   ├── features.py             # Image preparation and dense SIFT/PHOW features.
 │   ├── utils.py                # Dataset tables, splits, and SVM helpers.
 │   └── visualization.py        # Ranking, precision-recall, and embedding plots.
-├── 1_handcraft.ipynb           # Hand-crafted feature experiments.
-├── 2_deep_models.ipynb         # Deep-model features and CAM visualization.
+├── experiments/                # One notebook per part (part1_bovw ... part5_retrieval).
+├── results/                    # Tables (CSV) and figures (PNG) written by the notebooks.
+├── wheel/                      # cyvlfeat build for Windows.
+└── run_experiments.py          # Runs the five notebooks in order.
 ```
 
 Encoder files are named `<ENCODER>_K<K>_C<C>.npz`, where `K<K>` is the number of
