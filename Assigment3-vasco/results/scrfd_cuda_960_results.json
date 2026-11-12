@@ -1,0 +1,20 @@
+{
+    "model": "SCRFD - buffalo_s",
+    "dataset": "WIDER FACE Validation",
+    "device": "CUDA",
+    "resolution": [
+        960,
+        960
+    ],
+    "confidence_threshold": 0.5,
+    "iou_threshold": 0.5,
+    "images_evaluated": 3226,
+    "true_positives": 19941,
+    "false_positives": 1026,
+    "false_negatives": 19756,
+    "precision": 0.9510659607955358,
+    "recall": 0.5023301508930146,
+    "f1_score": 0.6574245021759199,
+    "average_inference_time_ms": 30.483842933041224,
+    "approx_inferences_per_second": 32.80426297289792
+}

@@ -1,0 +1,17 @@
+{
+    "model": "SCRFD - buffalo_s",
+    "dataset": "WIDER FACE Validation",
+    "evaluation": "Simplified AP, not official WIDER FACE protocol",
+    "resolution": [
+        960,
+        960
+    ],
+    "iou_threshold": 0.5,
+    "detection_threshold": 0.05,
+    "images_evaluated": 3226,
+    "ground_truth_faces": 39697,
+    "detections": 530448,
+    "ap": 0.6663230680406507,
+    "max_recall": 0.7573872081013678,
+    "average_inference_time_ms": 36.772443493380706
+}
