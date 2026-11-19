@@ -1,0 +1,19 @@
+# AffectNet folder labels reviewed on the contact sheets and confirmed by the user.
+[affectnet]
+"0" = "anger"
+"1" = "disgust"
+"2" = "fear"
+"3" = "happy"
+"4" = "sad"
+"5" = "surprise"
+"6" = "neutral"
+"7" = "contempt"
+
+[btfer]
+Angry = "anger"
+Disgust = "disgust"
+Fear = "fear"
+Happy = "happy"
+Neutral = "neutral"
+Sad = "sad"
+Surprise = "surprise"

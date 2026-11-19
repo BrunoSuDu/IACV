@@ -1,0 +1,21 @@
+# CUDA 13.0 build of PyTorch. onnxruntime-gpu 1.31 is built against CUDA 13 and
+# loads the CUDA/cuDNN libraries shipped with this wheel (ort.preload_dlls()).
+# Tested on an NVIDIA GeForce RTX 3070 Ti Laptop GPU, driver 610.47.
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.0+cu130
+torchvision==0.29.0+cu130
+
+# CPU-only fallback: replace the two lines above with
+# torch==2.14.0
+# torchvision==0.29.0
+# and onnxruntime-gpu below with onnxruntime==1.31.1
+
+onnxruntime-gpu==1.31.1
+opencv-python==5.0.0.93
+numpy==2.4.6
+pandas==3.1.1
+matplotlib
+Pillow==13.0.0
+tqdm==4.70.1
+psutil==7.2.2
+nvidia-ml-py==13.610.43

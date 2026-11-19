@@ -1,0 +1,10 @@
+# Fixed offline detector for attribute validation and dataset preprocessing after D0.
+[detection]
+model = "scrfd_10g"
+input_size = 640
+score_thresh = 0.5
+nms_thresh = 0.4
+
+[input_adaptation]
+# Selected on the de-duplicated AffectNet package val. See results/C_pad_select/metrics.json.
+tight_crop_padding_ratio = 0.50

@@ -1,0 +1,15 @@
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Model weights: not redistributed (InsightFace models are for non-commercial research only)
+models/
+
+# Datasets and generated outputs
+/data/
+results/
+
+# Identity gallery: biometric data, never committed
+gallery/

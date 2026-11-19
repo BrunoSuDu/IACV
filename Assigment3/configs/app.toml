@@ -1,0 +1,31 @@
+[app]
+device = "auto"
+gallery = "gallery"
+
+[detection]
+model = "scrfd_10g"
+input_size = 640
+score_thresh = 0.5
+nms_thresh = 0.4
+
+[recognition]
+model = "models/downloads/buffalo_s/w600k_mbf.onnx"
+
+[age_gender]
+enabled = true
+profile = "genderage"
+model = "models/downloads/buffalo_s/genderage.onnx"
+# UTKFace validation split. See results/v2/utkface/metrics.json.
+validation_id = "9bbe7864cdf04d672d079bc7276e9234a6b2a83891bee23a8f4e8e8be814a56d"
+q = 15.322942066192633
+tau_gender = 0.9520789322381137
+
+[expression]
+enabled = true
+profile = "ferplus"
+model = "models/emotion-ferplus-8.onnx"
+# De-duplicated AffectNet package val. See results/v2/affectnet_pad_selected/metrics.json.
+validation_id = "f708161cb2ca3ccbb3ad3c0fd5728cdfa8e79c02906c1d9ffc1e1833a3c8e762"
+tau_expression = 0.6195172901870094
+
+# The calibrate command appends the validated identity threshold here.

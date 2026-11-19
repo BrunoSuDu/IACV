@@ -1,0 +1,21 @@
+# WIDER val, seed 42. Two images per orientation and annotated face-height bin.
+12--Group/12_Group_Group_12_Group_Group_12_293.jpg
+12--Group/12_Group_Team_Organized_Group_12_Group_Team_Organized_Group_12_850.jpg
+13--Interview/13_Interview_Interview_2_People_Visible_13_409.jpg
+2--Demonstration/2_Demonstration_Demonstration_Or_Protest_2_795.jpg
+2--Demonstration/2_Demonstration_Political_Rally_2_985.jpg
+2--Demonstration/2_Demonstration_Protesters_2_65.jpg
+23--Shoppers/23_Shoppers_Shoppers_23_302.jpg
+25--Soldier_Patrol/25_Soldier_Patrol_Soldier_Patrol_25_374.jpg
+28--Sports_Fan/28_Sports_Fan_Sports_Fan_28_7.jpg
+31--Waiter_Waitress/31_Waiter_Waitress_Waiter_Waitress_31_613.jpg
+39--Ice_Skating/39_Ice_Skating_iceskiing_39_855.jpg
+4--Dancing/4_Dancing_Dancing_4_194.jpg
+41--Swimming/41_Swimming_Swimmer_41_275.jpg
+47--Matador_Bullfighter/47_Matador_Bullfighter_matadorbullfighting_47_207.jpg
+47--Matador_Bullfighter/47_Matador_Bullfighter_matadorbullfighting_47_536.jpg
+5--Car_Accident/5_Car_Accident_Accident_5_642.jpg
+50--Celebration_Or_Party/50_Celebration_Or_Party_houseparty_50_645.jpg
+51--Dresses/51_Dresses_wearingdress_51_106.jpg
+57--Angler/57_Angler_peoplefishing_57_206.jpg
+9--Press_Conference/9_Press_Conference_Press_Conference_9_346.jpg
