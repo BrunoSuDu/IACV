@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "graf": 34,
+    "hpatches": 9860,
+    "synthetic": 5440
+  },
+  "code_sha256": "67084e64d568b688944f4bf628c86dcb71e06c72ffacf2eb0e220dae32c5dd5d",
+  "control_counts": {
+    "graf": 4,
+    "hpatches": 1160,
+    "synthetic": 640
+  },
+  "primary_hpatches_plus_synthetic": 15300,
+  "synthetic_family_counts": {
+    "geometry": 3808,
+    "photometric": 1632
+  },
+  "protocol_version": "part1-17x40-v1"
+}

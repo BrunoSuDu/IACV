@@ -311,7 +311,7 @@ class GuiControllerTests(unittest.TestCase):
         self.controller.enroll("0", "Bruno", consent=True, replace=False)
         enrolled = self._result()
         self.assertEqual(enrolled.names, ("Bruno",))
-        self.assertEqual(enrolled.identity_status, "Threshold unverified for this gallery")
+        self.assertEqual(enrolled.identity_status, "Default threshold 0.400")
         self.assertTrue(self.sources[0].released)
 
         self.controller.calibrate(0, ("Bruno",), 1, 1.0)
@@ -325,7 +325,7 @@ class GuiControllerTests(unittest.TestCase):
         self.assertTrue(all(camera.released for camera in self.cameras))
 
         self.controller.enroll("0", "Ari", consent=True, replace=False)
-        self.assertEqual(self._result().identity_status, "Threshold unverified for this gallery")
+        self.assertEqual(self._result().identity_status, "Validated threshold 0.500")
         self.controller.delete("Ari")
         deleted = self._result()
         self.assertEqual(deleted.names, ("Bruno",))

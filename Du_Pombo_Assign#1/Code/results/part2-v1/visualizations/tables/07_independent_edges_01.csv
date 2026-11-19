@@ -1,0 +1,6 @@
+﻿,config,scene,independent_edge_available,independent_edge_valid_count,independent_edge_residual_px,manual_point_count,manual_error_px
+40,sift/bf_crosscheck,keble_abc,True,174,0.6621992078644506,0,
+136,orb/bf_crosscheck,keble_abc,True,71,0.887765769245893,0,
+232,fast_freak/bf_crosscheck,keble_abc,True,99,0.7678269529774635,0,
+328,superpoint_lightglue/lightglue,keble_abc,True,304,647.2790005873277,0,
+376,superpoint_superglue/superglue,keble_abc,True,280,631.5196226583719,0,

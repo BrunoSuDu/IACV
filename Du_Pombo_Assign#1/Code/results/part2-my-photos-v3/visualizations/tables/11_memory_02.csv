@@ -1,0 +1,5 @@
+﻿feature_source,unique_extractions,mean_features,bytes_per_descriptor
+fast_freak,3,1973.3333333333333,64
+orb,3,2048.0,32
+sift,3,2048.0,512
+superpoint,3,2048.0,1024

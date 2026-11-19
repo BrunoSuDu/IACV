@@ -1,0 +1,6 @@
+﻿,config,scene,independent_edge_available,independent_edge_valid_count,independent_edge_residual_px,manual_point_count,manual_error_px
+8,sift/bf_crosscheck,my_photos_v2,False,0,,0,
+40,orb/bf_crosscheck,my_photos_v2,False,0,,0,
+72,fast_freak/bf_crosscheck,my_photos_v2,False,0,,0,
+104,superpoint_lightglue/lightglue,my_photos_v2,False,0,,0,
+120,superpoint_superglue/superglue,my_photos_v2,False,0,,0,

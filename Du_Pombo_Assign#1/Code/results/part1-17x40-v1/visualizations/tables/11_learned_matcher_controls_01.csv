@@ -1,0 +1,7 @@
+﻿dataset,feature_family,pairs_checked,mismatches
+hpatches,superpoint,580,0
+hpatches,sift_compatible,580,0
+synthetic,superpoint,320,0
+synthetic,sift_compatible,320,0
+graf,superpoint,2,0
+graf,sift_compatible,2,0

@@ -1,0 +1,26 @@
+variant,category,AP,median_norm,converged
+"L1, then sqrt",motorbike,0.517147103823144,1.0,True
+"L1, then sqrt",aeroplane,0.7544487634834807,1.0,True
+"L1, then sqrt",person,0.8205485070153541,1.0,True
+"L1, then sqrt",horse,0.5916748260543486,1.0,True
+"L1, then sqrt",car,0.7977147812816682,1.0,True
+"sqrt, then L2",motorbike,0.517147103823144,1.0,True
+"sqrt, then L2",aeroplane,0.7544487634834807,1.0,True
+"sqrt, then L2",person,0.8205485070153541,1.0,True
+"sqrt, then L2",horse,0.5916748260543486,1.0,True
+"sqrt, then L2",car,0.7977147812816682,1.0,True
+"L2, then sqrt",motorbike,0.45248875065896643,3.444650286408138,True
+"L2, then sqrt",aeroplane,0.691188645804006,3.184005463558036,True
+"L2, then sqrt",person,0.7388323911115621,3.5169340136171905,True
+"L2, then sqrt",horse,0.5578940560296441,3.4699703776693056,True
+"L2, then sqrt",car,0.6724702699525693,3.444617072276023,True
+sqrt only,motorbike,0.5127216197022647,204.37954887904024,True
+sqrt only,aeroplane,0.7232396002137569,204.37954887904024,True
+sqrt only,person,0.741819139190379,204.37954887904024,True
+sqrt only,horse,0.573845320216354,204.37954887904024,True
+sqrt only,car,0.7081726540560982,204.37954887904024,True
+L2 only (no sqrt),motorbike,0.39137685731986416,1.0,True
+L2 only (no sqrt),aeroplane,0.6876801310208803,1.0,True
+L2 only (no sqrt),person,0.7321276782345617,1.0,True
+L2 only (no sqrt),horse,0.5588040049087896,1.0,True
+L2 only (no sqrt),car,0.7426231168129647,1.0,True

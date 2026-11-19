@@ -1,0 +1,94 @@
+{
+  "protocol": "part2-v1",
+  "run_id": "1713015ea3c9497f9303f3068ee9c6b7",
+  "code_sha256": "b4ffed3e463be6451b562ad2bcc8d3cd12db923073d9076dd29856c8eed286d6",
+  "scene_selection": "Explicit user-supplied images; same graph/parameters for all configurations",
+  "scenes": [
+    {
+      "id": "demo",
+      "dataset": "custom",
+      "sequence": "demo",
+      "images": [
+        "D:\\桌面\\IACV\\Du_Pombo_Assign#1\\Code\\data\\Panorama\\keble_a.jpg",
+        "D:\\桌面\\IACV\\Du_Pombo_Assign#1\\Code\\data\\Panorama\\keble_b.jpg",
+        "D:\\桌面\\IACV\\Du_Pombo_Assign#1\\Code\\data\\Panorama\\keble_c.jpg"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "references": [
+        1,
+        0
+      ]
+    }
+  ],
+  "options": {
+    "output": "D:\\桌面\\IACV\\tmp_demo",
+    "manifest": "D:\\桌面\\IACV\\Du_Pombo_Assign#1\\Code\\configs\\part2_scenes.json",
+    "images": [
+      "D:\\桌面\\IACV\\Du_Pombo_Assign#1\\Code\\data\\Panorama\\keble_a.jpg",
+      "D:\\桌面\\IACV\\Du_Pombo_Assign#1\\Code\\data\\Panorama\\keble_b.jpg",
+      "D:\\桌面\\IACV\\Du_Pombo_Assign#1\\Code\\data\\Panorama\\keble_c.jpg"
+    ],
+    "scene_id": "demo",
+    "scenes": null,
+    "methods": [
+      "sift"
+    ],
+    "device": "cpu",
+    "thresholds": [
+      3.0
+    ],
+    "blends": [
+      "feather"
+    ],
+    "max_keypoints": 2048,
+    "warmup": 2,
+    "repetitions": 5,
+    "seed": 0,
+    "threads": 4,
+    "ratio": 0.8,
+    "correctness_threshold": 3.0,
+    "ransac_max_iters": 5000,
+    "ransac_confidence": 0.995,
+    "max_canvas_pixels": 40000000,
+    "max_canvas_side": 12000,
+    "resize_long_edge": 0,
+    "no_controls": true,
+    "skip_latency": true,
+    "only": "all"
+  },
+  "inputs_sha256": {
+    "D:\\桌面\\IACV\\Du_Pombo_Assign#1\\Code\\data\\Panorama\\keble_a.jpg": "35f0f6c4c4ee3e8773ba93d9fc636a7bd0685e3f40933d7341c29b014b3d6ef9",
+    "D:\\桌面\\IACV\\Du_Pombo_Assign#1\\Code\\data\\Panorama\\keble_b.jpg": "fe96f06838b3ffb7a9443f8ebc7c3810d6c107255cbbb609d9cee03781309737",
+    "D:\\桌面\\IACV\\Du_Pombo_Assign#1\\Code\\data\\Panorama\\keble_c.jpg": "6b123cb8d8c38ea849a950f2d9756f2179c25e7d950ce40803c3ca43d4e147d2"
+  },
+  "python": "3.10.11",
+  "opencv": "4.13.0",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "primary_configs": [
+    "sift/bf_crosscheck"
+  ],
+  "auxiliary_configs": [],
+  "source_parameters": "Unmodified Part 1 feature implementations/defaults; shared feature cap",
+  "timing": {
+    "cached_request_wall_ms": "composition+canvas+warp+blend using cached extraction/matching/H; excludes evaluation and file saving",
+    "estimated_uncached_stages_ms": "sum of separately measured mean stages; NOT measured end-to-end",
+    "warm_e2e_ms": "actual fresh read/preprocess/extract/match/RANSAC/canvas/warp/blend; models already initialized; no feature/match cache; excludes evaluation and PNG/CSV saving",
+    "first_request_ms": "first uncached call after matcher setup; extractor/process/OS may already be warm; not a hardware cold-start claim"
+  },
+  "independent_diagnostic": "Keble c->a independently matched/estimated; its inliers evaluate the unused graph edge, NOT GT or independent manual annotations",
+  "mask_policy": "warp nearest valid mask intersect full bilinear coverage; colour intensity never used as validity",
+  "reference_comparison": "same estimated graph edges reused by inverse/composition; original colour images warped once",
+  "expected_run_records": 2,
+  "gpu_peak_scope": "per configuration phase, includes resident shared extractor/features and actual inference; allocator reserved pool may be retained"
+}

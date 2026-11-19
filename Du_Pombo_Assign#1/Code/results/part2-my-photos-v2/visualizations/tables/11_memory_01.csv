@@ -1,0 +1,6 @@
+﻿config,gpu_peak_allocated_MiB,gpu_peak_reserved_MiB,descriptor_payload_MiB
+fast_freak/bf_crosscheck,,,0.35760498046875
+orb/bf_crosscheck,,,0.1875
+sift/bf_crosscheck,,,3.0
+superpoint_lightglue/lightglue,1507.1982421875,1970.0,6.0
+superpoint_superglue/superglue,1507.2568359375,1952.0,6.0

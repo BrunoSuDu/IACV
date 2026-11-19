@@ -1,0 +1,11 @@
+﻿,config,scene,reference,panorama_success,canvas_width,canvas_height,canvas_efficiency,overlap_rgb_mae,independent_edge_residual_px,independent_edge_valid_count
+8,sift/bf_crosscheck,my_photos_v3,1,True,3740,1359,0.9091475723341714,23.16415717664249,,0
+10,sift/bf_crosscheck,my_photos_v3,0,True,3987,1537,0.8357243996795701,21.531516646272262,,0
+40,orb/bf_crosscheck,my_photos_v3,1,True,3741,1359,0.9112703945441588,23.289570838509885,,0
+42,orb/bf_crosscheck,my_photos_v3,0,True,4002,1536,0.8330084632163085,21.61394337944501,,0
+72,fast_freak/bf_crosscheck,my_photos_v3,1,True,3761,1365,0.9079320927233716,23.13519599138131,,0
+74,fast_freak/bf_crosscheck,my_photos_v3,0,True,4049,1568,0.8253976479453229,21.315831382279764,,0
+104,superpoint_lightglue/lightglue,my_photos_v3,1,True,3718,1354,0.9114064835289696,23.77806049446135,,0
+106,superpoint_lightglue/lightglue,my_photos_v3,0,True,3950,1524,0.8408827535798532,22.241031279504988,,0
+120,superpoint_superglue/superglue,my_photos_v3,1,True,3721,1354,0.91106725094547,23.618085075823824,,0
+122,superpoint_superglue/superglue,my_photos_v3,0,True,3948,1519,0.8424587111047969,22.09814559042661,,0

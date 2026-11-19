@@ -1,0 +1,6 @@
+category,images,ResNet-18 errors,DINOv2 errors,CLIP errors,all three wrong,only CLIP wrong
+motorbike,1202,16,7,33,4,28
+aeroplane,1203,18,0,16,0,11
+person,2060,176,125,1032,18,959
+horse,1225,33,7,53,2,43
+car,1414,66,39,153,15,119

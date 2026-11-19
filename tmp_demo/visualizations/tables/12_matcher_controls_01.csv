@@ -1,0 +1,3 @@
+﻿feature_source,source_image,target_image,configs,rows,shared_features_and_extraction
+sift,D:\桌面\IACV\Du_Pombo_Assign#1\Code\data\Panorama\keble_a.jpg,D:\桌面\IACV\Du_Pombo_Assign#1\Code\data\Panorama\keble_b.jpg,1,1,True
+sift,D:\桌面\IACV\Du_Pombo_Assign#1\Code\data\Panorama\keble_c.jpg,D:\桌面\IACV\Du_Pombo_Assign#1\Code\data\Panorama\keble_b.jpg,1,1,True

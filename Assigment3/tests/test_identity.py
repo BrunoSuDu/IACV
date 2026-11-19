@@ -11,7 +11,7 @@ from src import detection
 from src.app_config import load_settings, save_calibration
 from src.gallery import Gallery
 from src.overlay import prepare_preview
-from src.recognition import EMBEDDING_SIZE, Probe, choose_threshold, identify
+from src.recognition import DEFAULT_TAU, EMBEDDING_SIZE, Probe, choose_threshold, identify
 from src.structures import Frame
 
 
@@ -28,8 +28,8 @@ class IdentityTests(unittest.TestCase):
             Probe("A", "A", 0.68), Probe("B", "B", 0.84), Probe("A", "A", 0.92),
         ])
         self.assertAlmostEqual(fit.tau, 0.77)
-        self.assertEqual(identify("A", 0.7, fit.tau, validated=True).label, "Unknown")
-        self.assertEqual(identify("B", 0.84, fit.tau, validated=True).label, "B")
+        self.assertEqual(identify("A", 0.7, fit.tau).label, "Unknown")
+        self.assertEqual(identify("B", 0.84, fit.tau).label, "B")
         with self.assertRaises(ValueError):
             choose_threshold([Probe("A", "A", 0.92)])
         with self.assertRaises(ValueError):
@@ -93,7 +93,9 @@ class IdentityTests(unittest.TestCase):
                         same_encoder, changed_config = settings.identities()
                         self.assertEqual(same_encoder, encoder_id)
                         self.assertNotEqual(changed_config, config_id)
-                        self.assertEqual(threshold_state(settings, snapshot, changed_config), (None, "unverified"))
+                        self.assertEqual(
+                            threshold_state(settings, snapshot, changed_config), (settings.default_tau, "default")
+                        )
 
                 with patch("src.recognition.ALIGNMENT_MARGIN", 0.25):
                     changed_encoder, _ = settings.identities()
@@ -138,7 +140,26 @@ class IdentityTests(unittest.TestCase):
             self.assertEqual(summary["counts"]["multiple_faces"], 1)
             self.assertEqual((summary["sampled"], summary["usable"], summary["tau"]), (6, 4, 0.5))
 
-    def test_threshold_binding_after_gallery_edit_and_recalibration(self):
+    def test_enrollment_alone_names_people_with_the_default_threshold(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            config = root / "app.toml"
+            config.write_text('[app]\ndevice = "cpu"\n', encoding="utf-8")
+            settings = load_settings(config)
+            self.assertEqual(settings.default_tau, DEFAULT_TAU)
+            gallery = Gallery(root)
+            self.assertEqual(threshold_state(settings, gallery.snapshot(), "config"), (None, "empty"))
+            gallery.enroll("A", [axis(0)] * 5, "encoder")
+            snapshot = gallery.snapshot()
+            tau, state = threshold_state(settings, snapshot, "config")
+            self.assertEqual((tau, state), (DEFAULT_TAU, "default"))
+            self.assertEqual(identify(*snapshot.match(axis(0)), tau).label, "A")
+            self.assertEqual(identify(*snapshot.match(axis(1)), tau).label, "Unknown")
+
+            config.write_text('[recognition]\ndefault_tau = 0.3\n', encoding="utf-8")
+            self.assertEqual(load_settings(config).default_tau, 0.3)
+
+    def test_calibrated_threshold_survives_gallery_edits(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             config = root / "app.toml"
@@ -153,10 +174,9 @@ class IdentityTests(unittest.TestCase):
             gallery.enroll("B", [axis(1)] * 5, "encoder")
             changed = gallery.snapshot()
             threshold, state = threshold_state(settings, changed, "config")
-            provisional = identify("B", 0.95, threshold, validated=state == "verified")
-            self.assertIsNone(provisional.name)
-            self.assertEqual(provisional.label, "Candidate B (unverified)")
-            self.assertEqual(threshold_state(settings, changed, "different"), (None, "unverified"))
+            self.assertEqual((threshold, state), (0.5, "verified"))
+            self.assertEqual(identify("B", 0.95, threshold).label, "B")
+            self.assertEqual(threshold_state(settings, changed, "different"), (DEFAULT_TAU, "default"))
             save_calibration(config, changed.version, "config", fit)
             self.assertEqual(threshold_state(load_settings(config), changed, "config"), (0.5, "verified"))
             self.assertEqual(config.read_text(encoding="utf-8").count("[identity_calibration]"), 1)

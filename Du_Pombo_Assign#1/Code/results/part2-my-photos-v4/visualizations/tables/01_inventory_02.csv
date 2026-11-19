@@ -1,0 +1,2 @@
+﻿protocol,python,opencv,gpu,cuda,primary_configs,auxiliary_configs
+part2-v1,3.10.11,4.13.0,NVIDIA GeForce RTX 3070 Ti Laptop GPU,12.6,5,4

@@ -19,6 +19,11 @@ INPUT_SCALE = 1.0 / 127.5
 INPUT_SWAP_RB = True
 # Bump when the embedding pipeline changes beyond the parameters below.
 EMBEDDING_VERSION = 1
+# Cosine-similarity threshold used until a calibration for this configuration exists.
+# InsightFace reports typical 1:1 thresholds of 0.30-0.45 for its recognition packs at
+# FMR 1e-4 to 1e-5; 0.40 sits in the upper half so that a stranger is more likely shown
+# as Unknown than given an enrolled name.
+DEFAULT_TAU = 0.40
 
 
 def embedding_profile() -> tuple[object, ...]:
@@ -113,18 +118,11 @@ class IdentityResult:
 
     @property
     def label(self) -> str:
-        if self.name is not None:
-            return self.name
-        if self.state == "candidate":
-            return f"Candidate {self.candidate} (unverified)"
-        return "Unknown"
+        return self.name if self.name is not None else "Unknown"
 
 
-def identify(
-    candidate: str | None, score: float | None, tau: float | None, *, validated: bool
-) -> IdentityResult:
+def identify(candidate: str | None, score: float | None, tau: float | None) -> IdentityResult:
+    """Name the closest enrolled person when the similarity reaches tau, otherwise Unknown."""
     if candidate is None or score is None or tau is None or score < tau:
         return IdentityResult(candidate, score)
-    if validated:
-        return IdentityResult(candidate, score, name=candidate, state="confirmed")
-    return IdentityResult(candidate, score, state="candidate")
+    return IdentityResult(candidate, score, name=candidate, state="confirmed")

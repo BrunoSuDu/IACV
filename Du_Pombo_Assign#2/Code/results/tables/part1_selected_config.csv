@@ -1,0 +1,2 @@
+Representation,K,C,mAP_dev,all_converged,selected_all_converged,encoding
+Pyramid 1+2x2,1024,10.0,0.7090970142250392,True,True,bovw_K1024_C0

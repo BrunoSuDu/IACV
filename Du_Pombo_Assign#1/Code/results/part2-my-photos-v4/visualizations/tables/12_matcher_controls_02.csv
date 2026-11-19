@@ -1,0 +1,36 @@
+﻿first,second,metric,paired_valid_edges,mean_delta_second_minus_first
+SIFT R,SIFT CC,matching_ms,2,14.135900000110269
+SIFT R,SIFT CC,ransac_inliers,2,32.5
+SIFT R,SIFT CC,ransac_reprojection_error_px,2,0.10547550874920475
+SIFT R,SIFT CC,homography_error_px,0,
+SIFT R,SIFT CC,n_correct,0,
+SIFT R,SIFT CC,matching_score,0,
+SIFT R,SIFT CC,accuracy_5px,0,
+ORB R,ORB CC,matching_ms,2,10.246540000116514
+ORB R,ORB CC,ransac_inliers,2,59.5
+ORB R,ORB CC,ransac_reprojection_error_px,2,-0.01924421246536534
+ORB R,ORB CC,homography_error_px,0,
+ORB R,ORB CC,n_correct,0,
+ORB R,ORB CC,matching_score,0,
+ORB R,ORB CC,accuracy_5px,0,
+FAST+FREAK R,FAST+FREAK CC,matching_ms,2,9.819549999792798
+FAST+FREAK R,FAST+FREAK CC,ransac_inliers,2,32.5
+FAST+FREAK R,FAST+FREAK CC,ransac_reprojection_error_px,2,-0.15107112644492043
+FAST+FREAK R,FAST+FREAK CC,homography_error_px,0,
+FAST+FREAK R,FAST+FREAK CC,n_correct,0,
+FAST+FREAK R,FAST+FREAK CC,matching_score,0,
+FAST+FREAK R,FAST+FREAK CC,accuracy_5px,0,
+SP CC,SP+LG,matching_ms,2,-45.68096000002698
+SP CC,SP+LG,ransac_inliers,2,121.0
+SP CC,SP+LG,ransac_reprojection_error_px,2,-0.22264590796169137
+SP CC,SP+LG,homography_error_px,0,
+SP CC,SP+LG,n_correct,0,
+SP CC,SP+LG,matching_score,0,
+SP CC,SP+LG,accuracy_5px,0,
+SP+LG,SP+SG,matching_ms,2,131.2842800000908
+SP+LG,SP+SG,ransac_inliers,2,-6.0
+SP+LG,SP+SG,ransac_reprojection_error_px,2,0.22073169680196125
+SP+LG,SP+SG,homography_error_px,0,
+SP+LG,SP+SG,n_correct,0,
+SP+LG,SP+SG,matching_score,0,
+SP+LG,SP+SG,accuracy_5px,0,

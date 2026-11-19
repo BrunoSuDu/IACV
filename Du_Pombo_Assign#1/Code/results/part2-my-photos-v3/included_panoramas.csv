@@ -1,0 +1,8 @@
+scene,config,reference,ransac_threshold_px,blend,panorama_file
+my_photos_v3,sift/bf_crosscheck,1,3.0,average,panoramas/sift__bf_crosscheck/my_photos_v3/ref1/3px/average.png
+my_photos_v3,sift/bf_crosscheck,1,3.0,feather,panoramas/sift__bf_crosscheck/my_photos_v3/ref1/3px/feather.png
+my_photos_v3,sift/bf_crosscheck,0,3.0,average,panoramas/sift__bf_crosscheck/my_photos_v3/ref0/3px/average.png
+my_photos_v3,orb/bf_crosscheck,1,3.0,average,panoramas/orb__bf_crosscheck/my_photos_v3/ref1/3px/average.png
+my_photos_v3,fast_freak/bf_crosscheck,1,3.0,average,panoramas/fast_freak__bf_crosscheck/my_photos_v3/ref1/3px/average.png
+my_photos_v3,superpoint_lightglue/lightglue,1,3.0,average,panoramas/superpoint_lightglue__lightglue/my_photos_v3/ref1/3px/average.png
+my_photos_v3,superpoint_superglue/superglue,1,3.0,average,panoramas/superpoint_superglue__superglue/my_photos_v3/ref1/3px/average.png

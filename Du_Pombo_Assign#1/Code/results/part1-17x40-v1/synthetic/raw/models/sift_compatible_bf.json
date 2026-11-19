@@ -1,0 +1,33 @@
+{
+  "implementation": "https://github.com/cvg/LightGlue",
+  "commit": "eb42fee2d71449efb0aa5c10549752b5d75384d8",
+  "extractor_source": "sift",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "extractor": {
+    "rootsift": true,
+    "nms_radius": 0,
+    "max_num_keypoints": 2048,
+    "backend": "opencv",
+    "detection_threshold": 0.0066667,
+    "edge_threshold": 10,
+    "first_octave": -1,
+    "num_octaves": 4
+  },
+  "matcher": "CPU BF",
+  "resize": null,
+  "checkpoint_sha256": {
+    "sift_lightglue": "5b52b8d9982d43532dc042606b346bb9594c9f5a4bd6f64362c63866287b4ac0"
+  },
+  "checkpoint_sources": {
+    "sift_lightglue": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/sift_lightglue.pth"
+  },
+  "timing": "synchronized extraction/matching; excludes model load, transfers, post-filtering",
+  "sift_adapter": "official OpenCV-compatible SIFT; empty-safe; scales=kp.size, oris=radians",
+  "normalization": "official RootSIFT",
+  "deterministic_algorithms": true,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+  "checkpoint_parameter_coverage_checked": true
+}

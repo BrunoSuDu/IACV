@@ -1,0 +1,46 @@
+style,category,prompt,AP
+a photo of a X,motorbike,a photo of a motorbike,0.915220357887776
+a photo of a X,aeroplane,a photo of an aeroplane,0.9717943759760839
+a photo of a X,person,a photo of a person,0.6572092374631051
+a photo of a X,horse,a photo of a horse,0.8217695622385057
+a photo of a X,car,a photo of a car,0.8441385289840379
+a photograph of a X,motorbike,a photograph of a motorbike,0.903850709018127
+a photograph of a X,aeroplane,a photograph of an aeroplane,0.9866027732524507
+a photograph of a X,person,a photograph of a person,0.6700132280332081
+a photograph of a X,horse,a photograph of a horse,0.7904885761111553
+a photograph of a X,car,a photograph of a car,0.7918797868340368
+an image of a X,motorbike,an image of a motorbike,0.9092387928204577
+an image of a X,aeroplane,an image of an aeroplane,0.9788807192853375
+an image of a X,person,an image of a person,0.6347556365826889
+an image of a X,horse,an image of a horse,0.7792630813865237
+an image of a X,car,an image of a car,0.8436255247775238
+a photo containing a X,motorbike,a photo containing a motorbike,0.9483373827711052
+a photo containing a X,aeroplane,a photo containing an aeroplane,0.9754222904592615
+a photo containing a X,person,a photo containing a person,0.7035054706241677
+a photo containing a X,horse,a photo containing a horse,0.87109859109088
+a photo containing a X,car,a photo containing a car,0.8715581695958754
+real-world scene,motorbike,a photograph showing a motorbike in a real-world scene,0.9638892324650924
+real-world scene,aeroplane,a photograph showing an aeroplane in a real-world scene,0.9430799509411439
+real-world scene,person,a photograph showing a person in a real-world scene,0.722697364033023
+real-world scene,horse,a photograph showing a horse in a real-world scene,0.7897238877921717
+real-world scene,car,a photograph showing a car in a real-world scene,0.7818961438086228
+synonym,motorbike,a photo of a motorcycle,0.9052274146711485
+synonym,aeroplane,a photo of an airplane,0.9119116909850551
+synonym,person,a photo of a human,0.5538335202902693
+synonym,horse,a photo of a horse,0.8217695622385057
+synonym,car,a photo of an automobile,0.8033927449994617
+broader term,motorbike,a photo of a two-wheeled vehicle,0.7601413526520626
+broader term,aeroplane,a photo of an aircraft,0.990314836678473
+broader term,person,a photo of people,0.7094928528096238
+broader term,horse,a photo of an animal,0.14684984204749202
+broader term,car,a photo of a passenger vehicle,0.6405458347935131
+noun + category,motorbike,"a photo of a motorbike, a motor vehicle",0.9157914024243378
+noun + category,aeroplane,"a photo of an aeroplane, an aircraft",1.0
+noun + category,person,"a photo of a person, a human being",0.6999463995333777
+noun + category,horse,"a photo of a horse, an animal",0.9043046841443856
+noun + category,car,"a photo of a car, a road vehicle",0.8118013632983001
+typical context,motorbike,a photo of a motorbike on a road,0.9377093533930758
+typical context,aeroplane,a photo of an aeroplane in the sky,0.7658725382084578
+typical context,person,a photo of people in a group,0.6529854058097795
+typical context,horse,a photo of a horse outdoors,0.866699530190742
+typical context,car,a photo of a car on a road,0.8195947017957506

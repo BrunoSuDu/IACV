@@ -1,0 +1,11 @@
+﻿,config,sequence,pair,homography_error_px,n_correct,ransac_inliers,ransac_reprojection_error_px
+780,orb/bf_crosscheck,i_pencils,i_pencils_1_to_3,240463.39357474132,0,14,1.4922801598907365
+2900,fast_brisk/bf_crosscheck,v_wounded,v_wounded_1_to_3,126374.68508844942,18,7,0.6800528541713432
+7860,kaze/bf_ratio,i_zion,i_zion_1_to_6,63266.82665366856,2,4,2.552708124717782e-13
+1553,kaze/bf_crosscheck,v_charing,v_charing_1_to_6,25589.802878047904,26,22,1.2936234725202602
+2057,fast_brief/bf_crosscheck,v_artisans,v_artisans_1_to_5,18844.944264021546,26,8,1.0713067087909072
+412,sift/bf_crosscheck,v_colors,v_colors_1_to_5,17693.37256484044,2,7,0.2409760166702213
+7952,kaze/bf_ratio,v_charing,v_charing_1_to_3,16968.582870400885,4,6,0.6353882616480895
+2105,fast_brief/bf_crosscheck,v_boat,v_boat_1_to_3,14715.545712238469,0,7,0.9076065356329884
+6814,sift/bf_ratio,v_colors,v_colors_1_to_5,13995.903873782465,2,7,8.836635545014039e-11
+9062,fast_brisk/bf_ratio,v_beyus,v_beyus_1_to_3,10836.18027532912,2,5,0.5148157114456928

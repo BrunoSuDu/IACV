@@ -1,0 +1,13 @@
+{
+  "analysis": "post-hoc unused-edge consistency case study; not ground truth",
+  "formal_csv_sha256": {
+    "results\\part2-v1\\part2_runs.csv": "629b5ec1a854921205a4e004c6fc67da927d818f249465f59a274b8f199a9087",
+    "results\\part2-v1\\part2_edges.csv": "3bcd5e2b89f84238cb0b9d74dd5940cfb9b7d282da7742f074f48a1242999586",
+    "results\\part2-v1\\part2_features.csv": "5450ddefd7611f40c5aea31b563958ded82764df346946d11ceea0a87a09fb1e",
+    "results\\part2-v1\\part2_latency.csv": "59d743389025497c2841b133e70e0b8c9d571bf200e701d0406af6926771fdb4"
+  },
+  "analysis_script_sha256": "643ee0a2c04b5d39d58c588ffa780f0b519fa6050be104cf7dca65739af6fdb1",
+  "formal_csv_unchanged": true,
+  "compatibility_threshold_px": 3.0,
+  "compatibility_reference": "same saved main graph, NOT independent GT"
+}

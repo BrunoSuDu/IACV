@@ -1,0 +1,11 @@
+preprocessing,category,AP
+Center crop,motorbike,0.9791758719217626
+Center crop,aeroplane,1.0
+Center crop,person,0.9856150872668108
+Center crop,horse,0.9690934065934066
+Center crop,car,0.9602024768728636
+"Whole image, resized",motorbike,0.9811014174930077
+"Whole image, resized",aeroplane,1.0
+"Whole image, resized",person,0.9885059746100121
+"Whole image, resized",horse,0.9865079365079366
+"Whole image, resized",car,0.9742347005296201

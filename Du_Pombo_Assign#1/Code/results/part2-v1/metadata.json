@@ -1,0 +1,207 @@
+{
+  "protocol": "part2-v1",
+  "run_id": "f49c0f233f1141b5963d7fc7fa54f3a2",
+  "code_sha256": "ef9761eef444568a68da372c6776bcf6ee74430140ed99e3b6ddc7724a3d58f4",
+  "scene_selection": "All supplied GRAF pairs and the supplied Keble adjacent pairs/triplet; fixed before Part 2 outputs; phone photos and HPatches are optional extensions",
+  "scenes": [
+    {
+      "id": "graf_1_to_2",
+      "dataset": "graf",
+      "sequence": "graf",
+      "images": [
+        "D:\\桌面\\IACV\\Assigment1\\data\\graf\\img1.ppm",
+        "D:\\桌面\\IACV\\Assigment1\\data\\graf\\img2.ppm"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "references": [
+        1
+      ],
+      "ground_truth": [
+        {
+          "source": 0,
+          "target": 1,
+          "path": "D:\\桌面\\IACV\\Assigment1\\data\\graf\\H1to2p.txt"
+        }
+      ]
+    },
+    {
+      "id": "graf_1_to_4",
+      "dataset": "graf",
+      "sequence": "graf",
+      "images": [
+        "D:\\桌面\\IACV\\Assigment1\\data\\graf\\img1.ppm",
+        "D:\\桌面\\IACV\\Assigment1\\data\\graf\\img4.ppm"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "references": [
+        1
+      ],
+      "ground_truth": [
+        {
+          "source": 0,
+          "target": 1,
+          "path": "D:\\桌面\\IACV\\Assigment1\\data\\graf\\H1to4p.txt"
+        }
+      ]
+    },
+    {
+      "id": "keble_ab",
+      "dataset": "panorama",
+      "sequence": "keble",
+      "images": [
+        "D:\\桌面\\IACV\\Assigment1\\data\\Panorama\\keble_a.jpg",
+        "D:\\桌面\\IACV\\Assigment1\\data\\Panorama\\keble_b.jpg"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "references": [
+        1
+      ]
+    },
+    {
+      "id": "keble_cb",
+      "dataset": "panorama",
+      "sequence": "keble",
+      "images": [
+        "D:\\桌面\\IACV\\Assigment1\\data\\Panorama\\keble_c.jpg",
+        "D:\\桌面\\IACV\\Assigment1\\data\\Panorama\\keble_b.jpg"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "references": [
+        1
+      ]
+    },
+    {
+      "id": "keble_abc",
+      "dataset": "panorama",
+      "sequence": "keble",
+      "images": [
+        "D:\\桌面\\IACV\\Assigment1\\data\\Panorama\\keble_a.jpg",
+        "D:\\桌面\\IACV\\Assigment1\\data\\Panorama\\keble_b.jpg",
+        "D:\\桌面\\IACV\\Assigment1\\data\\Panorama\\keble_c.jpg"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "references": [
+        1,
+        0
+      ],
+      "diagnostic_edges": [
+        [
+          2,
+          0
+        ]
+      ]
+    }
+  ],
+  "options": {
+    "output": "D:\\桌面\\IACV\\Assigment1\\results\\part2-v1",
+    "manifest": "D:\\桌面\\IACV\\Assigment1\\configs\\part2_scenes.json",
+    "images": null,
+    "scene_id": "custom",
+    "scenes": null,
+    "methods": [
+      "sift",
+      "orb",
+      "fast_freak",
+      "superpoint_lightglue",
+      "superpoint_superglue"
+    ],
+    "device": "cuda",
+    "thresholds": [
+      1.0,
+      2.0,
+      3.0,
+      5.0
+    ],
+    "blends": [
+      "average",
+      "feather"
+    ],
+    "max_keypoints": 2048,
+    "warmup": 2,
+    "repetitions": 5,
+    "seed": 0,
+    "threads": 4,
+    "ratio": 0.8,
+    "correctness_threshold": 3.0,
+    "ransac_max_iters": 5000,
+    "ransac_confidence": 0.995,
+    "max_canvas_pixels": 40000000,
+    "max_canvas_side": 12000,
+    "resize_long_edge": 0,
+    "no_controls": false,
+    "skip_latency": false,
+    "only": "all"
+  },
+  "inputs_sha256": {
+    "D:\\桌面\\IACV\\Assigment1\\data\\graf\\H1to2p.txt": "4ae9904b87ec586705a96e41c7c224fe29a925971c79e9eae3ef653f02a384b3",
+    "D:\\桌面\\IACV\\Assigment1\\data\\graf\\H1to4p.txt": "430852f864e3e6307c59b55ac214407d5b88c63691013a36572163262bda1ecc",
+    "D:\\桌面\\IACV\\Assigment1\\data\\graf\\img1.ppm": "dfd5b5010f1b09fca2758b14292f3261ad1020e879b61a06db1da19b7e78b768",
+    "D:\\桌面\\IACV\\Assigment1\\data\\graf\\img2.ppm": "f9ceba79393df45420d087634629eed1b039181935cc51f6019ee39913e6103f",
+    "D:\\桌面\\IACV\\Assigment1\\data\\graf\\img4.ppm": "2b4ed56745b7981429a46dac695d62e859ad449bb6a5e33be1fc92a568466499",
+    "D:\\桌面\\IACV\\Assigment1\\data\\Panorama\\keble_a.jpg": "35f0f6c4c4ee3e8773ba93d9fc636a7bd0685e3f40933d7341c29b014b3d6ef9",
+    "D:\\桌面\\IACV\\Assigment1\\data\\Panorama\\keble_b.jpg": "fe96f06838b3ffb7a9443f8ebc7c3810d6c107255cbbb609d9cee03781309737",
+    "D:\\桌面\\IACV\\Assigment1\\data\\Panorama\\keble_c.jpg": "6b123cb8d8c38ea849a950f2d9756f2179c25e7d950ce40803c3ca43d4e147d2"
+  },
+  "python": "3.10.11",
+  "opencv": "4.13.0",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "primary_configs": [
+    "sift/bf_crosscheck",
+    "orb/bf_crosscheck",
+    "fast_freak/bf_crosscheck",
+    "superpoint_lightglue/lightglue",
+    "superpoint_superglue/superglue"
+  ],
+  "auxiliary_configs": [
+    "sift/bf_ratio",
+    "orb/bf_ratio",
+    "fast_freak/bf_ratio",
+    "superpoint/bf_crosscheck"
+  ],
+  "source_parameters": "Unmodified Part 1 feature implementations/defaults; shared feature cap",
+  "timing": {
+    "cached_request_wall_ms": "composition+canvas+warp+blend using cached extraction/matching/H; excludes evaluation and file saving",
+    "estimated_uncached_stages_ms": "sum of separately measured mean stages; NOT measured end-to-end",
+    "warm_e2e_ms": "actual fresh read/preprocess/extract/match/RANSAC/canvas/warp/blend; models already initialized; no feature/match cache; excludes evaluation and PNG/CSV saving",
+    "first_request_ms": "first uncached call after matcher setup; extractor/process/OS may already be warm; not a hardware cold-start claim"
+  },
+  "independent_diagnostic": "Keble c->a independently matched/estimated; its inliers evaluate the unused graph edge, NOT GT or independent manual annotations",
+  "mask_policy": "warp nearest valid mask intersect full bilinear coverage; colour intensity never used as validity",
+  "reference_comparison": "same estimated graph edges reused by inverse/composition; original colour images warped once",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "expected_run_records": 432,
+  "gpu_peak_scope": "per configuration phase, includes resident shared extractor/features and actual inference; allocator reserved pool may be retained"
+}

@@ -1,0 +1,7 @@
+﻿is_primary,dataset,image_count,records,panorama_successes
+False,graf,2,64,64
+False,panorama,2,64,64
+False,panorama,3,64,64
+True,graf,2,80,80
+True,panorama,2,80,80
+True,panorama,3,80,80

@@ -1,0 +1,7 @@
+﻿dataset,is_primary,records,configurations,pairs
+graf,False,4,2,2
+graf,True,34,17,2
+hpatches,False,1160,2,580
+hpatches,True,9860,17,580
+synthetic,False,640,2,320
+synthetic,True,5440,17,320

@@ -1,0 +1,1051 @@
+method,category,shots,seed,augmentation,AP,converged
+DINOv2,motorbike,1,42,None,0.885810099311721,True
+DINOv2,motorbike,1,42,Flip positives,0.86293615548976,True
+DINOv2,motorbike,1,42,Flip positives and negatives,0.8717755852638205,True
+DINOv2,motorbike,1,42,Copy positives,0.8686991459943895,True
+DINOv2,motorbike,1,42,Copy positives and negatives,0.8686991459943895,True
+DINOv2,motorbike,1,123,None,0.9179277420523717,True
+DINOv2,motorbike,1,123,Flip positives,0.9053993142597336,True
+DINOv2,motorbike,1,123,Flip positives and negatives,0.9056888660975397,True
+DINOv2,motorbike,1,123,Copy positives,0.912194045069474,True
+DINOv2,motorbike,1,123,Copy positives and negatives,0.912194045069474,True
+DINOv2,motorbike,1,456,None,0.9187602449937975,True
+DINOv2,motorbike,1,456,Flip positives,0.9056986213951316,True
+DINOv2,motorbike,1,456,Flip positives and negatives,0.9038719174402202,True
+DINOv2,motorbike,1,456,Copy positives,0.9155689458854327,True
+DINOv2,motorbike,1,456,Copy positives and negatives,0.9155689458854327,True
+DINOv2,motorbike,1,789,None,0.9108220526177181,True
+DINOv2,motorbike,1,789,Flip positives,0.942460512286069,True
+DINOv2,motorbike,1,789,Flip positives and negatives,0.9546824427249112,True
+DINOv2,motorbike,1,789,Copy positives,0.9010847408956605,True
+DINOv2,motorbike,1,789,Copy positives and negatives,0.9010847408956605,True
+DINOv2,motorbike,1,2026,None,0.9101325377450341,True
+DINOv2,motorbike,1,2026,Flip positives,0.9163829417587703,True
+DINOv2,motorbike,1,2026,Flip positives and negatives,0.914708066799871,True
+DINOv2,motorbike,1,2026,Copy positives,0.9011747581516705,True
+DINOv2,motorbike,1,2026,Copy positives and negatives,0.9011747581516705,True
+DINOv2,motorbike,5,42,None,0.9714912280701753,True
+DINOv2,motorbike,5,42,Flip positives,0.9779411764705881,True
+DINOv2,motorbike,5,42,Flip positives and negatives,0.9783333333333332,True
+DINOv2,motorbike,5,42,Copy positives,0.9728260869565216,True
+DINOv2,motorbike,5,42,Copy positives and negatives,0.9724178403755868,True
+DINOv2,motorbike,5,123,None,0.9649999999999999,True
+DINOv2,motorbike,5,123,Flip positives,0.9592027473482871,True
+DINOv2,motorbike,5,123,Flip positives and negatives,0.961044438018122,True
+DINOv2,motorbike,5,123,Copy positives,0.9624074074074073,True
+DINOv2,motorbike,5,123,Copy positives and negatives,0.9624074074074073,True
+DINOv2,motorbike,5,456,None,0.9553870259859175,True
+DINOv2,motorbike,5,456,Flip positives,0.9518213043313156,True
+DINOv2,motorbike,5,456,Flip positives and negatives,0.9597481274374682,True
+DINOv2,motorbike,5,456,Copy positives,0.9564942907334211,True
+DINOv2,motorbike,5,456,Copy positives and negatives,0.9537874071050578,True
+DINOv2,motorbike,5,789,None,0.9695818484200521,True
+DINOv2,motorbike,5,789,Flip positives,0.966707459207459,True
+DINOv2,motorbike,5,789,Flip positives and negatives,0.978041441972812,True
+DINOv2,motorbike,5,789,Copy positives,0.9677564102564101,True
+DINOv2,motorbike,5,789,Copy positives and negatives,0.9685256410256409,True
+DINOv2,motorbike,5,2026,None,0.9668803418803418,True
+DINOv2,motorbike,5,2026,Flip positives,0.9798530361757105,True
+DINOv2,motorbike,5,2026,Flip positives and negatives,0.9809874661246611,True
+DINOv2,motorbike,5,2026,Copy positives,0.9779411764705881,True
+DINOv2,motorbike,5,2026,Copy positives and negatives,0.9779411764705881,True
+DINOv2,motorbike,10,42,None,0.9798530361757105,True
+DINOv2,motorbike,10,42,Flip positives,0.9861111111111109,True
+DINOv2,motorbike,10,42,Flip positives and negatives,0.9877450980392155,True
+DINOv2,motorbike,10,42,Copy positives,0.9827777777777775,True
+DINOv2,motorbike,10,42,Copy positives and negatives,0.9851686507936507,True
+DINOv2,motorbike,10,123,None,0.981060606060606,True
+DINOv2,motorbike,10,123,Flip positives,0.9869002525252524,True
+DINOv2,motorbike,10,123,Flip positives and negatives,0.9905913978494623,True
+DINOv2,motorbike,10,123,Copy positives,0.9895833333333333,True
+DINOv2,motorbike,10,123,Copy positives and negatives,0.9895833333333333,True
+DINOv2,motorbike,10,456,None,0.9799187156524112,True
+DINOv2,motorbike,10,456,Flip positives,0.9834914361001316,True
+DINOv2,motorbike,10,456,Flip positives and negatives,0.9854464703132303,True
+DINOv2,motorbike,10,456,Copy positives,0.9883333333333332,True
+DINOv2,motorbike,10,456,Copy positives and negatives,0.9865217391304346,True
+DINOv2,motorbike,10,789,None,0.9625375660038198,True
+DINOv2,motorbike,10,789,Flip positives,0.9645520421607376,True
+DINOv2,motorbike,10,789,Flip positives and negatives,0.9699305555555555,True
+DINOv2,motorbike,10,789,Copy positives,0.9622834773921729,True
+DINOv2,motorbike,10,789,Copy positives and negatives,0.9622834773921729,True
+DINOv2,motorbike,10,2026,None,0.978041441972812,True
+DINOv2,motorbike,10,2026,Flip positives,0.981060606060606,True
+DINOv2,motorbike,10,2026,Flip positives and negatives,0.9800724637681159,True
+DINOv2,motorbike,10,2026,Copy positives,0.982142857142857,True
+DINOv2,motorbike,10,2026,Copy positives and negatives,0.982142857142857,True
+DINOv2,motorbike,20,42,None,0.9886363636363635,True
+DINOv2,motorbike,20,42,Flip positives,0.9905913978494623,True
+DINOv2,motorbike,20,42,Flip positives and negatives,0.9905913978494623,True
+DINOv2,motorbike,20,42,Copy positives,0.9886363636363635,True
+DINOv2,motorbike,20,42,Copy positives and negatives,0.9886363636363635,True
+DINOv2,motorbike,20,123,None,0.9770078502415458,True
+DINOv2,motorbike,20,123,Flip positives,0.9690614216701172,True
+DINOv2,motorbike,20,123,Flip positives and negatives,0.9681137789314296,True
+DINOv2,motorbike,20,123,Copy positives,0.9724191750278706,True
+DINOv2,motorbike,20,123,Copy positives and negatives,0.9724191750278706,True
+DINOv2,motorbike,20,456,None,0.9770053854875282,True
+DINOv2,motorbike,20,456,Flip positives,0.9813157894736841,True
+DINOv2,motorbike,20,456,Flip positives and negatives,0.9813157894736841,True
+DINOv2,motorbike,20,456,Copy positives,0.9820270270270268,True
+DINOv2,motorbike,20,456,Copy positives and negatives,0.9844117647058822,True
+DINOv2,motorbike,20,789,None,0.9678331772784019,True
+DINOv2,motorbike,20,789,Flip positives,0.9770078502415458,True
+DINOv2,motorbike,20,789,Flip positives and negatives,0.9800724637681159,True
+DINOv2,motorbike,20,789,Copy positives,0.9793244949494948,True
+DINOv2,motorbike,20,789,Copy positives and negatives,0.9788194444444442,True
+DINOv2,motorbike,20,2026,None,0.9861111111111109,True
+DINOv2,motorbike,20,2026,Flip positives,0.9827235772357722,True
+DINOv2,motorbike,20,2026,Flip positives and negatives,0.9827235772357722,True
+DINOv2,motorbike,20,2026,Copy positives,0.9815891472868216,True
+DINOv2,motorbike,20,2026,Copy positives and negatives,0.9815891472868216,True
+DINOv2,motorbike,all,42,None,0.9791758719217626,True
+DINOv2,motorbike,all,42,Flip positives,0.9835714285714284,True
+DINOv2,motorbike,all,42,Flip positives and negatives,0.9827777777777775,True
+DINOv2,motorbike,all,42,Copy positives,0.9822382478632476,True
+DINOv2,motorbike,all,42,Copy positives and negatives,0.9844117647058822,True
+DINOv2,aeroplane,1,42,None,0.8271998754833683,True
+DINOv2,aeroplane,1,42,Flip positives,0.8436787514064868,True
+DINOv2,aeroplane,1,42,Flip positives and negatives,0.8385444422098061,True
+DINOv2,aeroplane,1,42,Copy positives,0.8146869539129601,True
+DINOv2,aeroplane,1,42,Copy positives and negatives,0.8146869539129601,True
+DINOv2,aeroplane,1,123,None,0.7389805908923432,True
+DINOv2,aeroplane,1,123,Flip positives,0.7415919256996081,True
+DINOv2,aeroplane,1,123,Flip positives and negatives,0.7491636152796871,True
+DINOv2,aeroplane,1,123,Copy positives,0.7191313619491142,True
+DINOv2,aeroplane,1,123,Copy positives and negatives,0.7191313619491142,True
+DINOv2,aeroplane,1,456,None,0.7404265861010315,True
+DINOv2,aeroplane,1,456,Flip positives,0.7133137726121798,True
+DINOv2,aeroplane,1,456,Flip positives and negatives,0.7013065071684844,True
+DINOv2,aeroplane,1,456,Copy positives,0.7168984231211051,True
+DINOv2,aeroplane,1,456,Copy positives and negatives,0.7168984231211051,True
+DINOv2,aeroplane,1,789,None,0.8018208465532513,True
+DINOv2,aeroplane,1,789,Flip positives,0.8111885836457255,True
+DINOv2,aeroplane,1,789,Flip positives and negatives,0.8015929303273721,True
+DINOv2,aeroplane,1,789,Copy positives,0.7749215236396301,True
+DINOv2,aeroplane,1,789,Copy positives and negatives,0.7749959782595391,True
+DINOv2,aeroplane,1,2026,None,0.9186630670464186,True
+DINOv2,aeroplane,1,2026,Flip positives,0.899472420007883,True
+DINOv2,aeroplane,1,2026,Flip positives and negatives,0.9208315649492119,True
+DINOv2,aeroplane,1,2026,Copy positives,0.900065903279312,True
+DINOv2,aeroplane,1,2026,Copy positives and negatives,0.900065903279312,True
+DINOv2,aeroplane,5,42,None,0.7863121658658592,True
+DINOv2,aeroplane,5,42,Flip positives,0.8532888494893158,True
+DINOv2,aeroplane,5,42,Flip positives and negatives,0.8550216450216449,True
+DINOv2,aeroplane,5,42,Copy positives,0.8420307730201695,True
+DINOv2,aeroplane,5,42,Copy positives and negatives,0.8420307730201695,True
+DINOv2,aeroplane,5,123,None,0.9980237154150197,True
+DINOv2,aeroplane,5,123,Flip positives,1.0,True
+DINOv2,aeroplane,5,123,Flip positives and negatives,1.0,True
+DINOv2,aeroplane,5,123,Copy positives,0.9980237154150197,True
+DINOv2,aeroplane,5,123,Copy positives and negatives,0.9980237154150197,True
+DINOv2,aeroplane,5,456,None,0.9980237154150197,True
+DINOv2,aeroplane,5,456,Flip positives,1.0,True
+DINOv2,aeroplane,5,456,Flip positives and negatives,1.0,True
+DINOv2,aeroplane,5,456,Copy positives,1.0,True
+DINOv2,aeroplane,5,456,Copy positives and negatives,1.0,True
+DINOv2,aeroplane,5,789,None,0.991520370275311,True
+DINOv2,aeroplane,5,789,Flip positives,0.991520370275311,True
+DINOv2,aeroplane,5,789,Flip positives and negatives,0.991520370275311,True
+DINOv2,aeroplane,5,789,Copy positives,0.991520370275311,True
+DINOv2,aeroplane,5,789,Copy positives and negatives,0.991520370275311,True
+DINOv2,aeroplane,5,2026,None,1.0,True
+DINOv2,aeroplane,5,2026,Flip positives,1.0,True
+DINOv2,aeroplane,5,2026,Flip positives and negatives,1.0,True
+DINOv2,aeroplane,5,2026,Copy positives,1.0,True
+DINOv2,aeroplane,5,2026,Copy positives and negatives,1.0,True
+DINOv2,aeroplane,10,42,None,0.9814634439634439,True
+DINOv2,aeroplane,10,42,Flip positives,0.9937930975480382,True
+DINOv2,aeroplane,10,42,Flip positives and negatives,0.9937930975480382,True
+DINOv2,aeroplane,10,42,Copy positives,0.9924793388429751,True
+DINOv2,aeroplane,10,42,Copy positives and negatives,0.9924793388429751,True
+DINOv2,aeroplane,10,123,None,0.9980237154150197,True
+DINOv2,aeroplane,10,123,Flip positives,1.0,True
+DINOv2,aeroplane,10,123,Flip positives and negatives,1.0,True
+DINOv2,aeroplane,10,123,Copy positives,0.9945454545454544,True
+DINOv2,aeroplane,10,123,Copy positives and negatives,0.9945454545454544,True
+DINOv2,aeroplane,10,456,None,1.0,True
+DINOv2,aeroplane,10,456,Flip positives,1.0,True
+DINOv2,aeroplane,10,456,Flip positives and negatives,1.0,True
+DINOv2,aeroplane,10,456,Copy positives,1.0,True
+DINOv2,aeroplane,10,456,Copy positives and negatives,1.0,True
+DINOv2,aeroplane,10,789,None,1.0,True
+DINOv2,aeroplane,10,789,Flip positives,1.0,True
+DINOv2,aeroplane,10,789,Flip positives and negatives,1.0,True
+DINOv2,aeroplane,10,789,Copy positives,1.0,True
+DINOv2,aeroplane,10,789,Copy positives and negatives,1.0,True
+DINOv2,aeroplane,10,2026,None,1.0,True
+DINOv2,aeroplane,10,2026,Flip positives,1.0,True
+DINOv2,aeroplane,10,2026,Flip positives and negatives,1.0,True
+DINOv2,aeroplane,10,2026,Copy positives,1.0,True
+DINOv2,aeroplane,10,2026,Copy positives and negatives,1.0,True
+DINOv2,aeroplane,20,42,None,1.0,True
+DINOv2,aeroplane,20,42,Flip positives,0.9980237154150197,True
+DINOv2,aeroplane,20,42,Flip positives and negatives,0.9941460055096418,True
+DINOv2,aeroplane,20,42,Copy positives,1.0,True
+DINOv2,aeroplane,20,42,Copy positives and negatives,1.0,True
+DINOv2,aeroplane,20,123,None,1.0,True
+DINOv2,aeroplane,20,123,Flip positives,1.0,True
+DINOv2,aeroplane,20,123,Flip positives and negatives,1.0,True
+DINOv2,aeroplane,20,123,Copy positives,1.0,True
+DINOv2,aeroplane,20,123,Copy positives and negatives,1.0,True
+DINOv2,aeroplane,20,456,None,1.0,True
+DINOv2,aeroplane,20,456,Flip positives,1.0,True
+DINOv2,aeroplane,20,456,Flip positives and negatives,1.0,True
+DINOv2,aeroplane,20,456,Copy positives,1.0,True
+DINOv2,aeroplane,20,456,Copy positives and negatives,1.0,True
+DINOv2,aeroplane,20,789,None,1.0,True
+DINOv2,aeroplane,20,789,Flip positives,1.0,True
+DINOv2,aeroplane,20,789,Flip positives and negatives,1.0,True
+DINOv2,aeroplane,20,789,Copy positives,1.0,True
+DINOv2,aeroplane,20,789,Copy positives and negatives,1.0,True
+DINOv2,aeroplane,20,2026,None,1.0,True
+DINOv2,aeroplane,20,2026,Flip positives,1.0,True
+DINOv2,aeroplane,20,2026,Flip positives and negatives,1.0,True
+DINOv2,aeroplane,20,2026,Copy positives,1.0,True
+DINOv2,aeroplane,20,2026,Copy positives and negatives,1.0,True
+DINOv2,aeroplane,all,42,None,1.0,True
+DINOv2,aeroplane,all,42,Flip positives,1.0,True
+DINOv2,aeroplane,all,42,Flip positives and negatives,1.0,True
+DINOv2,aeroplane,all,42,Copy positives,1.0,True
+DINOv2,aeroplane,all,42,Copy positives and negatives,1.0,True
+DINOv2,person,1,42,None,0.7969774349352609,True
+DINOv2,person,1,42,Flip positives,0.7871938234263327,True
+DINOv2,person,1,42,Flip positives and negatives,0.7914710157361037,True
+DINOv2,person,1,42,Copy positives,0.7794445409092317,True
+DINOv2,person,1,42,Copy positives and negatives,0.7794361528502985,True
+DINOv2,person,1,123,None,0.5691245336468208,True
+DINOv2,person,1,123,Flip positives,0.5505911191388633,True
+DINOv2,person,1,123,Flip positives and negatives,0.5452082855201381,True
+DINOv2,person,1,123,Copy positives,0.5566074537137875,True
+DINOv2,person,1,123,Copy positives and negatives,0.5566745284758027,True
+DINOv2,person,1,456,None,0.71248773635775,True
+DINOv2,person,1,456,Flip positives,0.7027869451156913,True
+DINOv2,person,1,456,Flip positives and negatives,0.6992184727186774,True
+DINOv2,person,1,456,Copy positives,0.6987399166741008,True
+DINOv2,person,1,456,Copy positives and negatives,0.6986823240454234,True
+DINOv2,person,1,789,None,0.8328604978586156,True
+DINOv2,person,1,789,Flip positives,0.8199323693213518,True
+DINOv2,person,1,789,Flip positives and negatives,0.8224065537709232,True
+DINOv2,person,1,789,Copy positives,0.8209916113986172,True
+DINOv2,person,1,789,Copy positives and negatives,0.8210014607464424,True
+DINOv2,person,1,2026,None,0.6923008675085707,True
+DINOv2,person,1,2026,Flip positives,0.6912429646895506,True
+DINOv2,person,1,2026,Flip positives and negatives,0.6917640554464478,True
+DINOv2,person,1,2026,Copy positives,0.686690467535185,True
+DINOv2,person,1,2026,Copy positives and negatives,0.6867060712939472,True
+DINOv2,person,5,42,None,0.9144207527110655,True
+DINOv2,person,5,42,Flip positives,0.9086252677734121,True
+DINOv2,person,5,42,Flip positives and negatives,0.9118058458332898,True
+DINOv2,person,5,42,Copy positives,0.91207584564891,True
+DINOv2,person,5,42,Copy positives and negatives,0.9120255481501836,True
+DINOv2,person,5,123,None,0.8689185980327883,True
+DINOv2,person,5,123,Flip positives,0.8673346136312526,True
+DINOv2,person,5,123,Flip positives and negatives,0.8678714528846488,True
+DINOv2,person,5,123,Copy positives,0.8664622950727131,True
+DINOv2,person,5,123,Copy positives and negatives,0.866432940293383,True
+DINOv2,person,5,456,None,0.9077444499831149,True
+DINOv2,person,5,456,Flip positives,0.9070576114775966,True
+DINOv2,person,5,456,Flip positives and negatives,0.90694575726814,True
+DINOv2,person,5,456,Copy positives,0.9051443812115035,True
+DINOv2,person,5,456,Copy positives and negatives,0.9050350858934721,True
+DINOv2,person,5,789,None,0.8685882627464536,True
+DINOv2,person,5,789,Flip positives,0.8701370376914362,True
+DINOv2,person,5,789,Flip positives and negatives,0.8713918656094033,True
+DINOv2,person,5,789,Copy positives,0.8642176513791904,True
+DINOv2,person,5,789,Copy positives and negatives,0.8642406253414523,True
+DINOv2,person,5,2026,None,0.9212578078048455,True
+DINOv2,person,5,2026,Flip positives,0.9227453957288765,True
+DINOv2,person,5,2026,Flip positives and negatives,0.9190430360495503,True
+DINOv2,person,5,2026,Copy positives,0.9185278718814714,True
+DINOv2,person,5,2026,Copy positives and negatives,0.9184771421391864,True
+DINOv2,person,10,42,None,0.9414375878135987,True
+DINOv2,person,10,42,Flip positives,0.9435662488417851,True
+DINOv2,person,10,42,Flip positives and negatives,0.9450804650386855,True
+DINOv2,person,10,42,Copy positives,0.9420684324826465,True
+DINOv2,person,10,42,Copy positives and negatives,0.941601808066224,True
+DINOv2,person,10,123,None,0.9301878547908747,True
+DINOv2,person,10,123,Flip positives,0.9319973915040602,True
+DINOv2,person,10,123,Flip positives and negatives,0.9314324499671711,True
+DINOv2,person,10,123,Copy positives,0.9305952985840138,True
+DINOv2,person,10,123,Copy positives and negatives,0.9304547922146481,True
+DINOv2,person,10,456,None,0.9430010009202445,True
+DINOv2,person,10,456,Flip positives,0.9431512570583449,True
+DINOv2,person,10,456,Flip positives and negatives,0.9447463331644989,True
+DINOv2,person,10,456,Copy positives,0.9429963812385016,True
+DINOv2,person,10,456,Copy positives and negatives,0.9420968290934588,True
+DINOv2,person,10,789,None,0.9456427146389135,True
+DINOv2,person,10,789,Flip positives,0.9457726938557096,True
+DINOv2,person,10,789,Flip positives and negatives,0.9452845591837917,True
+DINOv2,person,10,789,Copy positives,0.9458294800742257,True
+DINOv2,person,10,789,Copy positives and negatives,0.9447199948260379,True
+DINOv2,person,10,2026,None,0.9422646723081918,True
+DINOv2,person,10,2026,Flip positives,0.9484969850677509,True
+DINOv2,person,10,2026,Flip positives and negatives,0.9485984426571465,True
+DINOv2,person,10,2026,Copy positives,0.9462108415289191,True
+DINOv2,person,10,2026,Copy positives and negatives,0.9453334521703545,True
+DINOv2,person,20,42,None,0.9550962402967726,True
+DINOv2,person,20,42,Flip positives,0.9578847834303913,True
+DINOv2,person,20,42,Flip positives and negatives,0.9577270453308365,True
+DINOv2,person,20,42,Copy positives,0.9570386575245484,True
+DINOv2,person,20,42,Copy positives and negatives,0.9551627794985742,True
+DINOv2,person,20,123,None,0.9509963440350292,True
+DINOv2,person,20,123,Flip positives,0.9622239716604228,True
+DINOv2,person,20,123,Flip positives and negatives,0.958654531967492,True
+DINOv2,person,20,123,Copy positives,0.962381146545335,True
+DINOv2,person,20,123,Copy positives and negatives,0.9579944845523556,True
+DINOv2,person,20,456,None,0.9627433398422303,True
+DINOv2,person,20,456,Flip positives,0.9678327605645941,True
+DINOv2,person,20,456,Flip positives and negatives,0.9678826821190254,True
+DINOv2,person,20,456,Copy positives,0.9673480655699214,True
+DINOv2,person,20,456,Copy positives and negatives,0.965191315799393,True
+DINOv2,person,20,789,None,0.9594775528092193,True
+DINOv2,person,20,789,Flip positives,0.9605170657488206,True
+DINOv2,person,20,789,Flip positives and negatives,0.959542938914985,True
+DINOv2,person,20,789,Copy positives,0.9592359196659999,True
+DINOv2,person,20,789,Copy positives and negatives,0.9575260612060074,True
+DINOv2,person,20,2026,None,0.9524777322107567,True
+DINOv2,person,20,2026,Flip positives,0.9545375442407754,True
+DINOv2,person,20,2026,Flip positives and negatives,0.9577160759012162,True
+DINOv2,person,20,2026,Copy positives,0.9544764810189313,True
+DINOv2,person,20,2026,Copy positives and negatives,0.9532911091074021,True
+DINOv2,person,all,42,None,0.9856150872668108,True
+DINOv2,person,all,42,Flip positives,0.9871739508652706,True
+DINOv2,person,all,42,Flip positives and negatives,0.9872906910319661,True
+DINOv2,person,all,42,Copy positives,0.9862470103840484,True
+DINOv2,person,all,42,Copy positives and negatives,0.9855169875486527,True
+DINOv2,horse,1,42,None,0.9181366660982446,True
+DINOv2,horse,1,42,Flip positives,0.9331382413574195,True
+DINOv2,horse,1,42,Flip positives and negatives,0.9275793306096195,True
+DINOv2,horse,1,42,Copy positives,0.9185527084396977,True
+DINOv2,horse,1,42,Copy positives and negatives,0.9185527084396977,True
+DINOv2,horse,1,123,None,0.9641992266992268,True
+DINOv2,horse,1,123,Flip positives,0.9687244897959183,True
+DINOv2,horse,1,123,Flip positives and negatives,0.9685657596371882,True
+DINOv2,horse,1,123,Copy positives,0.9642934951758482,True
+DINOv2,horse,1,123,Copy positives and negatives,0.9642934951758482,True
+DINOv2,horse,1,456,None,0.9655452035886819,True
+DINOv2,horse,1,456,Flip positives,0.9666770290305611,True
+DINOv2,horse,1,456,Flip positives and negatives,0.966584564860427,True
+DINOv2,horse,1,456,Copy positives,0.9634900461380725,True
+DINOv2,horse,1,456,Copy positives and negatives,0.9634900461380725,True
+DINOv2,horse,1,789,None,0.8490390519561763,True
+DINOv2,horse,1,789,Flip positives,0.8375281579147017,True
+DINOv2,horse,1,789,Flip positives and negatives,0.8353312540255277,True
+DINOv2,horse,1,789,Copy positives,0.8344062481708558,True
+DINOv2,horse,1,789,Copy positives and negatives,0.8344062481708558,True
+DINOv2,horse,1,2026,None,0.9315518873671048,True
+DINOv2,horse,1,2026,Flip positives,0.9188516085417574,True
+DINOv2,horse,1,2026,Flip positives and negatives,0.9197716843513913,True
+DINOv2,horse,1,2026,Copy positives,0.9283087301201554,True
+DINOv2,horse,1,2026,Copy positives and negatives,0.9283087301201554,True
+DINOv2,horse,5,42,None,0.9711350293542075,True
+DINOv2,horse,5,42,Flip positives,0.9708646616541353,True
+DINOv2,horse,5,42,Flip positives and negatives,0.9706551410373067,True
+DINOv2,horse,5,42,Copy positives,0.9714285714285714,True
+DINOv2,horse,5,42,Copy positives and negatives,0.9714285714285714,True
+DINOv2,horse,5,123,None,0.9600300400534045,True
+DINOv2,horse,5,123,Flip positives,0.9532269243313763,True
+DINOv2,horse,5,123,Flip positives and negatives,0.9585345243843554,True
+DINOv2,horse,5,123,Copy positives,0.9524442988204456,True
+DINOv2,horse,5,123,Copy positives and negatives,0.9524442988204456,True
+DINOv2,horse,5,456,None,0.9693877551020408,True
+DINOv2,horse,5,456,Flip positives,0.9696620583717358,True
+DINOv2,horse,5,456,Flip positives and negatives,0.9696048632218845,True
+DINOv2,horse,5,456,Copy positives,0.9699675324675325,True
+DINOv2,horse,5,456,Copy positives and negatives,0.9699675324675325,True
+DINOv2,horse,5,789,None,0.9691166321601105,True
+DINOv2,horse,5,789,Flip positives,0.9689586114819759,True
+DINOv2,horse,5,789,Flip positives and negatives,0.968872870249017,True
+DINOv2,horse,5,789,Copy positives,0.9693362193362194,True
+DINOv2,horse,5,789,Copy positives and negatives,0.9693362193362194,True
+DINOv2,horse,5,2026,None,0.9692608386638237,True
+DINOv2,horse,5,2026,Flip positives,0.9692362093352193,True
+DINOv2,horse,5,2026,Flip positives and negatives,0.969310839913855,True
+DINOv2,horse,5,2026,Copy positives,0.9692608386638237,True
+DINOv2,horse,5,2026,Copy positives and negatives,0.9692608386638237,True
+DINOv2,horse,10,42,None,0.970952380952381,True
+DINOv2,horse,10,42,Flip positives,0.9705357142857143,True
+DINOv2,horse,10,42,Flip positives and negatives,0.9704206836108676,True
+DINOv2,horse,10,42,Copy positives,0.9709082308420057,True
+DINOv2,horse,10,42,Copy positives and negatives,0.9709082308420057,True
+DINOv2,horse,10,123,None,0.9687700192184497,True
+DINOv2,horse,10,123,Flip positives,0.9687301587301588,True
+DINOv2,horse,10,123,Flip positives and negatives,0.9686910006293267,True
+DINOv2,horse,10,123,Copy positives,0.9687301587301588,True
+DINOv2,horse,10,123,Copy positives and negatives,0.9687301587301588,True
+DINOv2,horse,10,456,None,0.970614828209765,True
+DINOv2,horse,10,456,Flip positives,0.9720376522702104,True
+DINOv2,horse,10,456,Flip positives and negatives,0.9720376522702104,True
+DINOv2,horse,10,456,Copy positives,0.9734600262123199,True
+DINOv2,horse,10,456,Copy positives and negatives,0.9735449735449736,True
+DINOv2,horse,10,789,None,0.9691166321601105,True
+DINOv2,horse,10,789,Flip positives,0.9695488721804512,True
+DINOv2,horse,10,789,Flip positives and negatives,0.9672280655039276,True
+DINOv2,horse,10,789,Copy positives,0.9683293530178029,True
+DINOv2,horse,10,789,Copy positives and negatives,0.9683293530178029,True
+DINOv2,horse,10,2026,None,0.9690704032809296,True
+DINOv2,horse,10,2026,Flip positives,0.969187675070028,True
+DINOv2,horse,10,2026,Flip positives and negatives,0.9691166321601105,True
+DINOv2,horse,10,2026,Copy positives,0.969187675070028,True
+DINOv2,horse,10,2026,Copy positives and negatives,0.969187675070028,True
+DINOv2,horse,20,42,None,0.9697501951600312,True
+DINOv2,horse,20,42,Flip positives,0.96972049689441,True
+DINOv2,horse,20,42,Flip positives and negatives,0.969633307868602,True
+DINOv2,horse,20,42,Copy positives,0.9699675324675325,True
+DINOv2,horse,20,42,Copy positives and negatives,0.9699675324675325,True
+DINOv2,horse,20,123,None,0.9687301587301588,True
+DINOv2,horse,20,123,Flip positives,0.969047619047619,True
+DINOv2,horse,20,123,Flip positives and negatives,0.9689805499664654,True
+DINOv2,horse,20,123,Copy positives,0.9689586114819759,True
+DINOv2,horse,20,123,Copy positives and negatives,0.968915343915344,True
+DINOv2,horse,20,456,None,0.9726190476190476,True
+DINOv2,horse,20,456,Flip positives,0.9742461591378124,True
+DINOv2,horse,20,456,Flip positives and negatives,0.9732142857142857,True
+DINOv2,horse,20,456,Copy positives,0.9715313979625999,True
+DINOv2,horse,20,456,Copy positives and negatives,0.9713464696223317,True
+DINOv2,horse,20,789,None,0.9695767195767195,True
+DINOv2,horse,20,789,Flip positives,0.9709082308420057,True
+DINOv2,horse,20,789,Flip positives and negatives,0.9709971236816874,True
+DINOv2,horse,20,789,Copy positives,0.9710884353741497,True
+DINOv2,horse,20,789,Copy positives and negatives,0.9710424710424711,True
+DINOv2,horse,20,2026,None,0.9689805499664654,True
+DINOv2,horse,20,2026,Flip positives,0.968936877076412,True
+DINOv2,horse,20,2026,Flip positives and negatives,0.968915343915344,True
+DINOv2,horse,20,2026,Copy positives,0.9692362093352193,True
+DINOv2,horse,20,2026,Copy positives and negatives,0.9692362093352193,True
+DINOv2,horse,all,42,None,0.9690934065934066,True
+DINOv2,horse,all,42,Flip positives,0.9695767195767195,True
+DINOv2,horse,all,42,Flip positives and negatives,0.9692857142857143,True
+DINOv2,horse,all,42,Copy positives,0.9696911196911197,True
+DINOv2,horse,all,42,Copy positives and negatives,0.9693877551020408,True
+DINOv2,car,1,42,None,0.4901505181128268,True
+DINOv2,car,1,42,Flip positives,0.4456767512165458,True
+DINOv2,car,1,42,Flip positives and negatives,0.4301052903814291,True
+DINOv2,car,1,42,Copy positives,0.4548136675968942,True
+DINOv2,car,1,42,Copy positives and negatives,0.4548466197268161,True
+DINOv2,car,1,123,None,0.7305627814374841,True
+DINOv2,car,1,123,Flip positives,0.7244141257634893,True
+DINOv2,car,1,123,Flip positives and negatives,0.7222666258257509,True
+DINOv2,car,1,123,Copy positives,0.7190616744435927,True
+DINOv2,car,1,123,Copy positives and negatives,0.7191233159083836,True
+DINOv2,car,1,456,None,0.7478072990294693,True
+DINOv2,car,1,456,Flip positives,0.7285864677541243,True
+DINOv2,car,1,456,Flip positives and negatives,0.7097397880077849,True
+DINOv2,car,1,456,Copy positives,0.7246884548276555,True
+DINOv2,car,1,456,Copy positives and negatives,0.7249673193296888,True
+DINOv2,car,1,789,None,0.5332155559095226,True
+DINOv2,car,1,789,Flip positives,0.5114480125840122,True
+DINOv2,car,1,789,Flip positives and negatives,0.515008951409478,True
+DINOv2,car,1,789,Copy positives,0.4980314861436786,True
+DINOv2,car,1,789,Copy positives and negatives,0.4979684003469951,True
+DINOv2,car,1,2026,None,0.7789526253258219,True
+DINOv2,car,1,2026,Flip positives,0.7634435827553148,True
+DINOv2,car,1,2026,Flip positives and negatives,0.751855078443625,True
+DINOv2,car,1,2026,Copy positives,0.7613841878767881,True
+DINOv2,car,1,2026,Copy positives and negatives,0.7613138532373619,True
+DINOv2,car,5,42,None,0.691420921715433,True
+DINOv2,car,5,42,Flip positives,0.6908970927372977,True
+DINOv2,car,5,42,Flip positives and negatives,0.6837845102935447,True
+DINOv2,car,5,42,Copy positives,0.6888594804553105,True
+DINOv2,car,5,42,Copy positives and negatives,0.6843979648531726,True
+DINOv2,car,5,123,None,0.8250189969666029,True
+DINOv2,car,5,123,Flip positives,0.8224077513687086,True
+DINOv2,car,5,123,Flip positives and negatives,0.811929312303832,True
+DINOv2,car,5,123,Copy positives,0.8237894051551267,True
+DINOv2,car,5,123,Copy positives and negatives,0.8222803159802529,True
+DINOv2,car,5,456,None,0.866042572504812,True
+DINOv2,car,5,456,Flip positives,0.8643299722470913,True
+DINOv2,car,5,456,Flip positives and negatives,0.8591380990918551,True
+DINOv2,car,5,456,Copy positives,0.8662980285688604,True
+DINOv2,car,5,456,Copy positives and negatives,0.8662692378371727,True
+DINOv2,car,5,789,None,0.8019806793405001,True
+DINOv2,car,5,789,Flip positives,0.7988028656905932,True
+DINOv2,car,5,789,Flip positives and negatives,0.7957719284427871,True
+DINOv2,car,5,789,Copy positives,0.7868671117105159,True
+DINOv2,car,5,789,Copy positives and negatives,0.7868671117105159,True
+DINOv2,car,5,2026,None,0.853306151823477,True
+DINOv2,car,5,2026,Flip positives,0.8624285684715174,True
+DINOv2,car,5,2026,Flip positives and negatives,0.863071092304427,True
+DINOv2,car,5,2026,Copy positives,0.8610659834001488,True
+DINOv2,car,5,2026,Copy positives and negatives,0.8580525683577109,True
+DINOv2,car,10,42,None,0.8085846232447406,True
+DINOv2,car,10,42,Flip positives,0.8416855108576986,True
+DINOv2,car,10,42,Flip positives and negatives,0.8324865575428901,True
+DINOv2,car,10,42,Copy positives,0.8063703511950556,True
+DINOv2,car,10,42,Copy positives and negatives,0.8004514568129583,True
+DINOv2,car,10,123,None,0.8352646092152216,True
+DINOv2,car,10,123,Flip positives,0.8441925245996187,True
+DINOv2,car,10,123,Flip positives and negatives,0.8339782615328024,True
+DINOv2,car,10,123,Copy positives,0.8475784693496367,True
+DINOv2,car,10,123,Copy positives and negatives,0.8413718869423962,True
+DINOv2,car,10,456,None,0.8696251381589537,True
+DINOv2,car,10,456,Flip positives,0.8762925008379849,True
+DINOv2,car,10,456,Flip positives and negatives,0.8668709050435363,True
+DINOv2,car,10,456,Copy positives,0.8796259614700926,True
+DINOv2,car,10,456,Copy positives and negatives,0.8699716332009051,True
+DINOv2,car,10,789,None,0.8861087900772707,True
+DINOv2,car,10,789,Flip positives,0.8831785278465077,True
+DINOv2,car,10,789,Flip positives and negatives,0.880145811170116,True
+DINOv2,car,10,789,Copy positives,0.8861527458661945,True
+DINOv2,car,10,789,Copy positives and negatives,0.8847218908484685,True
+DINOv2,car,10,2026,None,0.8944893806258529,True
+DINOv2,car,10,2026,Flip positives,0.9011789127291451,True
+DINOv2,car,10,2026,Flip positives and negatives,0.8992723164609925,True
+DINOv2,car,10,2026,Copy positives,0.9075031036675266,True
+DINOv2,car,10,2026,Copy positives and negatives,0.8996131150134198,True
+DINOv2,car,20,42,None,0.9260202887491749,True
+DINOv2,car,20,42,Flip positives,0.9389200274795154,True
+DINOv2,car,20,42,Flip positives and negatives,0.9278549812556626,True
+DINOv2,car,20,42,Copy positives,0.9400864698309359,True
+DINOv2,car,20,42,Copy positives and negatives,0.9251575078091899,True
+DINOv2,car,20,123,None,0.8707373440811008,True
+DINOv2,car,20,123,Flip positives,0.8763031665075401,True
+DINOv2,car,20,123,Flip positives and negatives,0.870341266619964,True
+DINOv2,car,20,123,Copy positives,0.8737322729111591,True
+DINOv2,car,20,123,Copy positives and negatives,0.8685869583246413,True
+DINOv2,car,20,456,None,0.9088838262433123,True
+DINOv2,car,20,456,Flip positives,0.9165257380493301,True
+DINOv2,car,20,456,Flip positives and negatives,0.9073848444932301,True
+DINOv2,car,20,456,Copy positives,0.918254961029129,True
+DINOv2,car,20,456,Copy positives and negatives,0.9102028676151591,True
+DINOv2,car,20,789,None,0.8976654909878335,True
+DINOv2,car,20,789,Flip positives,0.9002707310619379,True
+DINOv2,car,20,789,Flip positives and negatives,0.8934172772963968,True
+DINOv2,car,20,789,Copy positives,0.8998178873882401,True
+DINOv2,car,20,789,Copy positives and negatives,0.8895022096989268,True
+DINOv2,car,20,2026,None,0.8695968448653707,True
+DINOv2,car,20,2026,Flip positives,0.8764341711297075,True
+DINOv2,car,20,2026,Flip positives and negatives,0.8757341606780498,True
+DINOv2,car,20,2026,Copy positives,0.8787425931588417,True
+DINOv2,car,20,2026,Copy positives and negatives,0.8741732431525047,True
+DINOv2,car,all,42,None,0.9602024768728636,True
+DINOv2,car,all,42,Flip positives,0.9620282734797657,True
+DINOv2,car,all,42,Flip positives and negatives,0.960271306933526,True
+DINOv2,car,all,42,Copy positives,0.9619381069780716,True
+DINOv2,car,all,42,Copy positives and negatives,0.9610417372788501,True
+ResNet-18,motorbike,1,42,None,0.6423869205894129,True
+ResNet-18,motorbike,1,42,Flip positives,0.6949414884525177,True
+ResNet-18,motorbike,1,42,Flip positives and negatives,0.6899632933539643,True
+ResNet-18,motorbike,1,42,Copy positives,0.7201358711460988,True
+ResNet-18,motorbike,1,42,Copy positives and negatives,0.7204280979140708,True
+ResNet-18,motorbike,1,123,None,0.7829156980537969,True
+ResNet-18,motorbike,1,123,Flip positives,0.8419535199722603,True
+ResNet-18,motorbike,1,123,Flip positives and negatives,0.8493592335897477,True
+ResNet-18,motorbike,1,123,Copy positives,0.8238328151791751,True
+ResNet-18,motorbike,1,123,Copy positives and negatives,0.8219687800914558,True
+ResNet-18,motorbike,1,456,None,0.6107539827376581,True
+ResNet-18,motorbike,1,456,Flip positives,0.6560931399011792,True
+ResNet-18,motorbike,1,456,Flip positives and negatives,0.6586024718202063,True
+ResNet-18,motorbike,1,456,Copy positives,0.6562328138644574,True
+ResNet-18,motorbike,1,456,Copy positives and negatives,0.6560014676731463,True
+ResNet-18,motorbike,1,789,None,0.8947987604850349,True
+ResNet-18,motorbike,1,789,Flip positives,0.9275467633118311,True
+ResNet-18,motorbike,1,789,Flip positives and negatives,0.9254493295342319,True
+ResNet-18,motorbike,1,789,Copy positives,0.932788980025822,True
+ResNet-18,motorbike,1,789,Copy positives and negatives,0.9316874474587722,True
+ResNet-18,motorbike,1,2026,None,0.8505853408612554,True
+ResNet-18,motorbike,1,2026,Flip positives,0.8579653005449098,True
+ResNet-18,motorbike,1,2026,Flip positives and negatives,0.8582367632725604,True
+ResNet-18,motorbike,1,2026,Copy positives,0.8716075342632065,True
+ResNet-18,motorbike,1,2026,Copy positives and negatives,0.8721979526167827,True
+ResNet-18,motorbike,5,42,None,0.9179703211066021,True
+ResNet-18,motorbike,5,42,Flip positives,0.9198837579001042,True
+ResNet-18,motorbike,5,42,Flip positives and negatives,0.9238589980595548,True
+ResNet-18,motorbike,5,42,Copy positives,0.9187583622243705,True
+ResNet-18,motorbike,5,42,Copy positives and negatives,0.9176445661707808,True
+ResNet-18,motorbike,5,123,None,0.9091326721161985,True
+ResNet-18,motorbike,5,123,Flip positives,0.9109101076639281,True
+ResNet-18,motorbike,5,123,Flip positives and negatives,0.9037732211210509,True
+ResNet-18,motorbike,5,123,Copy positives,0.910829471931278,True
+ResNet-18,motorbike,5,123,Copy positives and negatives,0.9093425807658039,True
+ResNet-18,motorbike,5,456,None,0.8199437288072228,True
+ResNet-18,motorbike,5,456,Flip positives,0.8257164527795762,True
+ResNet-18,motorbike,5,456,Flip positives and negatives,0.8059629370242758,True
+ResNet-18,motorbike,5,456,Copy positives,0.8292784840353216,True
+ResNet-18,motorbike,5,456,Copy positives and negatives,0.8283816779766322,True
+ResNet-18,motorbike,5,789,None,0.9204028728051559,True
+ResNet-18,motorbike,5,789,Flip positives,0.9301109251540285,True
+ResNet-18,motorbike,5,789,Flip positives and negatives,0.9290231174952305,True
+ResNet-18,motorbike,5,789,Copy positives,0.9288445929070928,True
+ResNet-18,motorbike,5,789,Copy positives and negatives,0.9267995430495429,True
+ResNet-18,motorbike,5,2026,None,0.9085212421335636,True
+ResNet-18,motorbike,5,2026,Flip positives,0.9256942655827094,True
+ResNet-18,motorbike,5,2026,Flip positives and negatives,0.9223414746371377,True
+ResNet-18,motorbike,5,2026,Copy positives,0.9275726990400902,True
+ResNet-18,motorbike,5,2026,Copy positives and negatives,0.9088282095481353,True
+ResNet-18,motorbike,10,42,None,0.9425480769230767,True
+ResNet-18,motorbike,10,42,Flip positives,0.9478945823412372,True
+ResNet-18,motorbike,10,42,Flip positives and negatives,0.9490174874297543,True
+ResNet-18,motorbike,10,42,Copy positives,0.9490575396825396,True
+ResNet-18,motorbike,10,42,Copy positives and negatives,0.9394230769230767,True
+ResNet-18,motorbike,10,123,None,0.9340649075500769,True
+ResNet-18,motorbike,10,123,Flip positives,0.9453767837101168,True
+ResNet-18,motorbike,10,123,Flip positives and negatives,0.9401358826358825,True
+ResNet-18,motorbike,10,123,Copy positives,0.9423175633889918,True
+ResNet-18,motorbike,10,123,Copy positives and negatives,0.9342673214674712,True
+ResNet-18,motorbike,10,456,None,0.8996760788319371,True
+ResNet-18,motorbike,10,456,Flip positives,0.9148486068413604,True
+ResNet-18,motorbike,10,456,Flip positives and negatives,0.9084385407473861,True
+ResNet-18,motorbike,10,456,Copy positives,0.9140836363924818,True
+ResNet-18,motorbike,10,456,Copy positives and negatives,0.901945352304369,True
+ResNet-18,motorbike,10,789,None,0.9512067242722004,True
+ResNet-18,motorbike,10,789,Flip positives,0.956670274170274,True
+ResNet-18,motorbike,10,789,Flip positives and negatives,0.9600930776705258,True
+ResNet-18,motorbike,10,789,Copy positives,0.9565052451957213,True
+ResNet-18,motorbike,10,789,Copy positives and negatives,0.9496664855351962,True
+ResNet-18,motorbike,10,2026,None,0.9377061228531816,True
+ResNet-18,motorbike,10,2026,Flip positives,0.940153018278018,True
+ResNet-18,motorbike,10,2026,Flip positives and negatives,0.942380113847505,True
+ResNet-18,motorbike,10,2026,Copy positives,0.9381793816295314,True
+ResNet-18,motorbike,10,2026,Copy positives and negatives,0.937238072385131,True
+ResNet-18,motorbike,20,42,None,0.947220737308941,True
+ResNet-18,motorbike,20,42,Flip positives,0.9457524450030975,True
+ResNet-18,motorbike,20,42,Flip positives and negatives,0.9401833552920508,True
+ResNet-18,motorbike,20,42,Copy positives,0.9488898648318937,True
+ResNet-18,motorbike,20,42,Copy positives and negatives,0.9473156076182686,True
+ResNet-18,motorbike,20,123,None,0.9406512237762237,True
+ResNet-18,motorbike,20,123,Flip positives,0.9363907483001153,True
+ResNet-18,motorbike,20,123,Flip positives and negatives,0.9444061842361113,True
+ResNet-18,motorbike,20,123,Copy positives,0.9214036182566392,True
+ResNet-18,motorbike,20,123,Copy positives and negatives,0.9183075390500621,True
+ResNet-18,motorbike,20,456,None,0.9458774599310202,True
+ResNet-18,motorbike,20,456,Flip positives,0.9399910888653948,True
+ResNet-18,motorbike,20,456,Flip positives and negatives,0.9379038770505664,True
+ResNet-18,motorbike,20,456,Copy positives,0.9420207447780975,True
+ResNet-18,motorbike,20,456,Copy positives and negatives,0.9300295591809835,True
+ResNet-18,motorbike,20,789,None,0.9596638486312398,True
+ResNet-18,motorbike,20,789,Flip positives,0.9644582470669426,True
+ResNet-18,motorbike,20,789,Flip positives and negatives,0.956519803296119,True
+ResNet-18,motorbike,20,789,Copy positives,0.9586153198653197,True
+ResNet-18,motorbike,20,789,Copy positives and negatives,0.9472617174157028,True
+ResNet-18,motorbike,20,2026,None,0.953025387067395,True
+ResNet-18,motorbike,20,2026,Flip positives,0.955832332933173,True
+ResNet-18,motorbike,20,2026,Flip positives and negatives,0.9544890873015872,True
+ResNet-18,motorbike,20,2026,Copy positives,0.9598922902494329,True
+ResNet-18,motorbike,20,2026,Copy positives and negatives,0.9527609767025089,True
+ResNet-18,motorbike,all,42,None,0.9720228601807548,True
+ResNet-18,motorbike,all,42,Flip positives,0.9577009908871321,True
+ResNet-18,motorbike,all,42,Flip positives and negatives,0.9627182035007645,True
+ResNet-18,motorbike,all,42,Copy positives,0.9629090497364953,True
+ResNet-18,motorbike,all,42,Copy positives and negatives,0.966592071611253,True
+ResNet-18,aeroplane,1,42,None,0.6739657819111192,True
+ResNet-18,aeroplane,1,42,Flip positives,0.7209015600219107,True
+ResNet-18,aeroplane,1,42,Flip positives and negatives,0.6994205404343842,True
+ResNet-18,aeroplane,1,42,Copy positives,0.7157666065088507,True
+ResNet-18,aeroplane,1,42,Copy positives and negatives,0.7156626153273029,True
+ResNet-18,aeroplane,1,123,None,0.8796276769873026,True
+ResNet-18,aeroplane,1,123,Flip positives,0.9491543726741094,True
+ResNet-18,aeroplane,1,123,Flip positives and negatives,0.9403597081140704,True
+ResNet-18,aeroplane,1,123,Copy positives,0.9397226378747275,True
+ResNet-18,aeroplane,1,123,Copy positives and negatives,0.9397226378747275,True
+ResNet-18,aeroplane,1,456,None,0.9109204810511619,True
+ResNet-18,aeroplane,1,456,Flip positives,0.9357859129598259,True
+ResNet-18,aeroplane,1,456,Flip positives and negatives,0.934954894947573,True
+ResNet-18,aeroplane,1,456,Copy positives,0.9340308718045943,True
+ResNet-18,aeroplane,1,456,Copy positives and negatives,0.9340308718045943,True
+ResNet-18,aeroplane,1,789,None,0.9261842128613287,True
+ResNet-18,aeroplane,1,789,Flip positives,0.9494198485794074,True
+ResNet-18,aeroplane,1,789,Flip positives and negatives,0.9490499733565911,True
+ResNet-18,aeroplane,1,789,Copy positives,0.9614291958041957,True
+ResNet-18,aeroplane,1,789,Copy positives and negatives,0.9614291958041957,True
+ResNet-18,aeroplane,1,2026,None,0.8771050943510835,True
+ResNet-18,aeroplane,1,2026,Flip positives,0.9477272727272726,True
+ResNet-18,aeroplane,1,2026,Flip positives and negatives,0.9417657693519763,True
+ResNet-18,aeroplane,1,2026,Copy positives,0.9383557618851736,True
+ResNet-18,aeroplane,1,2026,Copy positives and negatives,0.9383557618851736,True
+ResNet-18,aeroplane,5,42,None,0.8216858003608695,True
+ResNet-18,aeroplane,5,42,Flip positives,0.8647792694878739,True
+ResNet-18,aeroplane,5,42,Flip positives and negatives,0.872905844155844,True
+ResNet-18,aeroplane,5,42,Copy positives,0.8383923640909505,True
+ResNet-18,aeroplane,5,42,Copy positives and negatives,0.8348662453703437,True
+ResNet-18,aeroplane,5,123,None,0.96485473289597,True
+ResNet-18,aeroplane,5,123,Flip positives,0.9667405764966739,True
+ResNet-18,aeroplane,5,123,Flip positives and negatives,0.9656565656565657,True
+ResNet-18,aeroplane,5,123,Copy positives,0.9659090909090908,True
+ResNet-18,aeroplane,5,123,Copy positives and negatives,0.9659090909090908,True
+ResNet-18,aeroplane,5,456,None,0.9614624505928853,True
+ResNet-18,aeroplane,5,456,Flip positives,0.9638429752066116,True
+ResNet-18,aeroplane,5,456,Flip positives and negatives,0.9633489040603664,True
+ResNet-18,aeroplane,5,456,Copy positives,0.9645275316140596,True
+ResNet-18,aeroplane,5,456,Copy positives and negatives,0.9646744607941946,True
+ResNet-18,aeroplane,5,789,None,0.9115789181679986,True
+ResNet-18,aeroplane,5,789,Flip positives,0.9016421115291787,True
+ResNet-18,aeroplane,5,789,Flip positives and negatives,0.8854527916813507,True
+ResNet-18,aeroplane,5,789,Copy positives,0.9109959394683815,True
+ResNet-18,aeroplane,5,789,Copy positives and negatives,0.9133726477274429,True
+ResNet-18,aeroplane,5,2026,None,0.9720893141945772,True
+ResNet-18,aeroplane,5,2026,Flip positives,0.9734133790737562,True
+ResNet-18,aeroplane,5,2026,Flip positives and negatives,0.9745454545454544,True
+ResNet-18,aeroplane,5,2026,Copy positives,0.9767676767676767,True
+ResNet-18,aeroplane,5,2026,Copy positives and negatives,0.9767676767676767,True
+ResNet-18,aeroplane,10,42,None,0.9168717447164243,True
+ResNet-18,aeroplane,10,42,Flip positives,0.9208698288243742,True
+ResNet-18,aeroplane,10,42,Flip positives and negatives,0.924391398155042,True
+ResNet-18,aeroplane,10,42,Copy positives,0.9157677594823146,True
+ResNet-18,aeroplane,10,42,Copy positives and negatives,0.9205423550850838,True
+ResNet-18,aeroplane,10,123,None,0.9652981427174976,True
+ResNet-18,aeroplane,10,123,Flip positives,0.9675324675324675,True
+ResNet-18,aeroplane,10,123,Flip positives and negatives,0.9667405764966739,True
+ResNet-18,aeroplane,10,123,Copy positives,0.9675324675324675,True
+ResNet-18,aeroplane,10,123,Copy positives and negatives,0.9657814096016342,True
+ResNet-18,aeroplane,10,456,None,0.9673659673659674,True
+ResNet-18,aeroplane,10,456,Flip positives,0.9677033492822966,True
+ResNet-18,aeroplane,10,456,Flip positives and negatives,0.9668911335578001,True
+ResNet-18,aeroplane,10,456,Copy positives,0.9684343434343434,True
+ResNet-18,aeroplane,10,456,Copy positives and negatives,0.9677033492822966,True
+ResNet-18,aeroplane,10,789,None,0.9745454545454544,True
+ResNet-18,aeroplane,10,789,Flip positives,0.9772727272727273,True
+ResNet-18,aeroplane,10,789,Flip positives and negatives,0.973755934587656,True
+ResNet-18,aeroplane,10,789,Copy positives,0.9789356984478934,True
+ResNet-18,aeroplane,10,789,Copy positives and negatives,0.9753787878787878,True
+ResNet-18,aeroplane,10,2026,None,0.9878787878787878,True
+ResNet-18,aeroplane,10,2026,Flip positives,0.9915824915824916,True
+ResNet-18,aeroplane,10,2026,Flip positives and negatives,0.9902597402597402,True
+ResNet-18,aeroplane,10,2026,Copy positives,0.9902597402597402,True
+ResNet-18,aeroplane,10,2026,Copy positives and negatives,0.9878787878787878,True
+ResNet-18,aeroplane,20,42,None,0.9559584333918764,True
+ResNet-18,aeroplane,20,42,Flip positives,0.9672639892208459,True
+ResNet-18,aeroplane,20,42,Flip positives and negatives,0.9591532205168569,True
+ResNet-18,aeroplane,20,42,Copy positives,0.9691827612067749,True
+ResNet-18,aeroplane,20,42,Copy positives and negatives,0.9629730645265743,True
+ResNet-18,aeroplane,20,123,None,0.9701704545454545,True
+ResNet-18,aeroplane,20,123,Flip positives,0.9734133790737562,True
+ResNet-18,aeroplane,20,123,Flip positives and negatives,0.9717868338557993,True
+ResNet-18,aeroplane,20,123,Copy positives,0.9741532976827094,True
+ResNet-18,aeroplane,20,123,Copy positives and negatives,0.9690382081686428,True
+ResNet-18,aeroplane,20,456,None,0.9727272727272727,True
+ResNet-18,aeroplane,20,456,Flip positives,0.9720893141945772,True
+ResNet-18,aeroplane,20,456,Flip positives and negatives,0.9699300699300699,True
+ResNet-18,aeroplane,20,456,Copy positives,0.973063973063973,True
+ResNet-18,aeroplane,20,456,Copy positives and negatives,0.9701704545454545,True
+ResNet-18,aeroplane,20,789,None,0.9827823691460054,True
+ResNet-18,aeroplane,20,789,Flip positives,0.9831168831168831,True
+ResNet-18,aeroplane,20,789,Flip positives and negatives,0.9823232323232323,True
+ResNet-18,aeroplane,20,789,Copy positives,0.9818911035488574,True
+ResNet-18,aeroplane,20,789,Copy positives and negatives,0.9831168831168831,True
+ResNet-18,aeroplane,20,2026,None,0.9823232323232323,True
+ResNet-18,aeroplane,20,2026,Flip positives,0.9890282131661441,True
+ResNet-18,aeroplane,20,2026,Flip positives and negatives,0.9878787878787878,True
+ResNet-18,aeroplane,20,2026,Copy positives,0.9868035190615835,True
+ResNet-18,aeroplane,20,2026,Copy positives and negatives,0.9831168831168831,True
+ResNet-18,aeroplane,all,42,None,0.9857954545454544,True
+ResNet-18,aeroplane,all,42,Flip positives,0.9848484848484848,True
+ResNet-18,aeroplane,all,42,Flip positives and negatives,0.9857954545454544,True
+ResNet-18,aeroplane,all,42,Copy positives,0.9878787878787878,True
+ResNet-18,aeroplane,all,42,Copy positives and negatives,0.9902597402597402,True
+ResNet-18,person,1,42,None,0.7481397244436564,True
+ResNet-18,person,1,42,Flip positives,0.8242232736536432,True
+ResNet-18,person,1,42,Flip positives and negatives,0.8288432864522084,True
+ResNet-18,person,1,42,Copy positives,0.7943574721701208,True
+ResNet-18,person,1,42,Copy positives and negatives,0.7942337666705279,True
+ResNet-18,person,1,123,None,0.47451522178226807,True
+ResNet-18,person,1,123,Flip positives,0.4646685430160925,True
+ResNet-18,person,1,123,Flip positives and negatives,0.46687993867464395,True
+ResNet-18,person,1,123,Copy positives,0.4775434436083513,True
+ResNet-18,person,1,123,Copy positives and negatives,0.4776531928087226,True
+ResNet-18,person,1,456,None,0.8091063527709539,True
+ResNet-18,person,1,456,Flip positives,0.8545436817942937,True
+ResNet-18,person,1,456,Flip positives and negatives,0.8520713173466774,True
+ResNet-18,person,1,456,Copy positives,0.8535782295302197,True
+ResNet-18,person,1,456,Copy positives and negatives,0.8535527316467306,True
+ResNet-18,person,1,789,None,0.7607040076894764,True
+ResNet-18,person,1,789,Flip positives,0.8422405632812402,True
+ResNet-18,person,1,789,Flip positives and negatives,0.841286947757202,True
+ResNet-18,person,1,789,Copy positives,0.7977936419729481,True
+ResNet-18,person,1,789,Copy positives and negatives,0.7977136366437857,True
+ResNet-18,person,1,2026,None,0.5682691399568968,True
+ResNet-18,person,1,2026,Flip positives,0.5701710215140479,True
+ResNet-18,person,1,2026,Flip positives and negatives,0.5728397358311068,True
+ResNet-18,person,1,2026,Copy positives,0.5805178245057829,True
+ResNet-18,person,1,2026,Copy positives and negatives,0.5805598054120125,True
+ResNet-18,person,5,42,None,0.9105458286449728,True
+ResNet-18,person,5,42,Flip positives,0.9322387364472686,True
+ResNet-18,person,5,42,Flip positives and negatives,0.9372319394961864,True
+ResNet-18,person,5,42,Copy positives,0.9164982433606175,True
+ResNet-18,person,5,42,Copy positives and negatives,0.916572430831645,True
+ResNet-18,person,5,123,None,0.8973376586127535,True
+ResNet-18,person,5,123,Flip positives,0.9117463794980181,True
+ResNet-18,person,5,123,Flip positives and negatives,0.9117121613070488,True
+ResNet-18,person,5,123,Copy positives,0.9041719271691978,True
+ResNet-18,person,5,123,Copy positives and negatives,0.9042153475306468,True
+ResNet-18,person,5,456,None,0.9398232213465514,True
+ResNet-18,person,5,456,Flip positives,0.9383853365211619,True
+ResNet-18,person,5,456,Flip positives and negatives,0.9442072823860714,True
+ResNet-18,person,5,456,Copy positives,0.9447016857243362,True
+ResNet-18,person,5,456,Copy positives and negatives,0.9446084229123315,True
+ResNet-18,person,5,789,None,0.9225808789710659,True
+ResNet-18,person,5,789,Flip positives,0.9337358913986683,True
+ResNet-18,person,5,789,Flip positives and negatives,0.9279320079591766,True
+ResNet-18,person,5,789,Copy positives,0.9307388277488768,True
+ResNet-18,person,5,789,Copy positives and negatives,0.9303101071499147,True
+ResNet-18,person,5,2026,None,0.9303146048536844,True
+ResNet-18,person,5,2026,Flip positives,0.9444522987368547,True
+ResNet-18,person,5,2026,Flip positives and negatives,0.945376183119557,True
+ResNet-18,person,5,2026,Copy positives,0.9410900749248773,True
+ResNet-18,person,5,2026,Copy positives and negatives,0.941137018810027,True
+ResNet-18,person,10,42,None,0.9556857637155364,True
+ResNet-18,person,10,42,Flip positives,0.9567485073644456,True
+ResNet-18,person,10,42,Flip positives and negatives,0.960565328150865,True
+ResNet-18,person,10,42,Copy positives,0.9564171643348284,True
+ResNet-18,person,10,42,Copy positives and negatives,0.9571778761768909,True
+ResNet-18,person,10,123,None,0.9402441206178143,True
+ResNet-18,person,10,123,Flip positives,0.9415199751418095,True
+ResNet-18,person,10,123,Flip positives and negatives,0.9418955566110964,True
+ResNet-18,person,10,123,Copy positives,0.9444307071008105,True
+ResNet-18,person,10,123,Copy positives and negatives,0.9425480266991239,True
+ResNet-18,person,10,456,None,0.9463890494685807,True
+ResNet-18,person,10,456,Flip positives,0.9469342797907405,True
+ResNet-18,person,10,456,Flip positives and negatives,0.9439209903586996,True
+ResNet-18,person,10,456,Copy positives,0.9505172317185578,True
+ResNet-18,person,10,456,Copy positives and negatives,0.9494061652232437,True
+ResNet-18,person,10,789,None,0.962500292104949,True
+ResNet-18,person,10,789,Flip positives,0.9680282744445948,True
+ResNet-18,person,10,789,Flip positives and negatives,0.9671505245231155,True
+ResNet-18,person,10,789,Copy positives,0.9666826139283876,True
+ResNet-18,person,10,789,Copy positives and negatives,0.9664436633374808,True
+ResNet-18,person,10,2026,None,0.9584116697617108,True
+ResNet-18,person,10,2026,Flip positives,0.9620608815140974,True
+ResNet-18,person,10,2026,Flip positives and negatives,0.9642308002952708,True
+ResNet-18,person,10,2026,Copy positives,0.9627433747283483,True
+ResNet-18,person,10,2026,Copy positives and negatives,0.962551697341208,True
+ResNet-18,person,20,42,None,0.9579323262622031,True
+ResNet-18,person,20,42,Flip positives,0.9584630434177268,True
+ResNet-18,person,20,42,Flip positives and negatives,0.9613554385503473,True
+ResNet-18,person,20,42,Copy positives,0.9588716900237821,True
+ResNet-18,person,20,42,Copy positives and negatives,0.9591559505260768,True
+ResNet-18,person,20,123,None,0.9574445113393409,True
+ResNet-18,person,20,123,Flip positives,0.9597822138372032,True
+ResNet-18,person,20,123,Flip positives and negatives,0.9575124348996825,True
+ResNet-18,person,20,123,Copy positives,0.9616231871495894,True
+ResNet-18,person,20,123,Copy positives and negatives,0.9578772088097461,True
+ResNet-18,person,20,456,None,0.9667311576261182,True
+ResNet-18,person,20,456,Flip positives,0.9653593534123925,True
+ResNet-18,person,20,456,Flip positives and negatives,0.9648778272472239,True
+ResNet-18,person,20,456,Copy positives,0.9662520896419448,True
+ResNet-18,person,20,456,Copy positives and negatives,0.9677783166234997,True
+ResNet-18,person,20,789,None,0.9631387112498504,True
+ResNet-18,person,20,789,Flip positives,0.9671152232813308,True
+ResNet-18,person,20,789,Flip positives and negatives,0.9666251988629484,True
+ResNet-18,person,20,789,Copy positives,0.9668355811258302,True
+ResNet-18,person,20,789,Copy positives and negatives,0.9653303017836228,True
+ResNet-18,person,20,2026,None,0.9663631575533815,True
+ResNet-18,person,20,2026,Flip positives,0.9692573777442495,True
+ResNet-18,person,20,2026,Flip positives and negatives,0.9693086392821517,True
+ResNet-18,person,20,2026,Copy positives,0.9671775210429931,True
+ResNet-18,person,20,2026,Copy positives and negatives,0.9679721354297564,True
+ResNet-18,person,all,42,None,0.9847281683267807,True
+ResNet-18,person,all,42,Flip positives,0.983543137245893,True
+ResNet-18,person,all,42,Flip positives and negatives,0.9845648041756776,True
+ResNet-18,person,all,42,Copy positives,0.9831086384015584,True
+ResNet-18,person,all,42,Copy positives and negatives,0.9845918443401283,True
+ResNet-18,horse,1,42,None,0.4133698550445953,True
+ResNet-18,horse,1,42,Flip positives,0.4706410924556781,True
+ResNet-18,horse,1,42,Flip positives and negatives,0.48823610053187994,True
+ResNet-18,horse,1,42,Copy positives,0.484104579897999,True
+ResNet-18,horse,1,42,Copy positives and negatives,0.48411343382495375,True
+ResNet-18,horse,1,123,None,0.7884366936522644,True
+ResNet-18,horse,1,123,Flip positives,0.8680130621813751,True
+ResNet-18,horse,1,123,Flip positives and negatives,0.8852962911846255,True
+ResNet-18,horse,1,123,Copy positives,0.8751455102815948,True
+ResNet-18,horse,1,123,Copy positives and negatives,0.8751122898975672,True
+ResNet-18,horse,1,456,None,0.7586026420682724,True
+ResNet-18,horse,1,456,Flip positives,0.7860631228250813,True
+ResNet-18,horse,1,456,Flip positives and negatives,0.7962120616647308,True
+ResNet-18,horse,1,456,Copy positives,0.822492577421784,True
+ResNet-18,horse,1,456,Copy positives and negatives,0.822492577421784,True
+ResNet-18,horse,1,789,None,0.3580927208454304,True
+ResNet-18,horse,1,789,Flip positives,0.4723844135637188,True
+ResNet-18,horse,1,789,Flip positives and negatives,0.5513388968054598,True
+ResNet-18,horse,1,789,Copy positives,0.4660481204597667,True
+ResNet-18,horse,1,789,Copy positives and negatives,0.46611524218266714,True
+ResNet-18,horse,1,2026,None,0.6576304560406272,True
+ResNet-18,horse,1,2026,Flip positives,0.7670490916651477,True
+ResNet-18,horse,1,2026,Flip positives and negatives,0.7586709494715642,True
+ResNet-18,horse,1,2026,Copy positives,0.7350264486150212,True
+ResNet-18,horse,1,2026,Copy positives and negatives,0.7350264486150212,True
+ResNet-18,horse,5,42,None,0.7857128392537804,True
+ResNet-18,horse,5,42,Flip positives,0.8185342456847235,True
+ResNet-18,horse,5,42,Flip positives and negatives,0.8313114707874908,True
+ResNet-18,horse,5,42,Copy positives,0.8335792673812602,True
+ResNet-18,horse,5,42,Copy positives and negatives,0.8258375773335589,True
+ResNet-18,horse,5,123,None,0.9123695127658543,True
+ResNet-18,horse,5,123,Flip positives,0.9187298613231181,True
+ResNet-18,horse,5,123,Flip positives and negatives,0.9221764113903311,True
+ResNet-18,horse,5,123,Copy positives,0.9205552837686665,True
+ResNet-18,horse,5,123,Copy positives and negatives,0.9188056187097999,True
+ResNet-18,horse,5,456,None,0.8373431486947216,True
+ResNet-18,horse,5,456,Flip positives,0.8575836656140148,True
+ResNet-18,horse,5,456,Flip positives and negatives,0.8740797963274968,True
+ResNet-18,horse,5,456,Copy positives,0.856060661002606,True
+ResNet-18,horse,5,456,Copy positives and negatives,0.856060661002606,True
+ResNet-18,horse,5,789,None,0.8742455539125084,True
+ResNet-18,horse,5,789,Flip positives,0.8651684693345938,True
+ResNet-18,horse,5,789,Flip positives and negatives,0.8656698954341175,True
+ResNet-18,horse,5,789,Copy positives,0.8876667491357029,True
+ResNet-18,horse,5,789,Copy positives and negatives,0.8879787187872952,True
+ResNet-18,horse,5,2026,None,0.8675295696150921,True
+ResNet-18,horse,5,2026,Flip positives,0.8755173580555817,True
+ResNet-18,horse,5,2026,Flip positives and negatives,0.8849289067489219,True
+ResNet-18,horse,5,2026,Copy positives,0.8823546114735421,True
+ResNet-18,horse,5,2026,Copy positives and negatives,0.8821151820549556,True
+ResNet-18,horse,10,42,None,0.9462257682793398,True
+ResNet-18,horse,10,42,Flip positives,0.9461214244704008,True
+ResNet-18,horse,10,42,Flip positives and negatives,0.954140626213845,True
+ResNet-18,horse,10,42,Copy positives,0.9489192035282606,True
+ResNet-18,horse,10,42,Copy positives and negatives,0.9528388148909461,True
+ResNet-18,horse,10,123,None,0.948059421273707,True
+ResNet-18,horse,10,123,Flip positives,0.9471696034196034,True
+ResNet-18,horse,10,123,Flip positives and negatives,0.9481006817344578,True
+ResNet-18,horse,10,123,Copy positives,0.9496575542047678,True
+ResNet-18,horse,10,123,Copy positives and negatives,0.9491519279776688,True
+ResNet-18,horse,10,456,None,0.9354620186763043,True
+ResNet-18,horse,10,456,Flip positives,0.9492832606429289,True
+ResNet-18,horse,10,456,Flip positives and negatives,0.9390261168696727,True
+ResNet-18,horse,10,456,Copy positives,0.9489068226645867,True
+ResNet-18,horse,10,456,Copy positives and negatives,0.9414994243011485,True
+ResNet-18,horse,10,789,None,0.9056124827553398,True
+ResNet-18,horse,10,789,Flip positives,0.9110830772883426,True
+ResNet-18,horse,10,789,Flip positives and negatives,0.9138023430177272,True
+ResNet-18,horse,10,789,Copy positives,0.9140366720348738,True
+ResNet-18,horse,10,789,Copy positives and negatives,0.9070325159638696,True
+ResNet-18,horse,10,2026,None,0.9256803011212404,True
+ResNet-18,horse,10,2026,Flip positives,0.9387563526286253,True
+ResNet-18,horse,10,2026,Flip positives and negatives,0.9340817102105703,True
+ResNet-18,horse,10,2026,Copy positives,0.9350685617227894,True
+ResNet-18,horse,10,2026,Copy positives and negatives,0.929313621815792,True
+ResNet-18,horse,20,42,None,0.9435227973701313,True
+ResNet-18,horse,20,42,Flip positives,0.9494222015202095,True
+ResNet-18,horse,20,42,Flip positives and negatives,0.9504383225303381,True
+ResNet-18,horse,20,42,Copy positives,0.9489881429890257,True
+ResNet-18,horse,20,42,Copy positives and negatives,0.9457727896505196,True
+ResNet-18,horse,20,123,None,0.9416256784175504,True
+ResNet-18,horse,20,123,Flip positives,0.9464786470143614,True
+ResNet-18,horse,20,123,Flip positives and negatives,0.9382965224864179,True
+ResNet-18,horse,20,123,Copy positives,0.9528273180148338,True
+ResNet-18,horse,20,123,Copy positives and negatives,0.9419518599449811,True
+ResNet-18,horse,20,456,None,0.9663744324458611,True
+ResNet-18,horse,20,456,Flip positives,0.9669387824021445,True
+ResNet-18,horse,20,456,Flip positives and negatives,0.9653054207241399,True
+ResNet-18,horse,20,456,Copy positives,0.9696874527588814,True
+ResNet-18,horse,20,456,Copy positives and negatives,0.9697216134776058,True
+ResNet-18,horse,20,789,None,0.9614940822016567,True
+ResNet-18,horse,20,789,Flip positives,0.966892773753676,True
+ResNet-18,horse,20,789,Flip positives and negatives,0.9592640164068735,True
+ResNet-18,horse,20,789,Copy positives,0.9690708101422387,True
+ResNet-18,horse,20,789,Copy positives and negatives,0.9650202242818369,True
+ResNet-18,horse,20,2026,None,0.9483233796570169,True
+ResNet-18,horse,20,2026,Flip positives,0.9518092526969277,True
+ResNet-18,horse,20,2026,Flip positives and negatives,0.9484860121104144,True
+ResNet-18,horse,20,2026,Copy positives,0.9523666487197482,True
+ResNet-18,horse,20,2026,Copy positives and negatives,0.9500759051890852,True
+ResNet-18,horse,all,42,None,0.9704008988747808,True
+ResNet-18,horse,all,42,Flip positives,0.9804999087757709,True
+ResNet-18,horse,all,42,Flip positives and negatives,0.9742461591378124,True
+ResNet-18,horse,all,42,Copy positives,0.9769353940406572,True
+ResNet-18,horse,all,42,Copy positives and negatives,0.9723489758879958,True
+ResNet-18,car,1,42,None,0.20691100405911084,True
+ResNet-18,car,1,42,Flip positives,0.21030212892397968,True
+ResNet-18,car,1,42,Flip positives and negatives,0.20740868641438245,True
+ResNet-18,car,1,42,Copy positives,0.21585307509515414,True
+ResNet-18,car,1,42,Copy positives and negatives,0.21579163462812995,True
+ResNet-18,car,1,123,None,0.734056143440625,True
+ResNet-18,car,1,123,Flip positives,0.7432380942425724,True
+ResNet-18,car,1,123,Flip positives and negatives,0.7456076676751895,True
+ResNet-18,car,1,123,Copy positives,0.7519720529048528,True
+ResNet-18,car,1,123,Copy positives and negatives,0.7519992844968026,True
+ResNet-18,car,1,456,None,0.6448518517839353,True
+ResNet-18,car,1,456,Flip positives,0.7164284741752793,True
+ResNet-18,car,1,456,Flip positives and negatives,0.7105417437587536,True
+ResNet-18,car,1,456,Copy positives,0.7036103574960915,True
+ResNet-18,car,1,456,Copy positives and negatives,0.7035182351359318,True
+ResNet-18,car,1,789,None,0.57280445251231,True
+ResNet-18,car,1,789,Flip positives,0.6807202463971151,True
+ResNet-18,car,1,789,Flip positives and negatives,0.6831392244648186,True
+ResNet-18,car,1,789,Copy positives,0.6381143977198533,True
+ResNet-18,car,1,789,Copy positives and negatives,0.6381992804750357,True
+ResNet-18,car,1,2026,None,0.5307541238654782,True
+ResNet-18,car,1,2026,Flip positives,0.5482513166226404,True
+ResNet-18,car,1,2026,Flip positives and negatives,0.5391856365357198,True
+ResNet-18,car,1,2026,Copy positives,0.5666411986793146,True
+ResNet-18,car,1,2026,Copy positives and negatives,0.5673902193880842,True
+ResNet-18,car,5,42,None,0.7316348266459484,True
+ResNet-18,car,5,42,Flip positives,0.7471052159961972,True
+ResNet-18,car,5,42,Flip positives and negatives,0.755279842852971,True
+ResNet-18,car,5,42,Copy positives,0.7479247189395004,True
+ResNet-18,car,5,42,Copy positives and negatives,0.7461701458041873,True
+ResNet-18,car,5,123,None,0.7969991623392311,True
+ResNet-18,car,5,123,Flip positives,0.7982596256246303,True
+ResNet-18,car,5,123,Flip positives and negatives,0.80164283444247,True
+ResNet-18,car,5,123,Copy positives,0.8014069137085362,True
+ResNet-18,car,5,123,Copy positives and negatives,0.7963305688880371,True
+ResNet-18,car,5,456,None,0.8616279402786136,True
+ResNet-18,car,5,456,Flip positives,0.8945495558634576,True
+ResNet-18,car,5,456,Flip positives and negatives,0.8836243034046529,True
+ResNet-18,car,5,456,Copy positives,0.8943205432667451,True
+ResNet-18,car,5,456,Copy positives and negatives,0.8787355095583052,True
+ResNet-18,car,5,789,None,0.8461160456278107,True
+ResNet-18,car,5,789,Flip positives,0.8597464638399401,True
+ResNet-18,car,5,789,Flip positives and negatives,0.8636578038578497,True
+ResNet-18,car,5,789,Copy positives,0.8535815386602588,True
+ResNet-18,car,5,789,Copy positives and negatives,0.8505824880009678,True
+ResNet-18,car,5,2026,None,0.860587329366857,True
+ResNet-18,car,5,2026,Flip positives,0.8715737335933028,True
+ResNet-18,car,5,2026,Flip positives and negatives,0.8721843553410382,True
+ResNet-18,car,5,2026,Copy positives,0.8685668640969024,True
+ResNet-18,car,5,2026,Copy positives and negatives,0.8642970446683191,True
+ResNet-18,car,10,42,None,0.7840840633827159,True
+ResNet-18,car,10,42,Flip positives,0.7998180916116082,True
+ResNet-18,car,10,42,Flip positives and negatives,0.8090726004695855,True
+ResNet-18,car,10,42,Copy positives,0.797391736286389,True
+ResNet-18,car,10,42,Copy positives and negatives,0.7928426534215421,True
+ResNet-18,car,10,123,None,0.8438884200811413,True
+ResNet-18,car,10,123,Flip positives,0.8544875740584673,True
+ResNet-18,car,10,123,Flip positives and negatives,0.8379578083288934,True
+ResNet-18,car,10,123,Copy positives,0.8568294783054836,True
+ResNet-18,car,10,123,Copy positives and negatives,0.8481482418931549,True
+ResNet-18,car,10,456,None,0.8722674319268086,True
+ResNet-18,car,10,456,Flip positives,0.8852234789373473,True
+ResNet-18,car,10,456,Flip positives and negatives,0.8719178770743763,True
+ResNet-18,car,10,456,Copy positives,0.8826326928908705,True
+ResNet-18,car,10,456,Copy positives and negatives,0.8755300575645346,True
+ResNet-18,car,10,789,None,0.880329584216136,True
+ResNet-18,car,10,789,Flip positives,0.8958099157789888,True
+ResNet-18,car,10,789,Flip positives and negatives,0.895384350485778,True
+ResNet-18,car,10,789,Copy positives,0.8918208906086692,True
+ResNet-18,car,10,789,Copy positives and negatives,0.8852970244187693,True
+ResNet-18,car,10,2026,None,0.8604266829208678,True
+ResNet-18,car,10,2026,Flip positives,0.8716782134338824,True
+ResNet-18,car,10,2026,Flip positives and negatives,0.8742840278356001,True
+ResNet-18,car,10,2026,Copy positives,0.8694262670450816,True
+ResNet-18,car,10,2026,Copy positives and negatives,0.8666051852638709,True
+ResNet-18,car,20,42,None,0.8984962457428468,True
+ResNet-18,car,20,42,Flip positives,0.9262598975997719,True
+ResNet-18,car,20,42,Flip positives and negatives,0.9123828900733933,True
+ResNet-18,car,20,42,Copy positives,0.9251362821089651,True
+ResNet-18,car,20,42,Copy positives and negatives,0.9011219630023363,True
+ResNet-18,car,20,123,None,0.8705953326284,True
+ResNet-18,car,20,123,Flip positives,0.8653882504876619,True
+ResNet-18,car,20,123,Flip positives and negatives,0.8706067408483966,True
+ResNet-18,car,20,123,Copy positives,0.8725532117877164,True
+ResNet-18,car,20,123,Copy positives and negatives,0.8666659037376476,True
+ResNet-18,car,20,456,None,0.8851999771222335,True
+ResNet-18,car,20,456,Flip positives,0.9012338051288963,True
+ResNet-18,car,20,456,Flip positives and negatives,0.9037071450589999,True
+ResNet-18,car,20,456,Copy positives,0.9002795171647207,True
+ResNet-18,car,20,456,Copy positives and negatives,0.8885657820848675,True
+ResNet-18,car,20,789,None,0.8922214540610139,True
+ResNet-18,car,20,789,Flip positives,0.9121380929114001,True
+ResNet-18,car,20,789,Flip positives and negatives,0.9098914710206264,True
+ResNet-18,car,20,789,Copy positives,0.9080156318375177,True
+ResNet-18,car,20,789,Copy positives and negatives,0.8945202098496687,True
+ResNet-18,car,20,2026,None,0.8733669265358633,True
+ResNet-18,car,20,2026,Flip positives,0.8744988374712451,True
+ResNet-18,car,20,2026,Flip positives and negatives,0.8758283788405078,True
+ResNet-18,car,20,2026,Copy positives,0.8789340019356735,True
+ResNet-18,car,20,2026,Copy positives and negatives,0.8756077235165878,True
+ResNet-18,car,all,42,None,0.9438574509878916,True
+ResNet-18,car,all,42,Flip positives,0.9424373698003093,True
+ResNet-18,car,all,42,Flip positives and negatives,0.9435603725515098,True
+ResNet-18,car,all,42,Copy positives,0.9405627123465307,True
+ResNet-18,car,all,42,Copy positives and negatives,0.9384789171613745,True

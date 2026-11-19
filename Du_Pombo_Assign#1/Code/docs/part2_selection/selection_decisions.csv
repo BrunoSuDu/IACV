@@ -1,0 +1,18 @@
+﻿config,selected_primary,role,reason
+fast_brief/bf_crosscheck,False,未入主配置,overall33.37ms和二维front；V5px52.88%且0失败，但±90/scale各0/16，不能覆盖旋转尺度。FREAK并未在V5px统计上明确超过它，退出主表主要依据特定几何失败。
+fast_brief/bf_ratio,False,未入主配置,全17最低overall阶段24.94ms；V5px49.15%、5失败、±90正确点0/16、scale2/16；极低延迟/无旋转尺度的后备，不能推广为通用拼接。
+fast_brisk/bf_crosscheck,False,未入主配置,V5px51.86%/53.92ms，尺度0/16；FREAK CC57.97%/47.99ms、尺度1/16（点估计取舍，非宣称全分布统计支配）。BRISK旋转Correct854.4确优于FREAK793.9，但两者16/16H命中，收益未转化为主几何优点。
+fast_brisk/bf_ratio,False,未入主配置,V5px50.17%/43.89ms/5失败，端点scale0/16；illumination94.74%有优势但主角色已由FREAK/ORB覆盖。
+fast_freak/bf_crosscheck,True,CPU较低overall成本/FAST二值旋转对照,在曝光/轻尺度变化/旋转场景能否更低总成本完成拼接；大尺度是否失效？
+fast_freak/bf_ratio,False,未入主配置,V5px53.90%低于CC57.97%（paired CI方向支持CC）；illumination93.33%优于CC88.77%且更快，必须保留illumination消融。
+kaze/bf_crosscheck,False,未入主配置,classic中较强：V5px68.81%、0失败、旋转16/16，但1442.99ms/scale9/16，相比SIFT76.27%/707.98ms/16尺度，资源预算下未进入主表；不是按precision剔除。
+kaze/bf_ratio,False,未入主配置,V5px63.05%/1436.33ms，scale9/16；CC68.81%且额外匹配成本小；不填补独特主角色。
+orb/bf_crosscheck,True,低descriptor内存/更多对应的CPU候选,较低payload与较多对应能否抵偿FREAK的时间差，在小尺度变化场景保持可用？
+orb/bf_ratio,False,未入主配置,较低V阶段39.36ms，二维front；V5px55.59%与CC56.61%难区分，但CC正确点多122.6、3px改善6.10pp且V失败2→0；保留严格延迟消融。
+sift/bf_crosscheck,True,可靠classical/全CPU几何基线,明显旋转/尺度差异时可能更稳；viewpoint CC优势能否转化为对齐质量？
+sift/bf_ratio,False,未入主配置,不作主viewpoint基线；V5px68.47%低于CC76.27%，仍须保留illumination Ratio消融（93.33% vs89.82%）；原数据0失败且尺度/旋转16/16，不能称它差。
+sift_lightglue/lightglue,False,未入主配置,强后备：V74.24%、Correct558.7、315.04ms、旋转/尺度各16/16；V差对SIFT CC CI含0，不能说不如SIFT。没进入5主配置因已有SIFT抗尺度与SP learned控制，优先SG独特困难matcher对照；若SP learned因旋转不可用，应追加预先登记的RootSIFT LG完整管线及compatible BF controls，而非宣称LG必胜。
+superpoint/bf_crosscheck,False,未入主配置,V68.81%/0失败/Correct652.6/129.40ms；LG准确率更好且本地阶段更低，但估计失败更少是其独特优点，不能全面说LG优；保留LG/SG受控BF分支，主表节约一席。
+superpoint/bf_ratio,False,未入主配置,V62.71%/8失败/94.23ms，LG76.95%/3失败/77.35ms且更多正确点；扩展geometry front被支配；只有共享特征control价值。
+superpoint_lightglue/lightglue,True,主要learned效率/准确率候选,viewpoint matches/accuracy收益能否在实际seam/独立误差中复现；大旋转是否退化？
+superpoint_superglue/superglue,True,同SP features的learned鲁棒性对照,SG的强尺度与±60旋转收益是否足以补偿延迟/显存，并改善实际全图对齐？

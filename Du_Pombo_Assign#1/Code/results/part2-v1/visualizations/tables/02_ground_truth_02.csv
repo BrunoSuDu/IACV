@@ -1,0 +1,11 @@
+﻿,config,source_image,target_image,n_features,n_putative,n_correct,n_correspondences,homography_success,homography_error_px
+2,sift/bf_crosscheck,D:\桌面\IACV\Assigment1\data\graf\img1.ppm,D:\桌面\IACV\Assigment1\data\graf\img2.ppm,994.0,572.0,457.0,520.0,True,0.3736532798900075
+6,sift/bf_crosscheck,D:\桌面\IACV\Assigment1\data\graf\img1.ppm,D:\桌面\IACV\Assigment1\data\graf\img4.ppm,995.0,409.0,94.0,341.0,True,2.843927909671792
+42,orb/bf_crosscheck,D:\桌面\IACV\Assigment1\data\graf\img1.ppm,D:\桌面\IACV\Assigment1\data\graf\img2.ppm,1992.0,977.0,842.0,1487.0,True,0.7021576041672083
+46,orb/bf_crosscheck,D:\桌面\IACV\Assigment1\data\graf\img1.ppm,D:\桌面\IACV\Assigment1\data\graf\img4.ppm,1992.0,651.0,92.0,1061.0,True,6.663641900111602
+82,fast_freak/bf_crosscheck,D:\桌面\IACV\Assigment1\data\graf\img1.ppm,D:\桌面\IACV\Assigment1\data\graf\img2.ppm,1580.0,737.0,612.0,983.0,True,0.4953080352636575
+86,fast_freak/bf_crosscheck,D:\桌面\IACV\Assigment1\data\graf\img1.ppm,D:\桌面\IACV\Assigment1\data\graf\img4.ppm,1583.0,442.0,80.0,733.0,True,1.0469728362126738
+122,superpoint_lightglue/lightglue,D:\桌面\IACV\Assigment1\data\graf\img1.ppm,D:\桌面\IACV\Assigment1\data\graf\img2.ppm,879.0,487.0,473.0,526.0,True,0.5103367957567663
+126,superpoint_lightglue/lightglue,D:\桌面\IACV\Assigment1\data\graf\img1.ppm,D:\桌面\IACV\Assigment1\data\graf\img4.ppm,885.0,400.0,349.0,409.0,True,2.12434124061374
+142,superpoint_superglue/superglue,D:\桌面\IACV\Assigment1\data\graf\img1.ppm,D:\桌面\IACV\Assigment1\data\graf\img2.ppm,879.0,479.0,475.0,526.0,True,0.531044010193454
+146,superpoint_superglue/superglue,D:\桌面\IACV\Assigment1\data\graf\img1.ppm,D:\桌面\IACV\Assigment1\data\graf\img4.ppm,885.0,396.0,351.0,409.0,True,0.7890613468831047

@@ -1,0 +1,9 @@
+﻿feature_source,source_image,target_image,configs,rows,shared_features_and_extraction
+fast_freak,D:\桌面\2_1.jpg,D:\桌面\2_2.jpg,2,8,True
+fast_freak,D:\桌面\2_3.jpg,D:\桌面\2_2.jpg,2,8,True
+orb,D:\桌面\2_1.jpg,D:\桌面\2_2.jpg,2,8,True
+orb,D:\桌面\2_3.jpg,D:\桌面\2_2.jpg,2,8,True
+sift,D:\桌面\2_1.jpg,D:\桌面\2_2.jpg,2,8,True
+sift,D:\桌面\2_3.jpg,D:\桌面\2_2.jpg,2,8,True
+superpoint,D:\桌面\2_1.jpg,D:\桌面\2_2.jpg,3,12,True
+superpoint,D:\桌面\2_3.jpg,D:\桌面\2_2.jpg,3,12,True

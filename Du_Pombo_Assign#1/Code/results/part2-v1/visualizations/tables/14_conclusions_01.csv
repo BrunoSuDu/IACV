@@ -1,0 +1,5 @@
+﻿问题,观测,边界
+GRAF 3px baseline：有限 GT corner error,SP+SG 最低：0.660px,仅两个 pairs；失败和 GT accuracy 同看
+三图独立边一致性,SIFT CC 当前最低：0.662px,独立边内点依赖方法，不是 GT
+三图实际完整请求时间,ORB CC 当前最低：371.95ms,记录硬件/初始化模型；单场景，不等于通用实时保证
+同 H/mask 的 feathering 过渡,216/216 配对的边界跳变下降,重复阈值/参考不是独立样本；不证明几何改善

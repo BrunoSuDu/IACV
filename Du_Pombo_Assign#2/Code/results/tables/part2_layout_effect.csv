@@ -1,0 +1,81 @@
+method,layout,normalization,category,C,AP,train_AP,converged
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,motorbike,0.1,0.5503936892556854,0.9975970650853799,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,motorbike,1.0,0.5435601640860637,0.9920577518716982,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,motorbike,10.0,0.5477324883423897,0.9999999999999997,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,motorbike,100.0,0.5477324883423897,0.9999999999999997,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,motorbike,0.1,0.4681814757203726,0.9764612732912289,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,motorbike,1.0,0.46646830289570135,0.9767619704153425,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,motorbike,10.0,0.46714780971073344,0.9999999999999997,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,motorbike,100.0,0.46738088356126145,0.9999999999999997,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,aeroplane,0.1,0.7256515446080314,0.9859126457373055,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,aeroplane,1.0,0.7398660598620364,0.9955273485407461,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,aeroplane,10.0,0.7513043630344419,0.9999999999999999,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,aeroplane,100.0,0.7513043630344419,0.9999999999999999,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,aeroplane,0.1,0.604582828587484,0.9243451032078459,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,aeroplane,1.0,0.6014495039170729,0.9537777252463809,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,aeroplane,10.0,0.5820120882309332,0.9999999999999999,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,aeroplane,100.0,0.5839889599489368,0.9999999999999999,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,person,0.1,0.7310455224970972,0.8296604796485186,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,person,1.0,0.8078516166588977,0.9815142183748704,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,person,10.0,0.8049587523426873,1.0,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,person,100.0,0.8049587523426873,1.0,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,person,0.1,0.7430111856142629,0.7890610634580366,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,person,1.0,0.8106769435061423,0.9201988277224584,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,person,10.0,0.7887330329372452,0.9921093381947137,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,person,100.0,0.7624781147927486,1.0,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,horse,0.1,0.6658246230806459,0.9898623560963666,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,horse,1.0,0.6770615717768305,0.9919147359664716,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,horse,10.0,0.722439454741087,1.0,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,horse,100.0,0.722439454741087,1.0,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,horse,0.1,0.6635837301251212,0.9325195861128341,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,horse,1.0,0.6784384906796448,0.9376853163559767,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,horse,10.0,0.6855976130497338,1.0,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,horse,100.0,0.6805208907694242,1.0,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,car,0.1,0.8122181294693465,0.8875908035981837,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,car,1.0,0.8078161929478379,0.9844825156471022,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,car,10.0,0.7711414993933151,1.0,True
+VLAD,2x2 tiles,Per-tile signed sqrt + L2,car,100.0,0.7711414993933151,1.0,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,car,0.1,0.7608658743049022,0.7975445556762186,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,car,1.0,0.7727162504645217,0.9366420713516901,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,car,10.0,0.7238229624249346,0.9997952691383167,True
+VLAD,tiles averaged,Per-tile signed sqrt + L2,car,100.0,0.7080021165265371,1.0,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,motorbike,0.1,0.5917608998508629,0.9992661673650914,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,motorbike,1.0,0.5968541736362513,0.9998926116838486,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,motorbike,10.0,0.5927836869432819,0.9999999999999997,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,motorbike,100.0,0.5927836869432819,0.9999999999999997,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,motorbike,0.1,0.6301659923342743,0.9828286590481574,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,motorbike,1.0,0.6273836524408368,0.9901900690245721,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,motorbike,10.0,0.6202965924176698,0.9999999999999997,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,motorbike,100.0,0.619224007870283,0.9999999999999997,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,aeroplane,0.1,0.6969445147191834,0.9895452788597454,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,aeroplane,1.0,0.6585894371793651,0.9847852797410918,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,aeroplane,10.0,0.6672974464985808,0.9999999999999999,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,aeroplane,100.0,0.6717541294525567,0.9999999999999999,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,aeroplane,0.1,0.6714184237260303,0.9632473075577922,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,aeroplane,1.0,0.691447786761944,0.9593974676676615,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,aeroplane,10.0,0.754736905643243,0.9999999999999999,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,aeroplane,100.0,0.7092424337019048,0.9999999999999999,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,person,0.1,0.7525286151793975,0.8326223824809366,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,person,1.0,0.8227361410877674,0.9866363264138691,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,person,10.0,0.8156951661811856,1.0,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,person,100.0,0.8159077130508835,1.0,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,person,0.1,0.7503243786256584,0.7977844253175408,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,person,1.0,0.8398276722173791,0.944495592334842,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,person,10.0,0.8450146951728643,0.9999617279309523,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,person,100.0,0.8366404658144703,1.0,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,horse,0.1,0.69912960170069,0.9866275170007416,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,horse,1.0,0.7225841990094802,0.9985658264227346,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,horse,10.0,0.7615216991328209,1.0,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,horse,100.0,0.7615216991328209,1.0,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,horse,0.1,0.7148349948079394,0.9413565586595297,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,horse,1.0,0.7400870252593494,0.9575783419010577,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,horse,10.0,0.7904599302439353,1.0,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,horse,100.0,0.7880919252052775,1.0,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,car,0.1,0.8271643971428736,0.9161243691641651,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,car,1.0,0.82196252550078,0.9940569439949963,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,car,10.0,0.8094017429970833,1.0,True
+Fisher Vector,2x2 tiles,Per-tile signed sqrt + L2,car,100.0,0.8094017429970833,1.0,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,car,0.1,0.8058827611451167,0.8416204167570343,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,car,1.0,0.8230637054720555,0.9524536887457875,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,car,10.0,0.7811285898271106,1.0,True
+Fisher Vector,tiles averaged,Per-tile signed sqrt + L2,car,100.0,0.7787129880600839,1.0,True

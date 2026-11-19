@@ -14,7 +14,7 @@ from typing import TypeVar, cast
 from .data.face_inputs import TIGHT_CROP_ADAPTATION, TIGHT_CROP_PADDING_RATIOS
 from .detection import DEFAULT_INPUT_SIZE, detector_model_path, detector_profile
 from .gallery import MATCHING_VERSION
-from .recognition import ThresholdFit, embedding_profile
+from .recognition import DEFAULT_TAU, ThresholdFit, embedding_profile
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = PROJECT_DIR / "configs" / "app.toml"
@@ -62,6 +62,7 @@ class Settings:
     nms_thresh: float
     model: Path
     device: str
+    default_tau: float
     calibration: Calibration | None
     identity_enabled: bool
     age_gender: AgeGenderSettings
@@ -179,6 +180,7 @@ def load_settings(path: Path, device: str | None = None, gallery: Path | None = 
             recognition.get("model", "models/downloads/buffalo_s/w600k_mbf.onnx"), "recognition.model", str
         ),
         device=configured_device if device is None else _device(device, "device override"),
+        default_tau=_number(recognition.get("default_tau", DEFAULT_TAU), "recognition.default_tau", -1, 1),
         calibration=calibration,
         identity_enabled=_expect_type(recognition.get("enabled", True), "recognition.enabled", bool),
         age_gender=AgeGenderSettings(

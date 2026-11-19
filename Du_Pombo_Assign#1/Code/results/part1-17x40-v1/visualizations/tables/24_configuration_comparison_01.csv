@@ -1,0 +1,11 @@
+﻿,first,second,metric,first_paired_mean,second_paired_mean,delta_second_minus_first_mean,ci95_low,ci95_high,paired_valid_count,matcher_only,interpretation
+5744,sift/bf_crosscheck,superpoint_lightglue/lightglue,accuracy_3px,0.620338983051,0.610169491525,-0.0101694915254,-0.0677966101695,0.0441525423729,295,False,direction unresolved; higher is better
+5745,sift/bf_crosscheck,superpoint_lightglue/lightglue,accuracy_5px,0.762711864407,0.769491525424,0.00677966101695,-0.0474576271186,0.0577118644068,295,False,direction unresolved; higher is better
+5748,sift/bf_crosscheck,superpoint_lightglue/lightglue,precision,0.541522827236,0.806531822658,0.265008995422,0.222370535937,0.305935272716,292,False,second higher; higher is better
+5749,sift/bf_crosscheck,superpoint_lightglue/lightglue,recall,0.597491025251,0.904981309572,0.307490284321,0.25642516,0.350589380064,295,False,second higher; higher is better
+5750,sift/bf_crosscheck,superpoint_lightglue/lightglue,matching_score,0.247940803669,0.457151574268,0.209210770599,0.181924912995,0.23482475761,295,False,second higher; higher is better
+5751,sift/bf_crosscheck,superpoint_lightglue/lightglue,n_correct,448.738983051,835.037288136,386.298305085,333.052288136,433.201949153,295,False,second higher; higher is better
+5753,sift/bf_crosscheck,superpoint_lightglue/lightglue,homography_error_px,37.0864861112,24.8693517512,-12.21713436,-39.0146790272,14.1888761819,291,False,direction unresolved; lower is better
+5754,sift/bf_crosscheck,superpoint_lightglue/lightglue,matching_ms,48.4031463729,21.6250121356,-26.7781342372,-30.308963505,-22.9209493322,295,False,second lower; lower is better
+5755,sift/bf_crosscheck,superpoint_lightglue/lightglue,pair_stage_total_ms,707.979445898,77.3476915255,-630.631754373,-677.401218697,-580.309700466,295,False,second lower; lower is better
+5756,sift/bf_crosscheck,superpoint_lightglue/lightglue,pmr,0.418545759555,0.548108984226,0.12956322467,0.0946890435517,0.161353333458,295,False,second higher; higher is better

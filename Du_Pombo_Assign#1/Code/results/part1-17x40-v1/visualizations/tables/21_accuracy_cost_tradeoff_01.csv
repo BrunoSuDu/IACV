@@ -1,0 +1,25 @@
+﻿scope,deployment,stage budget ms,point-best feasible configs,H<=5px %
+illumination,local mixed,30,FAST+BRIEF R,93.33333333329999
+illumination,local mixed,50,FAST+BRISK R,94.7368421053
+illumination,local mixed,100,FAST+BRISK R,94.7368421053
+illumination,local mixed,250,SP+LG,97.8947368421
+illumination,local mixed,800,SP+LG,97.8947368421
+illumination,local mixed,1500,SP+LG,97.8947368421
+illumination,all CPU,30,FAST+BRIEF R,93.33333333329999
+illumination,all CPU,50,FAST+BRISK R,94.7368421053
+illumination,all CPU,100,FAST+BRISK R,94.7368421053
+illumination,all CPU,250,FAST+BRISK R,94.7368421053
+illumination,all CPU,800,FAST+BRISK R,94.7368421053
+illumination,all CPU,1500,FAST+BRISK R,94.7368421053
+viewpoint,local mixed,30,FAST+BRIEF R,49.1525423729
+viewpoint,local mixed,50,FAST+FREAK CC,57.9661016949
+viewpoint,local mixed,100,SP+LG,76.9491525424
+viewpoint,local mixed,250,SP+SG,78.3050847458
+viewpoint,local mixed,800,SP+SG,78.3050847458
+viewpoint,local mixed,1500,SP+SG,78.3050847458
+viewpoint,all CPU,30,FAST+BRIEF R,49.1525423729
+viewpoint,all CPU,50,FAST+FREAK CC,57.9661016949
+viewpoint,all CPU,100,FAST+FREAK CC,57.9661016949
+viewpoint,all CPU,250,FAST+FREAK CC,57.9661016949
+viewpoint,all CPU,800,SIFT CC,76.2711864407
+viewpoint,all CPU,1500,SIFT CC,76.2711864407

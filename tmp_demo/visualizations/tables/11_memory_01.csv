@@ -1,0 +1,2 @@
+﻿config,gpu_peak_allocated_MiB,gpu_peak_reserved_MiB,descriptor_payload_MiB
+sift/bf_crosscheck,,,3.0

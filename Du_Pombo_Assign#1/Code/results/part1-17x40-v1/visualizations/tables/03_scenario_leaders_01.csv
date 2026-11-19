@@ -1,0 +1,22 @@
+﻿场景,目标,观测最佳配置,观测值,证据范围
+illumination,H accuracy <=5px,SP+LG,97.89%,HPatches；点估计，比较方向看§12
+illumination,Matching score,SP+SG,51.04%,HPatches；点估计，比较方向看§12
+illumination,Precision,SP+LG,83.10%,HPatches；点估计，比较方向看§12
+illumination,GT-correct matches,SP+SG,857.0,HPatches；点估计，比较方向看§12
+viewpoint,H accuracy <=5px,SP+SG,78.31%,HPatches；点估计，比较方向看§12
+viewpoint,Matching score,SP+SG,46.60%,HPatches；点估计，比较方向看§12
+viewpoint,Precision,SP+SG,83.07%,HPatches；点估计，比较方向看§12
+viewpoint,GT-correct matches,SP+SG,850.1,HPatches；点估计，比较方向看§12
+overall,H accuracy <=5px,SP+SG,87.76%,HPatches；点估计，比较方向看§12
+overall,Matching score,SP+SG,48.79%,HPatches；点估计，比较方向看§12
+overall,Precision,SP+SG,82.79%,HPatches；点估计，比较方向看§12
+overall,GT-correct matches,SP+SG,853.5,HPatches；点估计，比较方向看§12
+Synthetic rotation,H accuracy <=5px at endpoints,"FAST+BRISK CC, FAST+BRISK R, FAST+FREAK CC, FAST+FREAK R … (11 tied)",100.00%,16 pairs / 8 fixed sources；完整并列见§13
+Synthetic scale,H accuracy <=5px at endpoints,"SIFT CC, SIFT R, RootSIFT+LG",100.00%,16 pairs / 8 fixed sources；完整并列见§13
+Synthetic translation_x,H accuracy <=5px at endpoints,"FAST+BRIEF CC, FAST+BRIEF R, FAST+BRISK CC, FAST+BRISK R … (17 tied)",100.00%,16 pairs / 8 fixed sources；完整并列见§13
+Synthetic translation_y,H accuracy <=5px at endpoints,"FAST+BRIEF CC, FAST+BRIEF R, FAST+BRISK CC, FAST+BRISK R … (13 tied)",100.00%,16 pairs / 8 fixed sources；完整并列见§13
+Synthetic shear,H accuracy <=5px at endpoints,"FAST+BRIEF CC, FAST+BRIEF R, FAST+BRISK CC, FAST+BRISK R … (15 tied)",100.00%,16 pairs / 8 fixed sources；完整并列见§13
+Synthetic perspective,H accuracy <=5px at endpoints,"FAST+BRIEF CC, FAST+BRISK CC, FAST+BRISK R, FAST+FREAK CC … (15 tied)",100.00%,16 pairs / 8 fixed sources；完整并列见§13
+Synthetic brightness,H accuracy <=5px at endpoints,"FAST+BRIEF CC, FAST+BRIEF R, FAST+BRISK CC, FAST+BRISK R … (15 tied)",100.00%,16 pairs / 8 fixed sources；完整并列见§13
+Synthetic contrast,H accuracy <=5px at endpoints,"FAST+BRIEF CC, FAST+BRIEF R, FAST+BRISK CC, FAST+BRISK R … (15 tied)",100.00%,16 pairs / 8 fixed sources；完整并列见§13
+Synthetic gamma,H accuracy <=5px at endpoints,"FAST+BRIEF CC, FAST+BRIEF R, FAST+BRISK CC, FAST+BRISK R … (17 tied)",100.00%,16 pairs / 8 fixed sources；完整并列见§13

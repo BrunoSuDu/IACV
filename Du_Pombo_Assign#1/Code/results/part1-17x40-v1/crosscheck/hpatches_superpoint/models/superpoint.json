@@ -1,0 +1,32 @@
+{
+  "implementation": "https://github.com/cvg/LightGlue",
+  "commit": "eb42fee2d71449efb0aa5c10549752b5d75384d8",
+  "extractor_source": "superpoint",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "extractor": {
+    "descriptor_dim": 256,
+    "nms_radius": 4,
+    "max_num_keypoints": 2048,
+    "detection_threshold": 0.0005,
+    "remove_borders": 4
+  },
+  "matcher": "CPU BF",
+  "resize": null,
+  "checkpoint_sha256": {
+    "superpoint": "52b6708629640ca883673b5d5c097c4ddad37d8048b33f09c8ca0d69db12c40e",
+    "superpoint_lightglue": "6ff7040d0a497fc6639337946d7538dae07428c18f77a067a0b5a960e7cc551a"
+  },
+  "checkpoint_sources": {
+    "superpoint": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/superpoint_v1.pth",
+    "superpoint_lightglue": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/superpoint_lightglue.pth"
+  },
+  "timing": "synchronized extraction/matching; excludes model load, transfers, post-filtering",
+  "sift_adapter": "official OpenCV-compatible SIFT; empty-safe; scales=kp.size, oris=radians",
+  "normalization": "SuperPoint L2",
+  "deterministic_algorithms": true,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+  "checkpoint_parameter_coverage_checked": true
+}

@@ -1,0 +1,435 @@
+{
+  "protocol_version": "part1-17x40-v1",
+  "options": {
+    "max_keypoints": 2048,
+    "warmup": 2,
+    "repetitions": 5,
+    "seed": 0,
+    "threads": 4,
+    "ransac_max_iters": 5000,
+    "ratio": 0.8,
+    "correctness_threshold": 3.0,
+    "ransac_threshold": 3.0,
+    "ransac_confidence": 0.995,
+    "device": "cuda",
+    "figures": true,
+    "only": "experiments",
+    "results_root": "D:\\桌面\\IACV\\Assigment1\\results\\part1-17x40-v1",
+    "hpatches_root": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches",
+    "graf_root": "D:\\桌面\\IACV\\Assigment1\\data\\graf",
+    "source_manifest": "D:\\桌面\\IACV\\Assigment1\\configs\\synthetic_sources.json",
+    "formal": true,
+    "routed": true,
+    "sift_control": true,
+    "methods": [
+      "sift",
+      "orb",
+      "kaze",
+      "fast_brief",
+      "fast_brisk",
+      "fast_freak",
+      "superpoint",
+      "superpoint_lightglue",
+      "sift_lightglue",
+      "superpoint_superglue"
+    ],
+    "bf_strategies": [
+      "ratio",
+      "crosscheck"
+    ],
+    "data_root": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches",
+    "output": "D:\\桌面\\IACV\\Assigment1\\results\\part1-17x40-v1\\synthetic\\raw",
+    "limit_sources": null,
+    "settings": null
+  },
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "opencv": "4.13.0",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "opencv_threads": 4,
+  "pair_count": 320,
+  "image_resize": null,
+  "classical_parameters": "OpenCV defaults except ORB nfeatures=cap when cap>0; top response cap",
+  "feature_cap": 2048,
+  "ratio_test": "best < ratio * second_best; greedy one-to-one by distance",
+  "evaluation_features": "descriptor-retained query keypoints projected inside target",
+  "detector_repeatability": "separately evaluated before descriptor border filtering",
+  "undefined_ratios": "NaN; aggregation reports valid sample counts",
+  "timing_std": "population std of repetitions; summary std is between pairs (sample std)",
+  "ransac": {
+    "max_iterations": 5000,
+    "confidence": 0.995,
+    "seed": 0
+  },
+  "code_sha256": "67084e64d568b688944f4bf628c86dcb71e06c72ffacf2eb0e220dae32c5dd5d",
+  "timing_sharing": "cached reference and shared feature-source extraction; repeated row timings are not independent measurements",
+  "classical_defaults": {
+    "sift": {
+      "contrastThreshold": 0.04,
+      "edgeThreshold": 10,
+      "sigma": 1.6,
+      "nOctaveLayers": 3
+    },
+    "orb": {
+      "nfeatures": 2048,
+      "scaleFactor": 1.2,
+      "nlevels": 8,
+      "WTA_K": 2,
+      "edgeThreshold": 31,
+      "patchSize": 31,
+      "fastThreshold": 20,
+      "scoreType": "HARRIS_SCORE"
+    },
+    "kaze": {
+      "threshold": 0.001,
+      "nOctaves": 4,
+      "nOctaveLayers": 4,
+      "extended": false,
+      "upright": false,
+      "diffusivity": "DIFF_PM_G2"
+    },
+    "fast": {
+      "threshold": 10,
+      "nonmaxSuppression": true,
+      "type": "TYPE_9_16"
+    },
+    "brief": {
+      "bytes": 32,
+      "use_orientation": false
+    },
+    "brisk": {
+      "thresh": 30,
+      "octaves": 3,
+      "patternScale": 1.0
+    },
+    "freak": {
+      "orientationNormalized": true,
+      "scaleNormalized": true,
+      "patternScale": 22.0,
+      "nOctaves": 4
+    }
+  },
+  "dataset": "synthetic",
+  "run_id": "56651b2e5b514394bab46485bc6a99e0",
+  "source_manifest": {
+    "selection_rule": "Frozen first four lexicographically sorted i_ and v_ sequence names from the installed HPatches snapshot; independent of matching results; never substitute missing images",
+    "scene_diversity_status": "NOT CONFIRMED visually; user must inspect scenes before the final run",
+    "sources": [
+      "i_ajuntament/1.ppm",
+      "i_autannes/1.ppm",
+      "i_bologna/1.ppm",
+      "i_books/1.ppm",
+      "v_abstract/1.ppm",
+      "v_adam/1.ppm",
+      "v_apprentices/1.ppm",
+      "v_artisans/1.ppm"
+    ]
+  },
+  "input_manifest": [
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_ajuntament\\1.ppm",
+      "sha256": "0c94142a89a41170c070c8ab611b4a96349edd93e65af10c5ad52d372d72319d",
+      "bytes": 921626
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_autannes\\1.ppm",
+      "sha256": "6001ab56a61c0c481498f27bb89716624847fd88525777cca64e76b1613af78c",
+      "bytes": 3340821
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_bologna\\1.ppm",
+      "sha256": "7ea595e80212cc1a6b4eb3dd71957d60e49cd5a0aeba4db97a06b53691889adb",
+      "bytes": 787220
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_books\\1.ppm",
+      "sha256": "41b428e67610b2290fb14ec2e5f98c71b2a97fb802071a1cf2d27ac390da993c",
+      "bytes": 1440015
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_abstract\\1.ppm",
+      "sha256": "7bcb997ad6df0043efb92a20d815a9eaf24766515dc4409230ac96477217ee6c",
+      "bytes": 3399430
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_adam\\1.ppm",
+      "sha256": "2cab2a786f3d70aafda2b8cefab651f73430c7f1d58ac29713e6cde54ec05cc5",
+      "bytes": 810015
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_apprentices\\1.ppm",
+      "sha256": "b1db8c76fa6e5a5fb1e9e1bc8aaf875d1f73dd3e60f5a82f76e9bf7e23dda774",
+      "bytes": 3985030
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_artisans\\1.ppm",
+      "sha256": "eae4dd891547415ed9eeedd945c4c6e5ee18a4c201db377459aa171923bf4c15",
+      "bytes": 4166926
+    }
+  ],
+  "settings": [
+    {
+      "kind": "identity",
+      "parameter": 0.0
+    },
+    {
+      "kind": "rotation",
+      "parameter": -90.0
+    },
+    {
+      "kind": "rotation",
+      "parameter": -60.0
+    },
+    {
+      "kind": "rotation",
+      "parameter": -30.0
+    },
+    {
+      "kind": "rotation",
+      "parameter": 30.0
+    },
+    {
+      "kind": "rotation",
+      "parameter": 60.0
+    },
+    {
+      "kind": "rotation",
+      "parameter": 90.0
+    },
+    {
+      "kind": "scale",
+      "parameter": 0.5
+    },
+    {
+      "kind": "scale",
+      "parameter": 0.75
+    },
+    {
+      "kind": "scale",
+      "parameter": 1.25
+    },
+    {
+      "kind": "scale",
+      "parameter": 1.5
+    },
+    {
+      "kind": "scale",
+      "parameter": 2.0
+    },
+    {
+      "kind": "translation_x",
+      "parameter": -0.25
+    },
+    {
+      "kind": "translation_x",
+      "parameter": -0.1
+    },
+    {
+      "kind": "translation_x",
+      "parameter": 0.1
+    },
+    {
+      "kind": "translation_x",
+      "parameter": 0.25
+    },
+    {
+      "kind": "translation_y",
+      "parameter": -0.25
+    },
+    {
+      "kind": "translation_y",
+      "parameter": -0.1
+    },
+    {
+      "kind": "translation_y",
+      "parameter": 0.1
+    },
+    {
+      "kind": "translation_y",
+      "parameter": 0.25
+    },
+    {
+      "kind": "shear",
+      "parameter": -0.25
+    },
+    {
+      "kind": "shear",
+      "parameter": -0.125
+    },
+    {
+      "kind": "shear",
+      "parameter": 0.125
+    },
+    {
+      "kind": "shear",
+      "parameter": 0.25
+    },
+    {
+      "kind": "perspective",
+      "parameter": -0.12
+    },
+    {
+      "kind": "perspective",
+      "parameter": -0.06
+    },
+    {
+      "kind": "perspective",
+      "parameter": 0.06
+    },
+    {
+      "kind": "perspective",
+      "parameter": 0.12
+    },
+    {
+      "kind": "brightness",
+      "parameter": -60.0
+    },
+    {
+      "kind": "brightness",
+      "parameter": -30.0
+    },
+    {
+      "kind": "brightness",
+      "parameter": 30.0
+    },
+    {
+      "kind": "brightness",
+      "parameter": 60.0
+    },
+    {
+      "kind": "contrast",
+      "parameter": 0.6
+    },
+    {
+      "kind": "contrast",
+      "parameter": 0.8
+    },
+    {
+      "kind": "contrast",
+      "parameter": 1.2
+    },
+    {
+      "kind": "contrast",
+      "parameter": 1.4
+    },
+    {
+      "kind": "gamma",
+      "parameter": 0.6
+    },
+    {
+      "kind": "gamma",
+      "parameter": 0.8
+    },
+    {
+      "kind": "gamma",
+      "parameter": 1.25
+    },
+    {
+      "kind": "gamma",
+      "parameter": 1.6
+    }
+  ],
+  "source_count": 8,
+  "setting_count": 40,
+  "expected_records": 6080,
+  "expected_primary_records": 5440,
+  "expected_auxiliary_records": 640,
+  "combinations": [
+    [
+      "sift",
+      "ratio"
+    ],
+    [
+      "sift",
+      "crosscheck"
+    ],
+    [
+      "orb",
+      "ratio"
+    ],
+    [
+      "orb",
+      "crosscheck"
+    ],
+    [
+      "kaze",
+      "ratio"
+    ],
+    [
+      "kaze",
+      "crosscheck"
+    ],
+    [
+      "fast_brief",
+      "ratio"
+    ],
+    [
+      "fast_brief",
+      "crosscheck"
+    ],
+    [
+      "fast_brisk",
+      "ratio"
+    ],
+    [
+      "fast_brisk",
+      "crosscheck"
+    ],
+    [
+      "fast_freak",
+      "ratio"
+    ],
+    [
+      "fast_freak",
+      "crosscheck"
+    ],
+    [
+      "superpoint",
+      "ratio"
+    ],
+    [
+      "superpoint",
+      "crosscheck"
+    ],
+    [
+      "superpoint_lightglue",
+      "lightglue"
+    ],
+    [
+      "superpoint_superglue",
+      "superglue"
+    ],
+    [
+      "sift_lightglue",
+      "lightglue"
+    ],
+    [
+      "sift_compatible_bf",
+      "ratio"
+    ],
+    [
+      "sift_compatible_bf",
+      "crosscheck"
+    ]
+  ],
+  "photometric_protocol": {
+    "input": "existing uint8 grayscale image, no resampling",
+    "brightness": "x + offset",
+    "contrast": "127.5 + factor * (x - 127.5)",
+    "gamma": "255 * (x / 255) ** gamma; gamma is the exponent, not its inverse",
+    "quantization": "float64; clip to [0,255]; np.rint ties-to-even; cast uint8",
+    "clipped_fraction": "fraction of pre-quantization values strictly outside [0,255]",
+    "saturated_fraction": "fraction of final uint8 pixels equal to 0 or 255",
+    "geometry": "H_gt=I; same dimensions, origin and coordinates; original support mask",
+    "identity": "reference geometry identity_0; no extra photometric baseline rows"
+  },
+  "mask_policy": {
+    "minimum_margin_px": 48,
+    "size_multiplier": 3.0,
+    "rule": "distance to invalid pixel > max(48, 3*OpenCV keypoint size)",
+    "stage": "post extraction, after feature cap; no replenishment",
+    "limitation": "finite support heuristic; padding may affect scale space, CNN and top-k"
+  },
+  "formal": true
+}

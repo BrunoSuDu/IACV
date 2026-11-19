@@ -256,14 +256,18 @@ def enroll(
 def threshold_state(
     settings: Settings, snapshot: GallerySnapshot, config_id: str
 ) -> tuple[float | None, str]:
+    """Use the calibrated tau for this model configuration, otherwise the default tau.
+
+    Tau describes how similar faces of different people look to the encoder, so it depends on
+    the models and preprocessing (config_id), not on who is enrolled. Enrolling or deleting a
+    person therefore keeps the current threshold.
+    """
     if not snapshot.names:
         return None, "empty"
     calibration = settings.calibration
-    if calibration is None or calibration.config_id != config_id:
-        return None, "unverified"
-    if calibration.gallery_version == snapshot.version:
+    if calibration is not None and calibration.config_id == config_id:
         return calibration.tau, "verified"
-    return calibration.tau, "unverified"
+    return settings.default_tau, "default"
 
 
 @dataclass(frozen=True)
@@ -287,7 +291,7 @@ def gallery_overview(settings: Settings, gallery: Gallery) -> tuple[tuple[str, .
             encoder_id, config_id = settings.identities()
             require_compatible_gallery(snapshot, encoder_id)
         except (OSError, ValueError):
-            return snapshot.names, identity_status_text("unverified", None)
+            return snapshot.names, identity_status_text("unavailable", None)
     tau, state = threshold_state(settings, snapshot, config_id)
     return snapshot.names, identity_status_text(state, tau)
 
@@ -431,7 +435,7 @@ def live(
                     timing = {"read": read_ms}
                     faces = pipeline.process(
                         frame, encoder=active.encoder if active is not None else None, gallery=snapshot,
-                        tau=tau, identity_verified=state == "verified", show_aligned=selected.aligned,
+                        tau=tau, show_aligned=selected.aligned,
                         timings_ms=timing,
                     )
                     status = LiveStatus(

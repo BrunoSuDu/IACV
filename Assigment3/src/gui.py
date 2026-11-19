@@ -279,9 +279,10 @@ def _short_identity(text: str) -> tuple[str, str]:
     """Condense the identity status sentence for the narrow threshold card."""
     if text.startswith("Validated threshold"):
         return f"τ {text.rsplit(' ', 1)[-1]}  validated", SUCCESS
+    if text.startswith("Default threshold"):
+        return f"τ {text.rsplit(' ', 1)[-1]}  default", TEXT
     return {
         "Gallery is empty": ("Gallery empty", MUTED),
-        "Threshold unverified for this gallery": ("Not validated", WARNING),
         "Identity off": ("Off", MUTED),
         "Identity unavailable": ("Unavailable", DANGER),
     }.get(text, (text, MUTED))

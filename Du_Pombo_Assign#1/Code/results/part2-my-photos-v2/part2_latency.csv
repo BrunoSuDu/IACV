@@ -1,0 +1,6 @@
+﻿run_id,config,scene,dataset,image_count,reference,ransac_threshold_px,blend,matcher_setup_ms,shared_extractor_setup_ms,device,warm_e2e_ms,warm_e2e_std_ms,first_request_ms,success,failure_reason
+7bfeb98a814d4c6aa85efd815fe4c786,sift/bf_crosscheck,my_photos_v2,custom,3,1,3.0,average,0.0008000006346264854,9.999985195463523e-05,cpu,1679.5524999999543,4.922690033911391,1710.74519999911,True,
+7bfeb98a814d4c6aa85efd815fe4c786,orb/bf_crosscheck,my_photos_v2,custom,3,1,3.0,average,0.0010000003385357559,0.00020000061340397224,cpu,776.760319999812,9.687947485079516,805.0424000002749,True,
+7bfeb98a814d4c6aa85efd815fe4c786,fast_freak/bf_crosscheck,my_photos_v2,custom,3,1,3.0,average,0.0009000004865811206,0.00030000046535860747,cpu,789.6581200000583,7.223374457389369,787.8013999998075,True,
+7bfeb98a814d4c6aa85efd815fe4c786,superpoint_lightglue/lightglue,my_photos_v2,custom,3,1,3.0,average,244.61359999986598,309.459600000082,cuda,876.5131200001633,9.164165566225737,1133.5048000000825,True,
+7bfeb98a814d4c6aa85efd815fe4c786,superpoint_superglue/superglue,my_photos_v2,custom,3,1,3.0,average,245.13969999952678,309.459600000082,cuda,1134.984799999802,20.159240208901142,1216.8376999998145,True,

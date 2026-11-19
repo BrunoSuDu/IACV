@@ -1,0 +1,10 @@
+﻿问题,结论,限制
+illumination：优先几何准确率,SP+LG 点估计最高，H<=5px=97.89%,需看配对 CI；失败纳入分母；不代表所有 pairs 胜出
+illumination：最低 CPU 阶段成本,FAST+BRIEF R，22.05 ms/pair,不是完整实时帧率；旋转/尺度适用性另查
+viewpoint：优先几何准确率,SP+SG 点估计最高，H<=5px=78.31%,需看配对 CI；失败纳入分母；不代表所有 pairs 胜出
+viewpoint：最低 CPU 阶段成本,FAST+BRIEF R，27.73 ms/pair,不是完整实时帧率；旋转/尺度适用性另查
+rotation：端点匹配恢复,FAST+BRISK CC matching score 点估计最高：84.88%,固定八个来源；匹配恢复最高不保证全图 H 最准
+scale：端点匹配恢复,SP+SG matching score 点估计最高：51.52%,固定八个来源；匹配恢复最高不保证全图 H 最准
+brightness：端点匹配恢复,FAST+BRIEF CC matching score 点估计最高：85.66%,固定八个来源；匹配恢复最高不保证全图 H 最准
+contrast：端点匹配恢复,RootSIFT+LG matching score 点估计最高：85.17%,固定八个来源；匹配恢复最高不保证全图 H 最准
+gamma：端点匹配恢复,SP+SG matching score 点估计最高：89.07%,固定八个来源；匹配恢复最高不保证全图 H 最准

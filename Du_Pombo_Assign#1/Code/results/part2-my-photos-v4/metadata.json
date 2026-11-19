@@ -1,0 +1,114 @@
+{
+  "protocol": "part2-v1",
+  "run_id": "50293c968ab54e769a1ea4ca1f576f1b",
+  "code_sha256": "b4ffed3e463be6451b562ad2bcc8d3cd12db923073d9076dd29856c8eed286d6",
+  "scene_selection": "Explicit user-supplied images; same graph/parameters for all configurations",
+  "scenes": [
+    {
+      "id": "my_photos_v4",
+      "dataset": "custom",
+      "sequence": "my_photos_v4",
+      "images": [
+        "D:\\桌面\\4_1.jpg",
+        "D:\\桌面\\4_2.jpg",
+        "D:\\桌面\\4_3.jpg"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "references": [
+        1,
+        0
+      ]
+    }
+  ],
+  "options": {
+    "output": "D:\\桌面\\IACV\\Assigment1\\results\\part2-my-photos-v4",
+    "manifest": "D:\\桌面\\IACV\\Assigment1\\configs\\part2_scenes.json",
+    "images": [
+      "D:\\桌面\\4_1.jpg",
+      "D:\\桌面\\4_2.jpg",
+      "D:\\桌面\\4_3.jpg"
+    ],
+    "scene_id": "my_photos_v4",
+    "scenes": null,
+    "methods": [
+      "sift",
+      "orb",
+      "fast_freak",
+      "superpoint_lightglue",
+      "superpoint_superglue"
+    ],
+    "device": "cuda",
+    "thresholds": [
+      1.0,
+      2.0,
+      3.0,
+      5.0
+    ],
+    "blends": [
+      "average",
+      "feather"
+    ],
+    "max_keypoints": 2048,
+    "warmup": 2,
+    "repetitions": 5,
+    "seed": 0,
+    "threads": 4,
+    "ratio": 0.8,
+    "correctness_threshold": 3.0,
+    "ransac_max_iters": 5000,
+    "ransac_confidence": 0.995,
+    "max_canvas_pixels": 40000000,
+    "max_canvas_side": 12000,
+    "resize_long_edge": 1600,
+    "no_controls": false,
+    "skip_latency": false,
+    "only": "all"
+  },
+  "inputs_sha256": {
+    "D:\\桌面\\4_1.jpg": "9ff71ee2bf1bdca7dd192f0fccd0b907fbe0cb0e5beff0a66ccb481c20353f0f",
+    "D:\\桌面\\4_2.jpg": "dd45d16d8b210b2b054fd6d74e81e6d5a523d4c31401304aab3dad7945fc644b",
+    "D:\\桌面\\4_3.jpg": "0eb2749aed94c0192ceaa175b8ad13321027214d15795a69d5824dbeda1372d5"
+  },
+  "python": "3.10.11",
+  "opencv": "4.13.0",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "primary_configs": [
+    "sift/bf_crosscheck",
+    "orb/bf_crosscheck",
+    "fast_freak/bf_crosscheck",
+    "superpoint_lightglue/lightglue",
+    "superpoint_superglue/superglue"
+  ],
+  "auxiliary_configs": [
+    "sift/bf_ratio",
+    "orb/bf_ratio",
+    "fast_freak/bf_ratio",
+    "superpoint/bf_crosscheck"
+  ],
+  "source_parameters": "Unmodified Part 1 feature implementations/defaults; shared feature cap",
+  "timing": {
+    "cached_request_wall_ms": "composition+canvas+warp+blend using cached extraction/matching/H; excludes evaluation and file saving",
+    "estimated_uncached_stages_ms": "sum of separately measured mean stages; NOT measured end-to-end",
+    "warm_e2e_ms": "actual fresh read/preprocess/extract/match/RANSAC/canvas/warp/blend; models already initialized; no feature/match cache; excludes evaluation and PNG/CSV saving",
+    "first_request_ms": "first uncached call after matcher setup; extractor/process/OS may already be warm; not a hardware cold-start claim"
+  },
+  "independent_diagnostic": "Keble c->a independently matched/estimated; its inliers evaluate the unused graph edge, NOT GT or independent manual annotations",
+  "mask_policy": "warp nearest valid mask intersect full bilinear coverage; colour intensity never used as validity",
+  "reference_comparison": "same estimated graph edges reused by inverse/composition; original colour images warped once",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "expected_run_records": 144,
+  "gpu_peak_scope": "per configuration phase, includes resident shared extractor/features and actual inference; allocator reserved pool may be retained"
+}

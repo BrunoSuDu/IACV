@@ -1,0 +1,17 @@
+﻿family,first,second,delta pp,CI low pp,CI high pp,当前方向证据
+BF control,sift/bf_ratio,sift/bf_crosscheck,7.796610169489999,3.72033898305,12.542372881399999,second 优势
+BF control,orb/bf_ratio,orb/bf_crosscheck,1.01694915254,-3.3898305084700002,5.4237288135599995,区间跨/触零，方向未明确
+BF control,kaze/bf_ratio,kaze/bf_crosscheck,5.76271186441,0.338983050847,10.8474576271,second 优势
+BF control,fast_brief/bf_ratio,fast_brief/bf_crosscheck,3.7288135593200002,0.0,7.4576271186400005,区间跨/触零，方向未明确
+BF control,fast_brisk/bf_ratio,fast_brisk/bf_crosscheck,1.69491525424,-3.05084745763,7.118644067799999,区间跨/触零，方向未明确
+BF control,fast_freak/bf_ratio,fast_freak/bf_crosscheck,4.06779661017,0.6779661016949999,7.796610169489999,second 优势
+BF control,superpoint/bf_ratio,superpoint/bf_crosscheck,6.10169491525,1.3559322033899999,11.186440678,second 优势
+Learned matcher control,superpoint/bf_ratio,superpoint/bf_crosscheck,6.10169491525,1.3559322033899999,11.186440678,second 优势
+Learned matcher control,superpoint/bf_ratio,superpoint_lightglue/lightglue,14.237288135599998,9.49152542373,18.9830508475,second 优势
+Learned matcher control,superpoint/bf_ratio,superpoint_superglue/superglue,15.593220339,9.83050847458,21.0169491525,second 优势
+Learned matcher control,superpoint/bf_crosscheck,superpoint_lightglue/lightglue,8.13559322034,3.05084745763,13.2203389831,second 优势
+Learned matcher control,superpoint/bf_crosscheck,superpoint_superglue/superglue,9.49152542373,4.06779661017,14.5762711864,second 优势
+Learned matcher control,superpoint_lightglue/lightglue,superpoint_superglue/superglue,1.3559322033899999,-3.73728813559,6.10169491525,区间跨/触零，方向未明确
+Learned matcher control,sift_compatible_bf/bf_ratio,sift_compatible_bf/bf_crosscheck,3.7288135593200002,0.0,7.796610169489999,区间跨/触零，方向未明确
+Learned matcher control,sift_compatible_bf/bf_ratio,sift_lightglue/lightglue,3.3898305084700002,-1.69491525424,8.47457627119,区间跨/触零，方向未明确
+Learned matcher control,sift_compatible_bf/bf_crosscheck,sift_lightglue/lightglue,-0.338983050847,-5.4237288135599995,4.74576271186,区间跨/触零，方向未明确

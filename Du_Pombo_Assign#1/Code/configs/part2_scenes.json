@@ -1,0 +1,11 @@
+{
+  "protocol": "part2-v1",
+  "selection": "All supplied GRAF pairs and the supplied Keble adjacent pairs/triplet; fixed before Part 2 outputs; phone photos and HPatches are optional extensions",
+  "scenes": [
+    {"id": "graf_1_to_2", "dataset": "graf", "sequence": "graf", "images": ["data/graf/img1.ppm", "data/graf/img2.ppm"], "edges": [[0, 1]], "references": [1], "ground_truth": [{"source": 0, "target": 1, "path": "data/graf/H1to2p.txt"}]},
+    {"id": "graf_1_to_4", "dataset": "graf", "sequence": "graf", "images": ["data/graf/img1.ppm", "data/graf/img4.ppm"], "edges": [[0, 1]], "references": [1], "ground_truth": [{"source": 0, "target": 1, "path": "data/graf/H1to4p.txt"}]},
+    {"id": "keble_ab", "dataset": "panorama", "sequence": "keble", "images": ["data/Panorama/keble_a.jpg", "data/Panorama/keble_b.jpg"], "edges": [[0, 1]], "references": [1]},
+    {"id": "keble_cb", "dataset": "panorama", "sequence": "keble", "images": ["data/Panorama/keble_c.jpg", "data/Panorama/keble_b.jpg"], "edges": [[0, 1]], "references": [1]},
+    {"id": "keble_abc", "dataset": "panorama", "sequence": "keble", "images": ["data/Panorama/keble_a.jpg", "data/Panorama/keble_b.jpg", "data/Panorama/keble_c.jpg"], "edges": [[0, 1], [2, 1]], "references": [1, 0], "diagnostic_edges": [[2, 0]]}
+  ]
+}

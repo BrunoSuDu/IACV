@@ -1,0 +1,269 @@
+{
+  "protocol_version": "part1-17x40-v1",
+  "options": {
+    "max_keypoints": 2048,
+    "warmup": 2,
+    "repetitions": 5,
+    "seed": 0,
+    "threads": 4,
+    "ransac_max_iters": 5000,
+    "ratio": 0.8,
+    "correctness_threshold": 3.0,
+    "ransac_threshold": 3.0,
+    "ransac_confidence": 0.995,
+    "device": "cuda",
+    "figures": true,
+    "only": "experiments",
+    "results_root": "D:\\桌面\\IACV\\Assigment1\\results\\part1-17x40-v1",
+    "hpatches_root": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches",
+    "graf_root": "D:\\桌面\\IACV\\Assigment1\\data\\graf",
+    "source_manifest": "D:\\桌面\\IACV\\Assigment1\\configs\\synthetic_sources.json",
+    "formal": true,
+    "routed": true,
+    "sift_control": true,
+    "methods": [
+      "sift",
+      "orb",
+      "kaze",
+      "fast_brief",
+      "fast_brisk",
+      "fast_freak",
+      "superpoint",
+      "superpoint_lightglue",
+      "sift_lightglue",
+      "superpoint_superglue"
+    ],
+    "bf_strategies": [
+      "ratio",
+      "crosscheck"
+    ],
+    "output": "D:\\桌面\\IACV\\Assigment1\\results\\part1-17x40-v1\\supplementary"
+  },
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "opencv": "4.13.0",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "opencv_threads": 4,
+  "pair_count": 12,
+  "image_resize": null,
+  "classical_parameters": "OpenCV defaults except ORB nfeatures=cap when cap>0; top response cap",
+  "feature_cap": 2048,
+  "ratio_test": "best < ratio * second_best; greedy one-to-one by distance",
+  "evaluation_features": "descriptor-retained query keypoints projected inside target",
+  "detector_repeatability": "separately evaluated before descriptor border filtering",
+  "undefined_ratios": "NaN; aggregation reports valid sample counts",
+  "timing_std": "population std of repetitions; summary std is between pairs (sample std)",
+  "ransac": {
+    "max_iterations": 5000,
+    "confidence": 0.995,
+    "seed": 0
+  },
+  "code_sha256": "67084e64d568b688944f4bf628c86dcb71e06c72ffacf2eb0e220dae32c5dd5d",
+  "timing_sharing": "cached reference and shared feature-source extraction; repeated row timings are not independent measurements",
+  "classical_defaults": {
+    "sift": {
+      "contrastThreshold": 0.04,
+      "edgeThreshold": 10,
+      "sigma": 1.6,
+      "nOctaveLayers": 3
+    },
+    "orb": {
+      "nfeatures": 2048,
+      "scaleFactor": 1.2,
+      "nlevels": 8,
+      "WTA_K": 2,
+      "edgeThreshold": 31,
+      "patchSize": 31,
+      "fastThreshold": 20,
+      "scoreType": "HARRIS_SCORE"
+    },
+    "kaze": {
+      "threshold": 0.001,
+      "nOctaves": 4,
+      "nOctaveLayers": 4,
+      "extended": false,
+      "upright": false,
+      "diffusivity": "DIFF_PM_G2"
+    },
+    "fast": {
+      "threshold": 10,
+      "nonmaxSuppression": true,
+      "type": "TYPE_9_16"
+    },
+    "brief": {
+      "bytes": 32,
+      "use_orientation": false
+    },
+    "brisk": {
+      "thresh": 30,
+      "octaves": 3,
+      "patternScale": 1.0
+    },
+    "freak": {
+      "orientationNormalized": true,
+      "scaleNormalized": true,
+      "patternScale": 22.0,
+      "nOctaves": 4
+    }
+  },
+  "pairs": [
+    "graf_1_to_2",
+    "graf_1_to_4",
+    "i_ajuntament_1_to_2",
+    "i_ajuntament_1_to_3",
+    "i_ajuntament_1_to_4",
+    "i_ajuntament_1_to_5",
+    "i_ajuntament_1_to_6",
+    "v_adam_1_to_2",
+    "v_adam_1_to_3",
+    "v_adam_1_to_4",
+    "v_adam_1_to_5",
+    "v_adam_1_to_6"
+  ],
+  "brief_seed": 0,
+  "brief_bits": 256,
+  "input_manifest": [
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\graf\\H1to2p.txt",
+      "sha256": "4ae9904b87ec586705a96e41c7c224fe29a925971c79e9eae3ef653f02a384b3",
+      "bytes": 123
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\graf\\H1to4p.txt",
+      "sha256": "430852f864e3e6307c59b55ac214407d5b88c63691013a36572163262bda1ecc",
+      "bytes": 123
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\graf\\img1.ppm",
+      "sha256": "dfd5b5010f1b09fca2758b14292f3261ad1020e879b61a06db1da19b7e78b768",
+      "bytes": 768017
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\graf\\img2.ppm",
+      "sha256": "f9ceba79393df45420d087634629eed1b039181935cc51f6019ee39913e6103f",
+      "bytes": 768017
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\graf\\img4.ppm",
+      "sha256": "2b4ed56745b7981429a46dac695d62e859ad449bb6a5e33be1fc92a568466499",
+      "bytes": 768017
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_ajuntament\\1.ppm",
+      "sha256": "0c94142a89a41170c070c8ab611b4a96349edd93e65af10c5ad52d372d72319d",
+      "bytes": 921626
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_ajuntament\\2.ppm",
+      "sha256": "14203da9b499a9918d6d8e903d75f0ce41b3e887d29e54f9e929a4ad6fbe5c64",
+      "bytes": 921626
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_ajuntament\\3.ppm",
+      "sha256": "a2bcc7087b0fc3e42cef48adde849bf0c557e4dfa4d79af69865d03887cb08f3",
+      "bytes": 921626
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_ajuntament\\4.ppm",
+      "sha256": "33448246f3d6a0ca3cf0f1e0dbd9d3dca78de151baa947a5beadd62bca985eeb",
+      "bytes": 921626
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_ajuntament\\5.ppm",
+      "sha256": "df769c997e1532b375f10f98f2db954da1271ca0e7c3369be590840de1c173aa",
+      "bytes": 921626
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_ajuntament\\6.ppm",
+      "sha256": "b9f71fffddbf6a8e69bbc1871d82b68953345b4080aedcccca5f9330993b9da9",
+      "bytes": 921626
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_ajuntament\\H_1_2",
+      "sha256": "bf284252c00be268976cb5f85fe21220797083556c200aa90e9f159123e71873",
+      "bytes": 18
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_ajuntament\\H_1_3",
+      "sha256": "bf284252c00be268976cb5f85fe21220797083556c200aa90e9f159123e71873",
+      "bytes": 18
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_ajuntament\\H_1_4",
+      "sha256": "bf284252c00be268976cb5f85fe21220797083556c200aa90e9f159123e71873",
+      "bytes": 18
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_ajuntament\\H_1_5",
+      "sha256": "bf284252c00be268976cb5f85fe21220797083556c200aa90e9f159123e71873",
+      "bytes": 18
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\i_ajuntament\\H_1_6",
+      "sha256": "bf284252c00be268976cb5f85fe21220797083556c200aa90e9f159123e71873",
+      "bytes": 18
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_adam\\1.ppm",
+      "sha256": "2cab2a786f3d70aafda2b8cefab651f73430c7f1d58ac29713e6cde54ec05cc5",
+      "bytes": 810015
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_adam\\2.ppm",
+      "sha256": "26c4ae10017ab9e7f48ab9f6a423db5250b11ec1f729a16aec12cf0a26020cdf",
+      "bytes": 810015
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_adam\\3.ppm",
+      "sha256": "85148d993b01d0abd203f0608ba7cccc7e379d9a1fcd5599ac16c4d15035735a",
+      "bytes": 810015
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_adam\\4.ppm",
+      "sha256": "06e0ec18156f2ba756141d119e4fcef2614821c9fbf2546cca5639c6abb78e5b",
+      "bytes": 810015
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_adam\\5.ppm",
+      "sha256": "eb04a8ab7567e9043cf91673ab2d8a181f9f48c16f9e45d761a743a01bb8a4c1",
+      "bytes": 810015
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_adam\\6.ppm",
+      "sha256": "7ae3462426c007b197c872cb30391c79a36db145c47f69766158e166986d7d40",
+      "bytes": 810015
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_adam\\H_1_2",
+      "sha256": "7774a931dc70b0d224ca3dfce1379d5d72eff56ca05ef0c0e22706aa17ba27dd",
+      "bytes": 78
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_adam\\H_1_3",
+      "sha256": "492fa254b6ce77f6bdb93cefacddeb47d50c2cfafc6d5c3c54254e5a441bcb30",
+      "bytes": 82
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_adam\\H_1_4",
+      "sha256": "146faa95c5fd9e0a2f7a138540cb703b712acdcc79c30c9de9fcb575b0761d57",
+      "bytes": 79
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_adam\\H_1_5",
+      "sha256": "99d28436b9390f7939c3c07349421220792e994982ab6ed4d357e3c025dd3749",
+      "bytes": 74
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches\\v_adam\\H_1_6",
+      "sha256": "984b18333f38aa01d95411887cceadd73eba1139c617f1e667487994c528dc36",
+      "bytes": 79
+    }
+  ],
+  "brief_patch_size": 31,
+  "brief_blur": "7x7, sigma=sqrt(2)",
+  "brief_gaussian": "sigma=31/5; rounded and clamped to patch bounds",
+  "ratio": 0.8,
+  "correctness_threshold_px": 3,
+  "scope": "12 selected pairs; not a full HPatches benchmark"
+}

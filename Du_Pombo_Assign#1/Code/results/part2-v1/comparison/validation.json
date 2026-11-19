@@ -1,0 +1,12 @@
+{
+  "run_id": "f49c0f233f1141b5963d7fc7fa54f3a2",
+  "run_records": 432,
+  "edge_records": 180,
+  "feature_records": 24,
+  "latency_records": 25,
+  "panorama_successes": 432,
+  "inputs_unchanged": true,
+  "experiment_code_sha256": "ef9761eef444568a68da372c6776bcf6ee74430140ed99e3b6ddc7724a3d58f4",
+  "report_code_sha256": "ef9761eef444568a68da372c6776bcf6ee74430140ed99e3b6ddc7724a3d58f4",
+  "no_population_ci": "GRAF is one sequence; Keble is one scene; reference/threshold/blend repeats are not independent scenes"
+}

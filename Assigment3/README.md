@@ -12,8 +12,8 @@
 
 - 顶部工具栏：在 **CAMERA** 里输入摄像头编号（如 `0`），或用 **Open video…** 选本地视频。**Use camera** 切回摄像头。**Start** 开始，**Stop** 停止。摄像头默认镜像，视频按原方向并以不快于源帧率的速度回放。状态标签显示当前操作。**Save replay log** 为这次运行保存本地 JSONL。
 - 右侧 **MODULES** 卡片可开关三个模型模块、镜像、对齐小窗。**Frame step** 取 1、2 或 3，默认 1。跳过的源帧保持上一次完整画面。
-- **Enroll** 输入名字或别名，阅读同意说明并确认志愿者同意。让对方单独入镜，等到收满 5 个有效帧。同名替换、**Delete** 和 **Clear gallery** 都会要求确认。 [同意书](docs/consent_form.md)
-- **Calibrate** 使用摄像头编号采集。选择参加验证的已注册者，设置未注册者人数和每段时长。每段开始前单独确认录像同意，保持单人入镜。录像及清单留在本地 `data/identity/`，定阈日志自动写到 `results/v1/`。出现 **Validated threshold** 后，重新点 **Start**，用独立画面检验已注册者姓名、未注册者的 **Unknown** 和多人同框的标签位置。
+- **Enroll** 输入名字或别名，阅读同意说明并确认志愿者同意。让对方单独入镜，等到收满 5 个有效帧。注册完立即生效，不需要先定阈：点 **Start** 后，分数达到阈值的脸显示姓名，其余显示 **Unknown**。同名替换、**Delete** 和 **Clear gallery** 都会要求确认。 [同意书](docs/consent_form.md)
+- **Calibrate**（可选）用实测片段把默认阈值 0.40 换成针对本机摄像头和光照的阈值，只需在换模型或换场景时做一次，之后增删人员不必重做。使用摄像头编号采集。选择参加验证的已注册者，设置未注册者人数和每段时长。每段开始前单独确认录像同意，保持单人入镜。录像及清单留在本地 `data/identity/`，定阈日志自动写到 `results/v1/`。出现 **Validated threshold** 后，重新点 **Start**，用独立画面检验已注册者姓名、未注册者的 **Unknown** 和多人同框的标签位置。
 - 底部状态栏显示窗口实际更新 FPS、帧到窗口延迟、进程 CPU（多核合计，可超过 100%）和内存、各阶段耗时的近期中位数和 p95（毫秒）、四个显示阈值的状态及各模型实际设备。NVML 可用时显示设备 0 的 GPU 利用率和显存，缺少读数时显示 **N/A**。
 - 界面采用深色主题，并按系统缩放比例以原生分辨率渲染，窗口大小自动适配屏幕。
 
@@ -51,7 +51,7 @@ GUI 回放日志保存在 `results/v3/`。CLI 可以用 `live --no-gui --log` �
 
    多位已注册者可重复传入 `--capture-known NAME`，姓名须已在当前图库。用 `--capture-unknown N` 指定未注册人数，至少一人。`--seconds` 默认 15 秒，`--countdown` 默认 3 秒。
 
-   每次录制新建本地 `data/identity/calib_YYYYmmdd_HHMMSS/`。预览默认镜像，视频以 15 fps 存原始画面。`session.json` 记录每段的角色、同意确认、时间、实际帧数和 SHA256。完成后，程序回读视频并定阈，将 τ 及对应图库版本写入应用配置。`--log` 记录会话目录、视频哈希、抽样帧的候选和分数，以及最后的定阈汇总。每次使用新的日志路径。
+   每次录制新建本地 `data/identity/calib_YYYYmmdd_HHMMSS/`。预览默认镜像，视频以 15 fps 存原始画面。`session.json` 记录每段的角色、同意确认、时间、实际帧数和 SHA256。完成后，程序回读视频并定阈，将 τ 写入应用配置，并记下定阈时的图库版本备查。`--log` 记录会话目录、视频哈希、抽样帧的候选和分数，以及最后的定阈汇总。每次使用新的日志路径。
 
    **用已存视频重跑。** 保持定阈时的图库和推理配置，将下面的目录替换为终端显示的会话目录。也可用自己准备的独立验证视频，按需要重复传入 `--known NAME VIDEO` 或 `--unknown VIDEO`。
 
@@ -67,7 +67,7 @@ GUI 回放日志保存在 `results/v3/`。CLI 可以用 `live --no-gui --log` �
    .\.venv\Scripts\python.exe app.py live --source data\identity\demo.mp4 --no-gui --log results\v1\demo.jsonl
    ```
 
-还没有可用阈值时显示 `Unknown`。增删模板后，如果同一识别配置已有验证过的阈值，达到阈值的姓名标为 `Candidate … (unverified)`。用独立验证片段重新定阈后，重新启动 `live` 可看到确认结果。界面用 `ID sim` 标记最高身份余弦相似度。回放 JSONL 的 `source_time_s` 是媒体时间，`capture_monotonic_s` 是主机读取帧时的单调时钟时间。摄像头的 `source_time_s` 为空，空图库跳过提取时 `embedding_valid` 为空。
+没有为当前识别配置定过阈时，使用 `configs/app.toml` 里 `[recognition]` 的 `default_tau`（默认 0.40），状态栏显示 `Default threshold`。定阈成功后改用实测 τ，状态栏显示 `Validated threshold`。阈值只随模型和预处理配置失效，增删人员不影响。界面用 `ID sim` 标记最高身份余弦相似度。回放 JSONL 的 `source_time_s` 是媒体时间，`capture_monotonic_s` 是主机读取帧时的单调时钟时间。摄像头的 `source_time_s` 为空，空图库跳过提取时 `embedding_valid` 为空。
 
 删除某人用 `app.py delete --name PersonA`，清空图库用 `app.py clear`。图库保存在本地 `gallery/`，只保存姓名或别名和模板。可用 `--device cpu` 指定 CPU，以及 `--gallery <目录>` 使用另一个本地图库。
 

@@ -1,0 +1,2 @@
+﻿Python,OpenCV,NumPy,SciPy,GPU,CUDA,device
+3.10.11,4.13.0,2.2.6,1.15.3,NVIDIA GeForce RTX 3070 Ti Laptop GPU,12.6,cuda:0

@@ -1,0 +1,148 @@
+{
+  "protocol_version": "part1-17x40-v1",
+  "options": {
+    "max_keypoints": 2048,
+    "warmup": 2,
+    "repetitions": 5,
+    "seed": 0,
+    "threads": 4,
+    "ransac_max_iters": 5000,
+    "ratio": 0.8,
+    "correctness_threshold": 3.0,
+    "ransac_threshold": 3.0,
+    "ransac_confidence": 0.995,
+    "device": "cuda",
+    "figures": true,
+    "only": "experiments",
+    "results_root": "D:\\桌面\\IACV\\Assigment1\\results\\part1-17x40-v1",
+    "hpatches_root": "D:\\桌面\\IACV\\Assigment1\\data\\hpatches",
+    "graf_root": "D:\\桌面\\IACV\\Assigment1\\data\\graf",
+    "source_manifest": "D:\\桌面\\IACV\\Assigment1\\configs\\synthetic_sources.json",
+    "formal": true,
+    "routed": true,
+    "sift_control": true,
+    "methods": [
+      "sift",
+      "orb",
+      "kaze",
+      "fast_brief",
+      "fast_brisk",
+      "fast_freak",
+      "superpoint",
+      "superpoint_lightglue",
+      "sift_lightglue",
+      "superpoint_superglue"
+    ],
+    "bf_strategies": [
+      "ratio",
+      "crosscheck"
+    ],
+    "dataset": "graf",
+    "data_root": "D:\\桌面\\IACV\\Assigment1\\data\\graf",
+    "output": "D:\\桌面\\IACV\\Assigment1\\results\\part1-17x40-v1\\superglue\\graf"
+  },
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "opencv": "4.13.0",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "opencv_threads": 4,
+  "pair_count": 2,
+  "image_resize": null,
+  "classical_parameters": "OpenCV defaults except ORB nfeatures=cap when cap>0; top response cap",
+  "feature_cap": 2048,
+  "ratio_test": "best < ratio * second_best; greedy one-to-one by distance",
+  "evaluation_features": "descriptor-retained query keypoints projected inside target",
+  "detector_repeatability": "separately evaluated before descriptor border filtering",
+  "undefined_ratios": "NaN; aggregation reports valid sample counts",
+  "timing_std": "population std of repetitions; summary std is between pairs (sample std)",
+  "ransac": {
+    "max_iterations": 5000,
+    "confidence": 0.995,
+    "seed": 0
+  },
+  "code_sha256": "67084e64d568b688944f4bf628c86dcb71e06c72ffacf2eb0e220dae32c5dd5d",
+  "timing_sharing": "cached reference and shared feature-source extraction; repeated row timings are not independent measurements",
+  "classical_defaults": {
+    "sift": {
+      "contrastThreshold": 0.04,
+      "edgeThreshold": 10,
+      "sigma": 1.6,
+      "nOctaveLayers": 3
+    },
+    "orb": {
+      "nfeatures": 2048,
+      "scaleFactor": 1.2,
+      "nlevels": 8,
+      "WTA_K": 2,
+      "edgeThreshold": 31,
+      "patchSize": 31,
+      "fastThreshold": 20,
+      "scoreType": "HARRIS_SCORE"
+    },
+    "kaze": {
+      "threshold": 0.001,
+      "nOctaves": 4,
+      "nOctaveLayers": 4,
+      "extended": false,
+      "upright": false,
+      "diffusivity": "DIFF_PM_G2"
+    },
+    "fast": {
+      "threshold": 10,
+      "nonmaxSuppression": true,
+      "type": "TYPE_9_16"
+    },
+    "brief": {
+      "bytes": 32,
+      "use_orientation": false
+    },
+    "brisk": {
+      "thresh": 30,
+      "octaves": 3,
+      "patternScale": 1.0
+    },
+    "freak": {
+      "orientationNormalized": true,
+      "scaleNormalized": true,
+      "patternScale": 22.0,
+      "nOctaves": 4
+    }
+  },
+  "run_id": "d23dfa0c843b44728cf4529c3cd87b0c",
+  "input_manifest": [
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\graf\\H1to2p.txt",
+      "sha256": "4ae9904b87ec586705a96e41c7c224fe29a925971c79e9eae3ef653f02a384b3",
+      "bytes": 123
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\graf\\H1to4p.txt",
+      "sha256": "430852f864e3e6307c59b55ac214407d5b88c63691013a36572163262bda1ecc",
+      "bytes": 123
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\graf\\img1.ppm",
+      "sha256": "dfd5b5010f1b09fca2758b14292f3261ad1020e879b61a06db1da19b7e78b768",
+      "bytes": 768017
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\graf\\img2.ppm",
+      "sha256": "f9ceba79393df45420d087634629eed1b039181935cc51f6019ee39913e6103f",
+      "bytes": 768017
+    },
+    {
+      "path": "D:\\桌面\\IACV\\Assigment1\\data\\graf\\img4.ppm",
+      "sha256": "2b4ed56745b7981429a46dac695d62e859ad449bb6a5e33be1fc92a568466499",
+      "bytes": 768017
+    }
+  ],
+  "combinations": [
+    [
+      "superpoint_superglue",
+      "superglue"
+    ]
+  ],
+  "formal": true,
+  "expected_records": 2
+}

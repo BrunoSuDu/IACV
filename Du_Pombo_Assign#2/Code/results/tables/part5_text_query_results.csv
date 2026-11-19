@@ -1,0 +1,12 @@
+kind,query,AP,P@5,P@10,P@20,R@20,R@50,R@125,top-20 shared with plain sentence
+single word,motorbike,0.881329035686729,1.0,1.0,1.0,0.16,0.384,0.824,0.6
+plain sentence,a photo of a motorbike,0.8633564030772328,1.0,1.0,0.9,0.144,0.36,0.832,1.0
+synonym,a photo of a motorcycle,0.8691838469507082,1.0,1.0,1.0,0.16,0.376,0.8,0.7
+photograph,a photograph of a motorcycle,0.8689193916616818,1.0,1.0,1.0,0.16,0.376,0.808,0.6
+with context,a motorcycle parked on a street,0.7492359217284411,1.0,1.0,1.0,0.16,0.36,0.656,0.5
+with a rider,a person riding a motorcycle on a road,0.7825164951011635,1.0,0.9,0.95,0.152,0.352,0.728,0.2
+sport,a racing motorbike leaning into a corner on a track,0.6325295799268822,0.8,0.9,0.9,0.144,0.312,0.592,0.05
+detailed,"a photograph of a large motorcycle with visible wheels, engine and handlebars",0.7903450195696072,1.0,1.0,0.95,0.152,0.368,0.728,0.5
+too broad,a vehicle,0.1120705056384498,0.2,0.1,0.05,0.008,0.024,0.072,0.0
+too narrow,a red motorcycle with a black seat parked next to a wall,0.7423092818117528,1.0,1.0,0.95,0.152,0.352,0.688,0.4
+neighbouring concept,a photo of a bicycle,0.2257987587937335,0.0,0.0,0.0,0.0,0.032,0.256,0.05

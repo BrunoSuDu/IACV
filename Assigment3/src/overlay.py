@@ -91,7 +91,7 @@ def draw_identity(
     label = Image.new("RGB", (text_width + 8, sum(line_heights) + 1), (45, 45, 45))
     draw = ImageDraw.Draw(label)
     if text is not None:
-        background = {"confirmed": (23, 99, 62), "candidate": (137, 84, 18), "unknown": (45, 45, 45)}
+        background = {"confirmed": (23, 99, 62), "unknown": (45, 45, 45)}
         draw.rectangle((0, 0, label.width - 1, line_heights[0] - 1), fill=background[state])
     row_y = 0
     for line, (left, top, _, _), line_height in zip(lines, bounds, line_heights, strict=True):

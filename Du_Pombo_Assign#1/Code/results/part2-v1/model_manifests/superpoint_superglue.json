@@ -1,0 +1,91 @@
+{
+  "implementation": "https://github.com/cvg/LightGlue",
+  "commit": "eb42fee2d71449efb0aa5c10549752b5d75384d8",
+  "extractor_source": "superpoint",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "extractor": {
+    "descriptor_dim": 256,
+    "nms_radius": 4,
+    "max_num_keypoints": 2048,
+    "detection_threshold": 0.0005,
+    "remove_borders": 4
+  },
+  "matcher": {
+    "descriptor_dim": 256,
+    "weights": "outdoor",
+    "keypoint_encoder": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "GNN_layers": [
+      "self",
+      "cross",
+      "self",
+      "cross",
+      "self",
+      "cross",
+      "self",
+      "cross",
+      "self",
+      "cross",
+      "self",
+      "cross",
+      "self",
+      "cross",
+      "self",
+      "cross",
+      "self",
+      "cross"
+    ],
+    "sinkhorn_iterations": 100,
+    "match_threshold": 0.2
+  },
+  "resize": null,
+  "checkpoint_sha256": {
+    "superpoint": "52b6708629640ca883673b5d5c097c4ddad37d8048b33f09c8ca0d69db12c40e",
+    "superpoint_lightglue": "6ff7040d0a497fc6639337946d7538dae07428c18f77a067a0b5a960e7cc551a",
+    "superpoint_superglue": "2f5f5e9bb3febf07b69df633c4c3ff7a17f8af26a023aae2b9303d22339195bd"
+  },
+  "checkpoint_sources": {
+    "superpoint": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/superpoint_v1.pth",
+    "superpoint_lightglue": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/superpoint_lightglue.pth",
+    "superpoint_superglue": "https://raw.githubusercontent.com/magicleap/SuperGluePretrainedNetwork/ddcf11f42e7e0732a0c4607648f9448ea8d73590/models/weights/superglue_outdoor.pth"
+  },
+  "timing": "synchronized extraction/matching; excludes model load, transfers, post-filtering",
+  "sift_adapter": "official OpenCV-compatible SIFT; empty-safe; scales=kp.size, oris=radians",
+  "normalization": "SuperPoint L2",
+  "deterministic_algorithms": true,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+  "checkpoint_parameter_coverage_checked": true,
+  "matcher_provenance": {
+    "repository": "https://github.com/magicleap/SuperGluePretrainedNetwork",
+    "commit": "ddcf11f42e7e0732a0c4607648f9448ea8d73590",
+    "files": {
+      "models/superglue.py": {
+        "git_blob_sha1": "5a89b0348075bcb918eab123bc988c7102137a3d",
+        "sha256": "14b2d1bc363fef84c79653df5660389eeb505250cad8faf7507d604ced0a9fad",
+        "url": "https://raw.githubusercontent.com/magicleap/SuperGluePretrainedNetwork/ddcf11f42e7e0732a0c4607648f9448ea8d73590/models/superglue.py"
+      },
+      "models/weights/superglue_outdoor.pth": {
+        "git_blob_sha1": "5ca3392bd5349790d7bc1c246961fc041b88c1e8",
+        "sha256": "2f5f5e9bb3febf07b69df633c4c3ff7a17f8af26a023aae2b9303d22339195bd",
+        "url": "https://raw.githubusercontent.com/magicleap/SuperGluePretrainedNetwork/ddcf11f42e7e0732a0c4607648f9448ea8d73590/models/weights/superglue_outdoor.pth"
+      },
+      "LICENSE": {
+        "git_blob_sha1": "afc1ed1db5d14d18e546de546762dd45fc78ef1d",
+        "sha256": "8780b2b1202d7011a5bd76046fb691d04725b08aaa83ec1887a4c3136c3fe898",
+        "url": "https://raw.githubusercontent.com/magicleap/SuperGluePretrainedNetwork/ddcf11f42e7e0732a0c4607648f9448ea8d73590/LICENSE"
+      }
+    },
+    "weights": "outdoor",
+    "training_dataset": "MegaDepth",
+    "selection": "a priori outdoor setting; not tuned on HPatches",
+    "shared_features": "pinned LightGlue SuperPoint, same checkpoint; no re-extraction"
+  },
+  "input_contract": "shared pixel keypoints and scores; descriptors transposed BND to BDN; official internal coordinate normalization"
+}

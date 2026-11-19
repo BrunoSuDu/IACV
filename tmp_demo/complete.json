@@ -1,0 +1,12 @@
+{
+  "protocol": "part2-v1",
+  "run_id": "1713015ea3c9497f9303f3068ee9c6b7",
+  "run_records": 2,
+  "edge_records": 2,
+  "feature_records": 3,
+  "latency_records": 0,
+  "primary_records": 2,
+  "auxiliary_records": 0,
+  "panorama_successes": 2,
+  "input_hashes_unchanged": true
+}

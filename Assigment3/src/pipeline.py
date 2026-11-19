@@ -160,7 +160,6 @@ class FramePipeline:
         encoder: ArcFace | None = None,
         gallery: GallerySnapshot | None = None,
         tau: float | None = None,
-        identity_verified: bool = False,
         show_aligned: bool = False,
         timings_ms: dict[str, float] | None = None,
     ) -> list[FaceResult]:
@@ -180,7 +179,7 @@ class FramePipeline:
             face.aligned = crop
             if encoder is not None and gallery is not None:
                 face.embedding_valid = (vector is not None) if has_templates else None
-                face.identity = identify(*gallery.match(vector), tau, validated=identity_verified)
+                face.identity = identify(*gallery.match(vector), tau)
 
         started = perf_counter()
         age_gender = self.age_gender.predict(frame.image, detections)
