@@ -44,6 +44,7 @@ results/D4/*
 !results/D5/
 results/D5/*
 !results/D5/failure_notes.md
+!results/D5/metrics.json
 
 !results/P2_test/
 results/P2_test/*
@@ -111,6 +112,44 @@ results/perf_ab/*
 !results/perf_ab/metrics.json
 !results/perf_ab/summary.csv
 !results/perf_ab/summary.md
+
+# Source of tau_gender in configs/app.toml and of the q / tau_e sensitivity tables
+!results/threshold_sensitivity/
+results/threshold_sensitivity/*
+!results/threshold_sensitivity/metrics.json
+!results/threshold_sensitivity/*.csv
+!results/threshold_sensitivity/*.png
+
+# Split and de-duplication counts (the per-image manifests stay local)
+!results/splits/
+results/splits/*
+!results/splits/*_metrics.json
+
+# Smoke runs on the local sample image (summary metrics only; replay logs stay local)
+!results/v3/
+results/v3/*
+!results/v3/smoke_metrics.json
+!results/v3/smoke_b2e1/
+results/v3/smoke_b2e1/*
+!results/v3/smoke_b2e1/metrics.json
+
+# System tests, window FPS and stability: pseudonymised counts only (logs and videos stay local)
+!results/system_tests/
+results/system_tests/*
+!results/system_tests/*/
+results/system_tests/*/*
+!results/system_tests/*/*/
+results/system_tests/*/*/*
+!results/system_tests/*/*/metrics.json
+!results/system_tests/*/*/summary.csv
+!results/system_tests/*/*/acceptance_table.md
+!results/stability/
+results/stability/*
+!results/stability/metrics.json
+!results/system_profile/
+results/system_profile/*
+!results/system_profile/metrics.json
+!results/system_profile/summary.csv
 
 !results/identity/
 results/identity/*

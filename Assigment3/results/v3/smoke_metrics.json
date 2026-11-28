@@ -1,0 +1,69 @@
+{
+  "purpose": "V3 smoke check with repeated local sample images",
+  "source": "data/samples/t1.jpg repeated into a temporary MP4",
+  "source_resolution": [
+    1280,
+    720
+  ],
+  "source_fps": 30,
+  "source_frames": 150,
+  "warmup_frames_excluded": 30,
+  "frame_step": 1,
+  "faces_in_sample": 6,
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "devices": {
+    "detector": "cuda",
+    "ArcFace": "cuda",
+    "age_gender": "cuda",
+    "facial_expression": "cuda"
+  },
+  "sample_gallery": "One synthetic unit-vector template to exercise ArcFace",
+  "window_resource_snapshot_before_close": {
+    "cpu_percent": 187.5,
+    "memory_bytes": 1590071296,
+    "gpu_percent": 53,
+    "gpu_used": 4651089920,
+    "gpu_total": 8589934592
+  },
+  "steady_displayed_frames": 118,
+  "window_fps": 18.627003567072016,
+  "window_timings_ms": {
+    "read": {
+      "median": 2.157650000299327,
+      "p95": 3.0528300000696618
+    },
+    "detection": {
+      "median": 17.12729999962903,
+      "p95": 21.550729999944444
+    },
+    "alignment_embedding": {
+      "median": 5.870599999980186,
+      "p95": 8.156904999577817
+    },
+    "age_gender": {
+      "median": 3.0647999997199804,
+      "p95": 4.551209999590354
+    },
+    "expression": {
+      "median": 9.791450000193436,
+      "p95": 15.848755000024534
+    },
+    "draw": {
+      "median": 11.674800000037067,
+      "p95": 15.966254999966623
+    },
+    "display_latency": {
+      "median": 82.14535000024625,
+      "p95": 101.57542999932046
+    }
+  },
+  "window_wall_s": 13.847265000000334,
+  "headless_wall_s": 7.362771999999495,
+  "headless_frames_per_s": 26.060564796387357,
+  "replay_consistency": {
+    "iou_threshold": 0.99,
+    "frames_compared": 150,
+    "mismatched_frames": 0,
+    "first_mismatch": null
+  }
+}

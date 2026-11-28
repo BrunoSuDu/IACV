@@ -384,8 +384,10 @@ class GuiControllerTests(unittest.TestCase):
         self.assertEqual(lines[-1]["status"], "fitted")
         self.assertTrue(all(camera.released for camera in self.cameras))
 
+        # Ari was not part of the calibration gallery, so the threshold is no longer validated.
         self.controller.enroll("0", "Ari", consent=True, replace=False)
-        self.assertEqual(self._result().identity_status, "Validated threshold 0.500")
+        self.assertEqual(self._result().identity_status, "Default threshold 0.400")
+        # Removing Ari restores exactly the calibrated gallery.
         self.controller.delete("Ari")
         deleted = self._result()
         self.assertEqual(deleted.names, ("Bruno",))

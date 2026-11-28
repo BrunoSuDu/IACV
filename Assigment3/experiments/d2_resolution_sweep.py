@@ -121,7 +121,7 @@ def write_selection_markdown(
         )
     lines.extend([
         "",
-        "## GPU 应用候选（供第 8 节双人验证视频实测选定）",
+        "## GPU 应用候选（由第 8 节系统场景 4 的窗口 FPS 确认）",
         "",
         "GPU 上 SCRFD 的 Medium AP–中位延迟帕累托前沿（延迟从低到高）："
         + "、".join(f"`{_key(r)}`" for r in gpu_front) + "。",
@@ -151,7 +151,7 @@ def write_selection_markdown(
         )
     lines.extend([
         "",
-        "> **待补实测**：按主设计第 8 节，在同一段独立录制的双人验证视频（≥25 fps，整帧步长 1，全模块开启）上实测 GPU 候选的窗口 FPS，在达到 25 FPS 的候选中选 Medium AP 最高者；全部低于 25 FPS 时选窗口 FPS 最高者。",
+        "> **待补实测**：按主设计第 8 节，用系统场景 4（两名注册者，30 fps）在 GUI 中回放，整帧步长 1、全模块开启，实测窗口 FPS：`scrfd_10g@640` 达到 25 FPS 则保留，否则改用 `scrfd_10g@480`；两者都低于 25 FPS 时选窗口 FPS 较高者。",
     ])
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

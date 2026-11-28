@@ -1,0 +1,138 @@
+{
+  "label_mapping": {
+    "affectnet": {
+      "0": "anger",
+      "1": "disgust",
+      "2": "fear",
+      "3": "happy",
+      "4": "sad",
+      "5": "surprise",
+      "6": "neutral",
+      "7": "contempt"
+    },
+    "btfer": {
+      "Angry": "anger",
+      "Disgust": "disgust",
+      "Fear": "fear",
+      "Happy": "happy",
+      "Neutral": "neutral",
+      "Sad": "sad",
+      "Surprise": "surprise"
+    }
+  },
+  "phash_max_hamming": 4,
+  "cross_partition_priority": [
+    "affectnet_test",
+    "btfer_test",
+    "affectnet_validation",
+    "affectnet_train"
+  ],
+  "overlap_reference": "all eligible images in earlier source partitions",
+  "partitions": {
+    "affectnet_test": {
+      "source_split": "package_test",
+      "input": 3199,
+      "kept": 2799,
+      "kept_by_label": {
+        "anger": 400,
+        "disgust": 400,
+        "fear": 400,
+        "happy": 400,
+        "neutral": 400,
+        "sad": 400,
+        "surprise": 399
+      },
+      "excluded_by_reason": {
+        "excluded_class": 400
+      },
+      "excluded_by_label": {
+        "contempt": 400
+      },
+      "matched_source_counts": {},
+      "unreadable_kept": 0
+    },
+    "btfer_test": {
+      "source_split": "all_images",
+      "input": 2100,
+      "kept": 2100,
+      "kept_by_label": {
+        "anger": 300,
+        "disgust": 300,
+        "fear": 300,
+        "happy": 300,
+        "neutral": 300,
+        "sad": 300,
+        "surprise": 300
+      },
+      "excluded_by_reason": {},
+      "excluded_by_label": {},
+      "matched_source_counts": {},
+      "unreadable_kept": 0
+    },
+    "affectnet_validation": {
+      "source_split": "package_val",
+      "input": 798,
+      "kept": 691,
+      "kept_by_label": {
+        "anger": 100,
+        "disgust": 99,
+        "fear": 95,
+        "happy": 100,
+        "neutral": 98,
+        "sad": 100,
+        "surprise": 99
+      },
+      "excluded_by_reason": {
+        "excluded_class": 100,
+        "perceptual_duplicate": 7
+      },
+      "excluded_by_label": {
+        "contempt": 100,
+        "fear": 5,
+        "neutral": 1,
+        "surprise": 1
+      },
+      "matched_source_counts": {
+        "affectnet:package_test": 7
+      },
+      "unreadable_kept": 0
+    },
+    "affectnet_train": {
+      "source_split": "package_train",
+      "input": 37533,
+      "kept": 32984,
+      "kept_by_label": {
+        "anger": 4907,
+        "disgust": 3624,
+        "fear": 4680,
+        "happy": 4988,
+        "neutral": 4966,
+        "sad": 4892,
+        "surprise": 4927
+      },
+      "excluded_by_reason": {
+        "excluded_class": 3745,
+        "perceptual_duplicate": 701,
+        "exact_duplicate": 103
+      },
+      "excluded_by_label": {
+        "anger": 92,
+        "contempt": 3745,
+        "disgust": 177,
+        "fear": 319,
+        "happy": 8,
+        "neutral": 33,
+        "sad": 106,
+        "surprise": 69
+      },
+      "matched_source_counts": {
+        "affectnet:package_test": 722,
+        "affectnet:package_val": 81,
+        "btfer:all_images": 1
+      },
+      "unreadable_kept": 0
+    }
+  },
+  "cross_partition_label_conflicts": 189,
+  "elapsed_s": 66.03650460000063
+}

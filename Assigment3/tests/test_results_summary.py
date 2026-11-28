@@ -76,6 +76,31 @@ class ResultsSummaryTests(unittest.TestCase):
             self.assertIn("0/150", md)
             self.assertIn("results/perf_ab/metrics.json", md)
 
+    def test_app_validation_reports_the_gender_threshold_bound_in_app_toml(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "v2" / "utkface_b2").mkdir(parents=True)
+            (root / "v2" / "utkface_b2" / "metrics.json").write_text(json.dumps({
+                "samples": 3430, "detection": {"matched": 3210},
+                "model": {"profile": "b2_regression", "weights": "b2_regression.onnx"},
+                "age": {"mae": 4.83, "q": 7.75},
+                "gender": {"tau": 0.5035, "accepted": 3210, "valid": 3210, "accepted_errors": 159, "macro_f1": 0.9504},
+            }), encoding="utf-8")
+            (root / "threshold_sensitivity").mkdir()
+            (root / "threshold_sensitivity" / "metrics.json").write_text(json.dumps({"sensitivity": {
+                "B_gender_error_target": [
+                    {"target_error_rate": 0.03, "found": True, "tau_g_val": 0.98908, "val_accepted": 2972,
+                     "val_total": 3210, "val_acceptance_rate": 0.9259, "val_accepted_error_rate": 0.0299},
+                ],
+            }}), encoding="utf-8")
+
+            md = build_summary(root)
+            self.assertIn("`τ_g=0.9891`（接受错误率 ≤3%）", md)
+            self.assertIn("性别接受 2972/3210", md)
+            self.assertIn("退化为 0.5035", md)
+            self.assertIn("results/threshold_sensitivity/metrics.json", md)
+            self.assertNotIn("S1–S3", md)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,21 @@
+{
+  "input_files": 24108,
+  "filename_labels_valid": 24098,
+  "excluded": {
+    "invalid_filename": 10,
+    "perceptual_duplicate": 411,
+    "exact_duplicate": 323,
+    "conflicting_duplicate_group": 509
+  },
+  "duplicate_label_conflicts": 548,
+  "kept": 22855,
+  "unreadable_kept": 0,
+  "partitions": {
+    "train": 15999,
+    "validation": 3430,
+    "test": 3426
+  },
+  "seed": 42,
+  "phash_max_hamming": 4,
+  "elapsed_s": 26.544332100002066
+}

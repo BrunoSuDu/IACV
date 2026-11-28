@@ -1,7 +1,9 @@
 import json
+import shutil
 import tempfile
 import tomllib
 import unittest
+import zlib
 from pathlib import Path
 from unittest.mock import patch
 
@@ -56,7 +58,11 @@ class FakeEncoder:
 
 def _photo(path: Path, level: int) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    assert imwrite(path, np.full((240, 320, 3), level, dtype=np.uint8))
+    image = np.full((240, 320, 3), level, dtype=np.uint8)
+    # A per-file marker in the top row (outside the face box) keeps every photo a distinct file.
+    marker = zlib.crc32(path.as_posix().encode("utf-8")).to_bytes(4, "little")
+    image[0, :4, 0] = np.frombuffer(marker, dtype=np.uint8)
+    assert imwrite(path, image)
 
 
 def _layout(root: Path) -> None:
@@ -102,6 +108,15 @@ class ScanTests(unittest.TestCase):
             (root / "Carol/val").rmdir()
             (root / "Carol").rmdir()
             with self.assertRaisesRegex(ValueError, "unenrolled"):
+                ip.scan_photos(root)
+
+    def test_rejects_the_same_photo_copied_into_enroll_and_test(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _layout(root)
+            self.assertEqual(len(ip.scan_photos(root)), len(NAMES))
+            shutil.copyfile(root / "Alice/enroll/frontal/f0.png", root / "Alice/test/frontal/copy.png")
+            with self.assertRaisesRegex(ValueError, "Alice/enroll/frontal/f0.png = Alice/test/frontal/copy.png"):
                 ip.scan_photos(root)
 
     def test_gallery_uses_mixed_set_or_falls_back_to_frontal_first(self):

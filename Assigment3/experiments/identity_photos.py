@@ -22,6 +22,7 @@ into the app, so live runs, system tests and the demo use the evaluated gallery 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from dataclasses import dataclass, field
@@ -138,7 +139,28 @@ def scan_photos(root: Path) -> list[Person]:
         raise ValueError("val/ needs photos of at least one enrolled and one unenrolled person.")
     if not any(p.test for p in people):
         raise ValueError("No test photos found.")
+    check_duplicate_photos(root, people)
     return people
+
+
+def check_duplicate_photos(root: Path, people: list[Person]) -> None:
+    """Refuse byte-identical copies: one photo in enroll/, val/ and test/ at once would leak across sets.
+
+    Only exact copies are detected; near-identical burst shots still need the volunteers to take
+    val/ and test/ at another time or place, as the README asks.
+    """
+    seen: dict[str, Path] = {}
+    clashes: list[str] = []
+    for person in people:
+        photos = [p for p, _ in person.enroll] + list(person.val) + [p for p, _ in person.test]
+        for photo in photos:
+            digest = hashlib.sha1(photo.read_bytes()).hexdigest()
+            first = seen.setdefault(digest, photo)
+            if first != photo:
+                clashes.append(f"{first.relative_to(root).as_posix()} = {photo.relative_to(root).as_posix()}")
+    if clashes:
+        listed = "\n  ".join(clashes[:10])
+        raise ValueError(f"These photos are identical copies; keep each photo in one folder only:\n  {listed}")
 
 
 # ---------------------------------------------------------------------------

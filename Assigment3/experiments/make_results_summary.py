@@ -477,6 +477,20 @@ def _section_expression(results_dir: Path) -> list[str]:
     return lines
 
 
+# configs/app.toml binds tau_gender to this accepted-error target on UTKFace val
+# (results/threshold_sensitivity/metrics.json, sensitivity.B_gender_error_target).
+APP_GENDER_ERROR_TARGET = 0.03
+
+
+def _gender_target_row(results_dir: Path, target: float) -> dict | None:
+    sens = _load_json(results_dir / "threshold_sensitivity" / "metrics.json")
+    rows = (sens or {}).get("sensitivity", {}).get("B_gender_error_target", [])
+    return next(
+        (row for row in rows if row.get("found") and abs(float(row.get("target_error_rate", -1)) - target) < 1e-9),
+        None,
+    )
+
+
 def _section_app_validation(results_dir: Path) -> list[str]:
     lines = ["## 5. 当前应用配置验证（`configs/app.toml` 绑定阈值）", ""]
     utk_b2 = _load_json(results_dir / "v2" / "utkface_b2" / "metrics.json")
@@ -489,20 +503,38 @@ def _section_app_validation(results_dir: Path) -> list[str]:
         "| 模块 / 验证集 | 模型配置 | 有效匹配 / 总样本 | 验证指标 | 绑定阈值 | 接受情况 |",
         "| --- | --- | ---: | --- | --- | --- |",
     ])
+    sources = []
+    gender_note = None
     if utk_b2 is not None:
         det = utk_b2.get("detection", {})
         age = utk_b2.get("age", {})
         gen = utk_b2.get("gender", {})
         mod = utk_b2.get("model", {})
-        acc_rate = (gen["accepted"] / gen["valid"]) if gen.get("valid") else None
-        err_rate = (gen["accepted_errors"] / gen["accepted"]) if gen.get("accepted") else None
+        target = _gender_target_row(results_dir, APP_GENDER_ERROR_TARGET)
+        if target is not None:
+            tau_text = f"`τ_g={_f4(target.get('tau_g_val'))}`（接受错误率 ≤{APP_GENDER_ERROR_TARGET:.0%}）"
+            accepted, valid = target.get("val_accepted"), target.get("val_total")
+            acc_rate, err_rate = target.get("val_acceptance_rate"), target.get("val_accepted_error_rate")
+            gender_note = (
+                f"- 性别标签阈值：设计原定接受错误率 ≤5% 时，`B2_regression` 的 `τ_g` 退化为 {_f4(gen.get('tau'))}"
+                f"（接受 {gen.get('accepted')}/{gen.get('valid')}，几乎不拒识）；在验证集比较 1%–5% 目标后，"
+                f"应用改用 ≤{APP_GENDER_ERROR_TARGET:.0%}。"
+            )
+        else:
+            tau_text = f"`τ_g={_f4(gen.get('tau'))}`"
+            accepted, valid = gen.get("accepted"), gen.get("valid")
+            acc_rate = (gen["accepted"] / gen["valid"]) if gen.get("valid") else None
+            err_rate = (gen["accepted_errors"] / gen["accepted"]) if gen.get("accepted") else None
         lines.append(
             f"| 外观年龄与性别标签（UTKFace val） | `{mod.get('profile')}` (`{mod.get('weights')}`) | "
             f"{det.get('matched')}/{utk_b2.get('samples')} | "
             f"MAE {_f2(age.get('mae'))} 岁，性别 Macro-F1 {_f4(gen.get('macro_f1'))} | "
-            f"`q={_f2(age.get('q'))}`，`τ_g={_f4(gen.get('tau'))}` | "
-            f"接受 {gen.get('accepted')}/{gen.get('valid')}（{_pct(acc_rate)}），错误率 {_pct(err_rate)} |"
+            f"`q={_f2(age.get('q'))}`，{tau_text} | "
+            f"性别接受 {accepted}/{valid}（{_pct(acc_rate)}），错误率 {_pct(err_rate)} |"
         )
+        sources.append("`results/v2/utkface_b2/metrics.json`")
+        if target is not None:
+            sources.append("`results/threshold_sensitivity/metrics.json`")
     if aff_e1 is not None:
         det = aff_e1.get("detection", {})
         ex = aff_e1.get("expression", {})
@@ -516,11 +548,11 @@ def _section_app_validation(results_dir: Path) -> list[str]:
             f"`τ_e={_f4(ex.get('tau'))}` | "
             f"接受 {ex.get('accepted')}/{ex.get('valid')}（{_pct(acc_rate)}），错误率 {_pct(err_rate)} |"
         )
-    lines.extend([
-        "",
-        "来源：`results/v2/utkface_b2/metrics.json`、`results/v2/affectnet_e1/metrics.json`",
-        "",
-    ])
+        sources.append("`results/v2/affectnet_e1/metrics.json`")
+    lines.append("")
+    if gender_note is not None:
+        lines.extend([gender_note, ""])
+    lines.extend([f"来源：{'、'.join(sources)}", ""])
     return lines
 
 
@@ -650,7 +682,7 @@ def _section_perf_ab(results_dir: Path) -> list[str]:
             f"- 共用 224×224 裁剪一致性校验（B 对 C 首轮）：不一致帧数 `{parity.get('mismatched_frames')}/{parity.get('frames_compared')}`。"
         )
     lines.extend([
-        "- 注：上表为 6 张脸静图的无窗口全速吞吐，不等同于实时窗口 FPS；应用检测器的正式选型仍按设计第 8 节用独立双人验证视频窗口实测。",
+        "- 注：上表为 6 张脸静图的无窗口全速吞吐，不等同于实时窗口 FPS；应用检测器的最终选择按设计第 8 节，用系统场景 4（两名注册者，30 fps）的 GUI 回放实测窗口 FPS。",
         "",
         "来源：`results/perf_ab/metrics.json`、`results/perf_ab/summary.csv`、`results/perf_ab/summary.md`",
         "",
@@ -663,7 +695,8 @@ def build_summary(results_dir: Path) -> str:
         "# 实验结果汇总",
         "",
         "本文件由 `experiments/make_results_summary.py` 从本地 `results/` 下的结果文件自动生成。",
-        "各项身份识别正式评估（S1–S3、A1）、25 FPS 检测器实测选型、输出稳定性与五个系统场景待采集志愿者录像后补充。",
+        "身份识别正式评估（手机照片：定阈、Rank-1、FAR/FRR、注册张数、人脸尺寸与 A1）、场景 4 窗口 FPS 与检测器确认、"
+        "输出稳定性和五个系统场景，待志愿者照片与场景录像完成后补充。",
         "",
     ]
     lines.extend(_section_splits_and_padding(results_dir))

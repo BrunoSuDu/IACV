@@ -1,0 +1,475 @@
+{
+  "experiment": "D5",
+  "config_file": "configs\\d5.toml",
+  "seed": 42,
+  "primary_detector": "scrfd_10g",
+  "input_size": 640,
+  "operating_score_thresh": 0.5,
+  "iou_thresh": 0.5,
+  "dependencies": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "opencv-python": "5.0.0.93",
+    "onnxruntime-gpu": "1.31.1",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "categories": {
+    "small_face": [
+      {
+        "rank": 1,
+        "primary": true,
+        "file": "small_face_01.jpg",
+        "event": "5--Car_Accident",
+        "stem": "5_Car_Accident_Accident_5_202",
+        "image_size": [
+          1024,
+          578
+        ],
+        "valid_gt_count": 8,
+        "primary_tp": 5,
+        "primary_pred_count": 5,
+        "target_missed_indices": [
+          4,
+          5
+        ],
+        "target_boxes_xywh": [
+          [
+            710.0,
+            90.0,
+            8.0,
+            8.0
+          ],
+          [
+            794.0,
+            83.0,
+            8.0,
+            10.0
+          ]
+        ],
+        "missed_by_detector": {
+          "scrfd_10g": 2,
+          "scrfd_500m": 2,
+          "yunet": 2
+        },
+        "explanation": "Contains 2 missed small valid face(s) (height 8\u201310 px, width 8\u20138 px). After 640\u00d7640 letterboxing, tiny faces shrink below the effective receptive scale of stride-8 anchors and fall below score 0.5 (SCRFD-10G missed 2/2, SCRFD-0.5G missed 2/2, YuNet missed 2/2)."
+      },
+      {
+        "rank": 2,
+        "primary": false,
+        "file": "small_face_02.jpg",
+        "event": "21--Festival",
+        "stem": "21_Festival_Festival_21_225",
+        "image_size": [
+          1024,
+          768
+        ],
+        "valid_gt_count": 8,
+        "primary_tp": 6,
+        "primary_pred_count": 6,
+        "target_missed_indices": [
+          5,
+          7
+        ],
+        "target_boxes_xywh": [
+          [
+            822.0,
+            281.0,
+            7.0,
+            10.0
+          ],
+          [
+            423.0,
+            233.0,
+            9.0,
+            11.0
+          ]
+        ],
+        "missed_by_detector": {
+          "scrfd_10g": 2,
+          "scrfd_500m": 2,
+          "yunet": 2
+        },
+        "explanation": "Contains 2 missed small valid face(s) (height 10\u201311 px, width 7\u20139 px). After 640\u00d7640 letterboxing, tiny faces shrink below the effective receptive scale of stride-8 anchors and fall below score 0.5 (SCRFD-10G missed 2/2, SCRFD-0.5G missed 2/2, YuNet missed 2/2)."
+      },
+      {
+        "rank": 3,
+        "primary": false,
+        "file": "small_face_03.jpg",
+        "event": "45--Balloonist",
+        "stem": "45_Balloonist_Balloonist_45_692",
+        "image_size": [
+          1024,
+          768
+        ],
+        "valid_gt_count": 8,
+        "primary_tp": 1,
+        "primary_pred_count": 1,
+        "target_missed_indices": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "target_boxes_xywh": [
+          [
+            683.0,
+            741.0,
+            10.0,
+            13.0
+          ],
+          [
+            657.0,
+            716.0,
+            7.0,
+            10.0
+          ],
+          [
+            701.0,
+            720.0,
+            12.0,
+            15.0
+          ],
+          [
+            906.0,
+            724.0,
+            7.0,
+            12.0
+          ],
+          [
+            948.0,
+            721.0,
+            11.0,
+            15.0
+          ],
+          [
+            933.0,
+            716.0,
+            8.0,
+            10.0
+          ]
+        ],
+        "missed_by_detector": {
+          "scrfd_10g": 6,
+          "scrfd_500m": 6,
+          "yunet": 5
+        },
+        "explanation": "Contains 6 missed small valid face(s) (height 10\u201315 px, width 7\u201312 px). After 640\u00d7640 letterboxing, tiny faces shrink below the effective receptive scale of stride-8 anchors and fall below score 0.5 (SCRFD-10G missed 6/6, SCRFD-0.5G missed 6/6, YuNet missed 5/6)."
+      },
+      {
+        "rank": 4,
+        "primary": false,
+        "file": "small_face_04.jpg",
+        "event": "2--Demonstration",
+        "stem": "2_Demonstration_Demonstration_Or_Protest_2_915",
+        "image_size": [
+          1024,
+          683
+        ],
+        "valid_gt_count": 8,
+        "primary_tp": 3,
+        "primary_pred_count": 3,
+        "target_missed_indices": [
+          1,
+          4,
+          5,
+          6,
+          7
+        ],
+        "target_boxes_xywh": [
+          [
+            60.0,
+            344.0,
+            17.0,
+            18.0
+          ],
+          [
+            263.0,
+            268.0,
+            13.0,
+            14.0
+          ],
+          [
+            768.0,
+            226.0,
+            10.0,
+            13.0
+          ],
+          [
+            799.0,
+            237.0,
+            8.0,
+            11.0
+          ],
+          [
+            914.0,
+            208.0,
+            11.0,
+            14.0
+          ]
+        ],
+        "missed_by_detector": {
+          "scrfd_10g": 5,
+          "scrfd_500m": 5,
+          "yunet": 4
+        },
+        "explanation": "Contains 5 missed small valid face(s) (height 11\u201318 px, width 8\u201317 px). After 640\u00d7640 letterboxing, tiny faces shrink below the effective receptive scale of stride-8 anchors and fall below score 0.5 (SCRFD-10G missed 5/5, SCRFD-0.5G missed 5/5, YuNet missed 4/5)."
+      }
+    ],
+    "large_pose": [
+      {
+        "rank": 1,
+        "primary": true,
+        "file": "large_pose_01.jpg",
+        "event": "20--Family_Group",
+        "stem": "20_Family_Group_Family_Group_20_90",
+        "image_size": [
+          1024,
+          768
+        ],
+        "valid_gt_count": 4,
+        "primary_tp": 1,
+        "primary_pred_count": 1,
+        "target_missed_indices": [
+          0
+        ],
+        "target_boxes_xywh": [
+          [
+            692.0,
+            620.0,
+            92.0,
+            138.0
+          ]
+        ],
+        "missed_by_detector": {
+          "scrfd_10g": 1,
+          "scrfd_500m": 1,
+          "yunet": 1
+        },
+        "explanation": "Contains 1 missed atypical-pose face(s) (height 138\u2013138 px, non-occluded). Extreme yaw/profile angle hides one eye and distorts facial geometry relative to canonical frontal training priors (SCRFD-10G missed 1/1, SCRFD-0.5G missed 1/1, YuNet missed 1/1)."
+      },
+      {
+        "rank": 2,
+        "primary": false,
+        "file": "large_pose_02.jpg",
+        "event": "50--Celebration_Or_Party",
+        "stem": "50_Celebration_Or_Party_houseparty_50_345",
+        "image_size": [
+          1024,
+          1115
+        ],
+        "valid_gt_count": 5,
+        "primary_tp": 3,
+        "primary_pred_count": 3,
+        "target_missed_indices": [
+          2
+        ],
+        "target_boxes_xywh": [
+          [
+            957.0,
+            104.0,
+            59.0,
+            112.0
+          ]
+        ],
+        "missed_by_detector": {
+          "scrfd_10g": 1,
+          "scrfd_500m": 1,
+          "yunet": 1
+        },
+        "explanation": "Contains 1 missed atypical-pose face(s) (height 112\u2013112 px, non-occluded). Extreme yaw/profile angle hides one eye and distorts facial geometry relative to canonical frontal training priors (SCRFD-10G missed 1/1, SCRFD-0.5G missed 1/1, YuNet missed 1/1)."
+      },
+      {
+        "rank": 3,
+        "primary": false,
+        "file": "large_pose_03.jpg",
+        "event": "21--Festival",
+        "stem": "21_Festival_Festival_21_414",
+        "image_size": [
+          1024,
+          683
+        ],
+        "valid_gt_count": 5,
+        "primary_tp": 1,
+        "primary_pred_count": 1,
+        "target_missed_indices": [
+          0
+        ],
+        "target_boxes_xywh": [
+          [
+            595.0,
+            330.0,
+            44.0,
+            92.0
+          ]
+        ],
+        "missed_by_detector": {
+          "scrfd_10g": 1,
+          "scrfd_500m": 1,
+          "yunet": 1
+        },
+        "explanation": "Contains 1 missed atypical-pose face(s) (height 92\u201392 px, non-occluded). Extreme yaw/profile angle hides one eye and distorts facial geometry relative to canonical frontal training priors (SCRFD-10G missed 1/1, SCRFD-0.5G missed 1/1, YuNet missed 1/1)."
+      },
+      {
+        "rank": 4,
+        "primary": false,
+        "file": "large_pose_04.jpg",
+        "event": "12--Group",
+        "stem": "12_Group_Team_Organized_Group_12_Group_Team_Organized_Group_12_536",
+        "image_size": [
+          1024,
+          683
+        ],
+        "valid_gt_count": 3,
+        "primary_tp": 1,
+        "primary_pred_count": 3,
+        "target_missed_indices": [
+          2
+        ],
+        "target_boxes_xywh": [
+          [
+            842.0,
+            50.0,
+            60.0,
+            84.0
+          ]
+        ],
+        "missed_by_detector": {
+          "scrfd_10g": 1,
+          "scrfd_500m": 1,
+          "yunet": 1
+        },
+        "explanation": "Contains 1 missed atypical-pose face(s) (height 84\u201384 px, non-occluded). Extreme yaw/profile angle hides one eye and distorts facial geometry relative to canonical frontal training priors (SCRFD-10G missed 1/1, SCRFD-0.5G missed 1/1, YuNet missed 1/1)."
+      }
+    ],
+    "heavy_occlusion": [
+      {
+        "rank": 1,
+        "primary": true,
+        "file": "heavy_occlusion_01.jpg",
+        "event": "2--Demonstration",
+        "stem": "2_Demonstration_Political_Rally_2_940",
+        "image_size": [
+          1024,
+          804
+        ],
+        "valid_gt_count": 4,
+        "primary_tp": 2,
+        "primary_pred_count": 2,
+        "target_missed_indices": [
+          3
+        ],
+        "target_boxes_xywh": [
+          [
+            302.0,
+            390.0,
+            186.0,
+            230.0
+          ]
+        ],
+        "missed_by_detector": {
+          "scrfd_10g": 1,
+          "scrfd_500m": 1,
+          "yunet": 1
+        },
+        "explanation": "Contains 1 missed heavily occluded face(s) (height 230\u2013230 px, typical pose). Major facial landmarks are blocked by foreground objects/hands/crowds, reducing confidence below the 0.5 threshold (SCRFD-10G missed 1/1, SCRFD-0.5G missed 1/1, YuNet missed 1/1)."
+      },
+      {
+        "rank": 2,
+        "primary": false,
+        "file": "heavy_occlusion_02.jpg",
+        "event": "2--Demonstration",
+        "stem": "2_Demonstration_Protesters_2_260",
+        "image_size": [
+          1024,
+          909
+        ],
+        "valid_gt_count": 4,
+        "primary_tp": 3,
+        "primary_pred_count": 3,
+        "target_missed_indices": [
+          1
+        ],
+        "target_boxes_xywh": [
+          [
+            318.0,
+            194.0,
+            96.0,
+            92.0
+          ]
+        ],
+        "missed_by_detector": {
+          "scrfd_10g": 1,
+          "scrfd_500m": 1,
+          "yunet": 0
+        },
+        "explanation": "Contains 1 missed heavily occluded face(s) (height 92\u201392 px, typical pose). Major facial landmarks are blocked by foreground objects/hands/crowds, reducing confidence below the 0.5 threshold (SCRFD-10G missed 1/1, SCRFD-0.5G missed 1/1, YuNet missed 0/1)."
+      },
+      {
+        "rank": 3,
+        "primary": false,
+        "file": "heavy_occlusion_03.jpg",
+        "event": "38--Tennis",
+        "stem": "38_Tennis_Tennis_38_692",
+        "image_size": [
+          1024,
+          768
+        ],
+        "valid_gt_count": 5,
+        "primary_tp": 3,
+        "primary_pred_count": 3,
+        "target_missed_indices": [
+          4
+        ],
+        "target_boxes_xywh": [
+          [
+            641.0,
+            119.0,
+            292.0,
+            352.0
+          ]
+        ],
+        "missed_by_detector": {
+          "scrfd_10g": 1,
+          "scrfd_500m": 1,
+          "yunet": 1
+        },
+        "explanation": "Contains 1 missed heavily occluded face(s) (height 352\u2013352 px, typical pose). Major facial landmarks are blocked by foreground objects/hands/crowds, reducing confidence below the 0.5 threshold (SCRFD-10G missed 1/1, SCRFD-0.5G missed 1/1, YuNet missed 1/1)."
+      },
+      {
+        "rank": 4,
+        "primary": false,
+        "file": "heavy_occlusion_04.jpg",
+        "event": "20--Family_Group",
+        "stem": "20_Family_Group_Family_Group_20_193",
+        "image_size": [
+          1024,
+          1471
+        ],
+        "valid_gt_count": 3,
+        "primary_tp": 2,
+        "primary_pred_count": 2,
+        "target_missed_indices": [
+          2
+        ],
+        "target_boxes_xywh": [
+          [
+            562.0,
+            843.0,
+            80.0,
+            161.0
+          ]
+        ],
+        "missed_by_detector": {
+          "scrfd_10g": 1,
+          "scrfd_500m": 0,
+          "yunet": 1
+        },
+        "explanation": "Contains 1 missed heavily occluded face(s) (height 161\u2013161 px, typical pose). Major facial landmarks are blocked by foreground objects/hands/crowds, reducing confidence below the 0.5 threshold (SCRFD-10G missed 1/1, SCRFD-0.5G missed 0/1, YuNet missed 1/1)."
+      }
+    ]
+  },
+  "total_elapsed_s": 1.8390539000029094
+}

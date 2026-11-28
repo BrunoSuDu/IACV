@@ -46,6 +46,23 @@ python -m venv .venv
 | 自训 `B2_regression`、`B2_groups`（外观年龄与性别标签） | 基于 torchvision `MobileNetV3-Large`（ImageNet 预训练）在 UTKFace 上微调导出 | `models/b2_regression.onnx`、`models/b2_groups.onnx` | torchvision 权重为 BSD-3；UTKFace 为非商业研究许可；派生权重需按数据许可确认，默认不分发（可由下文训练命令本地复现） |
 | 自训 `E1`（面部表情） | 基于 torchvision `MobileNetV3-Large`（ImageNet 预训练）在 AffectNet Aligned 上微调导出 | `models/e1_mobilenetv3.onnx` | torchvision 权重为 BSD-3；AffectNet 为研究许可；派生权重需按数据许可确认，默认不分发（可由下文训练命令本地复现） |
 
+### 获取预训练权重
+
+InsightFace 的两个模型包来自 [InsightFace v0.7 发布页](https://github.com/deepinsight/insightface/releases/tag/v0.7)（[buffalo_l.zip](https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_l.zip)、[buffalo_s.zip](https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_s.zip)），使用前请阅读其非商业研究许可。YuNet 来自 [OpenCV Zoo](https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx)，FERPlus 来自 [ONNX Model Zoo](https://github.com/onnx/models/raw/main/validated/vision/body_analysis/emotion_ferplus/model/emotion-ferplus-8.onnx)。把四个文件下载到 `models/downloads/` 后，在项目根目录执行：
+
+```powershell
+Expand-Archive models\downloads\buffalo_l.zip -DestinationPath models\downloads\buffalo_l
+Expand-Archive models\downloads\buffalo_s.zip -DestinationPath models\downloads\buffalo_s
+Copy-Item models\downloads\buffalo_l\det_10g.onnx models\scrfd_10g_kps.onnx
+Copy-Item models\downloads\buffalo_s\det_500m.onnx models\scrfd_500m_kps.onnx
+Move-Item models\downloads\face_detection_yunet_2023mar.onnx models\
+Move-Item models\downloads\emotion-ferplus-8.onnx models\
+```
+
+完成后，`models/downloads/buffalo_s/` 中应有 `w600k_mbf.onnx` 与 `genderage.onnx`。若某个 zip 解压后多出一层同名子目录，把其中的 `.onnx` 上移一层。
+
+**没有自训权重时**：默认配置 [configs/app.toml](configs/app.toml) 使用不分发的 `B2_regression` 与 `E1`；缺少这两个文件时，年龄、性别和表情模块显示 `unavailable`，应用其余部分照常运行。只用上述预训练权重运行时，改用 [configs/app_pretrained.toml](configs/app_pretrained.toml)（`genderage` + `FERPlus`，阈值已在同一验证集上标定，见第 6 节）。
+
 ---
 
 ## 4. 数据获取与本地目录结构
@@ -88,6 +105,12 @@ data/
 .\.venv\Scripts\python.exe app.py
 ```
 
+只有预训练权重时（见第 3 节）：
+
+```powershell
+.\.venv\Scripts\python.exe app.py --config configs\app_pretrained.toml
+```
+
 界面说明：
 - **顶部工具栏**：在 `CAMERA` 输入摄像头编号（如 `0`）或点 `Open video…` 选择本地视频，`Use camera` 切回摄像头；`Start` / `Stop` 控制运行；`Save replay log` 将本次运行写入 `results/v3/` 的 JSONL 日志。
 - **MODULES 卡片**：可实时开关 `Identity`、`Apparent age & gender label`、`Facial expression`、`Mirror`、`Show aligned faces`，以及整帧步长 `Frame step`（`1` / `2` / `3`，跳过的帧保留上一完整画面与框）。
@@ -98,11 +121,15 @@ data/
   - `Evaluation recording`：按脚本录制五个必做系统场景，并导出回放、计分命令（见第 7 节“系统场景录制与评估”）。`Session…` 选择或切换评估会话目录。
 - **底部状态栏**：显示窗口实际更新 FPS、帧到窗口延迟、进程 CPU 与内存、GPU 利用率与显存（无 NVML 时为 `N/A`）、各阶段近期中位/p95 耗时、四个显示阈值状态与各模型实际运行设备。
 
+### 哪些人脸会被分析
+
+每张检测到的人脸（检测分数 ≥ `score_thresh`，默认 0.5）都会画框、显示检测分数并与图库比对。外观年龄、性别标签和表情只对**足够可见**的人脸估计：检测框短边 ≥ `[analysis] min_face_px`（默认 32 px）。更小的人脸三项都显示 `unavailable (small face)`，日志中 `state = "unavailable"`、`reason = "small_face"`。32 px 是 WIDER FACE 人脸高度分箱的边界，SCRFD-10G 召回率在此处从 0.63 升到 0.86（`results/D3/metrics.json`）；属性验证集与测试集都经过离线检测链，不受这个门槛影响。
+
 ### 身份阈值状态与显示区别
 
-- **经验证阈值（`Validated threshold`）**：当前识别配置完成 `calibrate` 后，相似度 ≥ τ 显示姓名（绿色 `confirmed` 背景），低于 τ 显示 `Unknown`。
-- **默认阈值（`Default threshold 0.400`）**：未完成 `calibrate` 时使用开发保守默认值 `0.40`，命中时人脸标签显示 `<name> (default τ)`（琥珀色 `provisional` 背景），**仅作开发预览**；正式演示与系统评估使用 `experiments.identity_photos --apply` 在验证照片上拟合并写入的阈值。
-- 阈值主要由检测、对齐和嵌入配置决定；在 1:N 开集识别中，图库规模变化会改变误接收率，图库少于 20 人时将其作为近似，正式评估时需记录定阈时的图库规模，规模明显变化后建议重新定阈。
+- **经验证阈值（`Validated threshold`）**：τ 只对定阈时的识别配置**和图库**有效。两者都与定阈时一致时，相似度 ≥ τ 显示姓名（绿色 `confirmed` 背景），低于 τ 显示 `Unknown`。
+- **默认阈值（`Default threshold 0.400`）**：尚未定阈，或定阈后更换了检测、对齐、嵌入配置，或注册、替换、删除了任何人（图库版本改变）时，使用开发保守默认值 `0.40`，命中时人脸标签显示 `<name> (default τ)`（琥珀色 `provisional` 背景），**仅作开发预览**。正式演示与系统评估使用 `experiments.identity_photos --apply` 在验证照片上拟合、并与所装图库一起写入的阈值。
+- 原因：在 1:N 开集识别中，每增减一个人都会改变误接收行为，定阈后新注册的人也从未作为验证探针出现，因此图库一变就回到 `provisional`，直到重新定阈。
 
 ### 命令行（CLI）子命令
 
@@ -131,16 +158,19 @@ CLI 实时窗口快捷键：`I` / `G` / `E` 开关身份 / 年龄性别 / 表情
 
 | 模块 | 配置项（`configs/app.toml`） | 绑定阈值与状态 | 验证来源 |
 | --- | --- | --- | --- |
-| 检测 | `model = "scrfd_10g"`, `input_size = 640`, `score_thresh = 0.5`, `nms_thresh = 0.4` | D2 候选之一（待双人 25 FPS 视频最终确认） | `results/D1/metrics.json`、`results/D2/selection.md` |
-| 身份识别 | `model = "models/downloads/buffalo_s/w600k_mbf.onnx"` | `default_tau = 0.40`（尚未用验证照片定阈，命中标为 `provisional`） | 待 `experiments.identity_photos --apply` 定阈 |
+| 检测 | `model = "scrfd_10g"`, `input_size = 640`, `score_thresh = 0.5`, `nms_thresh = 0.4` | D2 GPU 候选中 Medium AP 最高者；场景 4 的 GUI 回放窗口 FPS ≥ 25 时保留，否则改用 `input_size = 480`（属性阈值随之失效，需按第 7 节重定） | `results/D1/metrics.json`、`results/D2/selection.md` |
+| 属性分析门槛 | `[analysis] min_face_px = 32` | 检测框短边 < 32 px 的人脸不估计属性（显示 `unavailable (small face)`） | `results/D3/metrics.json`（人脸高度分箱召回） |
+| 身份识别 | `model = "models/downloads/buffalo_s/w600k_mbf.onnx"` | `default_tau = 0.40`（尚未用验证照片定阈，命中标为 `provisional`）；定阈后 τ 与图库版本一起写入 `[identity_calibration]` | 待 `experiments.identity_photos --apply` 定阈 |
 | 外观年龄与性别标签 | `profile = "b2_regression"`, `model = "models/b2_regression.onnx"` | `q = 7.7503` 岁（下界截零），`tau_gender = 0.9891`（验证集接受错误率 ≤ 3%） | `results/v2/utkface_b2/metrics.json`（UTKFace val 3,210/3,430）、`results/threshold_sensitivity/metrics.json` |
 | 面部表情 | `profile = "e1"`, `model = "models/e1_mobilenetv3.onnx"` | `tau_expression = 0.4812` | `results/v2/affectnet_e1/metrics.json`（AffectNet val 691/691，50% 补边） |
 
-### 切换回预训练基线（`genderage` / `ferplus`）
+### 预训练基线配置（`genderage` / `ferplus`）
 
-若需对比或以预训练权重运行，将 [configs/app.toml](configs/app.toml) 中对应段改为：
-- `[age_gender]`：`profile = "genderage"`，`model = "models/downloads/buffalo_s/genderage.onnx"`，并填入 `results/v2/utkface/metrics.json` 中的 `config_id`、`q`（`15.3229`）与 `tau_gender`（`0.9521`）；
-- `[expression]`：`profile = "ferplus"`，`model = "models/emotion-ferplus-8.onnx"`，并填入 `results/v2/affectnet_pad_selected/metrics.json` 中的 `config_id` 与 `tau_expression`（`0.6195`）。
+[configs/app_pretrained.toml](configs/app_pretrained.toml) 是只用预训练权重的完整配置，GUI 用 `app.py --config configs\app_pretrained.toml`，CLI 子命令用 `--config configs\app_pretrained.toml`。其中的验证签名和阈值来自同一验证集：
+- `[age_gender]`：`profile = "genderage"`，`validation_id`、`q`（`15.3229`）与 `tau_gender`（`0.9521`，接受错误率 ≤ 5%）来自 `results/v2/utkface/metrics.json`；
+- `[expression]`：`profile = "ferplus"`，`validation_id` 与 `tau_expression`（`0.6195`）来自 `results/v2/affectnet_pad_selected/metrics.json`。
+
+身份阈值写在各自的配置文件里：用这份配置做正式身份评估时，给 `identity_photos` 加 `--config configs\app_pretrained.toml`。
 
 支持的所有 ONNX 接口规格与内部细节见 [docs/how_it_works.md](docs/how_it_works.md)。
 
@@ -200,6 +230,11 @@ CLI 实时窗口快捷键：`I` / `G` / `E` 开关身份 / 年龄性别 / 表情
 
 # E1 去权重消融（仅验证集对照 -> results/E1_unweighted/）
 .\.venv\Scripts\python.exe -B -m train.train_expression --config configs\e1_unweighted.toml --no-export
+
+# E1 填充方式对照：先用已缓存的关键点生成边缘复制填充缓存 data/cache/affectnet_224_rep，
+# 再用同一配置只在验证集对照（-> results/E1_weighted_rep/）
+.\.venv\Scripts\python.exe -B -m experiments.make_replicate_cache
+.\.venv\Scripts\python.exe -B -m train.train_expression --config configs\e1_weighted.toml --cache-dir data\cache\affectnet_224_rep --output-dir results\E1_weighted_rep --no-export
 ```
 
 ### 应用配置验证与正式冻结测试（P2 / P3）
@@ -208,6 +243,10 @@ CLI 实时窗口快捷键：`I` / `G` / `E` 开关身份 / 年龄性别 / 表情
 # 对当前 configs/app.toml 的模型在验证集定显示阈值 -> results/v2/utkface_b2、results/v2/affectnet_e1
 .\.venv\Scripts\python.exe -B -m experiments.calibrate_v2 utkface --device cuda --output results\v2\utkface_b2
 .\.venv\Scripts\python.exe -B -m experiments.calibrate_v2 affectnet --device cuda --output results\v2\affectnet_e1
+
+# 阈值敏感性（只读已有预测）：在验证集比较 q 的分位数、τ_g 的错误率目标（1%–5%）与 τ_e 的接受比例；
+# configs/app.toml 的 tau_gender 取其中 ≤3% 一档。测试集各档只作描述，不参与选择 -> results/threshold_sensitivity/
+.\.venv\Scripts\python.exe -B -m experiments.threshold_sensitivity
 
 # P2 冻结测试（UTKFace test：B0 vs B2_regression vs B2_groups -> results/P2_test/）
 .\.venv\Scripts\python.exe -B -m experiments.eval_age_gender --config configs\frozen\p2_age_gender.toml
@@ -234,8 +273,9 @@ CLI 实时窗口快捷键：`I` / `G` / `E` 开关身份 / 年龄性别 / 表情
 # 输出稳定性统计（单人静坐片段的步长 1 回放 JSONL；正式流程用 scene1 的前 10 秒）
 .\.venv\Scripts\python.exe -B -m experiments.output_stability results\v3\steady.jsonl --start 0 --end 10 --output results\stability
 
-# 五个必做系统场景计分（正式流程由 Evaluation recording 生成清单与命令，见下文）
-.\.venv\Scripts\python.exe -B -m experiments.scenario_score --config configs\scenarios_local.toml --output results\system_tests
+# 五个必做系统场景计分。清单由 Evaluation recording 导出到会话目录（格式见 configs\scenarios_template.toml），
+# 正式命令写在同一目录的 run_commands.txt 里，见下文
+.\.venv\Scripts\python.exe -B -m experiments.scenario_score --config data\identity\eval\<会话>\scenarios_manifest.toml --output results\system_tests\<会话>\scenarios
 ```
 
 ### 身份识别评估（手机照片）
@@ -255,7 +295,7 @@ data/identity/photos/
 ```
 
 - `enroll/` 至少要有 5 张“画面只有一张脸、人脸短边不小于 56 px”的照片，和应用 `Enroll` 的规则相同。三种姿态都有时，主模板按正脸、转头、微笑轮流取 5 张；正脸有 5 张时，才能比较“只用正脸”和“混合姿态”两种模板。
-- `val/` 至少要有 1 名注册者和 1 名未注册者。`val/` 和 `test/` 最好与 `enroll/` 分开时间或地点拍。
+- `val/` 至少要有 1 名注册者和 1 名未注册者。`val/` 和 `test/` 最好与 `enroll/` 分开时间或地点拍。同一张照片的副本不能出现在两个文件夹里：脚本按文件内容（SHA1）检查，发现完全相同的文件会报错；连拍的近似照片查不出来，仍需分开拍。
 - `test/` 下的子文件夹名就是测试条件；直接放在 `test/` 里的照片记为 `unspecified`。人脸尺寸实验只用 `test/frontal/`（或 `unspecified`）中脸宽不小于 112 px 的照片。
 - iPhone 的 HEIC/HEIF 照片需要先转成 JPG；EXIF 旋转方向会自动处理。
 
@@ -278,7 +318,7 @@ data/identity/photos/
 5. `face_size/`：把大脸测试照片缩到脸宽 112/64/32/24 px 后重新检测和识别；
 6. `align_ablation/`：A1 消融，在 `val/` 上用同一检测框比较五点对齐和不对齐的方框裁剪。
 
-名字与假名的对照表只保存在本地 `data/identity/photos_eval/pseudonyms.json`。加 `--apply` 时还会写入 `configs/frozen/identity_photos.toml`，记录 τ、图库版本和配置。之后若再注册、删除或替换人员，图库版本会变，τ 不再生效，需要重新运行这条命令。[experiments/identity_eval.py](experiments/identity_eval.py) 是同一套评估的视频清单版本，照片流程复用它的指标函数。
+名字与假名的对照表只保存在本地 `data/identity/photos_eval/pseudonyms.json`。加 `--apply` 时还会写入 `configs/frozen/identity_photos.toml`，记录 τ、图库版本和配置。之后若再注册、删除或替换人员（包括在 GUI 里点 `Enroll`），图库版本会变，应用回到默认 τ（`provisional`），需要重新运行这条命令。[experiments/identity_eval.py](experiments/identity_eval.py) 是同一套评估的视频清单版本，照片流程复用它的指标函数。
 
 ### 系统场景录制与评估（Evaluation recording）
 
@@ -292,7 +332,16 @@ data/identity/photos/
 | scene2 | 20 s | 空画面 → P1 走入并停留 → 离开 | 空画面帧中出现误检框的帧数为 0，另统计在场时的多余框 |
 | scene3 | 24 s | P1 转头、走远再回来、关灯或侧光 | 整体检测覆盖率 ≥ 70%，另按条件报告覆盖率和 uncertain/unavailable 比例 |
 | scene4 | 15 s | P1、P2 同时在画面中自然活动 | 两人各自被确认为正确身份的比例 ≥ 80% |
-| scene5 | 15 s | 未注册志愿者自然活动 | 被拒识为 Unknown 的比例 ≥ 90% |
+| scene5 | 15 s | 未注册志愿者自然活动 | 被拒识为 Unknown 的比例 ≥ 90%，且确认误识为 0 |
+
+这些通过条件在录制前固定，不按结果调整，依据如下：
+- **scene1 85%**：P2 走入时有若干帧只露出半张脸，人数暂时不对，留 15% 余量给这段过渡。
+- **scene2 0 帧**：空画面里出现的任何框都是误检，不设余量。
+- **scene3 70%**：这一段故意包含侧脸、远距离和暗光，D3 显示这些条件下召回明显下降，所以门槛比 scene1 低；各条件的覆盖率另外单列。
+- **scene4 80%**：要求检测、嵌入和经验证 τ 同时成立；验证 τ 优先保证零误接收，会拒掉一部分正确匹配，所以门槛低于纯检测。
+- **scene5 90% 且确认误识为 0**：作业要求未注册者显示 Unknown 而不是被强行匹配。10% 余量只容纳漏检和嵌入失败（计入分母），任何一次确认误识都判失败。
+
+计分不需要手工标框，代价是三处近似：scene3 的覆盖率把画面里任意一个框算作目标；scene4 按每帧两个名字是否出现计分，发现不了两人名字互换；scene5 在单人场景取分数最高的框作为目标。需要更严格的结果时，用 `experiments/annotate_boxes.py` 补目标框。
 
 4. 录完后再打开 `Evaluation recording`，点 `Export evaluation manifests`。会话目录里会生成 `identity_manifest.toml`、`scenarios_manifest.toml`、`stability_segment.json` 和 `run_commands.txt`。
 5. 在项目根目录按顺序执行 `run_commands.txt` 里的命令：重新安装照片图库和 τ，用 `app.py live --no-gui --frame-step 1` 回放五个场景，`scenario_score` 计分（不需要手工标框；`--pseudonyms` 沿用照片评估的假名），`output_stability` 统计 scene1 前 10 s。结果写入 `results/system_tests/<时间>/`。
@@ -313,7 +362,10 @@ data/identity/photos/
 ## 9. 已知局限
 
 - **检测在极小、重度遮挡与模糊人脸上的漏检**：在 WIDER FACE val（`score=0.5`）上，即使精度最高的 `SCRFD-10G@640`，`<16 px` 极小人脸召回率仅 0.1170，重度遮挡召回 0.2041，重度模糊召回 0.2947（来源：`results/D3/metrics.json`）。
-- **性别标签口径与人群差异**：输出为 UTKFace 定义的二分类外观标签，不代表个人性别认同；在 UTKFace test 上 `B2_regression` 的 `Asian` 分组准确率（0.9067）低于其余族裔（0.9609–0.9731），0–2 岁婴幼儿组仅 0.7500（`Asian` 测试样本中 0–2 岁占 21.9%，来源：`results/P2_test/metrics.json`、`results/splits/utkface.csv`）。此外，`B2_regression` 验证准确率已达 95.05%，按 ≤5% 错误率定阈会使 `τ_g` 退化为 0.5035、几乎不拒识；在验证集上比较 1%–5% 的目标后改用 ≤3%（`τ_g=0.9891`，验证集接受 2,972/3,210），约 7.4% 的验证人脸会显示 `uncertain`（来源：`results/threshold_sensitivity/metrics.json`）。
+- **性别标签口径与人群差异**：输出为 UTKFace 定义的二分类外观标签，不代表个人性别认同；在 UTKFace test 上 `B2_regression` 的 `Asian` 分组准确率（0.9067）低于其余族裔（0.9609–0.9731），0–2 岁婴幼儿组仅 0.7500（`Asian` 测试样本中 0–2 岁占 21.9%，来源：`results/P2_test/metrics.json`、`results/splits/utkface.csv`）。此外，`B2_regression` 验证准确率已达 95.05%，按 ≤5% 错误率定阈会使 `τ_g` 退化为 0.5035、几乎不拒识；在验证集上比较 1%–5% 的目标后改用 ≤3%（`τ_g=0.9891`，验证集接受 2,972/3,210），约 7.4% 的验证人脸会显示 `uncertain`（来源：`results/threshold_sensitivity/metrics.json`）。这一改动发生在 P2 冻结测试之后：`results/P2_test/` 仍按原 5% 规则报告（`τ_g=0.5049`），3% 一档的测试集数字只作描述，选择依据只有验证集。
+- **年龄只做了回归与分段分类**：作业建议的扩展（序数回归或标签分布学习，如 DLDL）没有实现，`B2_regression` 与 `B2_groups` 的对比见 `results/P2_test/`。
+- **小脸不估计属性**：检测框短边 < 32 px（`[analysis] min_face_px`）的人脸仍会画框和比对身份，但年龄、性别和表情显示 `unavailable (small face)`；远处人群里的人脸因此大多没有属性输出。
+- **表情测试集内部有重复图**：去重只在分区之间做，分区内部沿用发布包。按文件 SHA1，BTFER 2,100 张中有 162 组完全相同的图（341 张，相当于 179 张重复，其中 5 组两份副本标签不同），AffectNet test 有 5 组（10 张，2 组标签不同）。这些副本按发布包原样计入 P3 指标（来源：`results/splits/btfer.csv`、`results/splits/affectnet.csv`）。
 - **面部表情类别混淆与 `neutral` 召回下降**：`E1` 在 `fear ↔ surprise`（AffectNet test 71+66 例，BTFER 58+38 例）与 `anger ↔ disgust`（AffectNet test 57+56 例，BTFER 55+20 例）上混淆较多，且 `neutral` 召回由 `E0` 的 0.9675 / 0.9433 降至 0.5675 / 0.5733（来源：`results/P3_test/metrics.json`）。表情标签仅描述可见面部构型，不反映内在心理状态。
 - **AffectNet 发布包划分来源**：所使用的 Kaggle `affectnetaligned` 图像已改名，无法确认为官方原划分，库内结果仅在本项目相同划分下可比（来源：`docs/method_notes.md`）。
 - **身份识别与实时系统验收待补**：当前默认配置尚未用验证照片定阈（使用 `default_tau=0.40` 的 `provisional` 状态）。正式身份识别指标（Rank-1、FAR/FRR、注册张数、人脸尺寸、A1）需待志愿者照片；窗口 FPS、输出稳定性与五个系统场景需待场景录像后完成（来源：`configs/app.toml`）。

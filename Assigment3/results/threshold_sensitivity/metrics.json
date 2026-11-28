@@ -1,0 +1,726 @@
+{
+  "analysis": "threshold_sensitivity",
+  "probability_semantics": "predicted_class_softmax_confidence (max_k softmax(logits)_k), verified from src/attributes/models.py::_top_class",
+  "inputs": {
+    "utkface_val_predictions": {
+      "path": "results/v2/utkface_b2/predictions.csv",
+      "sha256": "699aad8cc3d289aa2829b14f5447818962aa99b5f93bf901246d946301982773"
+    },
+    "utkface_val_metrics": {
+      "path": "results/v2/utkface_b2/metrics.json",
+      "sha256": "f8b67da5c19ca5046e9de4982cdbace2b310f1851a8660170d1bf6c35c2f3391"
+    },
+    "utkface_test_predictions": {
+      "path": "results/P2_test/predictions_B2_regression_test.csv",
+      "sha256": "7561f2dd7d95c2f59967105139655f2c0f453bee290428ea7300515f8d880533"
+    },
+    "utkface_test_metrics": {
+      "path": "results/P2_test/metrics.json",
+      "sha256": "92ed31e3319c2bc85e9934e35234ed1bfb58d57760fa34f698ef6b6ca6747556"
+    },
+    "expression_val_predictions": {
+      "path": "results/v2/affectnet_e1/predictions.csv",
+      "sha256": "3235dbbab218a452faae57b2db32b92853bbe993ed63fd0012ebecc813249598"
+    },
+    "expression_val_metrics": {
+      "path": "results/v2/affectnet_e1/metrics.json",
+      "sha256": "e54d0e4b8afab87f0428f60e749fcacdd08e8165af83444093707dc29f52d7d9"
+    },
+    "affectnet_test_predictions": {
+      "path": "results/P3_test/predictions_E1_mobilenetv3_affectnet_test.csv",
+      "sha256": "0bf29be0dd7c85a8296938ae049bcee7decc17e77c3d28351fdd9e5f17f3f7e6"
+    },
+    "btfer_test_predictions": {
+      "path": "results/P3_test/predictions_E1_mobilenetv3_btfer_test.csv",
+      "sha256": "6589bd6a089050b594535a89dfcef633b67c586537c453546ffedc0ffc237596"
+    },
+    "expression_test_metrics": {
+      "path": "results/P3_test/metrics.json",
+      "sha256": "bdfbe931e985fe85e796fbb987f26fb1445ed5815f3e6e1bb03f2b406183c31a"
+    }
+  },
+  "reproduction_checks": {
+    "tolerance": 0.0001,
+    "all_source_consistent_passed": true,
+    "all_v2_tau_on_p3_passed": false,
+    "groups": {
+      "utkface_val_v2": [
+        {
+          "name": "val_matched_count",
+          "expected": 3210,
+          "actual": 3210,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "val_q_80",
+          "expected": 7.750250244140625,
+          "actual": 7.750250244140625,
+          "diff": 0.0,
+          "abs_diff": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "name": "val_rounded_covered",
+          "expected": 2634,
+          "actual": 2634,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "val_tau_g_5pct",
+          "expected": 0.5035335988095925,
+          "actual": 0.5035335988095925,
+          "diff": 0.0,
+          "abs_diff": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "name": "val_gender_accepted",
+          "expected": 3210,
+          "actual": 3210,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "val_gender_accepted_errors",
+          "expected": 159,
+          "actual": 159,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        }
+      ],
+      "utkface_test_p2_own_thresholds": [
+        {
+          "name": "test_matched_count",
+          "expected": 3243,
+          "actual": 3243,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "test_age_covered",
+          "expected": 2653,
+          "actual": 2653,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "test_age_coverage",
+          "expected": 0.8180696885599753,
+          "actual": 0.8180696885599753,
+          "diff": 0.0,
+          "abs_diff": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "name": "test_age_mean_width",
+          "expected": 14.898859081097749,
+          "actual": 14.898859081097749,
+          "diff": 0.0,
+          "abs_diff": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "name": "test_gender_total",
+          "expected": 3243,
+          "actual": 3243,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "test_gender_accepted",
+          "expected": 3242,
+          "actual": 3242,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "test_gender_accepted_errors",
+          "expected": 132,
+          "actual": 132,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "test_gender_accepted_error_rate",
+          "expected": 0.040715607649599014,
+          "actual": 0.040715607649599014,
+          "diff": 0.0,
+          "abs_diff": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        }
+      ],
+      "expression_val_v2": [
+        {
+          "name": "val_matched_count",
+          "expected": 691,
+          "actual": 691,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "val_tau_e_80",
+          "expected": 0.4811757666943868,
+          "actual": 0.4811757666943868,
+          "diff": 0.0,
+          "abs_diff": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "name": "val_expression_accepted",
+          "expected": 553,
+          "actual": 553,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "val_expression_accepted_errors",
+          "expected": 182,
+          "actual": 182,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        }
+      ],
+      "expression_test_p3_with_v2_tau": [
+        {
+          "name": "tau_e_v2_vs_p3",
+          "expected": 0.48117329593085234,
+          "actual": 0.4811757666943868,
+          "diff": 2.470763534434539e-06,
+          "abs_diff": 2.470763534434539e-06,
+          "tolerance": 0.0001,
+          "passed": true,
+          "note": "v2 tau_e (0.4811757666943868) differs from P3 tau_expression_val (0.4811732959308523) by +2.470764e-06 due to 4-decimal landmark rounding in build_attribute_caches.py index.csv; 1 AffectNet test sample(s) fall in [0.4811732959308523, 0.4811757666943868)."
+        },
+        {
+          "name": "affectnet_test_total",
+          "expected": 2799,
+          "actual": 2799,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "affectnet_test_accepted",
+          "expected": 2202,
+          "actual": 2201,
+          "diff": -1,
+          "abs_diff": 1,
+          "tolerance": 0,
+          "passed": false,
+          "note": "v2 tau_e (0.4811757666943868) differs from P3 tau_expression_val (0.4811732959308523) by +2.470764e-06 due to 4-decimal landmark rounding in build_attribute_caches.py index.csv; 1 AffectNet test sample(s) fall in [0.4811732959308523, 0.4811757666943868)."
+        },
+        {
+          "name": "affectnet_test_acceptance_rate",
+          "expected": 0.7867095391211146,
+          "actual": 0.7863522686673812,
+          "diff": -0.00035727045373346034,
+          "abs_diff": 0.00035727045373346034,
+          "tolerance": 0.0001,
+          "passed": false,
+          "note": "v2 tau_e (0.4811757666943868) differs from P3 tau_expression_val (0.4811732959308523) by +2.470764e-06 due to 4-decimal landmark rounding in build_attribute_caches.py index.csv; 1 AffectNet test sample(s) fall in [0.4811732959308523, 0.4811757666943868)."
+        },
+        {
+          "name": "affectnet_test_accepted_errors",
+          "expected": 776,
+          "actual": 775,
+          "diff": -1,
+          "abs_diff": 1,
+          "tolerance": 0,
+          "passed": false,
+          "note": "v2 tau_e (0.4811757666943868) differs from P3 tau_expression_val (0.4811732959308523) by +2.470764e-06 due to 4-decimal landmark rounding in build_attribute_caches.py index.csv; 1 AffectNet test sample(s) fall in [0.4811732959308523, 0.4811757666943868)."
+        },
+        {
+          "name": "affectnet_test_accepted_error_rate",
+          "expected": 0.35240690281562215,
+          "actual": 0.352112676056338,
+          "diff": -0.0002942267592841441,
+          "abs_diff": 0.0002942267592841441,
+          "tolerance": 0.0001,
+          "passed": false,
+          "note": "v2 tau_e (0.4811757666943868) differs from P3 tau_expression_val (0.4811732959308523) by +2.470764e-06 due to 4-decimal landmark rounding in build_attribute_caches.py index.csv; 1 AffectNet test sample(s) fall in [0.4811732959308523, 0.4811757666943868)."
+        },
+        {
+          "name": "btfer_test_total",
+          "expected": 2100,
+          "actual": 2100,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "btfer_test_accepted",
+          "expected": 1702,
+          "actual": 1702,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "btfer_test_acceptance_rate",
+          "expected": 0.8104761904761905,
+          "actual": 0.8104761904761905,
+          "diff": 0.0,
+          "abs_diff": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "name": "btfer_test_accepted_errors",
+          "expected": 543,
+          "actual": 543,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "btfer_test_accepted_error_rate",
+          "expected": 0.3190364277320799,
+          "actual": 0.3190364277320799,
+          "diff": 0.0,
+          "abs_diff": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        }
+      ],
+      "expression_test_p3_with_p3_tau": [
+        {
+          "name": "affectnet_test_accepted",
+          "expected": 2202,
+          "actual": 2202,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "affectnet_test_acceptance_rate",
+          "expected": 0.7867095391211146,
+          "actual": 0.7867095391211146,
+          "diff": 0.0,
+          "abs_diff": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "name": "affectnet_test_accepted_errors",
+          "expected": 776,
+          "actual": 776,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "affectnet_test_accepted_error_rate",
+          "expected": 0.35240690281562215,
+          "actual": 0.35240690281562215,
+          "diff": 0.0,
+          "abs_diff": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "name": "btfer_test_accepted",
+          "expected": 1702,
+          "actual": 1702,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "btfer_test_acceptance_rate",
+          "expected": 0.8104761904761905,
+          "actual": 0.8104761904761905,
+          "diff": 0.0,
+          "abs_diff": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "name": "btfer_test_accepted_errors",
+          "expected": 543,
+          "actual": 543,
+          "diff": 0,
+          "abs_diff": 0,
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "name": "btfer_test_accepted_error_rate",
+          "expected": 0.3190364277320799,
+          "actual": 0.3190364277320799,
+          "diff": 0.0,
+          "abs_diff": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        }
+      ]
+    },
+    "v2_vs_p3_affectnet_boundary_samples": [
+      {
+        "sample_id": 2646,
+        "path": "test/6/image0002272.jpg",
+        "label_true": "neutral",
+        "label_pred": "sad",
+        "prob": 0.4811741778454135
+      }
+    ]
+  },
+  "sensitivity": {
+    "A_age_quantile": [
+      {
+        "quantile_level": 0.7,
+        "quantile_percent": 70,
+        "q_val": 5.824422264099121,
+        "val_covered": 2335,
+        "val_total": 3210,
+        "val_coverage": 0.7274143302180686,
+        "val_mean_width": 11.280685358255452,
+        "test_covered": 2372,
+        "test_total": 3243,
+        "test_coverage": 0.7314215232809127,
+        "test_mean_width": 11.278754239901327
+      },
+      {
+        "quantile_level": 0.75,
+        "quantile_percent": 75,
+        "q_val": 6.699151039123535,
+        "val_covered": 2481,
+        "val_total": 3210,
+        "val_coverage": 0.7728971962616823,
+        "val_mean_width": 12.923052959501558,
+        "test_covered": 2496,
+        "test_total": 3243,
+        "test_coverage": 0.7696577243293247,
+        "test_mean_width": 12.919210607462226
+      },
+      {
+        "quantile_level": 0.8,
+        "quantile_percent": 80,
+        "q_val": 7.750250244140625,
+        "val_covered": 2634,
+        "val_total": 3210,
+        "val_coverage": 0.8205607476635514,
+        "val_mean_width": 14.910903426791277,
+        "test_covered": 2653,
+        "test_total": 3243,
+        "test_coverage": 0.8180696885599753,
+        "test_mean_width": 14.901634289238359
+      },
+      {
+        "quantile_level": 0.85,
+        "quantile_percent": 85,
+        "q_val": 9.093272781372072,
+        "val_covered": 2776,
+        "val_total": 3210,
+        "val_coverage": 0.864797507788162,
+        "val_mean_width": 17.446728971962617,
+        "test_covered": 2802,
+        "test_total": 3243,
+        "test_coverage": 0.8640148011100832,
+        "test_mean_width": 17.42368177613321
+      },
+      {
+        "quantile_level": 0.9,
+        "quantile_percent": 90,
+        "q_val": 11.035246658325194,
+        "val_covered": 2921,
+        "val_total": 3210,
+        "val_coverage": 0.9099688473520249,
+        "val_mean_width": 21.06884735202492,
+        "test_covered": 2968,
+        "test_total": 3243,
+        "test_coverage": 0.9152019734813445,
+        "test_mean_width": 21.0431699044095
+      },
+      {
+        "quantile_level": 0.95,
+        "quantile_percent": 95,
+        "q_val": 14.046017837524408,
+        "val_covered": 3061,
+        "val_total": 3210,
+        "val_coverage": 0.9535825545171339,
+        "val_mean_width": 26.64361370716511,
+        "test_covered": 3093,
+        "test_total": 3243,
+        "test_coverage": 0.9537465309898242,
+        "test_mean_width": 26.617021276595743
+      }
+    ],
+    "B_gender_error_target": [
+      {
+        "target_error_rate": 0.01,
+        "target_error_percent": 1,
+        "found": true,
+        "tau_g_val": 0.9999948380303973,
+        "val_accepted": 2319,
+        "val_total": 3210,
+        "val_acceptance_rate": 0.7224299065420561,
+        "val_accepted_errors": 23,
+        "val_accepted_error_rate": 0.009918068132815868,
+        "test_accepted": 2341,
+        "test_total": 3243,
+        "test_acceptance_rate": 0.7218624730188098,
+        "test_accepted_errors": 19,
+        "test_accepted_error_rate": 0.008116189662537377
+      },
+      {
+        "target_error_rate": 0.02,
+        "target_error_percent": 2,
+        "found": true,
+        "tau_g_val": 0.999395738272265,
+        "val_accepted": 2790,
+        "val_total": 3210,
+        "val_acceptance_rate": 0.8691588785046729,
+        "val_accepted_errors": 55,
+        "val_accepted_error_rate": 0.01971326164874552,
+        "test_accepted": 2812,
+        "test_total": 3243,
+        "test_acceptance_rate": 0.8670983657107616,
+        "test_accepted_errors": 36,
+        "test_accepted_error_rate": 0.012802275960170697
+      },
+      {
+        "target_error_rate": 0.03,
+        "target_error_percent": 3,
+        "found": true,
+        "tau_g_val": 0.9890823980750618,
+        "val_accepted": 2972,
+        "val_total": 3210,
+        "val_acceptance_rate": 0.9258566978193147,
+        "val_accepted_errors": 89,
+        "val_accepted_error_rate": 0.029946164199192462,
+        "test_accepted": 3009,
+        "test_total": 3243,
+        "test_acceptance_rate": 0.9278445883441259,
+        "test_accepted_errors": 59,
+        "test_accepted_error_rate": 0.0196078431372549
+      },
+      {
+        "target_error_rate": 0.04,
+        "target_error_percent": 4,
+        "found": true,
+        "tau_g_val": 0.8746319357911868,
+        "val_accepted": 3109,
+        "val_total": 3210,
+        "val_acceptance_rate": 0.9685358255451714,
+        "val_accepted_errors": 124,
+        "val_accepted_error_rate": 0.039884207140559666,
+        "test_accepted": 3145,
+        "test_total": 3243,
+        "test_acceptance_rate": 0.9697810669133519,
+        "test_accepted_errors": 90,
+        "test_accepted_error_rate": 0.028616852146263912
+      },
+      {
+        "target_error_rate": 0.05,
+        "target_error_percent": 5,
+        "found": true,
+        "tau_g_val": 0.5035335988095925,
+        "val_accepted": 3210,
+        "val_total": 3210,
+        "val_acceptance_rate": 1.0,
+        "val_accepted_errors": 159,
+        "val_accepted_error_rate": 0.04953271028037383,
+        "test_accepted": 3242,
+        "test_total": 3243,
+        "test_acceptance_rate": 0.9996916435399321,
+        "test_accepted_errors": 132,
+        "test_accepted_error_rate": 0.040715607649599014
+      }
+    ],
+    "C_expression_acceptance_ratio": [
+      {
+        "target_acceptance_ratio": 0.6,
+        "target_acceptance_percent": 60,
+        "tau_e_val": 0.6406472771094817,
+        "val_accepted": 415,
+        "val_total": 691,
+        "val_acceptance_rate": 0.6005788712011577,
+        "val_accepted_errors": 112,
+        "val_accepted_error_rate": 0.26987951807228916,
+        "affectnet_test_accepted": 1533,
+        "affectnet_test_total": 2799,
+        "affectnet_test_acceptance_rate": 0.5476956055734191,
+        "affectnet_test_accepted_errors": 432,
+        "affectnet_test_accepted_error_rate": 0.28180039138943247,
+        "btfer_test_accepted": 1266,
+        "btfer_test_total": 2100,
+        "btfer_test_acceptance_rate": 0.6028571428571429,
+        "btfer_test_accepted_errors": 310,
+        "btfer_test_accepted_error_rate": 0.24486571879936808
+      },
+      {
+        "target_acceptance_ratio": 0.7,
+        "target_acceptance_percent": 70,
+        "tau_e_val": 0.5518387908879985,
+        "val_accepted": 484,
+        "val_total": 691,
+        "val_acceptance_rate": 0.7004341534008683,
+        "val_accepted_errors": 138,
+        "val_accepted_error_rate": 0.28512396694214875,
+        "affectnet_test_accepted": 1882,
+        "affectnet_test_total": 2799,
+        "affectnet_test_acceptance_rate": 0.6723829939264023,
+        "affectnet_test_accepted_errors": 600,
+        "affectnet_test_accepted_error_rate": 0.3188097768331562,
+        "btfer_test_accepted": 1517,
+        "btfer_test_total": 2100,
+        "btfer_test_acceptance_rate": 0.7223809523809523,
+        "btfer_test_accepted_errors": 442,
+        "btfer_test_accepted_error_rate": 0.2913645352669743
+      },
+      {
+        "target_acceptance_ratio": 0.8,
+        "target_acceptance_percent": 80,
+        "tau_e_val": 0.4811757666943868,
+        "val_accepted": 553,
+        "val_total": 691,
+        "val_acceptance_rate": 0.8002894356005789,
+        "val_accepted_errors": 182,
+        "val_accepted_error_rate": 0.3291139240506329,
+        "affectnet_test_accepted": 2201,
+        "affectnet_test_total": 2799,
+        "affectnet_test_acceptance_rate": 0.7863522686673812,
+        "affectnet_test_accepted_errors": 775,
+        "affectnet_test_accepted_error_rate": 0.352112676056338,
+        "btfer_test_accepted": 1702,
+        "btfer_test_total": 2100,
+        "btfer_test_acceptance_rate": 0.8104761904761905,
+        "btfer_test_accepted_errors": 543,
+        "btfer_test_accepted_error_rate": 0.3190364277320799
+      },
+      {
+        "target_acceptance_ratio": 0.9,
+        "target_acceptance_percent": 90,
+        "tau_e_val": 0.4149544672986056,
+        "val_accepted": 622,
+        "val_total": 691,
+        "val_acceptance_rate": 0.9001447178002895,
+        "val_accepted_errors": 224,
+        "val_accepted_error_rate": 0.36012861736334406,
+        "affectnet_test_accepted": 2442,
+        "affectnet_test_total": 2799,
+        "affectnet_test_acceptance_rate": 0.872454448017149,
+        "affectnet_test_accepted_errors": 913,
+        "affectnet_test_accepted_error_rate": 0.3738738738738739,
+        "btfer_test_accepted": 1886,
+        "btfer_test_total": 2100,
+        "btfer_test_acceptance_rate": 0.8980952380952381,
+        "btfer_test_accepted_errors": 654,
+        "btfer_test_accepted_error_rate": 0.34676564156945916
+      },
+      {
+        "target_acceptance_ratio": 1.0,
+        "target_acceptance_percent": 100,
+        "tau_e_val": 0.26540719824304265,
+        "val_accepted": 691,
+        "val_total": 691,
+        "val_acceptance_rate": 1.0,
+        "val_accepted_errors": 272,
+        "val_accepted_error_rate": 0.39363241678726485,
+        "affectnet_test_accepted": 2785,
+        "affectnet_test_total": 2799,
+        "affectnet_test_acceptance_rate": 0.9949982136477313,
+        "affectnet_test_accepted_errors": 1141,
+        "affectnet_test_accepted_error_rate": 0.4096947935368043,
+        "btfer_test_accepted": 2083,
+        "btfer_test_total": 2100,
+        "btfer_test_acceptance_rate": 0.991904761904762,
+        "btfer_test_accepted_errors": 792,
+        "btfer_test_accepted_error_rate": 0.38022083533365336
+      }
+    ],
+    "D_expression_gender_error_rule": [
+      {
+        "target_error_rate": 0.05,
+        "target_error_percent": 5,
+        "found": true,
+        "tau_val": 0.9855469637444684,
+        "val_accepted": 2,
+        "val_total": 691,
+        "val_acceptance_rate": 0.002894356005788712,
+        "val_accepted_errors": 0,
+        "val_accepted_error_rate": 0.0
+      },
+      {
+        "target_error_rate": 0.1,
+        "target_error_percent": 10,
+        "found": true,
+        "tau_val": 0.9365360984130091,
+        "val_accepted": 53,
+        "val_total": 691,
+        "val_acceptance_rate": 0.07670043415340087,
+        "val_accepted_errors": 5,
+        "val_accepted_error_rate": 0.09433962264150944
+      },
+      {
+        "target_error_rate": 0.2,
+        "target_error_percent": 20,
+        "found": true,
+        "tau_val": 0.7720284522509867,
+        "val_accepted": 290,
+        "val_total": 691,
+        "val_acceptance_rate": 0.4196816208393632,
+        "val_accepted_errors": 58,
+        "val_accepted_error_rate": 0.2
+      },
+      {
+        "target_error_rate": 0.3,
+        "target_error_percent": 30,
+        "found": true,
+        "tau_val": 0.5189435929191094,
+        "val_accepted": 514,
+        "val_total": 691,
+        "val_acceptance_rate": 0.743849493487699,
+        "val_accepted_errors": 154,
+        "val_accepted_error_rate": 0.29961089494163423
+      }
+    ]
+  },
+  "outputs": {
+    "metrics_json": "results/threshold_sensitivity/metrics.json",
+    "summary_a_csv": "results/threshold_sensitivity/summary_a_age_q.csv",
+    "summary_b_csv": "results/threshold_sensitivity/summary_b_gender_tau.csv",
+    "summary_c_csv": "results/threshold_sensitivity/summary_c_expression_tau.csv",
+    "summary_d_csv": "results/threshold_sensitivity/summary_d_expression_error_rule.csv",
+    "plot_png": "results/threshold_sensitivity/threshold_sensitivity.png"
+  }
+}

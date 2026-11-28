@@ -2,6 +2,8 @@
 
 主分析检测器：**SCRFD-10G**（640×640，score ≥ 0.5，IoU ≥ 0.5）。图中**绿框**为有效标注真值（加粗绿框标注该类别漏检目标），**红框**为检测输出。
 
+> 每条的英文原因句由脚本按类别模板生成，只说明该类别的常见原因，不是逐图结论。逐图观察以 `docs/method_notes.md` 第 1 节“D5 失败样例逐类图像观察”为准，其中有的漏检另有原因，例如 `large_pose_04` 是预测框与 GT 框定义不同导致 IoU < 0.5，`heavy_occlusion_03` 是海报类的非自然标注。
+
 ## Small Faces (<24 px height)
 
 - 【主样例】 `small_face_01.jpg` (`5--Car_Accident/5_Car_Accident_Accident_5_202.jpg`): Contains 2 missed small valid face(s) (height 8–10 px, width 8–8 px). After 640×640 letterboxing, tiny faces shrink below the effective receptive scale of stride-8 anchors and fall below score 0.5 (SCRFD-10G missed 2/2, SCRFD-0.5G missed 2/2, YuNet missed 2/2).

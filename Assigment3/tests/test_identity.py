@@ -189,7 +189,14 @@ class IdentityTests(unittest.TestCase):
         draw_identity(canvas, det, provisional.label, provisional.state)
         self.assertTrue(np.any(canvas > 0))
 
-    def test_calibrated_threshold_survives_gallery_edits(self):
+    def test_gui_config_flag_does_not_clash_with_command_config(self):
+        self.assertIsNone(parse_args([]).command)
+        self.assertEqual(parse_args(["--config", "configs/app_pretrained.toml"]).gui_config,
+                         Path("configs/app_pretrained.toml"))
+        live = parse_args(["live", "--config", "configs/app_pretrained.toml"])
+        self.assertEqual(live.config, Path("configs/app_pretrained.toml"))
+
+    def test_gallery_edits_fall_back_to_default_threshold_until_recalibrated(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             config = root / "app.toml"
@@ -201,15 +208,24 @@ class IdentityTests(unittest.TestCase):
             save_calibration(config, snapshot.version, "config", fit)
             settings = load_settings(config)
             self.assertEqual(threshold_state(settings, snapshot, "config"), (0.5, "verified"))
+
+            # A person enrolled after calibration was never a validation probe: names become provisional.
             gallery.enroll("B", [axis(1)] * 5, "encoder")
             changed = gallery.snapshot()
             threshold, state = threshold_state(settings, changed, "config")
-            self.assertEqual((threshold, state), (0.5, "verified"))
-            self.assertEqual(identify("B", 0.95, threshold, validated=True).label, "B")
+            self.assertEqual((threshold, state), (DEFAULT_TAU, "default"))
+            self.assertEqual(identify("B", 0.95, threshold, validated=(state == "verified")).label, "B (default τ)")
             self.assertEqual(threshold_state(settings, changed, "different"), (DEFAULT_TAU, "default"))
+
+            # Recalibrating on the edited gallery validates it again.
             save_calibration(config, changed.version, "config", fit)
-            self.assertEqual(threshold_state(load_settings(config), changed, "config"), (0.5, "verified"))
+            settings = load_settings(config)
+            self.assertEqual(threshold_state(settings, changed, "config"), (0.5, "verified"))
             self.assertEqual(config.read_text(encoding="utf-8").count("[identity_calibration]"), 1)
+
+            # Removing a person also leaves the gallery the threshold was validated on.
+            gallery.delete("B")
+            self.assertEqual(threshold_state(settings, gallery.snapshot(), "config"), (DEFAULT_TAU, "default"))
 
     def test_mirror_applies_to_the_frame_and_each_aligned_thumbnail(self):
         frame = np.zeros((12, 16, 3), dtype=np.uint8)

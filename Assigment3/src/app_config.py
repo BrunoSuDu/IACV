@@ -19,6 +19,10 @@ from .recognition import DEFAULT_TAU, ThresholdFit, embedding_profile
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = PROJECT_DIR / "configs" / "app.toml"
 ATTRIBUTE_CROP_CONFIG = PROJECT_DIR / "configs" / "attribute_crop.toml"
+# A face is "sufficiently visible" for apparent age, gender label and expression when the
+# shorter side of its detection box is at least this many pixels. 32 px is the WIDER FACE
+# height-bin edge above which SCRFD-10G recall rises from 0.63 to 0.86 (results/D3).
+DEFAULT_MIN_ANALYSIS_FACE_PX = 32.0
 _CALIBRATION_BLOCK = re.compile(
     r"(?ms)^# BEGIN identity calibration\n.*?^# END identity calibration\n?"
 )
@@ -67,6 +71,7 @@ class Settings:
     identity_enabled: bool
     age_gender: AgeGenderSettings
     expression: ExpressionSettings
+    min_analysis_face_px: float = DEFAULT_MIN_ANALYSIS_FACE_PX
 
     def detector_parts(self) -> tuple[object, ...]:
         return (
@@ -159,6 +164,7 @@ def load_settings(path: Path, device: str | None = None, gallery: Path | None = 
     recognition = _expect_type(data.get("recognition", {}), "recognition", dict)
     age_gender = _expect_type(data.get("age_gender", {}), "age_gender", dict)
     expression = _expect_type(data.get("expression", {}), "expression", dict)
+    analysis = _expect_type(data.get("analysis", {}), "analysis", dict)
     calibration = None
     if "identity_calibration" in data:
         identity = _expect_type(data["identity_calibration"], "identity_calibration", dict)
@@ -209,6 +215,9 @@ def load_settings(path: Path, device: str | None = None, gallery: Path | None = 
             profile=_expect_type(expression.get("profile", "ferplus"), "expression.profile", str),
             validation_id=_validation_id(expression.get("validation_id"), "expression.validation_id"),
             tau_expression=_optional_number(expression.get("tau_expression"), "expression.tau_expression", 1),
+        ),
+        min_analysis_face_px=_number(
+            analysis.get("min_face_px", DEFAULT_MIN_ANALYSIS_FACE_PX), "analysis.min_face_px"
         ),
     )
 

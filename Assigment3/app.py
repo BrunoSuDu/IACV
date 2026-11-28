@@ -52,6 +52,10 @@ IDENTITY_CAPTURE_ROOT = PROJECT_DIR / "data" / "identity"
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--config", dest="gui_config", type=Path, default=DEFAULT_CONFIG,
+        help="application TOML file for the GUI (used when no command is given)",
+    )
     commands = parser.add_subparsers(dest="command")
 
     common = argparse.ArgumentParser(add_help=False)
@@ -397,18 +401,22 @@ def _enroll_s1(
 def threshold_state(
     settings: Settings, snapshot: GallerySnapshot, config_id: str
 ) -> tuple[float | None, str]:
-    """Use the calibrated tau for this model configuration, otherwise the default tau.
+    """Use the calibrated tau only for the configuration and gallery it was validated on.
 
-    Tau is determined primarily by the detection, alignment, and embedding configuration.
-    In 1:N open-set recognition, increasing gallery size N raises the false-acceptance
-    rate; reusing the same tau across gallery edits is treated as an approximation for
-    small galleries (<20 people). Record the gallery size at calibration time and
-    recalibrate when gallery size or operating conditions change substantially.
+    Tau depends on the detection, alignment and embedding configuration, and in 1:N
+    open-set matching also on the enrolled set: every added, replaced or removed person
+    changes the false-acceptance behaviour, and a newly enrolled person was never part of
+    the validation probes. Any change to either one therefore falls back to the default
+    tau, so names are shown as provisional until calibration is rerun.
     """
     if not snapshot.names:
         return None, "empty"
     calibration = settings.calibration
-    if calibration is not None and calibration.config_id == config_id:
+    if (
+        calibration is not None
+        and calibration.config_id == config_id
+        and calibration.gallery_version == snapshot.version
+    ):
         return calibration.tau, "verified"
     return settings.default_tau, "default"
 
@@ -837,7 +845,8 @@ def main(argv: list[str] | None = None) -> int:
             from src.gui_controller import AppActions
 
             return run_gui(
-                DEFAULT_CONFIG, AppActions(live, enroll, calibrate, gallery_overview, open_detector), PROJECT_DIR,
+                args.gui_config.resolve(), AppActions(live, enroll, calibrate, gallery_overview, open_detector),
+                PROJECT_DIR,
             )
         settings = load_settings(args.config, getattr(args, "device", None), args.gallery)
         gallery = Gallery(settings.gallery)

@@ -1,0 +1,89 @@
+{
+  "warmup_frames": 30,
+  "runs": [
+    {
+      "log": "run.jsonl",
+      "source_resolution": [
+        1280,
+        886
+      ],
+      "source_fps": 30.0,
+      "is_camera": false,
+      "frame_step": 1,
+      "total_source_frames": 150,
+      "processed_frames": 150,
+      "warmup_frames_excluded": 30,
+      "steady_processed_frames": 120,
+      "steady_displayed_frames": 0,
+      "mean_faces_per_frame": 6.0,
+      "window_fps": null,
+      "headless_throughput_fps": 12.449392565381714,
+      "end_to_end_latency_ms": {
+        "median": 77.27789998898515,
+        "p95": 101.48008003161522,
+        "basis": "pipeline_stages_sum"
+      },
+      "stages_ms": {
+        "read": {
+          "median": 3.9296000031754375,
+          "p95": 4.8682650027330965
+        },
+        "detection": {
+          "median": 21.45590000145603,
+          "p95": 24.126195004646434
+        },
+        "alignment_embedding": {
+          "median": 10.993750001944136,
+          "p95": 21.507474988902683
+        },
+        "age_gender": {
+          "median": 22.48689999396447,
+          "p95": 35.24741999353864
+        },
+        "expression": {
+          "median": 17.62014999258099,
+          "p95": 25.52663499736809
+        },
+        "draw": {
+          "median": null,
+          "p95": null
+        },
+        "display_latency": {
+          "median": null,
+          "p95": null
+        }
+      },
+      "resources": {
+        "cpu_percent": {
+          "median": 253.8,
+          "peak": 276.8
+        },
+        "memory_mib": {
+          "median": 1223.6484375,
+          "peak": 1229.2734375
+        },
+        "gpu_percent": {
+          "median": 41.0,
+          "peak": 56.0
+        },
+        "gpu_used_mib": {
+          "median": 2217.015625,
+          "peak": 2221.203125
+        },
+        "gpu_total_mib": 8192.0
+      },
+      "devices": {
+        "detector": "cuda",
+        "encoder": "cuda",
+        "age_gender": "cuda",
+        "expression": "cuda"
+      },
+      "config_ids": {
+        "detector": "b30f73be1ccea81cef596941fe8f312091446a8710485bd94928084c81d11cc9",
+        "recognition": "6469745bc62e2e64d5a3585da7f217a7919026ddc005db9090e4388dab4d0b60",
+        "age_gender": "39274bd8d11266b1d4993c1cda90184c1b61667a6b882d80269c292f63be3a1e",
+        "expression": "5a0bc8fe14676f3c6a061d1e48479402cc85d5967eee83db339f452a57ffe474"
+      }
+    }
+  ]
+}

@@ -64,6 +64,17 @@ def read(source: str, field: str) -> Any:
             _cache[source] = {"test": {n: {"total": sum(r["race"] == k for r in rows),
                                            "age_le_2": sum(r["race"] == k and int(r["age"]) <= 2 for r in rows)}
                                        for k, n in names.items()}}
+        elif source.endswith(("splits/btfer.csv", "splits/affectnet.csv")):
+            rows = list(csv.DictReader(path.open(encoding="utf-8")))
+            splits = {}
+            for split in {r["split"] for r in rows}:
+                sha = Counter(r["sha1"] for r in rows if r["split"] == split)
+                dup = {h for h, n in sha.items() if n > 1}
+                lab = Counter(h for h, _ in {(r["sha1"], r["label"]) for r in rows if r["split"] == split})
+                splits[split] = {"total": sum(sha.values()), "dup_groups": len(dup),
+                                 "dup_rows": sum(sha[h] for h in dup),
+                                 "conflicting_groups": sum(lab[h] > 1 for h in dup)}
+            _cache[source] = {"splits": splits}
         elif source.endswith(".csv"):
             _cache[source] = {"rows": list(csv.DictReader(path.open(encoding="utf-8")))}
         else:

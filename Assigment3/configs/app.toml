@@ -8,6 +8,11 @@ input_size = 640
 score_thresh = 0.5
 nms_thresh = 0.4
 
+[analysis]
+# Apparent age, gender label and expression are estimated only for faces whose detection box
+# has a shorter side of at least min_face_px; smaller faces show "unavailable (small face)".
+min_face_px = 32
+
 [recognition]
 model = "models/downloads/buffalo_s/w600k_mbf.onnx"
 # Used until "calibrate" saves a validated threshold for this configuration.

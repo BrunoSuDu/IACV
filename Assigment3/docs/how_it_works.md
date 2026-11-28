@@ -1,6 +1,6 @@
 # 项目实现说明
 
-应用目前有三层功能。V1 注册和识别身份，V2 加上 apparent age（外观年龄）、dataset-defined gender label（数据集定义的性别标签）和 facial expression（面部表情），V3 加上图形界面、回放日志和性能读数。默认模型是 SCRFD-10G、ArcFace、genderage 和 FERPlus。文中的 `results/` 路径指本地已有结果，由对应命令生成。 [configs/app.toml:1](../configs/app.toml#L1) · [app.py:612](../app.py#L612)
+应用目前有三层功能。V1 注册和识别身份，V2 加上 apparent age（外观年龄）、dataset-defined gender label（数据集定义的性别标签）和 facial expression（面部表情），V3 加上图形界面、回放日志和性能读数。默认配置 `configs/app.toml` 用 SCRFD-10G、ArcFace `w600k_mbf`、自训 `B2_regression` 和自训 `E1`；`configs/app_pretrained.toml` 用预训练的 genderage 和 FERPlus。下文第 6、7 节以预训练基线说明接口，自训模型的接口见第 3 节。文中的 `results/` 路径指本地已有结果，由对应命令生成。 [configs/app.toml:1](../configs/app.toml#L1) · [app.py:612](../app.py#L612)
 
 ## 1. 一帧怎么走完
 
@@ -59,7 +59,7 @@ flowchart LR
 
 **为什么**　等比缩放保留脸部比例，直接拉伸到方图会改变几何形状。高度缩放比和 `+1` 跟固定的 SCRFD 参照实现一致，改用其他口径会改变小框的位置或 NMS 结果。`LETTERBOX_VERSION=2` 表示缩放和补边口径，SCRFD 的 `POSTPROCESS_VERSION=2` 表示解码、回映和 NMS 口径。改变行为时应更新版本号，它们参与阈值的配置签名。 [src/detection.py:26](../src/detection.py#L26) · [src/detection.py:85](../src/detection.py#L85) · [src/detection.py:199](../src/detection.py#L199)
 
-**D0 验证。** 在 CPU 上用 **20 张** WIDER val 图，比对输入张量、共享 ONNX 输出的 NMS 前候选和最终框，另有小框手算的 NMS 对照。10G 与 0.5G 在候选分数门槛 0.02 下分别有 **14,001** 和 **25,083** 个候选，两款的框和五点最大误差均为 **0 px**。按应用门槛 0.5 对比的最终框最小 IoU 均为 **1.0**，未匹配框和最大分数差均为 **0**。数字来自 `results/D0/metrics.json`。WIDER AP 和检测选型未完成。 [experiments/check_scrfd.py:57](../experiments/check_scrfd.py#L57) · [experiments/check_scrfd.py:98](../experiments/check_scrfd.py#L98)
+**D0 验证。** 在 CPU 上用 **20 张** WIDER val 图，比对输入张量、共享 ONNX 输出的 NMS 前候选和最终框，另有小框手算的 NMS 对照。10G 与 0.5G 在候选分数门槛 0.02 下分别有 **14,001** 和 **25,083** 个候选，两款的框和五点最大误差均为 **0 px**。按应用门槛 0.5 对比的最终框最小 IoU 均为 **1.0**，未匹配框和最大分数差均为 **0**。数字来自 `results/D0/metrics.json`。WIDER AP、分辨率与延迟的权衡见 `results/D1`–`results/D4` 和 `docs/method_notes.md` 第 1 节；最终检测配置由场景 4 的窗口 FPS 确认。 [experiments/check_scrfd.py:57](../experiments/check_scrfd.py#L57) · [experiments/check_scrfd.py:98](../experiments/check_scrfd.py#L98)
 
 ## 3. 五点对齐
 
@@ -72,7 +72,7 @@ flowchart LR
 | ArcFace 和对齐小窗 | **112×112**，`margin=0`，直接使用 ArcFace 五点模板。 [src/recognition.py:14](../src/recognition.py#L14) |
 | B2 / E1 自训模型的加载接口 | **224×224**，`margin=0.25`。把放大的目标模板向中心收缩到原宽高的 75%，让脸周围留出空间。裁剪用 RGB、0–1 像素和 ImageNet 归一化。 [src/alignment.py:32](../src/alignment.py#L32) · [src/attributes/models.py:67](../src/attributes/models.py#L67) |
 
-**为什么**　只按框裁剪无法校正平面内倾斜，一般仿射则允许剪切和横纵比例变化。相似变换保留五点之间的几何比例。genderage 和 FERPlus 仍按各自预训练接口使用框裁剪。B2 回归、B2 分组和 E1 的 ONNX 接口已实现，训练和导出未完成。 [src/attributes/models.py:177](../src/attributes/models.py#L177) · [src/attributes/models.py:233](../src/attributes/models.py#L233)
+**为什么**　只按框裁剪无法校正平面内倾斜，一般仿射则允许剪切和横纵比例变化。相似变换保留五点之间的几何比例。genderage 和 FERPlus 仍按各自预训练接口使用框裁剪。B2 回归、B2 分组和 E1 已训练并导出（`results/B2_*`、`results/E1_*`），两个属性模型都启用时共用同一张 224×224 对齐裁剪。 [src/attributes/models.py:177](../src/attributes/models.py#L177) · [src/attributes/models.py:233](../src/attributes/models.py#L233)
 
 ## 4. 身份识别（V1）
 
@@ -82,17 +82,17 @@ flowchart LR
 
 - **注册。** 检查名字和同名替换选项，取得同意后按源时间取最先满足条件的 **5 帧**。每帧恰好检出一张脸并得到有效嵌入。摄像头先倒计时 **2 s**，再按约 **1 s** 间隔采样并给出姿态提示，人脸短边须 ≥ **56 px**；视频相邻入选间隔至少 **0.5 s**。视频用媒体时间，摄像头用收到帧的单调时间。GUI 会显示 `Collected k/5` 和单脸警告，未收满或取消时不写模板。正式评估的图库不走这一步，而由手机照片生成（第 14 节“正式评估”），规则相同。 [app.py:131](../app.py#L131) · [app.py:168](../app.py#L168) · [app.py:220](../app.py#L220)
 - **模板。** ArcFace 用 112 对齐图、RGB FP32 和 `(像素−127.5)/127.5`，输出 **512 维**单位向量。5 份向量取均值后再做 L2 归一化。`gallery/templates.sqlite3` 保存名字或别名、均值模板、编码器签名和修订号，最多 **19 人**。同名覆盖需 GUI 确认或 CLI 的 `--replace`，写库时再检查一次。 [src/recognition.py:14](../src/recognition.py#L14) · [src/recognition.py:62](../src/recognition.py#L62) · [src/gallery.py:16](../src/gallery.py#L16) · [src/gallery.py:81](../src/gallery.py#L81)
-- **匹配和阈值。** 用单位向量点积算余弦相似度，取 top-1，最高分 ≥ τ 显示姓名，否则显示 `Unknown`。没有为当前识别配置定过阈时，τ 取 `recognition.default_tau`，默认 **0.40**。可选的定阈用独立于注册的已注册者和未注册者单人验证视频定阈，按媒体时间每隔至少 0.5 s 取一个探针。`b` 是未注册者最高分和认错名字的最高分中的最大值。`c` 是正确匹配且高于 `b` 的最低分。取 **τ = (b+c)/2**，浮点中点舍入到 `b` 时用 `c`。缺有效未注册探针或找不到 `c` 时，报错且不写新阈值。 [src/gallery.py:45](../src/gallery.py#L45) · [app.py:489](../app.py#L489) · [app.py:555](../app.py#L555) · [src/recognition.py:93](../src/recognition.py#L93)
+- **匹配和阈值。** 用单位向量点积算余弦相似度，取 top-1，最高分 ≥ τ 显示姓名，否则显示 `Unknown`。没有为当前识别配置和当前图库定过阈时，τ 取 `recognition.default_tau`，默认 **0.40**。可选的定阈用独立于注册的已注册者和未注册者单人验证视频定阈，按媒体时间每隔至少 0.5 s 取一个探针。`b` 是未注册者最高分和认错名字的最高分中的最大值。`c` 是正确匹配且高于 `b` 的最低分。取 **τ = (b+c)/2**，浮点中点舍入到 `b` 时用 `c`。缺有效未注册探针或找不到 `c` 时，报错且不写新阈值。 [src/gallery.py:45](../src/gallery.py#L45) · [app.py:489](../app.py#L489) · [app.py:555](../app.py#L555) · [src/recognition.py:93](../src/recognition.py#L93)
 
 | 逐脸结果 | 出现条件 |
 | --- | --- |
 | 姓名（`confirmed`） | 嵌入有效，最高分 ≥ 经验证照片（或 `calibrate`）定出且与当前配置和图库相配的 τ。 |
-| `<name> (default τ)`（`provisional`） | 嵌入有效，当前配置未定阈，最高分 ≥ 默认 τ（仅作开发预览）。 |
+| `<name> (default τ)`（`provisional`） | 嵌入有效，当前配置或当前图库未定阈（包括定阈后又注册、替换或删除了人），最高分 ≥ 默认 τ（仅作开发预览）。 |
 | `Unknown` | 图库为空、未提取到有效嵌入或分数低于 τ。 |
 
-应用先判断图库与阈值状态，再逐脸比较分数。有最高分时可在标签旁看 `ID sim`。当前默认配置没有 `[identity_calibration]` 段，使用默认 **τ = 0.40**，状态栏显示 `Default threshold 0.400`。 [app.py:256](../app.py#L256) · [app.py:305](../app.py#L305) · [src/recognition.py:108](../src/recognition.py#L108) · [configs/app.toml:31](../configs/app.toml#L31)
+应用先判断图库与阈值状态，再逐脸比较分数。有最高分时可在标签旁看 `ID sim`。当前默认配置没有 `[identity_calibration]` 段，使用默认 **τ = 0.40**，状态栏显示 `Default threshold 0.400`。 [app.py:256](../app.py#L256) · [app.py:305](../app.py#L305) · [src/recognition.py:108](../src/recognition.py#L108) · [configs/app.toml:19](../configs/app.toml#L19)
 
-**为什么**　间隔取样比连取五帧更容易包含轻微的姿态变化。小图库用每人一个均值模板即可做余弦比较，省去存下每份嵌入和原图。只看 top-1 会为未注册者也选一个名字，所以必须有阈值。阈值主要由检测、对齐和嵌入配置决定；在 1:N 开集识别中，图库规模变化会改变误接收率，图库少于 20 人时将其作为近似，正式评估时记录定阈时的图库规模，规模明显变化后建议重新定阈。默认值 0.40 是开发阶段偏向拒识的保守默认值，命中结果以 `(default τ)` 区分于已验证阈值，必须用独立探针替换：开发时用 `calibrate` 和独立验证片段，正式评估用 `experiments.identity_photos --apply` 和验证照片。用独立探针找分数边界，可以在这批有效验证探针上避免误接收和认错。
+**为什么**　间隔取样比连取五帧更容易包含轻微的姿态变化。小图库用每人一个均值模板即可做余弦比较，省去存下每份嵌入和原图。只看 top-1 会为未注册者也选一个名字，所以必须有阈值。阈值取决于检测、对齐和嵌入配置，在 1:N 开集识别中也取决于图库：每增减一个人都会改变误接收行为，定阈后新注册的人也从未作为验证探针出现，所以 τ 与图库版本绑定，图库一变就回到默认 τ。默认值 0.40 是开发阶段偏向拒识的保守默认值，命中结果以 `(default τ)` 区分于已验证阈值，必须用独立探针替换：开发时用 `calibrate` 和独立验证片段，正式评估用 `experiments.identity_photos --apply` 和验证照片。用独立探针找分数边界，可以在这批有效验证探针上避免误接收和认错。
 
 ## 5. 摄像头采集定阈
 
@@ -120,7 +120,8 @@ python app.py calibrate --known PersonA "$session/known_PersonA.mp4" --unknown "
 
 **怎么做**　取检测框中心的 `1.5 × max(w,h)` 正方形，双线性采成 **96×96**，越界补黑，输入 RGB FP32、0–255。第三维乘 100 得到外观年龄。前两维交换成 UTKFace 的 `male/female` 顺序，做 softmax 后取最高概率。 [src/attributes/models.py:42](../src/attributes/models.py#L42) · [src/attributes/models.py:177](../src/attributes/models.py#L177)
 
-- **q** 是验证集有效预测绝对误差的 **80% 分位数**。预测为 `a` 时显示 `[round(a−q), round(a+q)]`。有预测但 q 未生效时显示近似值 `~round(a)`。 [experiments/calibrate_v2.py:97](../experiments/calibrate_v2.py#L97) · [src/pipeline.py:84](../src/pipeline.py#L84)
+- **q** 是验证集有效预测绝对误差的 **80% 分位数**。预测为 `a` 时显示 `[max(0, round(a−q)), max(下界, round(a+q))]`，下界截到 0。有预测但 q 未生效时显示近似值 `~round(a)`。
+- **足够可见**：检测框短边小于 `[analysis] min_face_px`（默认 **32 px**）的人脸不送入属性模型，年龄、性别和表情都显示 `unavailable (small face)`，日志带 `reason = "small_face"`。身份比对不受这个门槛影响。 [experiments/calibrate_v2.py:97](../experiments/calibrate_v2.py#L97) · [src/pipeline.py:84](../src/pipeline.py#L84)
 - **τ_g** 是验证集上满足接受错误率目标的最低可用阈值，同分一起接受。下表的 genderage 基线按 **≤5%** 定；当前默认的 `B2_regression` 验证准确率已约 95%，5% 时几乎不拒识，在验证集比较 1%–5% 后改为 **≤3%**。达到生效阈值时显示标签和概率，分数偏低或阈值未生效时显示 `uncertain` 和概率。无有效输出时显示 `unavailable`。模块关闭时省略对应标签。 [experiments/calibrate_v2.py:41](../experiments/calibrate_v2.py#L41) · [src/pipeline.py:95](../src/pipeline.py#L95)
 
 | UTKFace 验证项 | 结果 |
@@ -130,7 +131,7 @@ python app.py calibrate --known PersonA "$session/known_PersonA.mp4" --unknown "
 | 年龄区间 | **q ≈ 15.323 岁**，取整后覆盖 **2,616/3,210（81.5%）** |
 | dataset-defined gender label | macro-F1 **0.9099**，**τ_g ≈ 0.952079**，接受 2,720/3,210，其中 136 个错误（**5.0%**） |
 
-数字来自 `results/v2/utkface/metrics.json`（genderage 基线）。当前默认配置改用 `B2_regression`，写入的是 **q = 7.7503 岁**和 **τ_g = 0.9891**（验证集接受错误率 ≤ 3%），来源为 `results/v2/utkface_b2/metrics.json` 和 `results/threshold_sensitivity/metrics.json`。 [configs/app.toml:14](../configs/app.toml#L14)
+数字来自 `results/v2/utkface/metrics.json`（genderage 基线）。当前默认配置改用 `B2_regression`，写入的是 **q = 7.7503 岁**和 **τ_g = 0.9891**（验证集接受错误率 ≤ 3%），来源为 `results/v2/utkface_b2/metrics.json` 和 `results/threshold_sensitivity/metrics.json`。 [configs/app.toml:29](../configs/app.toml#L29)
 
 **为什么**　框裁剪和输入范围与原模型配套。只报外观年龄点估计会隐藏典型误差，q 给出了从数据估计的区间宽度。二分类的最高概率本来就至少为 0.5，用 0.5 当阈值几乎会全显示。τ_g 依据这批标注上的接受错误率。
 
@@ -146,7 +147,7 @@ python app.py calibrate --known PersonA "$session/known_PersonA.mp4" --unknown "
 
 **为什么**　七类是 AffectNet 和 BTFER 的共同标签范围。排除 `contempt` 后做 softmax，保留类的概率合计为 1。补边让脸在检测输入中占比变小，按单脸匹配率选比例可把检测适配与分类器好坏分开。用概率排序选 τ_e 可对应设计的约 80% 接受率，固定用 0.5 没有这个对应关系。
 
-**调参集诊断。** 691 张全有有效预测，准确率 **272/691（39.4%）**，macro-F1 **0.371**。接受组 **229/553（41.4%）** 正确，**324/553（58.6%）** 与标注不符。拒绝组准确率 **43/138（31.2%）**。五种最常见错分全指向 `neutral`。原标注为 `anger`、`sad` 的各 72 张，另有 `disgust` 64 张、`surprise` 55 张、`fear` 40 张。最高概率 90%–100% 的 269 张实际只有 **50.9%** 正确。FERPlus 训练素材是 48×48 灰度人脸，AffectNet 来自真实场景彩色照片，采样与标注也不同。数字来自 `results/v2/affectnet_pad_selected/metrics.json` 和同目录 `analysis/metrics.json`、`analysis/reliability.csv`。正式测试未完成。 [experiments/analyze_ferplus.py:131](../experiments/analyze_ferplus.py#L131) · [method_notes.md:30](method_notes.md#L30)
+**调参集诊断。** 691 张全有有效预测，准确率 **272/691（39.4%）**，macro-F1 **0.371**。接受组 **229/553（41.4%）** 正确，**324/553（58.6%）** 与标注不符。拒绝组准确率 **43/138（31.2%）**。五种最常见错分全指向 `neutral`。原标注为 `anger`、`sad` 的各 72 张，另有 `disgust` 64 张、`surprise` 55 张、`fear` 40 张。最高概率 90%–100% 的 269 张实际只有 **50.9%** 正确。FERPlus 训练素材是 48×48 灰度人脸，AffectNet 来自真实场景彩色照片，采样与标注也不同。数字来自 `results/v2/affectnet_pad_selected/metrics.json` 和同目录 `analysis/metrics.json`、`analysis/reliability.csv`。E0 与 E1 的库内和跨库正式测试见 `results/P3_test/`。 [experiments/analyze_ferplus.py:131](../experiments/analyze_ferplus.py#L131) · [method_notes.md:30](method_notes.md#L30)
 
 ## 8. 数据准备
 
@@ -177,10 +178,10 @@ SHA1 查完全相同的文件，pHash 查视觉近似图，汉明距离上限为
 | 字段 | 实际含义 |
 | --- | --- |
 | `config_id` | 身份签名包括检测口径和匹配版本，及由 ArcFace 权重与对齐口径组成的 `encoder_id`。属性签名包括检测口径、属性权重、模型输入与标签的口径。表情额外包含验证用的补边规则和比例。 [src/app_config.py:70](../src/app_config.py#L70) · [src/app_config.py:87](../src/app_config.py#L87) |
-| `validation_id` | TOML 中记录的属性定阈签名，来自结果里的 `model.config_id`。和当前加载模型的签名一致时才用 q、τ_g 或 τ_e。 [configs/app.toml:19](../configs/app.toml#L19) · [configs/app.toml:28](../configs/app.toml#L28) · [src/pipeline.py:68](../src/pipeline.py#L68) · [src/pipeline.py:140](../src/pipeline.py#L140) |
-| `gallery_version` | 按姓名排序后的模板修订号做 SHA256。注册、替换和删除会改变参与计算的修订号。识别每个处理帧读取图库快照。图库版本只写进日志备查，不影响阈值是否生效。 [src/gallery.py:63](../src/gallery.py#L63) · [src/gallery.py:96](../src/gallery.py#L96) · [app.py:424](../app.py#L424) |
+| `validation_id` | TOML 中记录的属性定阈签名，来自结果里的 `model.config_id`。和当前加载模型的签名一致时才用 q、τ_g 或 τ_e。 [configs/app.toml:28](../configs/app.toml#L28) · [configs/app.toml:40](../configs/app.toml#L40) · [src/pipeline.py:68](../src/pipeline.py#L68) · [src/pipeline.py:140](../src/pipeline.py#L140) |
+| `gallery_version` | 按姓名排序后的模板修订号做 SHA256。注册、替换和删除会改变参与计算的修订号。识别每个处理帧读取图库快照。身份 τ 只在 `config_id` 和 `gallery_version` 都与定阈时一致时生效，否则回到默认 τ，命中显示为 `provisional`。删除定阈后新增的人、恢复到定阈时的同一组模板，τ 会重新生效。 [src/gallery.py:63](../src/gallery.py#L63) · [src/gallery.py:96](../src/gallery.py#L96) · [app.py:397](../app.py#L397) |
 
-**为什么**　改权重、输入尺寸、NMS 或裁剪会改变预测和分数，原阈值需要在对应配置上重定。属性签名过期时，有预测则回到近似年龄或 `uncertain`。只变更图库时可以预览候选，重新定阈后才能确认姓名。若嵌入模型或对齐已经变更，先用兼容图库或重新注册。签名用权重、参数和行为版本，避免改注释也让阈值作废。数据清单哈希和设备单独记录，换验证数据要主动重做验证。 [app.py:126](../app.py#L126) · [app.py:256](../app.py#L256) · [src/app_config.py:107](../src/app_config.py#L107) · [experiments/calibrate_v2.py:191](../experiments/calibrate_v2.py#L191)
+**为什么**　改权重、输入尺寸、NMS 或裁剪会改变预测和分数，原阈值需要在对应配置上重定。属性签名过期时，有预测则回到近似年龄或 `uncertain`。只变更图库时姓名以 `provisional` 预览，重新定阈后才能确认。若嵌入模型或对齐已经变更，先用兼容图库或重新注册。签名用权重、参数和行为版本，避免改注释也让阈值作废。数据清单哈希和设备单独记录，换验证数据要主动重做验证。 [app.py:126](../app.py#L126) · [app.py:256](../app.py#L256) · [src/app_config.py:107](../src/app_config.py#L107) · [experiments/calibrate_v2.py:191](../experiments/calibrate_v2.py#L191)
 
 ## 10. V3 图形界面
 
@@ -307,7 +308,7 @@ CLI 的 `live` 可用 `I`、`G`、`E` 开关三模块，`A` 开关对齐预览�
 
 **怎么做**　按配置、代码和已有汇总确认进度。
 
-- **真人验收和身份定阈未完成。** 照片评估脚本、场景录制、计分、图库管理和同意书已实现。当前默认配置使用默认身份 τ = 0.40，尚无志愿者照片定出的 τ，缺正式识别结果和摄像头下的场景验收。 [configs/app.toml:31](../configs/app.toml#L31) · [experiments/identity_photos.py](../experiments/identity_photos.py) · [implementation_design.md:202](implementation_design.md#L202)
+- **真人验收和身份定阈未完成。** 照片评估脚本、场景录制、计分、图库管理和同意书已实现。当前默认配置使用默认身份 τ = 0.40，尚无志愿者照片定出的 τ，缺正式识别结果和摄像头下的场景验收。 [configs/app.toml:19](../configs/app.toml#L19) · [experiments/identity_photos.py](../experiments/identity_photos.py) · [implementation_design.md:202](implementation_design.md#L202)
 - **补做的 B1 未实现。** B2、E1 已训练导出并完成 UTKFace、AffectNet、BTFER 的正式测试（P2、P3）。FERPlus 基线容易错分成 `neutral`，E1 缓解了这一点但 `neutral` 召回下降。 [src/attributes/models.py:149](../src/attributes/models.py#L149) · [src/attributes/models.py:209](../src/attributes/models.py#L209) · [implementation_design.md:147](implementation_design.md#L147) · [implementation_design.md:184](implementation_design.md#L184)
 - **属性双配置对照未实现。** 脚本一次运行一个检测配置，现有应用与离线口径相同，可按设计复用结果。将来口径不同时，仍需按两套都匹配到目标且有有效输出的样本做配对对照。 [experiments/calibrate_v2.py:139](../experiments/calibrate_v2.py#L139) · [experiments/calibrate_v2.py:198](../experiments/calibrate_v2.py#L198) · [implementation_design.md:37](implementation_design.md#L37)
 - **窗口性能、输出稳定性和五个系统场景未完成。** 三个评估脚本（`system_profile`、`output_stability`、`scenario_score`）和录制流程已实现，正式结果待场景录像。外观年龄逐帧点估计会受框、姿态和光照变化影响，q 只控制区间半宽。场景 1 前 10 s 用来测标签每秒翻转、外观年龄标准差和区间变化比例，并单列漏检和缺失输出。五个场景涵盖单人/多人、进出画面、成像条件、两位已注册者同框、未注册者拒识。 [implementation_design.md:238](implementation_design.md#L238) · [implementation_design.md:252](implementation_design.md#L252) · [implementation_design.md:259](implementation_design.md#L259) · [codex_prompt.md:196](codex_prompt.md#L196)

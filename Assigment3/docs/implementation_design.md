@@ -77,7 +77,7 @@ flowchart LR
 - 用现有的 SCRFD 和 `models/downloads/buffalo_s/w600k_mbf.onnx`。五点对齐到 112×112，输入为 RGB FP32、`(像素−127.5)/127.5`，输出特征做 L2 归一化。D0 可与版本 1 并行。 [InsightFace ArcFace 封装](https://github.com/deepinsight/insightface/blob/master/python-package/insightface/model_zoo/arcface_onnx.py#L28-L42)
 - **注册**按第 7 节的统一规则。说明并征得同意后，从摄像头或本地视频按源时间取最先满足条件的 5 帧。每帧只检出一张脸且能提取嵌入，相邻入选帧间隔 ≥0.5 s。将 5 份归一化特征取均值并再次归一化。完成采样后在 `gallery/` 为每人保存名字和模板，图库少于 20 人。
 - **识别**用余弦相似度，图库有模板时可查看最高分。V1 本地回放记录图库版本、top-1 候选和最高分。开发时用 `calibrate` 和与注册分开的片段定演示阈值，写入 `configs/app.toml`，另用独立片段验收；正式阈值按第 7 节由验证照片定出。
-  - **阈值**。最高分 ≥ τ 时：使用经验证照片定出的 τ 显示姓名（`confirmed`），使用默认 τ 显示 `<name> (default τ)`（`provisional`，仅作开发预览）；最高分 < τ 显示 `Unknown`。阈值主要由检测、对齐和嵌入配置决定；在 1:N 开集识别中，图库规模变化会改变误接收率，图库少于 20 人时将其作为近似；正式评估时记录定阈时的图库规模，规模明显变化后建议重新定阈。该配置定过阈时用实测 τ，否则用 `recognition.default_tau`（默认 0.40，是开发阶段偏向拒识的保守默认值；开发时可用 `calibrate` 替换，正式评估由 `experiments.identity_photos --apply` 写入）。界面状态区区分默认阈值和实测阈值，日志记录当前图库版本、定阈时的图库版本、阈值来源和逐脸状态。身份测试和五个正式系统场景使用第 7 节的同一图库和配套验证阈值。
+  - **阈值**。最高分 ≥ τ 时：使用经验证照片定出的 τ 显示姓名（`confirmed`），使用默认 τ 显示 `<name> (default τ)`（`provisional`，仅作开发预览）；最高分 < τ 显示 `Unknown`。阈值取决于检测、对齐和嵌入配置，在 1:N 开集识别中也取决于图库：增删任何人都会改变误接收行为，定阈后新注册的人也不在验证探针里。因此实测 τ 只在识别配置和图库版本都与定阈时一致时使用，否则用 `recognition.default_tau`（默认 0.40，是开发阶段偏向拒识的保守默认值；开发时可用 `calibrate` 替换，正式评估由 `experiments.identity_photos --apply` 写入）。界面状态区区分默认阈值和实测阈值，日志记录当前图库版本、定阈时的图库版本、阈值来源和逐脸状态。身份测试和五个正式系统场景使用第 7 节的同一图库和配套验证阈值。
 - **删除**用 `python app.py delete --name X` 或 `python app.py clear`。
 - **验收**注册 A 后重启应用，用独立于注册和定阈的画面验证 A 显示名字、未注册的 B 显示 `Unknown`，两人同框时各自标签贴对框。再用本地视频验证一次。
 

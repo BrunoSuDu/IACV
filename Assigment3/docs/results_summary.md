@@ -1,7 +1,7 @@
 # 实验结果汇总
 
 本文件由 `experiments/make_results_summary.py` 从本地 `results/` 下的结果文件自动生成。
-各项身份识别正式评估（S1–S3、A1）、25 FPS 检测器实测选型、输出稳定性与五个系统场景待采集志愿者录像后补充。
+身份识别正式评估（手机照片：定阈、Rank-1、FAR/FRR、注册张数、人脸尺寸与 A1）、场景 4 窗口 FPS 与检测器确认、输出稳定性和五个系统场景，待志愿者照片与场景录像完成后补充。
 
 ## 1. 数据划分与紧裁剪补边选择
 
@@ -265,10 +265,12 @@
 
 | 模块 / 验证集 | 模型配置 | 有效匹配 / 总样本 | 验证指标 | 绑定阈值 | 接受情况 |
 | --- | --- | ---: | --- | --- | --- |
-| 外观年龄与性别标签（UTKFace val） | `b2_regression` (`b2_regression.onnx`) | 3210/3430 | MAE 4.83 岁，性别 Macro-F1 0.9504 | `q=7.75`，`τ_g=0.5035` | 接受 3210/3210（100.0%），错误率 5.0% |
+| 外观年龄与性别标签（UTKFace val） | `b2_regression` (`b2_regression.onnx`) | 3210/3430 | MAE 4.83 岁，性别 Macro-F1 0.9504 | `q=7.75`，`τ_g=0.9891`（接受错误率 ≤3%） | 性别接受 2972/3210（92.6%），错误率 3.0% |
 | 面部表情（AffectNet val，50% 补边） | `e1` (`e1_mobilenetv3.onnx`) | 691/691 | Macro-F1 0.6034 | `τ_e=0.4812` | 接受 553/691（80.0%），错误率 32.9% |
 
-来源：`results/v2/utkface_b2/metrics.json`、`results/v2/affectnet_e1/metrics.json`
+- 性别标签阈值：设计原定接受错误率 ≤5% 时，`B2_regression` 的 `τ_g` 退化为 0.5035（接受 3210/3210，几乎不拒识）；在验证集比较 1%–5% 目标后，应用改用 ≤3%。
+
+来源：`results/v2/utkface_b2/metrics.json`、`results/threshold_sensitivity/metrics.json`、`results/v2/affectnet_e1/metrics.json`
 
 ## 6. 冒烟性能（静图重复回放，非真实实时窗口基准）
 
@@ -324,6 +326,6 @@
 | `F` | CPU fallback (scrfd_500m@640, B2+E1 shared, lean) | `cpu` | 1.88 [1.87–2.02] | 490.45 / 747.37 | 69.52 / 161.91 | 174.10 / 324.74 | 108.46 / 246.77 | 101.21 / 233.55 | 248.79 / 924.82 |
 
 - 共用 224×224 裁剪一致性校验（B 对 C 首轮）：不一致帧数 `0/150`。
-- 注：上表为 6 张脸静图的无窗口全速吞吐，不等同于实时窗口 FPS；应用检测器的正式选型仍按设计第 8 节用独立双人验证视频窗口实测。
+- 注：上表为 6 张脸静图的无窗口全速吞吐，不等同于实时窗口 FPS；应用检测器的最终选择按设计第 8 节，用系统场景 4（两名注册者，30 fps）的 GUI 回放实测窗口 FPS。
 
 来源：`results/perf_ab/metrics.json`、`results/perf_ab/summary.csv`、`results/perf_ab/summary.md`

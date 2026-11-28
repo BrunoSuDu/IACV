@@ -28,6 +28,26 @@ from .structures import Detection, FaceResult, Frame
 
 Prediction = TypeVar("Prediction", AgeGenderPrediction, Classification)
 SHARED_ATTR_CROP_ENV = "A3_SHARED_ATTR_CROP"
+SMALL_FACE_REASON = "small_face"
+
+
+def sufficiently_visible(detection: Detection, min_face_px: float) -> bool:
+    """Analyse apparent age, gender label and expression only when the box's shorter side reaches min_face_px."""
+    return min(detection.width, detection.height) >= min_face_px
+
+
+def small_face_readout(kind: str) -> dict[str, object]:
+    """Readout for a detected face that is too small for the attribute models (shown, never guessed)."""
+    empty = {"estimate": None, "interval": None} if kind == "age" else {"label": None, "probability": None}
+    return {"state": "unavailable", **empty, "display": "unavailable (small face)", "reason": SMALL_FACE_REASON}
+
+
+def _scatter(values: list[Prediction | None], visible: list[bool]) -> list[Prediction | None]:
+    """Put predictions made for the visible faces back at their detection indices."""
+    if len(values) != sum(visible):
+        raise RuntimeError("Attribute predictions do not match the number of analysed faces.")
+    remaining = iter(values)
+    return [next(remaining) if ok else None for ok in visible]
 
 
 def shared_attr_crop_enabled() -> bool:
@@ -231,40 +251,56 @@ class FramePipeline:
                 face.embedding_valid = (vector is not None) if has_templates else None
                 face.identity = identify(*gallery.match(vector), tau, validated=identity_validated)
 
+        # Attributes are estimated only for sufficiently visible faces; smaller ones are shown as unavailable.
+        visible = [sufficiently_visible(det, self.settings.min_analysis_face_px) for det in detections]
+        analysed = [det for det, ok in zip(detections, visible, strict=True) if ok]
+
         # Share one 224x224 aligned crop per face when both B2 and E1 are active.
         # Crop time is credited to the first consumer (age_gender) so stage sums remain consistent.
         if self._uses_shared_aligned_crops():
             started = perf_counter()
             try:
-                shared_tensors: list[np.ndarray | None] | None = aligned_imagenet_tensors(frame.image, detections)
+                shared_tensors: list[np.ndarray | None] | None = aligned_imagenet_tensors(frame.image, analysed)
             except cv2.error as exc:
                 self.age_gender.mark_unavailable(exc)
                 self.expression.mark_unavailable(exc)
                 shared_tensors = None
-                age_gender: list[AgeGenderPrediction | None] = [None] * len(detections)
+                age_gender: list[AgeGenderPrediction | None] = [None] * len(analysed)
             else:
-                age_gender = self.age_gender.predict(frame.image, detections, aligned_tensors=shared_tensors)
+                age_gender = self.age_gender.predict(frame.image, analysed, aligned_tensors=shared_tensors)
             if timings_ms is not None:
                 timings_ms["age_gender"] = (perf_counter() - started) * 1000
             started = perf_counter()
             expressions = (
-                self.expression.predict(frame.image, detections, aligned_tensors=shared_tensors)
+                self.expression.predict(frame.image, analysed, aligned_tensors=shared_tensors)
                 if shared_tensors is not None
-                else [None] * len(detections)
+                else [None] * len(analysed)
             )
             if timings_ms is not None:
                 timings_ms["expression"] = (perf_counter() - started) * 1000
         else:
             started = perf_counter()
-            age_gender = self.age_gender.predict(frame.image, detections)
+            age_gender = self.age_gender.predict(frame.image, analysed)
             if timings_ms is not None:
                 timings_ms["age_gender"] = (perf_counter() - started) * 1000
             started = perf_counter()
-            expressions = self.expression.predict(frame.image, detections)
+            expressions = self.expression.predict(frame.image, analysed)
             if timings_ms is not None:
                 timings_ms["expression"] = (perf_counter() - started) * 1000
+        age_gender = _scatter(age_gender, visible)
+        expressions = _scatter(expressions, visible)
         q, tau_gender, tau_expression = self.thresholds()
-        for face, attributes, expression in zip(faces, age_gender, expressions, strict=True):
+        for face, ok, attributes, expression in zip(faces, visible, age_gender, expressions, strict=True):
+            if not ok:
+                face.attributes = {
+                    "apparent_age": small_face_readout("age") if self.age_gender.enabled
+                    else apparent_age_readout(None, q, enabled=False),
+                    "gender_label": small_face_readout("label") if self.age_gender.enabled
+                    else classification_readout(None, tau_gender, enabled=False),
+                    "facial_expression": small_face_readout("label") if self.expression.enabled
+                    else classification_readout(None, tau_expression, enabled=False),
+                }
+                continue
             face.attributes = {
                 "apparent_age": apparent_age_readout(
                     attributes.age if attributes is not None else None, q, enabled=self.age_gender.enabled

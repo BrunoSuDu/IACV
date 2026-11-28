@@ -342,6 +342,25 @@ class AttributeTests(unittest.TestCase):
         self.assertEqual(tau_gender, settings.age_gender.tau_gender)
         self.assertEqual(tau_expression, settings.expression.tau_expression)
 
+    def test_pretrained_app_toml_thresholds_remain_validated(self):
+        config = DEFAULT_CONFIG.with_name("app_pretrained.toml")
+        settings = load_settings(config, device="cpu")
+        self.assertEqual((settings.age_gender.profile, settings.expression.profile), ("genderage", "ferplus"))
+        if not (settings.age_gender.model.is_file() and settings.expression.model.is_file()):
+            self.skipTest("Local model weights are not present.")
+        ga_sess = mock_onnx_session([1, 3, 96, 96])
+        fp_sess = mock_onnx_session([1, 1, 64, 64])
+        detector = Mock(device="cpu")
+        detector.name = settings.detector
+        with patch("src.attributes.models.create_session", side_effect=[ga_sess, fp_sess]):
+            pipeline = FramePipeline(
+                detector, settings, settings.detector_parts(), age_gender=True, expression=True,
+            )
+            q, tau_gender, tau_expression = pipeline.thresholds()
+        self.assertEqual(q, settings.age_gender.q)
+        self.assertEqual(tau_gender, settings.age_gender.tau_gender)
+        self.assertEqual(tau_expression, settings.expression.tau_expression)
+
     def test_shared_crop_only_activates_when_both_modules_use_aligned_profiles(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -368,6 +387,61 @@ class AttributeTests(unittest.TestCase):
                         self.assertEqual(pipeline._uses_shared_aligned_crops(), expected_shared)
                         pipeline.expression.set_enabled(False)
                         self.assertFalse(pipeline._uses_shared_aligned_crops())
+
+    def test_faces_below_min_size_are_shown_unavailable_and_not_analysed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            cfg = Path(folder) / "app.toml"
+            cfg.write_text(
+                '[app]\ndevice = "cpu"\n[analysis]\nmin_face_px = 32\n'
+                '[age_gender]\nenabled=true\nq=4.0\ntau_gender=0.8\nvalidation_id="ag"\n'
+                '[expression]\nenabled=true\ntau_expression=0.5\nvalidation_id="ex"\n',
+                encoding="utf-8",
+            )
+            settings = load_settings(cfg)
+            self.assertEqual(settings.min_analysis_face_px, 32.0)
+            large = make_detection(70)
+            small = Detection(np.array([400, 70, 430, 110], dtype=np.float32), 0.9, None)  # 30 x 40 px
+            detector = Mock(device="cpu")
+            detector.name = "synthetic"
+            detector.detect.return_value = [small, large]
+            ages = Mock(profile="genderage", device="cpu", batch_mode="batch")
+            ages.predict.return_value = [AgeGenderPrediction(30.0, Classification("male", 0.9))]
+            expressions = Mock(profile="ferplus", device="cpu", batch_mode="batch")
+            expressions.predict.return_value = [Classification("happy", 0.9)]
+            with (
+                patch("src.pipeline.FramePipeline.open_age_gender", return_value=(ages, "ag")),
+                patch("src.pipeline.FramePipeline.open_expression", return_value=(expressions, "ex")),
+            ):
+                pipeline = FramePipeline(detector, settings, (), age_gender=True, expression=True)
+                faces = pipeline.process(Frame(np.zeros((420, 760, 3), np.uint8), 0.0, 0))
+
+            # Only the sufficiently visible face reaches the attribute models.
+            self.assertEqual(ages.predict.call_args.args[1], [large])
+            self.assertEqual(expressions.predict.call_args.args[1], [large])
+            small_face, large_face = faces
+            for key in ("apparent_age", "gender_label", "facial_expression"):
+                self.assertEqual(small_face.attributes[key]["state"], "unavailable")
+                self.assertEqual(small_face.attributes[key]["reason"], "small_face")
+                self.assertEqual(small_face.attributes[key]["display"], "unavailable (small face)")
+            self.assertEqual(large_face.attributes["apparent_age"]["interval"], [26, 34])
+            self.assertEqual(large_face.attributes["gender_label"]["state"], "accepted")
+            self.assertEqual(large_face.attributes["facial_expression"]["state"], "accepted")
+
+            pipeline.age_gender.set_enabled(False)
+            ages.predict.reset_mock()
+            faces = pipeline.process(Frame(np.zeros((420, 760, 3), np.uint8), 0.0, 1))
+            self.assertEqual(faces[0].attributes["apparent_age"]["state"], "disabled")
+            self.assertEqual(faces[0].attributes["facial_expression"]["state"], "unavailable")
+            ages.predict.assert_not_called()
+
+    def test_min_face_px_must_be_a_non_negative_number(self):
+        with tempfile.TemporaryDirectory() as folder:
+            cfg = Path(folder) / "app.toml"
+            cfg.write_text('[analysis]\nmin_face_px = -1\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "analysis.min_face_px"):
+                load_settings(cfg)
+            cfg.write_text("", encoding="utf-8")
+            self.assertEqual(load_settings(cfg).min_analysis_face_px, 32.0)
 
 
 if __name__ == "__main__":
