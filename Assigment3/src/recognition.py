@@ -19,6 +19,9 @@ INPUT_SCALE = 1.0 / 127.5
 INPUT_SWAP_RB = True
 # Bump when the embedding pipeline changes beyond the parameters below.
 EMBEDDING_VERSION = 1
+# Conservative heuristic cosine-similarity default used during development before
+# calibration. It favors Unknown rejection and must be replaced via `calibrate`.
+DEFAULT_TAU = 0.40
 
 
 def embedding_profile() -> tuple[object, ...]:
@@ -94,9 +97,14 @@ def choose_threshold(probes: list[Probe]) -> ThresholdFit:
     if not any(probe.expected is None for probe in probes):
         raise ValueError("Calibration needs at least one usable unenrolled probe.")
     b = max(probe.score for probe in probes if probe.expected != probe.candidate)
-    correct = [probe.score for probe in probes if probe.expected == probe.candidate and probe.score > b]
+    all_correct = [probe.score for probe in probes if probe.expected == probe.candidate]
+    correct = [score for score in all_correct if score > b]
     if not correct:
-        raise ValueError("No correctly matched enrolled probe scored above the highest incorrect match.")
+        best = f"{max(all_correct):.3f}" if all_correct else "N/A"
+        raise ValueError(
+            f"No correctly matched enrolled probe scored above the highest incorrect match "
+            f"(b={b:.3f}, best correct={best}). Use clear, single-face clips without heavy occlusion."
+        )
     c = min(correct)
     tau = (b + c) / 2
     if tau == b:  # Consecutive representable scores can round the midpoint down.
@@ -113,18 +121,18 @@ class IdentityResult:
 
     @property
     def label(self) -> str:
-        if self.name is not None:
-            return self.name
-        if self.state == "candidate":
-            return f"Candidate {self.candidate} (unverified)"
-        return "Unknown"
+        if self.name is None:
+            return "Unknown"
+        if self.state == "provisional":
+            return f"{self.name} (default τ)"
+        return self.name
 
 
 def identify(
-    candidate: str | None, score: float | None, tau: float | None, *, validated: bool
+    candidate: str | None, score: float | None, tau: float | None, *, validated: bool,
 ) -> IdentityResult:
+    """Name the closest enrolled person when similarity reaches tau, marking unvalidated matches provisional."""
     if candidate is None or score is None or tau is None or score < tau:
         return IdentityResult(candidate, score)
-    if validated:
-        return IdentityResult(candidate, score, name=candidate, state="confirmed")
-    return IdentityResult(candidate, score, state="candidate")
+    state = "confirmed" if validated else "provisional"
+    return IdentityResult(candidate, score, name=candidate, state=state)

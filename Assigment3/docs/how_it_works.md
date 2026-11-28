@@ -80,23 +80,23 @@ flowchart LR
 
 **怎么做**
 
-- **注册。** 检查名字和同名替换选项，取得同意后按源时间取最先满足条件的 **5 帧**。每帧恰好检出一张脸并得到有效嵌入，相邻入选间隔至少 **0.5 s**。视频用媒体时间，摄像头用收到帧的单调时间。GUI 会显示 `Collected k/5` 和单脸警告，未收满或取消时不写模板。 [app.py:131](../app.py#L131) · [app.py:168](../app.py#L168) · [app.py:220](../app.py#L220)
+- **注册。** 检查名字和同名替换选项，取得同意后按源时间取最先满足条件的 **5 帧**。每帧恰好检出一张脸并得到有效嵌入。摄像头先倒计时 **2 s**，再按约 **1 s** 间隔采样并给出姿态提示，人脸短边须 ≥ **56 px**；视频相邻入选间隔至少 **0.5 s**。视频用媒体时间，摄像头用收到帧的单调时间。GUI 会显示 `Collected k/5` 和单脸警告，未收满或取消时不写模板。正式评估的图库不走这一步，而由手机照片生成（第 14 节“正式评估”），规则相同。 [app.py:131](../app.py#L131) · [app.py:168](../app.py#L168) · [app.py:220](../app.py#L220)
 - **模板。** ArcFace 用 112 对齐图、RGB FP32 和 `(像素−127.5)/127.5`，输出 **512 维**单位向量。5 份向量取均值后再做 L2 归一化。`gallery/templates.sqlite3` 保存名字或别名、均值模板、编码器签名和修订号，最多 **19 人**。同名覆盖需 GUI 确认或 CLI 的 `--replace`，写库时再检查一次。 [src/recognition.py:14](../src/recognition.py#L14) · [src/recognition.py:62](../src/recognition.py#L62) · [src/gallery.py:16](../src/gallery.py#L16) · [src/gallery.py:81](../src/gallery.py#L81)
-- **匹配和阈值。** 用单位向量点积算余弦相似度，取 top-1。用独立于注册的已注册者和未注册者单人验证视频定阈，按媒体时间每隔至少 0.5 s 取一个探针。`b` 是未注册者最高分和认错名字的最高分中的最大值。`c` 是正确匹配且高于 `b` 的最低分。取 **τ = (b+c)/2**，浮点中点舍入到 `b` 时用 `c`。缺有效未注册探针或找不到 `c` 时，报错且不写新阈值。 [src/gallery.py:45](../src/gallery.py#L45) · [app.py:489](../app.py#L489) · [app.py:555](../app.py#L555) · [src/recognition.py:93](../src/recognition.py#L93)
+- **匹配和阈值。** 用单位向量点积算余弦相似度，取 top-1，最高分 ≥ τ 显示姓名，否则显示 `Unknown`。没有为当前识别配置定过阈时，τ 取 `recognition.default_tau`，默认 **0.40**。可选的定阈用独立于注册的已注册者和未注册者单人验证视频定阈，按媒体时间每隔至少 0.5 s 取一个探针。`b` 是未注册者最高分和认错名字的最高分中的最大值。`c` 是正确匹配且高于 `b` 的最低分。取 **τ = (b+c)/2**，浮点中点舍入到 `b` 时用 `c`。缺有效未注册探针或找不到 `c` 时，报错且不写新阈值。 [src/gallery.py:45](../src/gallery.py#L45) · [app.py:489](../app.py#L489) · [app.py:555](../app.py#L555) · [src/recognition.py:93](../src/recognition.py#L93)
 
 | 逐脸结果 | 出现条件 |
 | --- | --- |
-| 确认姓名 | 当前图库版本和识别配置都与定阈时相符，嵌入有效，最高分 ≥ τ。 |
-| `Candidate X (unverified)` | 图库变动过，识别配置仍相同，嵌入有效，最高分达到该配置原有的 τ。 |
-| `Unknown` | 图库为空、未提取到有效嵌入、没有可用 τ 或分数低于 τ。 |
+| 姓名（`confirmed`） | 嵌入有效，最高分 ≥ 经验证照片（或 `calibrate`）定出且与当前配置和图库相配的 τ。 |
+| `<name> (default τ)`（`provisional`） | 嵌入有效，当前配置未定阈，最高分 ≥ 默认 τ（仅作开发预览）。 |
+| `Unknown` | 图库为空、未提取到有效嵌入或分数低于 τ。 |
 
-应用先判断图库与阈值状态，再逐脸比较分数。有最高分时可在标签旁看 `ID sim`。当前默认配置没有 `[identity_calibration]` 段，**身份 τ 未定**。 [app.py:256](../app.py#L256) · [app.py:305](../app.py#L305) · [src/recognition.py:108](../src/recognition.py#L108) · [configs/app.toml:31](../configs/app.toml#L31)
+应用先判断图库与阈值状态，再逐脸比较分数。有最高分时可在标签旁看 `ID sim`。当前默认配置没有 `[identity_calibration]` 段，使用默认 **τ = 0.40**，状态栏显示 `Default threshold 0.400`。 [app.py:256](../app.py#L256) · [app.py:305](../app.py#L305) · [src/recognition.py:108](../src/recognition.py#L108) · [configs/app.toml:31](../configs/app.toml#L31)
 
-**为什么**　间隔取样比连取五帧更容易包含轻微的姿态变化。小图库用每人一个均值模板即可做余弦比较，省去存下每份嵌入和原图。只看 top-1 会为未注册者也选一个名字。用独立探针找分数边界，可以在这批有效验证探针上避免误接收和认错。
+**为什么**　间隔取样比连取五帧更容易包含轻微的姿态变化。小图库用每人一个均值模板即可做余弦比较，省去存下每份嵌入和原图。只看 top-1 会为未注册者也选一个名字，所以必须有阈值。阈值主要由检测、对齐和嵌入配置决定；在 1:N 开集识别中，图库规模变化会改变误接收率，图库少于 20 人时将其作为近似，正式评估时记录定阈时的图库规模，规模明显变化后建议重新定阈。默认值 0.40 是开发阶段偏向拒识的保守默认值，命中结果以 `(default τ)` 区分于已验证阈值，必须用独立探针替换：开发时用 `calibrate` 和独立验证片段，正式评估用 `experiments.identity_photos --apply` 和验证照片。用独立探针找分数边界，可以在这批有效验证探针上避免误接收和认错。
 
 ## 5. 摄像头采集定阈
 
-**做什么**　在同一个应用中采集独立验证视频，然后用第 4 节的文件定阈流程求 τ。每位参与者逐段单独入镜。
+**做什么**　在同一个应用中采集独立验证视频，然后用第 4 节的文件定阈流程求 τ。每位参与者逐段单独入镜。这是开发和快速试用的定阈方式；正式评估的 τ 由验证照片定出（第 14 节“正式评估”）。
 
 **怎么做**
 
@@ -121,7 +121,7 @@ python app.py calibrate --known PersonA "$session/known_PersonA.mp4" --unknown "
 **怎么做**　取检测框中心的 `1.5 × max(w,h)` 正方形，双线性采成 **96×96**，越界补黑，输入 RGB FP32、0–255。第三维乘 100 得到外观年龄。前两维交换成 UTKFace 的 `male/female` 顺序，做 softmax 后取最高概率。 [src/attributes/models.py:42](../src/attributes/models.py#L42) · [src/attributes/models.py:177](../src/attributes/models.py#L177)
 
 - **q** 是验证集有效预测绝对误差的 **80% 分位数**。预测为 `a` 时显示 `[round(a−q), round(a+q)]`。有预测但 q 未生效时显示近似值 `~round(a)`。 [experiments/calibrate_v2.py:97](../experiments/calibrate_v2.py#L97) · [src/pipeline.py:84](../src/pipeline.py#L84)
-- **τ_g** 是验证集上接受错误率 **≤5%** 的最低可用阈值，同分一起接受。达到生效阈值时显示标签和概率，分数偏低或阈值未生效时显示 `uncertain` 和概率。无有效输出时显示 `unavailable`。模块关闭时省略对应标签。 [experiments/calibrate_v2.py:41](../experiments/calibrate_v2.py#L41) · [src/pipeline.py:95](../src/pipeline.py#L95)
+- **τ_g** 是验证集上满足接受错误率目标的最低可用阈值，同分一起接受。下表的 genderage 基线按 **≤5%** 定；当前默认的 `B2_regression` 验证准确率已约 95%，5% 时几乎不拒识，在验证集比较 1%–5% 后改为 **≤3%**。达到生效阈值时显示标签和概率，分数偏低或阈值未生效时显示 `uncertain` 和概率。无有效输出时显示 `unavailable`。模块关闭时省略对应标签。 [experiments/calibrate_v2.py:41](../experiments/calibrate_v2.py#L41) · [src/pipeline.py:95](../src/pipeline.py#L95)
 
 | UTKFace 验证项 | 结果 |
 | --- | --- |
@@ -130,7 +130,7 @@ python app.py calibrate --known PersonA "$session/known_PersonA.mp4" --unknown "
 | 年龄区间 | **q ≈ 15.323 岁**，取整后覆盖 **2,616/3,210（81.5%）** |
 | dataset-defined gender label | macro-F1 **0.9099**，**τ_g ≈ 0.952079**，接受 2,720/3,210，其中 136 个错误（**5.0%**） |
 
-数字来自 `results/v2/utkface/metrics.json`，阈值已写入默认配置。 [configs/app.toml:14](../configs/app.toml#L14)
+数字来自 `results/v2/utkface/metrics.json`（genderage 基线）。当前默认配置改用 `B2_regression`，写入的是 **q = 7.7503 岁**和 **τ_g = 0.9891**（验证集接受错误率 ≤ 3%），来源为 `results/v2/utkface_b2/metrics.json` 和 `results/threshold_sensitivity/metrics.json`。 [configs/app.toml:14](../configs/app.toml#L14)
 
 **为什么**　框裁剪和输入范围与原模型配套。只报外观年龄点估计会隐藏典型误差，q 给出了从数据估计的区间宽度。二分类的最高概率本来就至少为 0.5，用 0.5 当阈值几乎会全显示。τ_g 依据这批标注上的接受错误率。
 
@@ -178,7 +178,7 @@ SHA1 查完全相同的文件，pHash 查视觉近似图，汉明距离上限为
 | --- | --- |
 | `config_id` | 身份签名包括检测口径和匹配版本，及由 ArcFace 权重与对齐口径组成的 `encoder_id`。属性签名包括检测口径、属性权重、模型输入与标签的口径。表情额外包含验证用的补边规则和比例。 [src/app_config.py:70](../src/app_config.py#L70) · [src/app_config.py:87](../src/app_config.py#L87) |
 | `validation_id` | TOML 中记录的属性定阈签名，来自结果里的 `model.config_id`。和当前加载模型的签名一致时才用 q、τ_g 或 τ_e。 [configs/app.toml:19](../configs/app.toml#L19) · [configs/app.toml:28](../configs/app.toml#L28) · [src/pipeline.py:68](../src/pipeline.py#L68) · [src/pipeline.py:140](../src/pipeline.py#L140) |
-| `gallery_version` | 按姓名排序后的模板修订号做 SHA256。注册、替换和删除会改变参与计算的修订号。识别每个处理帧读取图库快照，按第 4 节决定显示状态。 [src/gallery.py:63](../src/gallery.py#L63) · [src/gallery.py:96](../src/gallery.py#L96) · [app.py:424](../app.py#L424) |
+| `gallery_version` | 按姓名排序后的模板修订号做 SHA256。注册、替换和删除会改变参与计算的修订号。识别每个处理帧读取图库快照。图库版本只写进日志备查，不影响阈值是否生效。 [src/gallery.py:63](../src/gallery.py#L63) · [src/gallery.py:96](../src/gallery.py#L96) · [app.py:424](../app.py#L424) |
 
 **为什么**　改权重、输入尺寸、NMS 或裁剪会改变预测和分数，原阈值需要在对应配置上重定。属性签名过期时，有预测则回到近似年龄或 `uncertain`。只变更图库时可以预览候选，重新定阈后才能确认姓名。若嵌入模型或对齐已经变更，先用兼容图库或重新注册。签名用权重、参数和行为版本，避免改注释也让阈值作废。数据清单哈希和设备单独记录，换验证数据要主动重做验证。 [app.py:126](../app.py#L126) · [app.py:256](../app.py#L256) · [src/app_config.py:107](../src/app_config.py#L107) · [experiments/calibrate_v2.py:191](../experiments/calibrate_v2.py#L191)
 
@@ -193,10 +193,10 @@ SHA1 查完全相同的文件，pHash 查视觉近似图，汉明距离上限为
 | 顶部工具栏 | `CAMERA` 输入编号，`Use camera` 切回摄像头，`Open video…` 选文件。`Start` / `Stop` 开始或停止，`Save replay log` 控制记录，状态标签显示当前操作。摄像头默认镜像，视频默认按原方向。 [src/gui.py:363](../src/gui.py#L363) · [src/gui.py:521](../src/gui.py#L521) |
 | 视频区 | 显示叠加后的整帧。每张脸有框、检测分数和所开启模块的标签。注册时显示采集进度，定阈时显示单人录制提示。画面以等比例缩放适配区域。 [src/gui.py:329](../src/gui.py#L329) · [src/gui.py:614](../src/gui.py#L614) · [app.py:295](../app.py#L295) |
 | **MODULES** | 开关身份、外观年龄和性别标签、面部表情。`Mirror` 控制镜像，`Show aligned faces` 控制对齐小窗，`Frame step` 选择整帧步长 1 / 2 / 3，默认 1。 [src/gui.py:402](../src/gui.py#L402) · [src/playback.py:20](../src/playback.py#L20) |
-| **IDENTITY GALLERY** | 列出名字，提供 `Enroll`、`Calibrate`、`Delete` 和 `Clear gallery`。后台操作期间禁用有冲突的按钮。 [src/gui.py:431](../src/gui.py#L431) · [src/gui.py:596](../src/gui.py#L596) |
-| 底部状态栏 | 展示 FPS、延迟、资源、各阶段耗时、模型实际设备和阈值状态。身份成功定阈显示 `τ … validated`，待验证显示 `Not validated`，空图库显示 `Gallery empty`。属性阈值随收到的推理结果刷新，有效时显示数值。 [src/gui.py:278](../src/gui.py#L278) · [src/gui.py:458](../src/gui.py#L458) · [src/gui.py:656](../src/gui.py#L656) |
+| **IDENTITY GALLERY** | 列出名字，提供 `Enroll`、`Calibrate`、`Delete`、`Clear gallery` 和 `Evaluation recording`（按脚本录五个系统场景，见第 14 节“正式评估”），`Session…` 选择评估会话目录。后台操作期间禁用有冲突的按钮。 [src/gui.py:431](../src/gui.py#L431) · [src/gui.py:596](../src/gui.py#L596) |
+| 底部状态栏 | 展示 FPS、延迟、资源、各阶段耗时、模型实际设备和阈值状态。身份成功定阈显示 `τ … validated`，未定阈显示 `τ 0.400  default`，空图库显示 `Gallery empty`。属性阈值随收到的推理结果刷新，有效时显示数值。 [src/gui.py:278](../src/gui.py#L278) · [src/gui.py:458](../src/gui.py#L458) · [src/gui.py:656](../src/gui.py#L656) |
 
-Tk 主线程负责控件、弹窗和显示。`GuiController` 不依赖 Tk，每次起一个工作线程调用 `app.py` 的 `live`、`enroll`、`calibrate`，或直接调用 CLI 同样使用的 `Gallery.delete/clear`。读帧、推理和生成叠加画面在工作线程，监控线程独立采样资源。Tk 主线程每约 15 ms 检查信箱。信箱仅有一个待显示画面，新帧可覆盖旧帧。录制时，工作线程把同意请求放进容量为 1 的队列，Tk 弹窗后通过响应队列回传同意或拒绝。 [app.py:612](../app.py#L612) · [src/gui_controller.py:81](../src/gui_controller.py#L81) · [src/gui_controller.py:162](../src/gui_controller.py#L162) · [src/gui_controller.py:176](../src/gui_controller.py#L176) · [src/playback.py:80](../src/playback.py#L80) · [src/gui.py:706](../src/gui.py#L706)
+Tk 主线程负责控件、弹窗和显示。`GuiController` 不依赖 Tk，每次起一个工作线程调用 `app.py` 的 `live`、`enroll`、`calibrate`，或场景录制（`src/evaluation_capture.py`），或直接调用 CLI 同样使用的 `Gallery.delete/clear`。读帧、推理和生成叠加画面在工作线程，监控线程独立采样资源。Tk 主线程每约 15 ms 检查信箱。信箱仅有一个待显示画面，新帧可覆盖旧帧。录制时，工作线程把同意请求放进容量为 1 的队列，Tk 弹窗后通过响应队列回传同意或拒绝。 [app.py:612](../app.py#L612) · [src/gui_controller.py:81](../src/gui_controller.py#L81) · [src/gui_controller.py:162](../src/gui_controller.py#L162) · [src/gui_controller.py:176](../src/gui_controller.py#L176) · [src/playback.py:80](../src/playback.py#L80) · [src/gui.py:706](../src/gui.py#L706)
 
 **Stop** 发出取消信号并清掉待显示帧，工作线程在当前读帧或推理返回后结束，释放视频源，收尾日志。关闭窗口还会通知监控线程退出，等两个线程停下后销毁 Tk 窗口并回收线程。 [src/gui_controller.py:154](../src/gui_controller.py#L154) · [app.py:476](../app.py#L476) · [src/calibration_capture.py:144](../src/calibration_capture.py#L144) · [src/gui.py:706](../src/gui.py#L706) · [src/gui.py:733](../src/gui.py#L733)
 
@@ -253,13 +253,13 @@ Tk 主线程负责控件、弹窗和显示。`GuiController` 不依赖 Tk，每�
 
 **做什么**　让志愿者清楚什么会留在本机、课程中如何使用、何时删除。展示片段的许可单独确认。 [consent_form.md:3](consent_form.md#L3) · [consent_form.md:20](consent_form.md#L20)
 
-**怎么做**　`Enroll` 弹窗列出保存内容和路径，须勾选 `This person has agreed to enroll`。`Calibrate` 弹窗先说明本地存放，再在每段录制前另问一次。两种流程都指向同意书。 [src/gui.py:187](../src/gui.py#L187) · [src/gui.py:247](../src/gui.py#L247) · [src/gui.py:715](../src/gui.py#L715)
+**怎么做**　`Enroll` 弹窗列出保存内容和路径，须勾选 `This person has agreed to enroll`。`Calibrate` 弹窗先说明本地存放，再在每段录制前另问一次。`Evaluation recording` 在每段开始前列出该段参与者、时长和动作提示，操作者确认后才录。这些流程都指向同意书；同意书把身份照片、注册、场景录像和演示视频分开勾选，志愿者在交照片或录像前签好。 [src/gui.py:187](../src/gui.py#L187) · [src/gui.py:247](../src/gui.py#L247) · [src/gui.py:715](../src/gui.py#L715)
 
 | 保存在本机的内容 | 如何删除 |
 | --- | --- |
 | `gallery/templates.sqlite3` 的别名、均值模板及元数据。注册不保存 5 张原图。 | GUI 的 `Delete` / `Clear gallery`，或对应 CLI。SQLite 写连接启用 `secure_delete`。 [src/gallery.py:21](../src/gallery.py#L21) · [src/gallery.py:57](../src/gallery.py#L57) · [src/gallery.py:103](../src/gallery.py#L103) |
-| `data/identity/` 的定阈 MP4 和会话清单，以及经同意另行采集的评估素材。 | 删除对应会话目录和额外留存的原帧、裁剪或视频。 [src/calibration_capture.py:259](../src/calibration_capture.py#L259) · [consent_form.md:7](consent_form.md#L7) |
-| `results/` 下的定阈和回放日志，可能含别名、时间、框和预测。 | 删除相关日志。日志记录结构化数据，回放 JSONL 不写图像或嵌入向量。 [app.py:347](../app.py#L347) · [app.py:583](../app.py#L583) · [consent_form.md:16](consent_form.md#L16) |
+| `data/identity/` 的定阈 MP4 和会话清单；`data/identity/photos/` 的身份照片；`data/identity/photos_eval/pseudonyms.json` 的名字与假名对照表；`data/identity/eval/` 的场景录像、会话清单和回放日志。 | 删除对应照片文件夹、对照表和会话目录。 [src/calibration_capture.py:259](../src/calibration_capture.py#L259) · [consent_form.md:7](consent_form.md#L7) |
+| `results/` 下的定阈和回放日志，可能含别名、时间、框和预测。`results/identity/photos/` 与 `results/system_tests/` 只写 ID_k / UNK_k 假名，写 `metrics.json` 前检查有无遗漏的真名。 | 删除相关日志。日志记录结构化数据，回放 JSONL 不写图像或嵌入向量。 [app.py:347](../app.py#L347) · [app.py:583](../app.py#L583) · [consent_form.md:16](consent_form.md#L16) |
 
 **为什么**　本地存放让参与者可以通过操作者定位和删除资料。只删除数据库模板不会一起删除录像和日志，因此需要按各自的路径清理。同意书要求在课程演示及评估完成时删除可识别资料，或在志愿者要求时提前删除。 [consent_form.md:16](consent_form.md#L16)
 
@@ -270,8 +270,8 @@ Tk 主线程负责控件、弹窗和显示。`GuiController` 不依赖 Tk，每�
 **怎么做**
 
 1. 在项目根目录用项目 Python 运行 `python app.py`。PowerShell 也可直接用 `.\.venv\Scripts\python.exe app.py`。输入摄像头编号，点 `Use camera`，或用 `Open video…` 选择视频。 [app.py:612](../app.py#L612) · [src/gui.py:521](../src/gui.py#L521)
-2. 点 `Enroll`，确认同意，单独入镜等到采满 5 个有效帧。注册后用 `Calibrate` 分别拍独立的已注册者和未注册者片段。已注册者和未注册者都应单独出镜，以正脸为主、做轻微转头或表情变化。 [src/gui.py:568](../src/gui.py#L568) · [src/gui.py:589](../src/gui.py#L589)
-3. 底栏出现 `τ … validated` 后，点 `Start`，用独立于注册和定阈的新画面检查确认姓名、未注册者的 `Unknown` 和多人同框时标签是否贴对框。需要复核时先勾选 `Save replay log`。 [src/gui.py:278](../src/gui.py#L278) · [src/gui.py:561](../src/gui.py#L561) · [implementation_design.md:81](implementation_design.md#L81)
+2. 点 `Enroll`，确认同意，单独入镜等到采满 5 个有效帧。注册后即可点 `Start` 识别。需要实测阈值时，再用 `Calibrate` 分别拍独立的已注册者和未注册者片段，只需在换模型或换场景时做一次。已注册者和未注册者都应单独出镜，以正脸为主、做轻微转头或表情变化。 [src/gui.py:568](../src/gui.py#L568) · [src/gui.py:589](../src/gui.py#L589)
+3. 底栏显示 `τ … default` 或定阈后的 `τ … validated` 时，点 `Start`，用独立于注册和定阈的新画面检查确认姓名、未注册者的 `Unknown` 和多人同框时标签是否贴对框。需要复核时先勾选 `Save replay log`。 [src/gui.py:278](../src/gui.py#L278) · [src/gui.py:561](../src/gui.py#L561) · [implementation_design.md:81](implementation_design.md#L81)
 4. 点 `Stop` 后，用 `Delete` 或 `Clear gallery` 删模板。再按第 13 节清理本地视频和日志。 [src/gui.py:564](../src/gui.py#L564) · [src/gui.py:578](../src/gui.py#L578)
 
 **命令行备选**
@@ -285,7 +285,21 @@ Tk 主线程负责控件、弹窗和显示。`GuiController` 不依赖 Tk，每�
 
 CLI 的 `live` 可用 `I`、`G`、`E` 开关三模块，`A` 开关对齐预览，`M` 切镜像，`Q` 或 `Esc` 退出。用 `--no-gui --frame-step 1 --log 新文件.jsonl` 可做无窗口回放。属性定阈使用 `python -m experiments.calibrate_v2 utkface` 或 `python -m experiments.calibrate_v2 affectnet`，重跑加 `--output` 指向新目录，例如 `results/v2/affectnet_rerun`，定阈脚本会拒绝覆盖已有结果。 [app.py:36](../app.py#L36) · [app.py:152](../app.py#L152) · [app.py:360](../app.py#L360) · [experiments/calibrate_v2.py:131](../experiments/calibrate_v2.py#L131) · [experiments/calibrate_v2.py:224](../experiments/calibrate_v2.py#L224)
 
-**为什么**　按顺序做完注册与定阈，才能为当前图库验收姓名确认和拒识。用新画面验收可以检验规则在独立输入上的表现。CLI 的无窗口入口适合重复读片和保存日志。
+**为什么**　注册后即可用默认阈值验收姓名和拒识；定阈是可选的，用来把公开基准给出的默认值换成本机实测值。用新画面验收可以检验规则在独立输入上的表现。CLI 的无窗口入口适合重复读片和保存日志。
+
+### 正式评估（照片与场景）
+
+**做什么**　身份识别用志愿者的手机照片评估，系统测试只录五个场景，再从同一批场景得到窗口 FPS、稳定性和演示视频。
+
+**怎么做**
+
+1. **身份照片。** 每人一个文件夹 `data/identity/photos/<名字>/`：`enroll/frontal|yaw|smile/`（有它才注册）、`val/`（只定 τ）、`test/frontal|yaw|far|dark|occluded/`。`experiments/identity_photos.py` 一次完成：注册照片按应用同一规则（单脸、短边 ≥ 56 px）取 5 张建模板，三种姿态轮流取；`val/` 上求 `b`、`c` 和 τ = (b+c)/2；`test/` 上按固定 τ 报 Rank-1、FAR/FRR、按条件和按人分组和 FAR/FRR 曲线；k = 1/3/5 注册张数（种子 42，至多 20 个子集）与全正脸 vs 混合；脸宽 112/64/32/24 px 缩放；`val/` 上的 A1 对齐消融。HEIC 会被拒绝，读图时应用 EXIF 方向。 [experiments/identity_photos.py](../experiments/identity_photos.py)
+2. **装进应用。** 加 `--apply` 时把同一图库写入 `gallery/`（有其他模板时需 `--replace-gallery`），把 τ 写入 `configs/app.toml`，逐人核对存入模板与评估模板的余弦 ≥ 0.9999，再写 `configs/frozen/identity_photos.toml`。不加时只出结果，不改应用。结果只用 ID_k / UNK_k，对照表在 `data/identity/photos_eval/`。
+3. **场景录制。** 点 `Evaluation recording`，从图库名单选 P1、P2，再填一名不在图库中的场景 5 志愿者。五段按脚本录制，**30 fps**，每段的起止时刻、应有人数和在场身份随录像写入 `data/identity/eval/<时间>/session.json`。填“测试时长”时为缩短的试录，单独放在 `_test/`。 [src/evaluation_capture.py](../src/evaluation_capture.py)
+4. **导出和计分。** `Export evaluation manifests` 生成 `identity_manifest.toml`、`scenarios_manifest.toml`、`stability_segment.json` 和 `run_commands.txt`。命令依次重新安装照片图库和 τ（与回放用同一配置）、无窗口步长 1 回放五段、`scenario_score --pseudonyms`（沿用照片评估的假名）和 `output_stability`（场景 1 前 10 s）。没有目标框时，单人场景以唯一的框为目标，场景 1、2 按框数计，场景 4 按每帧两个名字是否出现计。 [src/evaluation_manifests.py](../src/evaluation_manifests.py) · [experiments/scenario_score.py](../experiments/scenario_score.py)
+5. **窗口 FPS 和演示。** GUI 中 `Open video…` 打开场景 4，全部模块、步长 1、勾选 `Save replay log` 后 `Start`，同时录屏；再用 `experiments.system_profile` 汇总该日志。
+
+**为什么**　作业要求每人多张不同表情、姿态和光照的注册图像，照片由志愿者自己拍即可，不必约多次录像；文件夹决定每张照片的用途，验证和测试不会混进注册。照片比笔记本摄像头清晰，结果可能偏乐观，所以摄像头下的识别由场景 4、5 验证。GUI 回放按源帧率限速，场景录成 30 fps 才能检验 25 FPS 目标。场景 4 按名字出现计分省去了逐帧标框，代价是发现不了两人名字互换。
 
 ## 15. 局限和未完成的事
 
@@ -293,9 +307,9 @@ CLI 的 `live` 可用 `I`、`G`、`E` 开关三模块，`A` 开关对齐预览�
 
 **怎么做**　按配置、代码和已有汇总确认进度。
 
-- **真人验收和身份定阈未完成。** 录制、拟合、图库管理和同意书已实现。当前默认配置尚无有效身份 τ，缺独立真人片段上的正式验收结果。设计要求记录正式 S1 注册用的帧号，当前注册入口只写模板，这项存档未实现。 [configs/app.toml:31](../configs/app.toml#L31) · [app.py:248](../app.py#L248) · [implementation_design.md:203](implementation_design.md#L203)
-- **B2、E1 训练未完成，补做的 B1 未实现。** 已有 B2/E1 的 ONNX 加载接口。模型训练与导出、离线裁剪缓存、UTKFace/AffectNet/BTFER 的正式属性测试仍待完成。FERPlus 目前容易错分成 `neutral`。 [src/attributes/models.py:149](../src/attributes/models.py#L149) · [src/attributes/models.py:209](../src/attributes/models.py#L209) · [implementation_design.md:147](implementation_design.md#L147) · [implementation_design.md:184](implementation_design.md#L184)
+- **真人验收和身份定阈未完成。** 照片评估脚本、场景录制、计分、图库管理和同意书已实现。当前默认配置使用默认身份 τ = 0.40，尚无志愿者照片定出的 τ，缺正式识别结果和摄像头下的场景验收。 [configs/app.toml:31](../configs/app.toml#L31) · [experiments/identity_photos.py](../experiments/identity_photos.py) · [implementation_design.md:202](implementation_design.md#L202)
+- **补做的 B1 未实现。** B2、E1 已训练导出并完成 UTKFace、AffectNet、BTFER 的正式测试（P2、P3）。FERPlus 基线容易错分成 `neutral`，E1 缓解了这一点但 `neutral` 召回下降。 [src/attributes/models.py:149](../src/attributes/models.py#L149) · [src/attributes/models.py:209](../src/attributes/models.py#L209) · [implementation_design.md:147](implementation_design.md#L147) · [implementation_design.md:184](implementation_design.md#L184)
 - **属性双配置对照未实现。** 脚本一次运行一个检测配置，现有应用与离线口径相同，可按设计复用结果。将来口径不同时，仍需按两套都匹配到目标且有有效输出的样本做配对对照。 [experiments/calibrate_v2.py:139](../experiments/calibrate_v2.py#L139) · [experiments/calibrate_v2.py:198](../experiments/calibrate_v2.py#L198) · [implementation_design.md:37](implementation_design.md#L37)
-- **正式性能剖析、输出稳定性和五个系统场景未完成。** 回放日志和计时已能提供所需数据，P6 的三个评估脚本及正式结果尚缺。外观年龄逐帧点估计会受框、姿态和光照变化影响，q 只控制区间半宽。正式单人片段需测标签每秒翻转、外观年龄标准差和区间变化比例，并单列漏检和缺失输出。五个场景涵盖单人/多人、进出画面、成像条件、两位已注册者同框、未注册者拒识。 [implementation_design.md:238](implementation_design.md#L238) · [implementation_design.md:252](implementation_design.md#L252) · [implementation_design.md:259](implementation_design.md#L259) · [codex_prompt.md:196](codex_prompt.md#L196)
+- **窗口性能、输出稳定性和五个系统场景未完成。** 三个评估脚本（`system_profile`、`output_stability`、`scenario_score`）和录制流程已实现，正式结果待场景录像。外观年龄逐帧点估计会受框、姿态和光照变化影响，q 只控制区间半宽。场景 1 前 10 s 用来测标签每秒翻转、外观年龄标准差和区间变化比例，并单列漏检和缺失输出。五个场景涵盖单人/多人、进出画面、成像条件、两位已注册者同框、未注册者拒识。 [implementation_design.md:238](implementation_design.md#L238) · [implementation_design.md:252](implementation_design.md#L252) · [implementation_design.md:259](implementation_design.md#L259) · [codex_prompt.md:196](codex_prompt.md#L196)
 
 **为什么**　调参结果描述当前工作点，重复样图只能验证管线可运行及同源结果可复核。留出的测试集和独立真人片段才可用来衡量跨场景表现、稳定性和正式通过率。

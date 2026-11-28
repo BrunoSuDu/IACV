@@ -1,0 +1,1626 @@
+{
+  "experiment": "P3_expression_test",
+  "config_file": "configs\\frozen\\p3_expression.toml",
+  "seed": 42,
+  "labels": [
+    "neutral",
+    "happy",
+    "sad",
+    "surprise",
+    "fear",
+    "disgust",
+    "anger"
+  ],
+  "affectnet_manifest": "results\\splits\\affectnet.csv",
+  "affectnet_manifest_sha256": "e6b18d391be872f85bab9d3a02fff57c6baa3b467d28f6a2e71d605c1786baf2",
+  "btfer_manifest": "results\\splits\\btfer.csv",
+  "btfer_manifest_sha256": "0cce9f849b8637e95fdbfeb07728629864b99b4bac77ae9793885c0866805ccc",
+  "offline_detector": {
+    "name": "scrfd_10g",
+    "weights": "scrfd_10g_kps.onnx",
+    "input_size": 640,
+    "score_thresh": 0.5,
+    "nms_thresh": 0.4,
+    "device": "cuda"
+  },
+  "tight_crop_padding_ratio": 0.5,
+  "dependencies": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "opencv-python": "5.0.0.93",
+    "onnxruntime-gpu": "1.31.1",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "models": {
+    "E0_ferplus": {
+      "profile": "ferplus",
+      "weights": "emotion-ferplus-8.onnx",
+      "weights_sha256": "a2a2ba6a335a3b29c21acb6272f962bd3d47f84952aaffa03b60986e04efa61c",
+      "device": "cuda",
+      "batch_mode": "per_face",
+      "tau_expression_val": 0.6195172901870094,
+      "affectnet_val": {
+        "total": 691,
+        "matched": 691,
+        "fallback": 0,
+        "classification": {
+          "count": 691,
+          "correct": 272,
+          "accuracy": 0.39363241678726485,
+          "balanced_accuracy": 0.3929829211247042,
+          "macro_precision": 0.6183741590993473,
+          "macro_recall": 0.3929829211247042,
+          "macro_f1": 0.37098678207043534,
+          "per_class": [
+            {
+              "label": "neutral",
+              "support": 98,
+              "predicted": 423,
+              "tp": 97,
+              "precision": 0.2293144208037825,
+              "recall": 0.9897959183673469,
+              "f1": 0.37236084452975043
+            },
+            {
+              "label": "happy",
+              "support": 100,
+              "predicted": 92,
+              "tp": 75,
+              "precision": 0.8152173913043478,
+              "recall": 0.75,
+              "f1": 0.7812500000000001
+            },
+            {
+              "label": "sad",
+              "support": 100,
+              "predicted": 50,
+              "tp": 26,
+              "precision": 0.52,
+              "recall": 0.26,
+              "f1": 0.3466666666666667
+            },
+            {
+              "label": "surprise",
+              "support": 99,
+              "predicted": 63,
+              "tp": 31,
+              "precision": 0.49206349206349204,
+              "recall": 0.31313131313131315,
+              "f1": 0.38271604938271603
+            },
+            {
+              "label": "fear",
+              "support": 95,
+              "predicted": 16,
+              "tp": 13,
+              "precision": 0.8125,
+              "recall": 0.1368421052631579,
+              "f1": 0.23423423423423426
+            },
+            {
+              "label": "disgust",
+              "support": 99,
+              "predicted": 12,
+              "tp": 11,
+              "precision": 0.9166666666666666,
+              "recall": 0.1111111111111111,
+              "f1": 0.1981981981981982
+            },
+            {
+              "label": "anger",
+              "support": 100,
+              "predicted": 35,
+              "tp": 19,
+              "precision": 0.5428571428571428,
+              "recall": 0.19,
+              "f1": 0.28148148148148144
+            }
+          ],
+          "confusion_matrix": {
+            "labels": [
+              "neutral",
+              "happy",
+              "sad",
+              "surprise",
+              "fear",
+              "disgust",
+              "anger"
+            ],
+            "counts": [
+              [
+                97,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                23,
+                75,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                72,
+                2,
+                26,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                55,
+                9,
+                1,
+                31,
+                3,
+                0,
+                0
+              ],
+              [
+                40,
+                2,
+                7,
+                28,
+                13,
+                1,
+                4
+              ],
+              [
+                64,
+                2,
+                11,
+                1,
+                0,
+                11,
+                10
+              ],
+              [
+                72,
+                2,
+                4,
+                3,
+                0,
+                0,
+                19
+              ]
+            ],
+            "row_normalized": [
+              [
+                0.9897959183673469,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.01020408163265306
+              ],
+              [
+                0.23,
+                0.75,
+                0.01,
+                0.0,
+                0.0,
+                0.0,
+                0.01
+              ],
+              [
+                0.72,
+                0.02,
+                0.26,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.5555555555555556,
+                0.09090909090909091,
+                0.010101010101010102,
+                0.31313131313131315,
+                0.030303030303030304,
+                0.0,
+                0.0
+              ],
+              [
+                0.42105263157894735,
+                0.021052631578947368,
+                0.07368421052631578,
+                0.29473684210526313,
+                0.1368421052631579,
+                0.010526315789473684,
+                0.042105263157894736
+              ],
+              [
+                0.6464646464646465,
+                0.020202020202020204,
+                0.1111111111111111,
+                0.010101010101010102,
+                0.0,
+                0.1111111111111111,
+                0.10101010101010101
+              ],
+              [
+                0.72,
+                0.02,
+                0.04,
+                0.03,
+                0.0,
+                0.0,
+                0.19
+              ]
+            ]
+          },
+          "top_confusions": [
+            {
+              "actual": "anger",
+              "predicted": "neutral",
+              "count": 72
+            },
+            {
+              "actual": "sad",
+              "predicted": "neutral",
+              "count": 72
+            },
+            {
+              "actual": "disgust",
+              "predicted": "neutral",
+              "count": 64
+            },
+            {
+              "actual": "surprise",
+              "predicted": "neutral",
+              "count": 55
+            },
+            {
+              "actual": "fear",
+              "predicted": "neutral",
+              "count": 40
+            }
+          ]
+        },
+        "selective": {
+          "tau": 0.6195172901870094,
+          "total": 691,
+          "accepted": 553,
+          "acceptance_rate": 0.8002894356005789,
+          "accepted_correct": 229,
+          "accepted_errors": 324,
+          "accepted_accuracy": 0.4141048824593128,
+          "accepted_error_rate": 0.5858951175406871
+        }
+      },
+      "affectnet_test": {
+        "total": 2799,
+        "matched": 2799,
+        "detection_failed": 0,
+        "fallback": 0,
+        "unavailable": 0,
+        "valid_predictions": 2799,
+        "detection_coverage": 1.0,
+        "states": {
+          "matched": 2799
+        },
+        "classification": {
+          "count": 2799,
+          "correct": 1059,
+          "accuracy": 0.3783494105037513,
+          "balanced_accuracy": 0.3783136412459721,
+          "macro_precision": 0.5836815722824379,
+          "macro_recall": 0.3783136412459721,
+          "macro_f1": 0.3477106768094386,
+          "per_class": [
+            {
+              "label": "neutral",
+              "support": 400,
+              "predicted": 1695,
+              "tp": 387,
+              "precision": 0.22831858407079647,
+              "recall": 0.9675,
+              "f1": 0.3694510739856802
+            },
+            {
+              "label": "happy",
+              "support": 400,
+              "predicted": 397,
+              "tp": 305,
+              "precision": 0.7682619647355163,
+              "recall": 0.7625,
+              "f1": 0.7653701380175657
+            },
+            {
+              "label": "sad",
+              "support": 400,
+              "predicted": 196,
+              "tp": 98,
+              "precision": 0.5,
+              "recall": 0.245,
+              "f1": 0.32885906040268453
+            },
+            {
+              "label": "surprise",
+              "support": 399,
+              "predicted": 245,
+              "tp": 111,
+              "precision": 0.4530612244897959,
+              "recall": 0.2781954887218045,
+              "f1": 0.3447204968944099
+            },
+            {
+              "label": "fear",
+              "support": 400,
+              "predicted": 55,
+              "tp": 44,
+              "precision": 0.8,
+              "recall": 0.11,
+              "f1": 0.1934065934065934
+            },
+            {
+              "label": "disgust",
+              "support": 400,
+              "predicted": 37,
+              "tp": 32,
+              "precision": 0.8648648648648649,
+              "recall": 0.08,
+              "f1": 0.14645308924485126
+            },
+            {
+              "label": "anger",
+              "support": 400,
+              "predicted": 174,
+              "tp": 82,
+              "precision": 0.47126436781609193,
+              "recall": 0.205,
+              "f1": 0.2857142857142857
+            }
+          ],
+          "confusion_matrix": {
+            "labels": [
+              "neutral",
+              "happy",
+              "sad",
+              "surprise",
+              "fear",
+              "disgust",
+              "anger"
+            ],
+            "counts": [
+              [
+                387,
+                5,
+                2,
+                4,
+                0,
+                0,
+                2
+              ],
+              [
+                87,
+                305,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              [
+                286,
+                8,
+                98,
+                2,
+                4,
+                1,
+                1
+              ],
+              [
+                238,
+                37,
+                5,
+                111,
+                6,
+                0,
+                2
+              ],
+              [
+                187,
+                9,
+                38,
+                104,
+                44,
+                0,
+                18
+              ],
+              [
+                227,
+                26,
+                35,
+                10,
+                1,
+                32,
+                69
+              ],
+              [
+                283,
+                7,
+                14,
+                10,
+                0,
+                4,
+                82
+              ]
+            ],
+            "row_normalized": [
+              [
+                0.9675,
+                0.0125,
+                0.005,
+                0.01,
+                0.0,
+                0.0,
+                0.005
+              ],
+              [
+                0.2175,
+                0.7625,
+                0.01,
+                0.01,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.715,
+                0.02,
+                0.245,
+                0.005,
+                0.01,
+                0.0025,
+                0.0025
+              ],
+              [
+                0.5964912280701754,
+                0.09273182957393483,
+                0.012531328320802004,
+                0.2781954887218045,
+                0.015037593984962405,
+                0.0,
+                0.005012531328320802
+              ],
+              [
+                0.4675,
+                0.0225,
+                0.095,
+                0.26,
+                0.11,
+                0.0,
+                0.045
+              ],
+              [
+                0.5675,
+                0.065,
+                0.0875,
+                0.025,
+                0.0025,
+                0.08,
+                0.1725
+              ],
+              [
+                0.7075,
+                0.0175,
+                0.035,
+                0.025,
+                0.0,
+                0.01,
+                0.205
+              ]
+            ]
+          },
+          "top_confusions": [
+            {
+              "actual": "sad",
+              "predicted": "neutral",
+              "count": 286
+            },
+            {
+              "actual": "anger",
+              "predicted": "neutral",
+              "count": 283
+            },
+            {
+              "actual": "surprise",
+              "predicted": "neutral",
+              "count": 238
+            },
+            {
+              "actual": "disgust",
+              "predicted": "neutral",
+              "count": 227
+            },
+            {
+              "actual": "fear",
+              "predicted": "neutral",
+              "count": 187
+            }
+          ]
+        },
+        "selective": {
+          "tau": 0.6195172901870094,
+          "total": 2799,
+          "accepted": 2138,
+          "acceptance_rate": 0.7638442300821722,
+          "accepted_correct": 883,
+          "accepted_errors": 1255,
+          "accepted_accuracy": 0.4130028063610851,
+          "accepted_error_rate": 0.5869971936389149
+        }
+      },
+      "btfer_test": {
+        "total": 2100,
+        "matched": 2099,
+        "detection_failed": 1,
+        "fallback": 1,
+        "unavailable": 0,
+        "valid_predictions": 2100,
+        "detection_coverage": 0.9995238095238095,
+        "states": {
+          "matched": 2099,
+          "no_face": 1
+        },
+        "classification": {
+          "count": 2100,
+          "correct": 1162,
+          "accuracy": 0.5533333333333333,
+          "balanced_accuracy": 0.5533333333333335,
+          "macro_precision": 0.6762083542512306,
+          "macro_recall": 0.5533333333333335,
+          "macro_f1": 0.5067982643963642,
+          "per_class": [
+            {
+              "label": "neutral",
+              "support": 300,
+              "predicted": 763,
+              "tp": 283,
+              "precision": 0.3709043250327654,
+              "recall": 0.9433333333333334,
+              "f1": 0.5324553151458137
+            },
+            {
+              "label": "happy",
+              "support": 300,
+              "predicted": 459,
+              "tp": 292,
+              "precision": 0.6361655773420479,
+              "recall": 0.9733333333333334,
+              "f1": 0.7694334650856391
+            },
+            {
+              "label": "sad",
+              "support": 300,
+              "predicted": 140,
+              "tp": 69,
+              "precision": 0.4928571428571429,
+              "recall": 0.23,
+              "f1": 0.31363636363636366
+            },
+            {
+              "label": "surprise",
+              "support": 300,
+              "predicted": 306,
+              "tp": 204,
+              "precision": 0.6666666666666666,
+              "recall": 0.68,
+              "f1": 0.6732673267326733
+            },
+            {
+              "label": "fear",
+              "support": 300,
+              "predicted": 73,
+              "tp": 69,
+              "precision": 0.9452054794520548,
+              "recall": 0.23,
+              "f1": 0.3699731903485255
+            },
+            {
+              "label": "disgust",
+              "support": 300,
+              "predicted": 38,
+              "tp": 37,
+              "precision": 0.9736842105263158,
+              "recall": 0.12333333333333334,
+              "f1": 0.21893491124260353
+            },
+            {
+              "label": "anger",
+              "support": 300,
+              "predicted": 321,
+              "tp": 208,
+              "precision": 0.6479750778816199,
+              "recall": 0.6933333333333334,
+              "f1": 0.6698872785829307
+            }
+          ],
+          "confusion_matrix": {
+            "labels": [
+              "neutral",
+              "happy",
+              "sad",
+              "surprise",
+              "fear",
+              "disgust",
+              "anger"
+            ],
+            "counts": [
+              [
+                283,
+                14,
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                8,
+                292,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                222,
+                7,
+                69,
+                0,
+                0,
+                0,
+                2
+              ],
+              [
+                34,
+                55,
+                1,
+                204,
+                3,
+                0,
+                3
+              ],
+              [
+                71,
+                21,
+                28,
+                97,
+                69,
+                0,
+                14
+              ],
+              [
+                96,
+                41,
+                31,
+                0,
+                1,
+                37,
+                94
+              ],
+              [
+                49,
+                29,
+                8,
+                5,
+                0,
+                1,
+                208
+              ]
+            ],
+            "row_normalized": [
+              [
+                0.9433333333333334,
+                0.04666666666666667,
+                0.01,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.02666666666666667,
+                0.9733333333333334,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.74,
+                0.023333333333333334,
+                0.23,
+                0.0,
+                0.0,
+                0.0,
+                0.006666666666666667
+              ],
+              [
+                0.11333333333333333,
+                0.18333333333333332,
+                0.0033333333333333335,
+                0.68,
+                0.01,
+                0.0,
+                0.01
+              ],
+              [
+                0.23666666666666666,
+                0.07,
+                0.09333333333333334,
+                0.3233333333333333,
+                0.23,
+                0.0,
+                0.04666666666666667
+              ],
+              [
+                0.32,
+                0.13666666666666666,
+                0.10333333333333333,
+                0.0,
+                0.0033333333333333335,
+                0.12333333333333334,
+                0.31333333333333335
+              ],
+              [
+                0.16333333333333333,
+                0.09666666666666666,
+                0.02666666666666667,
+                0.016666666666666666,
+                0.0,
+                0.0033333333333333335,
+                0.6933333333333334
+              ]
+            ]
+          },
+          "top_confusions": [
+            {
+              "actual": "sad",
+              "predicted": "neutral",
+              "count": 222
+            },
+            {
+              "actual": "fear",
+              "predicted": "surprise",
+              "count": 97
+            },
+            {
+              "actual": "disgust",
+              "predicted": "neutral",
+              "count": 96
+            },
+            {
+              "actual": "disgust",
+              "predicted": "anger",
+              "count": 94
+            },
+            {
+              "actual": "fear",
+              "predicted": "neutral",
+              "count": 71
+            }
+          ]
+        },
+        "selective": {
+          "tau": 0.6195172901870094,
+          "total": 2100,
+          "accepted": 1589,
+          "acceptance_rate": 0.7566666666666667,
+          "accepted_correct": 997,
+          "accepted_errors": 592,
+          "accepted_accuracy": 0.6274386406544997,
+          "accepted_error_rate": 0.37256135934550033
+        }
+      }
+    },
+    "E1_mobilenetv3": {
+      "profile": "e1",
+      "weights": "e1_mobilenetv3.onnx",
+      "weights_sha256": "15e0003ea3d410e367f81de2f7682af06ec4bad5f87f642d555a3f2c9bb52a50",
+      "device": "cuda",
+      "batch_mode": "batch",
+      "tau_expression_val": 0.48117329593085234,
+      "affectnet_val": {
+        "total": 691,
+        "matched": 691,
+        "fallback": 0,
+        "classification": {
+          "count": 691,
+          "correct": 419,
+          "accuracy": 0.6063675832127352,
+          "balanced_accuracy": 0.6056379507829561,
+          "macro_precision": 0.6077379732733991,
+          "macro_recall": 0.6056379507829561,
+          "macro_f1": 0.6033749270597998,
+          "per_class": [
+            {
+              "label": "neutral",
+              "support": 98,
+              "predicted": 114,
+              "tp": 58,
+              "precision": 0.5087719298245614,
+              "recall": 0.5918367346938775,
+              "f1": 0.5471698113207547
+            },
+            {
+              "label": "happy",
+              "support": 100,
+              "predicted": 113,
+              "tp": 83,
+              "precision": 0.7345132743362832,
+              "recall": 0.83,
+              "f1": 0.7793427230046949
+            },
+            {
+              "label": "sad",
+              "support": 100,
+              "predicted": 110,
+              "tp": 68,
+              "precision": 0.6181818181818182,
+              "recall": 0.68,
+              "f1": 0.6476190476190475
+            },
+            {
+              "label": "surprise",
+              "support": 99,
+              "predicted": 105,
+              "tp": 57,
+              "precision": 0.5428571428571428,
+              "recall": 0.5757575757575758,
+              "f1": 0.5588235294117646
+            },
+            {
+              "label": "fear",
+              "support": 95,
+              "predicted": 77,
+              "tp": 50,
+              "precision": 0.6493506493506493,
+              "recall": 0.5263157894736842,
+              "f1": 0.5813953488372093
+            },
+            {
+              "label": "disgust",
+              "support": 99,
+              "predicted": 94,
+              "tp": 55,
+              "precision": 0.5851063829787234,
+              "recall": 0.5555555555555556,
+              "f1": 0.5699481865284974
+            },
+            {
+              "label": "anger",
+              "support": 100,
+              "predicted": 78,
+              "tp": 48,
+              "precision": 0.6153846153846154,
+              "recall": 0.48,
+              "f1": 0.5393258426966293
+            }
+          ],
+          "confusion_matrix": {
+            "labels": [
+              "neutral",
+              "happy",
+              "sad",
+              "surprise",
+              "fear",
+              "disgust",
+              "anger"
+            ],
+            "counts": [
+              [
+                58,
+                7,
+                11,
+                9,
+                2,
+                5,
+                6
+              ],
+              [
+                5,
+                83,
+                0,
+                5,
+                1,
+                6,
+                0
+              ],
+              [
+                12,
+                5,
+                68,
+                1,
+                3,
+                6,
+                5
+              ],
+              [
+                10,
+                4,
+                9,
+                57,
+                12,
+                5,
+                2
+              ],
+              [
+                3,
+                6,
+                6,
+                25,
+                50,
+                2,
+                3
+              ],
+              [
+                9,
+                3,
+                11,
+                2,
+                5,
+                55,
+                14
+              ],
+              [
+                17,
+                5,
+                5,
+                6,
+                4,
+                15,
+                48
+              ]
+            ],
+            "row_normalized": [
+              [
+                0.5918367346938775,
+                0.07142857142857142,
+                0.11224489795918367,
+                0.09183673469387756,
+                0.02040816326530612,
+                0.05102040816326531,
+                0.061224489795918366
+              ],
+              [
+                0.05,
+                0.83,
+                0.0,
+                0.05,
+                0.01,
+                0.06,
+                0.0
+              ],
+              [
+                0.12,
+                0.05,
+                0.68,
+                0.01,
+                0.03,
+                0.06,
+                0.05
+              ],
+              [
+                0.10101010101010101,
+                0.04040404040404041,
+                0.09090909090909091,
+                0.5757575757575758,
+                0.12121212121212122,
+                0.050505050505050504,
+                0.020202020202020204
+              ],
+              [
+                0.031578947368421054,
+                0.06315789473684211,
+                0.06315789473684211,
+                0.2631578947368421,
+                0.5263157894736842,
+                0.021052631578947368,
+                0.031578947368421054
+              ],
+              [
+                0.09090909090909091,
+                0.030303030303030304,
+                0.1111111111111111,
+                0.020202020202020204,
+                0.050505050505050504,
+                0.5555555555555556,
+                0.1414141414141414
+              ],
+              [
+                0.17,
+                0.05,
+                0.05,
+                0.06,
+                0.04,
+                0.15,
+                0.48
+              ]
+            ]
+          },
+          "top_confusions": [
+            {
+              "actual": "fear",
+              "predicted": "surprise",
+              "count": 25
+            },
+            {
+              "actual": "anger",
+              "predicted": "neutral",
+              "count": 17
+            },
+            {
+              "actual": "anger",
+              "predicted": "disgust",
+              "count": 15
+            },
+            {
+              "actual": "disgust",
+              "predicted": "anger",
+              "count": 14
+            },
+            {
+              "actual": "sad",
+              "predicted": "neutral",
+              "count": 12
+            }
+          ]
+        },
+        "selective": {
+          "tau": 0.48117329593085234,
+          "total": 691,
+          "accepted": 553,
+          "acceptance_rate": 0.8002894356005789,
+          "accepted_correct": 371,
+          "accepted_errors": 182,
+          "accepted_accuracy": 0.6708860759493671,
+          "accepted_error_rate": 0.3291139240506329
+        }
+      },
+      "affectnet_test": {
+        "total": 2799,
+        "matched": 2799,
+        "detection_failed": 0,
+        "fallback": 0,
+        "unavailable": 0,
+        "valid_predictions": 2799,
+        "detection_coverage": 1.0,
+        "states": {
+          "matched": 2799
+        },
+        "classification": {
+          "count": 2799,
+          "correct": 1647,
+          "accuracy": 0.5884244372990354,
+          "balanced_accuracy": 0.5884040458288579,
+          "macro_precision": 0.5879866444816891,
+          "macro_recall": 0.5884040458288579,
+          "macro_f1": 0.5870020387479923,
+          "per_class": [
+            {
+              "label": "neutral",
+              "support": 400,
+              "predicted": 464,
+              "tp": 227,
+              "precision": 0.4892241379310345,
+              "recall": 0.5675,
+              "f1": 0.5254629629629629
+            },
+            {
+              "label": "happy",
+              "support": 400,
+              "predicted": 432,
+              "tp": 340,
+              "precision": 0.7870370370370371,
+              "recall": 0.85,
+              "f1": 0.8173076923076923
+            },
+            {
+              "label": "sad",
+              "support": 400,
+              "predicted": 404,
+              "tp": 224,
+              "precision": 0.5544554455445545,
+              "recall": 0.56,
+              "f1": 0.5572139303482587
+            },
+            {
+              "label": "surprise",
+              "support": 399,
+              "predicted": 404,
+              "tp": 212,
+              "precision": 0.5247524752475248,
+              "recall": 0.531328320802005,
+              "f1": 0.5280199252801993
+            },
+            {
+              "label": "fear",
+              "support": 400,
+              "predicted": 381,
+              "tp": 230,
+              "precision": 0.6036745406824147,
+              "recall": 0.575,
+              "f1": 0.5889884763124199
+            },
+            {
+              "label": "disgust",
+              "support": 400,
+              "predicted": 372,
+              "tp": 228,
+              "precision": 0.6129032258064516,
+              "recall": 0.57,
+              "f1": 0.5906735751295337
+            },
+            {
+              "label": "anger",
+              "support": 400,
+              "predicted": 342,
+              "tp": 186,
+              "precision": 0.543859649122807,
+              "recall": 0.465,
+              "f1": 0.5013477088948788
+            }
+          ],
+          "confusion_matrix": {
+            "labels": [
+              "neutral",
+              "happy",
+              "sad",
+              "surprise",
+              "fear",
+              "disgust",
+              "anger"
+            ],
+            "counts": [
+              [
+                227,
+                23,
+                47,
+                41,
+                13,
+                18,
+                31
+              ],
+              [
+                23,
+                340,
+                4,
+                20,
+                1,
+                8,
+                4
+              ],
+              [
+                63,
+                10,
+                224,
+                13,
+                27,
+                25,
+                38
+              ],
+              [
+                47,
+                29,
+                15,
+                212,
+                66,
+                18,
+                12
+              ],
+              [
+                19,
+                5,
+                42,
+                71,
+                230,
+                19,
+                14
+              ],
+              [
+                26,
+                13,
+                34,
+                25,
+                17,
+                228,
+                57
+              ],
+              [
+                59,
+                12,
+                38,
+                22,
+                27,
+                56,
+                186
+              ]
+            ],
+            "row_normalized": [
+              [
+                0.5675,
+                0.0575,
+                0.1175,
+                0.1025,
+                0.0325,
+                0.045,
+                0.0775
+              ],
+              [
+                0.0575,
+                0.85,
+                0.01,
+                0.05,
+                0.0025,
+                0.02,
+                0.01
+              ],
+              [
+                0.1575,
+                0.025,
+                0.56,
+                0.0325,
+                0.0675,
+                0.0625,
+                0.095
+              ],
+              [
+                0.11779448621553884,
+                0.07268170426065163,
+                0.03759398496240601,
+                0.531328320802005,
+                0.16541353383458646,
+                0.045112781954887216,
+                0.03007518796992481
+              ],
+              [
+                0.0475,
+                0.0125,
+                0.105,
+                0.1775,
+                0.575,
+                0.0475,
+                0.035
+              ],
+              [
+                0.065,
+                0.0325,
+                0.085,
+                0.0625,
+                0.0425,
+                0.57,
+                0.1425
+              ],
+              [
+                0.1475,
+                0.03,
+                0.095,
+                0.055,
+                0.0675,
+                0.14,
+                0.465
+              ]
+            ]
+          },
+          "top_confusions": [
+            {
+              "actual": "fear",
+              "predicted": "surprise",
+              "count": 71
+            },
+            {
+              "actual": "surprise",
+              "predicted": "fear",
+              "count": 66
+            },
+            {
+              "actual": "sad",
+              "predicted": "neutral",
+              "count": 63
+            },
+            {
+              "actual": "anger",
+              "predicted": "neutral",
+              "count": 59
+            },
+            {
+              "actual": "disgust",
+              "predicted": "anger",
+              "count": 57
+            }
+          ]
+        },
+        "selective": {
+          "tau": 0.48117329593085234,
+          "total": 2799,
+          "accepted": 2202,
+          "acceptance_rate": 0.7867095391211146,
+          "accepted_correct": 1426,
+          "accepted_errors": 776,
+          "accepted_accuracy": 0.6475930971843779,
+          "accepted_error_rate": 0.35240690281562215
+        }
+      },
+      "btfer_test": {
+        "total": 2100,
+        "matched": 2099,
+        "detection_failed": 1,
+        "fallback": 1,
+        "unavailable": 0,
+        "valid_predictions": 2100,
+        "detection_coverage": 0.9995238095238095,
+        "states": {
+          "matched": 2099,
+          "no_face": 1
+        },
+        "classification": {
+          "count": 2100,
+          "correct": 1295,
+          "accuracy": 0.6166666666666667,
+          "balanced_accuracy": 0.6166666666666666,
+          "macro_precision": 0.6259673707842807,
+          "macro_recall": 0.6166666666666666,
+          "macro_f1": 0.6159542950118385,
+          "per_class": [
+            {
+              "label": "neutral",
+              "support": 300,
+              "predicted": 364,
+              "tp": 172,
+              "precision": 0.4725274725274725,
+              "recall": 0.5733333333333334,
+              "f1": 0.5180722891566265
+            },
+            {
+              "label": "happy",
+              "support": 300,
+              "predicted": 367,
+              "tp": 249,
+              "precision": 0.6784741144414169,
+              "recall": 0.83,
+              "f1": 0.7466266866566716
+            },
+            {
+              "label": "sad",
+              "support": 300,
+              "predicted": 327,
+              "tp": 180,
+              "precision": 0.5504587155963303,
+              "recall": 0.6,
+              "f1": 0.5741626794258374
+            },
+            {
+              "label": "surprise",
+              "support": 300,
+              "predicted": 284,
+              "tp": 183,
+              "precision": 0.6443661971830986,
+              "recall": 0.61,
+              "f1": 0.6267123287671232
+            },
+            {
+              "label": "fear",
+              "support": 300,
+              "predicted": 209,
+              "tp": 148,
+              "precision": 0.7081339712918661,
+              "recall": 0.49333333333333335,
+              "f1": 0.581532416502947
+            },
+            {
+              "label": "disgust",
+              "support": 300,
+              "predicted": 294,
+              "tp": 184,
+              "precision": 0.6258503401360545,
+              "recall": 0.6133333333333333,
+              "f1": 0.6195286195286195
+            },
+            {
+              "label": "anger",
+              "support": 300,
+              "predicted": 255,
+              "tp": 179,
+              "precision": 0.7019607843137254,
+              "recall": 0.5966666666666667,
+              "f1": 0.645045045045045
+            }
+          ],
+          "confusion_matrix": {
+            "labels": [
+              "neutral",
+              "happy",
+              "sad",
+              "surprise",
+              "fear",
+              "disgust",
+              "anger"
+            ],
+            "counts": [
+              [
+                172,
+                55,
+                32,
+                7,
+                4,
+                5,
+                25
+              ],
+              [
+                24,
+                249,
+                10,
+                8,
+                0,
+                8,
+                1
+              ],
+              [
+                73,
+                4,
+                180,
+                6,
+                5,
+                19,
+                13
+              ],
+              [
+                28,
+                29,
+                12,
+                183,
+                38,
+                5,
+                5
+              ],
+              [
+                19,
+                8,
+                37,
+                58,
+                148,
+                18,
+                12
+              ],
+              [
+                30,
+                12,
+                40,
+                11,
+                3,
+                184,
+                20
+              ],
+              [
+                18,
+                10,
+                16,
+                11,
+                11,
+                55,
+                179
+              ]
+            ],
+            "row_normalized": [
+              [
+                0.5733333333333334,
+                0.18333333333333332,
+                0.10666666666666667,
+                0.023333333333333334,
+                0.013333333333333334,
+                0.016666666666666666,
+                0.08333333333333333
+              ],
+              [
+                0.08,
+                0.83,
+                0.03333333333333333,
+                0.02666666666666667,
+                0.0,
+                0.02666666666666667,
+                0.0033333333333333335
+              ],
+              [
+                0.24333333333333335,
+                0.013333333333333334,
+                0.6,
+                0.02,
+                0.016666666666666666,
+                0.06333333333333334,
+                0.043333333333333335
+              ],
+              [
+                0.09333333333333334,
+                0.09666666666666666,
+                0.04,
+                0.61,
+                0.12666666666666668,
+                0.016666666666666666,
+                0.016666666666666666
+              ],
+              [
+                0.06333333333333334,
+                0.02666666666666667,
+                0.12333333333333334,
+                0.19333333333333333,
+                0.49333333333333335,
+                0.06,
+                0.04
+              ],
+              [
+                0.1,
+                0.04,
+                0.13333333333333333,
+                0.03666666666666667,
+                0.01,
+                0.6133333333333333,
+                0.06666666666666667
+              ],
+              [
+                0.06,
+                0.03333333333333333,
+                0.05333333333333334,
+                0.03666666666666667,
+                0.03666666666666667,
+                0.18333333333333332,
+                0.5966666666666667
+              ]
+            ]
+          },
+          "top_confusions": [
+            {
+              "actual": "sad",
+              "predicted": "neutral",
+              "count": 73
+            },
+            {
+              "actual": "fear",
+              "predicted": "surprise",
+              "count": 58
+            },
+            {
+              "actual": "anger",
+              "predicted": "disgust",
+              "count": 55
+            },
+            {
+              "actual": "neutral",
+              "predicted": "happy",
+              "count": 55
+            },
+            {
+              "actual": "disgust",
+              "predicted": "sad",
+              "count": 40
+            }
+          ]
+        },
+        "selective": {
+          "tau": 0.48117329593085234,
+          "total": 2100,
+          "accepted": 1702,
+          "acceptance_rate": 0.8104761904761905,
+          "accepted_correct": 1159,
+          "accepted_errors": 543,
+          "accepted_accuracy": 0.6809635722679201,
+          "accepted_error_rate": 0.3190364277320799
+        }
+      }
+    }
+  },
+  "total_elapsed_s": 129.37425990000338
+}

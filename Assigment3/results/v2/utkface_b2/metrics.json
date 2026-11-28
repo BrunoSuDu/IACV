@@ -1,0 +1,54 @@
+{
+  "dataset": "utkface",
+  "partition": "validation",
+  "mode": "calibration",
+  "seed": 42,
+  "dependencies": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "opencv": "5.0.0",
+    "onnxruntime": "1.31.1",
+    "torch": "2.14.0+cu130"
+  },
+  "manifest": "utkface.csv",
+  "manifest_sha256": "7c273ec54fe6f58ea2059cb20d1cfea19fe4ebb82258764bd547db40d49bb96d",
+  "detector": {
+    "name": "scrfd_10g",
+    "device": "cuda",
+    "input_size": 640,
+    "score_thresh": 0.5,
+    "nms_thresh": 0.4
+  },
+  "model": {
+    "profile": "b2_regression",
+    "weights": "b2_regression.onnx",
+    "device": "cuda",
+    "config_id": "39274bd8d11266b1d4993c1cda90184c1b61667a6b882d80269c292f63be3a1e"
+  },
+  "input_adaptation": "raw",
+  "matches_offline_detector": true,
+  "samples": 3430,
+  "detection": {
+    "matched": 3210,
+    "no_face": 106,
+    "multiple_faces": 114,
+    "center_outside": 0,
+    "unreadable": 0
+  },
+  "inference_elapsed_s": 61.922668400002294,
+  "age": {
+    "valid": 3210,
+    "mae": 4.834245578373704,
+    "rmse": 6.966101521181657,
+    "q": 7.750250244140625,
+    "rounded_covered": 2634
+  },
+  "gender": {
+    "valid": 3210,
+    "correct": 3051,
+    "tau": 0.5035335988095925,
+    "accepted": 3210,
+    "accepted_errors": 159,
+    "macro_f1": 0.9504274502106146
+  }
+}

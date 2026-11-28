@@ -1,0 +1,48 @@
+{
+  "dataset": "affectnet",
+  "partition": "validation",
+  "mode": "calibration",
+  "seed": 42,
+  "dependencies": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "opencv": "5.0.0",
+    "onnxruntime": "1.31.1",
+    "torch": "2.14.0+cu130"
+  },
+  "manifest": "affectnet.csv",
+  "manifest_sha256": "e6b18d391be872f85bab9d3a02fff57c6baa3b467d28f6a2e71d605c1786baf2",
+  "detector": {
+    "name": "scrfd_10g",
+    "device": "cuda",
+    "input_size": 640,
+    "score_thresh": 0.5,
+    "nms_thresh": 0.4
+  },
+  "model": {
+    "profile": "e1",
+    "weights": "e1_mobilenetv3.onnx",
+    "device": "cuda",
+    "config_id": "5a0bc8fe14676f3c6a061d1e48479402cc85d5967eee83db339f452a57ffe474"
+  },
+  "input_adaptation": "black_padding_per_side_center_inside_v1",
+  "matches_offline_detector": true,
+  "samples": 691,
+  "detection": {
+    "matched": 691,
+    "no_face": 0,
+    "multiple_faces": 0,
+    "center_outside": 0,
+    "unreadable": 0
+  },
+  "inference_elapsed_s": 11.123373499998706,
+  "tight_crop_padding_ratio": 0.5,
+  "expression": {
+    "valid": 691,
+    "correct": 419,
+    "tau": 0.4811757666943868,
+    "accepted": 553,
+    "accepted_errors": 182,
+    "macro_f1": 0.6033749270597999
+  }
+}

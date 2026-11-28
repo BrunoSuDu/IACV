@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 import sqlite3
 import sys
+import tempfile
 from collections.abc import Callable, Iterator
+from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import asdict, dataclass, replace
-from math import isfinite
+from math import ceil, isfinite
 from pathlib import Path
 from threading import Event
 from time import perf_counter
@@ -14,10 +17,13 @@ from time import perf_counter
 import cv2
 import numpy as np
 
-from src.app_config import DEFAULT_CONFIG, PROJECT_DIR, Settings, load_settings, save_calibration
+from src.app_config import DEFAULT_CONFIG, PROJECT_DIR, Settings, detector_id, load_settings, save_calibration
 from src.calibration_capture import CAPTURE_FPS, DEFAULT_COUNTDOWN, DEFAULT_SECONDS, CapturePlan, capture_session
 from src.detection import FaceDetector, build_detector
+from src.evaluation_capture import S1_CUES, clip_record, identity_shot, record_s2, record_shot
+from src.evaluation_session import EvaluationSession
 from src.gallery import Gallery, GallerySnapshot, check_enrollment_name
+from src.monitor import ResourceMonitor, Resources
 from src.overlay import draw_capture_status, draw_detection, draw_identity, draw_status, prepare_preview
 from src.pipeline import FramePipeline
 from src.playback import (
@@ -29,6 +35,17 @@ from src.video import FrameSource
 
 ENROLLMENT_FRAMES = 5
 SAMPLE_INTERVAL = 0.5
+LIVE_ENROLL_INTERVAL = 1.0
+LIVE_ENROLL_COUNTDOWN = 2.0
+MIN_ENROLLMENT_FACE_PX = 56
+ENROLLMENT_PROMPTS = (
+    "Look straight at the camera",
+    "Turn slightly left",
+    "Turn slightly right",
+    "Smile or change expression",
+    "Look straight again",
+)
+NARROW_CALIBRATION_MARGIN = 0.05
 WINDOW = "Assignment 3 | Facial analysis"
 IDENTITY_CAPTURE_ROOT = PROJECT_DIR / "data" / "identity"
 
@@ -51,6 +68,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     enroll = commands.add_parser("enroll", parents=[common, inference, capture], help="enroll five frames")
     enroll.add_argument("--name", required=True, help="the volunteer's name or alias")
     enroll.add_argument("--replace", action="store_true", help="allow replacing an existing template")
+    enroll.add_argument(
+        "--countdown", type=float,
+        help=f"seconds before enrollment sampling starts (default {LIVE_ENROLL_COUNTDOWN:g} for camera, 0 for files)",
+    )
+    enroll.add_argument(
+        "--interval", type=float,
+        help=f"minimum seconds between sampled frames (default {LIVE_ENROLL_INTERVAL:g} for camera, {SAMPLE_INTERVAL:g} for files)",
+    )
 
     live = commands.add_parser("live", parents=[common, inference, capture], help="show real-time facial analysis")
     live.add_argument("--log", type=Path, help="write a new JSONL file with scores and display states")
@@ -131,13 +156,32 @@ def require_compatible_gallery(snapshot: GallerySnapshot, encoder_id: str) -> No
 def source_time(source: FrameSource, frame: Frame) -> float:
     if source.is_live:
         return frame.timestamp
+    if getattr(source, "is_images", False):
+        # Photos have no timestamps; space them one sampling interval apart so each photo is its own sample.
+        return frame.index * SAMPLE_INTERVAL
     if frame.media_time is None:
         raise ValueError("Enrollment and calibration require a video with usable timestamps or frame rate.")
     return frame.media_time
 
 
-def at_sampling_interval(timestamp: float, last: float) -> bool:
-    return timestamp + 1e-9 >= last + SAMPLE_INTERVAL
+def at_sampling_interval(timestamp: float, last: float, interval: float = SAMPLE_INTERVAL) -> bool:
+    return timestamp + 1e-9 >= last + interval
+
+
+def face_is_large_enough(det) -> bool:
+    width = float(det.box[2] - det.box[0])
+    height = float(det.box[3] - det.box[1])
+    return min(width, height) >= MIN_ENROLLMENT_FACE_PX
+
+
+def enrollment_face_issue(detections, *, require_large_face: bool) -> str | None:
+    if not detections:
+        return "no_face"
+    if len(detections) > 1:
+        return "multiple_faces"
+    if require_large_face and not face_is_large_enough(detections[0]):
+        return "small_face"
+    return None
 
 
 def show(
@@ -169,6 +213,8 @@ def enroll(
     args: argparse.Namespace, settings: Settings, gallery: Gallery, *,
     consent: bool | None = None, preview: Callable[[PreviewFrame], None] | None = None,
     stop: Event | None = None,
+    evaluation_session: EvaluationSession | None = None,
+    _commit_s1: Callable[[list[int]], AbstractContextManager[None]] | None = None,
 ) -> int:
     stop = stop if stop is not None else Event()
     name = args.name.strip()
@@ -188,10 +234,25 @@ def enroll(
         print("Enrollment cancelled.")
         return 1
 
+    if evaluation_session is not None:
+        return _enroll_s1(args, settings, gallery, name, evaluation_session, preview, stop)
+
     detector, encoder = open_models(settings)
     source = FrameSource(args.source, width=1280, height=720)
+    countdown_arg = getattr(args, "countdown", None)
+    interval_arg = getattr(args, "interval", None)
+    countdown = (LIVE_ENROLL_COUNTDOWN if source.is_live else 0.0) if countdown_arg is None else float(countdown_arg)
+    interval = (LIVE_ENROLL_INTERVAL if source.is_live else SAMPLE_INTERVAL) if interval_arg is None else float(interval_arg)
+    if not isfinite(countdown) or countdown < 0:
+        source.release()
+        raise ValueError("Enrollment countdown must be a finite non-negative duration.")
+    if not isfinite(interval) or interval < SAMPLE_INTERVAL:
+        source.release()
+        raise ValueError(f"Enrollment interval must be at least {SAMPLE_INTERVAL:g} s.")
     embeddings = []
+    selected_frames: list[int] = []
     last_sample = float("-inf")
+    capture_start: float | None = None
     cli_window = preview is None and not args.no_gui
     show_crops = getattr(args, "aligned", cli_window)
     mirror_preview = getattr(args, "mirror", source.is_live)
@@ -201,13 +262,24 @@ def enroll(
             if stop.is_set():
                 break
             timestamp = source_time(source, frame)
+            if capture_start is None:
+                capture_start = timestamp + countdown
+            ready = timestamp + 1e-9 >= capture_start
             detections = detector.detect(frame.image)
-            sample = len(detections) == 1 and at_sampling_interval(timestamp, last_sample)
+            issue = enrollment_face_issue(detections, require_large_face=source.is_live or _commit_s1 is not None)
+            warning = None
+            if issue in ("no_face", "multiple_faces"):
+                warning = "Only one person should be in frame."
+            elif issue == "small_face":
+                warning = "Move closer to the camera."
+            sample = ready and warning is None and at_sampling_interval(timestamp, last_sample, interval)
             crops = align_faces(frame.image, detections) if sample or show_crops else []
             if sample:
                 vector = encoder.embed_crops(crops)[0]
                 if vector is not None:
                     embeddings.append(vector)
+                    if _commit_s1 is not None:
+                        selected_frames.append(frame.index)
                     last_sample = timestamp
                     if len(embeddings) == ENROLLMENT_FRAMES and preview is None:
                         break
@@ -218,19 +290,23 @@ def enroll(
                 for det in preview_detections:
                     draw_detection(view, det)
                 progress = f"Collected {len(embeddings)}/{ENROLLMENT_FRAMES}"
+                prompt_idx = min(len(embeddings), len(ENROLLMENT_PROMPTS) - 1)
+                prompt = ENROLLMENT_PROMPTS[prompt_idx]
+                if not ready:
+                    remaining = max(1, ceil(capture_start - timestamp))
+                    status_lines = [f"Starting in {remaining} s", f"Get ready: {prompt}", f"Faces detected: {len(detections)}"]
+                else:
+                    status_lines = [progress, f"Pose: {prompt}", f"Faces detected: {len(detections)}"]
                 if preview is not None:
-                    draw_capture_status(
-                        view, [progress, f"Faces detected: {len(detections)}"],
-                        warning="Only one person should be in frame." if len(detections) != 1 else None,
-                    )
+                    draw_capture_status(view, status_lines, warning=warning)
                     if pacer is not None and not pacer.wait(frame.media_time, stop):
                         break
                     preview(PreviewFrame(view, frame.timestamp))
                 else:
-                    draw_status(view, [
-                        f"One face in frame | {progress}",
+                    cli_lines = status_lines + ([warning] if warning else []) + [
                         "A face preview | M mirror | Q / Esc cancel",
-                    ])
+                    ]
+                    draw_status(view, cli_lines)
                     key = show(source, view)
                     if key is None:
                         break
@@ -248,22 +324,93 @@ def enroll(
     if len(embeddings) != ENROLLMENT_FRAMES or stop.is_set():
         print(f"Enrollment stopped after {len(embeddings)}/{ENROLLMENT_FRAMES} usable frames.", file=sys.stderr)
         return 1
-    gallery.enroll(name, embeddings, encoder_id, replace=args.replace)
+    with _commit_s1(selected_frames) if _commit_s1 is not None else nullcontext():
+        gallery.enroll(name, embeddings, encoder_id, replace=args.replace)
     print(f"Enrolled {name} from {ENROLLMENT_FRAMES} frames.")
     return 0
+
+
+def _enroll_s1(
+    args: argparse.Namespace, settings: Settings, gallery: Gallery, name: str, session: EvaluationSession,
+    preview: Callable[[PreviewFrame], None] | None, stop: Event,
+) -> int:
+    if session.test_mode or not str(args.source).isdigit():
+        raise ValueError("S1 recording requires a camera and a formal evaluation session.")
+    shot = identity_shot("s1", name, enrolled=True, cues=S1_CUES)
+    destination = session.clip_path(shot.file)
+    signature = detector_id(settings.detector_parts())
+    destination.parent.mkdir(parents=True, exist_ok=True)
+
+    def show_capture(source: FrameSource, image: np.ndarray) -> int | None:
+        if stop.is_set():
+            return None
+        if preview is not None:
+            preview(PreviewFrame(image, perf_counter()))
+        elif not args.no_gui:
+            return show(source, image)
+        return 255
+
+    with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".enrollment-") as directory:
+        staged = Path(directory) / "s1.mp4"
+        capture = record_shot(
+            shot, staged, int(args.source), open_detector(settings), show_capture, stop=stop,
+            manage_window=preview is None and not args.no_gui,
+        )
+        if capture is None or stop.is_set():
+            return 1
+        clip, metrics = capture
+        from_video = argparse.Namespace(**vars(args))
+        from_video.source = str(staged)
+        from_video.countdown = 0.0
+        from_video.interval = SAMPLE_INTERVAL
+        from_video.no_gui = True
+
+        @contextmanager
+        def commit(selected: list[int]) -> Iterator[None]:
+            # Install the verified recording only after finding five frames. Keep
+            # its previous version until the gallery's replacement has succeeded.
+            previous = Path(directory) / "previous.mp4"
+            state = session.read()
+            if destination.is_file():
+                shutil.copyfile(destination, previous)
+            staged.replace(destination)
+            saved = False
+            try:
+                session.record({
+                    **clip_record(shot, clip, metrics, signature),
+                    "enrollment_frame_indices": selected,
+                })
+                saved = True
+                yield
+            except BaseException:
+                if previous.is_file():
+                    previous.replace(destination)
+                else:
+                    destination.unlink(missing_ok=True)
+                if saved:
+                    session.save(state)
+                raise
+
+        return enroll(from_video, settings, gallery, consent=True, stop=stop, _commit_s1=commit)
 
 
 def threshold_state(
     settings: Settings, snapshot: GallerySnapshot, config_id: str
 ) -> tuple[float | None, str]:
+    """Use the calibrated tau for this model configuration, otherwise the default tau.
+
+    Tau is determined primarily by the detection, alignment, and embedding configuration.
+    In 1:N open-set recognition, increasing gallery size N raises the false-acceptance
+    rate; reusing the same tau across gallery edits is treated as an approximation for
+    small galleries (<20 people). Record the gallery size at calibration time and
+    recalibrate when gallery size or operating conditions change substantially.
+    """
     if not snapshot.names:
         return None, "empty"
     calibration = settings.calibration
-    if calibration is None or calibration.config_id != config_id:
-        return None, "unverified"
-    if calibration.gallery_version == snapshot.version:
+    if calibration is not None and calibration.config_id == config_id:
         return calibration.tau, "verified"
-    return calibration.tau, "unverified"
+    return settings.default_tau, "default"
 
 
 @dataclass(frozen=True)
@@ -287,7 +434,7 @@ def gallery_overview(settings: Settings, gallery: Gallery) -> tuple[tuple[str, .
             encoder_id, config_id = settings.identities()
             require_compatible_gallery(snapshot, encoder_id)
         except (OSError, ValueError):
-            return snapshot.names, identity_status_text("unverified", None)
+            return snapshot.names, identity_status_text("unavailable", None)
     tau, state = threshold_state(settings, snapshot, config_id)
     return snapshot.names, identity_status_text(state, tau)
 
@@ -369,10 +516,12 @@ def live(
     options: Callable[[], LiveOptions] | None = None,
     preview: Callable[[PreviewFrame], None] | None = None,
     stop: Event | None = None,
+    resources: Callable[[], Resources] | None = None,
 ) -> int:
     stop = stop if stop is not None else Event()
     cli_window = preview is None and not args.no_gui
     detector_parts = settings.detector_parts()
+    detector_config_id = detector_id(detector_parts)
     detector = open_detector(settings)
     selected = options() if options is not None else LiveOptions(
         settings.identity_enabled if args.identity is None else args.identity,
@@ -387,9 +536,16 @@ def live(
     )
     frame_count = 0
     with open_log(args.log) as log:
+        owned_monitor: ResourceMonitor | None = None
+        read_resources = resources
+        if log is not None and read_resources is None:
+            owned_monitor = ResourceMonitor()
+            owned_monitor.start()
+            read_resources = owned_monitor.report
         source = FrameSource(args.source, width=1280, height=720)
         pacer = VideoPacer(source.fps) if preview is not None and not source.is_live and not source.is_images else None
         logger = PlaybackLog(log)
+        header_written = False
         try:
             frames = iter(source)
             while not stop.is_set():
@@ -431,7 +587,8 @@ def live(
                     timing = {"read": read_ms}
                     faces = pipeline.process(
                         frame, encoder=active.encoder if active is not None else None, gallery=snapshot,
-                        tau=tau, identity_verified=state == "verified", show_aligned=selected.aligned,
+                        tau=tau, identity_validated=(state == "verified"),
+                        show_aligned=selected.aligned,
                         timings_ms=timing,
                     )
                     status = LiveStatus(
@@ -445,6 +602,7 @@ def live(
                         packet = PreviewFrame(view, frame.timestamp, timing, status)
                     if log is not None:
                         calibration = settings.calibration
+                        sample = read_resources() if read_resources is not None else Resources()
                         row.update({
                             "gallery_version": snapshot.version if snapshot is not None else None,
                             "calibration_gallery_version": calibration.gallery_version
@@ -454,7 +612,41 @@ def live(
                             "detector_device": status.detector_device, "encoder_device": status.encoder_device,
                             "attribute_modules": status.attribute_modules, "faces": face_log_rows(faces),
                             "timings_ms": {"draw": None, **timing},
+                            "resources": asdict(sample),
                         })
+
+                if log is not None and not header_written:
+                    height, width = frame.image.shape[:2]
+                    raw_fps = getattr(source, "fps", None)
+                    source_fps = (
+                        float(raw_fps)
+                        if isinstance(raw_fps, (int, float)) and not isinstance(raw_fps, bool)
+                        and isfinite(raw_fps) and raw_fps > 0
+                        else None
+                    )
+                    write_log(log, {
+                        "type": "header",
+                        "source_resolution": [int(width), int(height)],
+                        "source_fps": source_fps,
+                        "is_camera": bool(getattr(source, "is_live", False)),
+                        "frame_step": selected.frame_step,
+                        "detector": {
+                            "name": detector.name,
+                            "device": detector.device,
+                            "input_size": settings.input_size,
+                            "score_thresh": settings.score_thresh,
+                            "nms_thresh": settings.nms_thresh,
+                            "config_id": detector_config_id,
+                        },
+                        "recognition": {
+                            "enabled": selected.identity,
+                            "device": identity.encoder.device if identity is not None else None,
+                            "encoder_id": identity.encoder_id if identity is not None else None,
+                            "config_id": identity.config_id if identity is not None else None,
+                        },
+                        "attribute_modules": pipeline.metadata(),
+                    })
+                    header_written = True
 
                 show_frame = pacer is None or pacer.wait(frame.media_time, stop)
                 key = 255
@@ -479,7 +671,12 @@ def live(
                 if cli_window:
                     cv2.destroyAllWindows()
             finally:
-                logger.finish(cancelled=stop.is_set())
+                try:
+                    logger.finish(cancelled=stop.is_set())
+                finally:
+                    if owned_monitor is not None:
+                        owned_monitor.request_stop()
+                        owned_monitor.join()
     if not frame_count and not stop.is_set():
         raise ValueError("The source returned no frames.")
     print(f"Processed {frame_count} frame(s).")
@@ -501,6 +698,7 @@ def calibrate(
     preview: Callable[[PreviewFrame], None] | None = None,
     stop: Event | None = None,
     capture_root: Path | None = None,
+    evaluation_session: EvaluationSession | None = None,
 ) -> int:
     encoder_id, config_id = settings.identities()
     snapshot = gallery.snapshot()
@@ -528,6 +726,7 @@ def calibrate(
     counts = dict.fromkeys(
         ("correct", "wrong_identity", "unenrolled", "no_face", "multiple_faces", "embedding_failed"), 0
     )
+    signature = None
     with open_log(args.log) as log:
         if camera_index is not None:
             plan = CapturePlan(camera_index, known_names, args.capture_unknown, args.seconds, args.countdown)
@@ -539,10 +738,17 @@ def calibrate(
                 preview(PreviewFrame(image, perf_counter()))
                 return 255
 
-            session = capture_session(
-                capture_root if capture_root is not None else IDENTITY_CAPTURE_ROOT,
-                plan, detector, show_capture, confirm=confirm, stop=stop, manage_window=preview is None,
-            )
+            if evaluation_session is not None:
+                signature = detector_id(settings.detector_parts())
+                session = record_s2(
+                    evaluation_session, plan, detector, signature, show_capture,
+                    confirm=confirm, stop=stop, manage_window=preview is None,
+                )
+            else:
+                session = capture_session(
+                    capture_root if capture_root is not None else IDENTITY_CAPTURE_ROOT,
+                    plan, detector, show_capture, confirm=confirm, stop=stop, manage_window=preview is None,
+                )
             write_log(log, {
                 "type": "capture_session", "session_dir": str(session.directory), "status": session.status,
                 "clips": [asdict(clip) for clip in session.clips],
@@ -605,7 +811,21 @@ def calibrate(
         write_log(log, {**summary, "status": "fitted", **asdict(fit)})
 
     save_calibration(settings.path, snapshot.version, config_id, fit)
+    if evaluation_session is not None and camera_index is not None:
+        state = evaluation_session.read()
+        state["calibration"] = {
+            **asdict(fit), "sampled": summary["sampled"], "usable": summary["usable"], "counts": counts,
+            "gallery_version": snapshot.version, "identity_config_id": config_id, "detector_signature": signature,
+            "clips": [path.relative_to(evaluation_session.directory).as_posix() for _, path in clips],
+        }
+        evaluation_session.save(state)
     print(f"Validated tau={fit.tau:.6f} (b={fit.b:.6f}, c={fit.c:.6f}); saved to {settings.path}.")
+    if fit.c - fit.b < NARROW_CALIBRATION_MARGIN:
+        print(
+            f"Note: separation margin c - b = {fit.c - fit.b:.3f} is narrow; "
+            "consider re-checking calibration clips for blur or occlusion.",
+            file=sys.stderr,
+        )
     return 0
 
 
@@ -616,7 +836,9 @@ def main(argv: list[str] | None = None) -> int:
             from src.gui import run_gui
             from src.gui_controller import AppActions
 
-            return run_gui(DEFAULT_CONFIG, AppActions(live, enroll, calibrate, gallery_overview), PROJECT_DIR)
+            return run_gui(
+                DEFAULT_CONFIG, AppActions(live, enroll, calibrate, gallery_overview, open_detector), PROJECT_DIR,
+            )
         settings = load_settings(args.config, getattr(args, "device", None), args.gallery)
         gallery = Gallery(settings.gallery)
         if args.command == "delete":

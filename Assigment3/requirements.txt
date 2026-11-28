@@ -19,3 +19,6 @@ Pillow==13.0.0
 tqdm==4.70.1
 psutil==7.2.2
 nvidia-ml-py==13.610.43
+scipy==1.17.1
+onnx==1.23.2
+onnxscript==0.7.2

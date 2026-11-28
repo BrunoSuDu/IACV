@@ -1,0 +1,10 @@
+# D3: Attribute-level recall and crowd-count breakdown on WIDER FACE val (640x640).
+seed = 42
+dataset_root = "data/widerface"
+d1_dir = "results/D1"
+output_dir = "results/D3"
+input_size = 640
+operating_score_thresh = 0.5
+ap_score_thresh = 0.02
+iou_thresh = 0.5
+detectors = ["scrfd_10g", "scrfd_500m", "yunet"]

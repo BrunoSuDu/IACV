@@ -10,22 +10,29 @@ nms_thresh = 0.4
 
 [recognition]
 model = "models/downloads/buffalo_s/w600k_mbf.onnx"
+# Used until "calibrate" saves a validated threshold for this configuration.
+default_tau = 0.40
 
 [age_gender]
 enabled = true
-profile = "genderage"
-model = "models/downloads/buffalo_s/genderage.onnx"
-# UTKFace validation split. See results/v2/utkface/metrics.json.
-validation_id = "9bbe7864cdf04d672d079bc7276e9234a6b2a83891bee23a8f4e8e8be814a56d"
-q = 15.322942066192633
-tau_gender = 0.9520789322381137
+profile = "b2_regression"
+model = "models/b2_regression.onnx"
+# UTKFace validation split (see results/v2/utkface_b2/metrics.json).
+# Pre-trained baseline alternative: profile = "genderage", model = "models/downloads/buffalo_s/genderage.onnx"
+#   (see results/v2/utkface/metrics.json for its validation_id, q, tau_gender).
+validation_id = "39274bd8d11266b1d4993c1cda90184c1b61667a6b882d80269c292f63be3a1e"
+q = 7.750250244140625
+# tau_gender: smallest validation threshold with accepted error <= 3% (results/threshold_sensitivity/metrics.json).
+tau_gender = 0.9890823980750618
 
 [expression]
 enabled = true
-profile = "ferplus"
-model = "models/emotion-ferplus-8.onnx"
-# De-duplicated AffectNet package val. See results/v2/affectnet_pad_selected/metrics.json.
-validation_id = "f708161cb2ca3ccbb3ad3c0fd5728cdfa8e79c02906c1d9ffc1e1833a3c8e762"
-tau_expression = 0.6195172901870094
+profile = "e1"
+model = "models/e1_mobilenetv3.onnx"
+# De-duplicated AffectNet package val (see results/v2/affectnet_e1/metrics.json).
+# Pre-trained baseline alternative: profile = "ferplus", model = "models/emotion-ferplus-8.onnx"
+#   (see results/v2/affectnet_pad_selected/metrics.json for its validation_id, tau_expression).
+validation_id = "5a0bc8fe14676f3c6a061d1e48479402cc85d5967eee83db339f452a57ffe474"
+tau_expression = 0.4811757666943868
 
-# The calibrate command appends the validated identity threshold here.
+# Optional: the calibrate command appends a validated identity threshold here.

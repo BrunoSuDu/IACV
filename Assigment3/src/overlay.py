@@ -91,7 +91,11 @@ def draw_identity(
     label = Image.new("RGB", (text_width + 8, sum(line_heights) + 1), (45, 45, 45))
     draw = ImageDraw.Draw(label)
     if text is not None:
-        background = {"confirmed": (23, 99, 62), "candidate": (137, 84, 18), "unknown": (45, 45, 45)}
+        background = {
+            "confirmed": (23, 99, 62),
+            "provisional": (137, 84, 18),
+            "unknown": (45, 45, 45),
+        }
         draw.rectangle((0, 0, label.width - 1, line_heights[0] - 1), fill=background[state])
     row_y = 0
     for line, (left, top, _, _), line_height in zip(lines, bounds, line_heights, strict=True):
@@ -127,23 +131,29 @@ def draw_status(img: np.ndarray, lines: list[str]) -> None:
         y += 22
 
 
-def draw_capture_status(img: np.ndarray, lines: list[str], *, warning: str | None = None) -> None:
+def draw_capture_status(
+    img: np.ndarray, lines: list[str], *, warning: str | None = None, highlight: str | None = None,
+) -> None:
     """Draw the recording status and any warning on the preview copy."""
     from PIL import Image, ImageDraw
 
     font = _identity_font()
-    rows = [(line, (40, 40, 40)) for line in lines]
+    highlight_font = _identity_font(21)
+    rows: list[tuple[str, tuple[int, int, int], object]] = []
+    if highlight is not None:
+        rows.append((highlight, (31, 111, 235), highlight_font))
+    rows.extend((line, (40, 40, 40), font) for line in lines)
     if warning is not None:
-        rows.append((warning, (181, 42, 23)))
-    bounds = [font.getbbox(text) for text, _ in rows]
+        rows.append((warning, (181, 42, 23), font))
+    bounds = [row_font.getbbox(text) for text, _, row_font in rows]
     heights = [bottom - top + 8 for _, top, _, bottom in bounds]
     width = min(img.shape[1], max(right - left for left, _, right, _ in bounds) + 12)
     panel = Image.new("RGB", (width, sum(heights)))
     draw = ImageDraw.Draw(panel)
     y = 0
-    for (text, background), (left, top, _, _), height in zip(rows, bounds, heights, strict=True):
+    for (text, background, row_font), (left, top, _, _), height in zip(rows, bounds, heights, strict=True):
         draw.rectangle((0, y, width - 1, y + height - 1), fill=background)
-        draw.text((6 - left, y + 4 - top), text, fill=(255, 255, 255), font=font)
+        draw.text((6 - left, y + 4 - top), text, fill=(255, 255, 255), font=row_font)
         y += height
     height = min(img.shape[0], panel.height)
     img[:height, :width] = np.asarray(panel)[:height, :, ::-1]

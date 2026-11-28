@@ -1,0 +1,4 @@
+model,profile,test_matched,test_total,val_mae,test_mae,test_rmse,q_val,test_interval_cov,test_interval_width,val_gender_f1,test_gender_acc,test_gender_f1,tau_gender_val,test_gender_accepted_rate,test_gender_accepted_acc
+B0_genderage,genderage,3243,3426,9.3633,9.3144,12.4361,15.3235,0.8094,29.93,0.9099,0.9007,0.9006,0.952091,0.8563,0.9460
+B2_regression,b2_regression,3243,3426,4.8345,4.7462,6.7770,7.7485,0.8181,14.90,0.9504,0.9590,0.9589,0.504884,0.9997,0.9593
+B2_groups,b2_groups,3243,3426,5.6237,5.5692,8.2253,9.0000,0.8212,17.21,0.9398,0.9488,0.9487,0.645286,0.9673,0.9605

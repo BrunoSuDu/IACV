@@ -1,0 +1,13 @@
+# D5: Typical detection failure visualization (small faces, large pose, heavy occlusion).
+seed = 42
+dataset_root = "data/widerface"
+d1_dir = "results/D1"
+output_dir = "results/D5"
+input_size = 640
+operating_score_thresh = 0.5
+iou_thresh = 0.5
+primary_detector = "scrfd_10g"
+compare_detectors = ["scrfd_10g", "scrfd_500m", "yunet"]
+cases_per_category = 4
+# Exclude synthetic 3D CGI / video-game screenshots present in WIDER val so visualizations show real photographs.
+exclude_stems = ["39_Ice_Skating_Ice_Skating_39_568", "37_Soccer_soccer_ball_37_692"]

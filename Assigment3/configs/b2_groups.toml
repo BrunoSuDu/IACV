@@ -1,0 +1,16 @@
+# B2 (group): MobileNetV3-Large multi-task age (9-group classification) + gender label on UTKFace.
+experiment = "B2_groups"
+seed = 42
+cache_dir = "data/cache/utkface_224"
+output_dir = "results/B2_groups"
+onnx_path = "models/b2_groups.onnx"
+backbone = "mobilenet_v3_large"
+head_type = "group"
+max_epochs = 30
+patience = 5
+batch_size = 64
+num_workers = 0
+lr = 3e-4
+weight_decay = 1e-4
+age_loss_weight = 1.0
+gender_loss_weight = 1.0

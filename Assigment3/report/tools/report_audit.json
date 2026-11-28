@@ -1,0 +1,4766 @@
+{
+ "docx": "D:\\Desktop\\IACV\\Assigment3\\report\\Análise facial em tempo real e reconhecimento de identidade.docx",
+ "tables": 17,
+ "figures": 12,
+ "numbers": [
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/splits/utkface_metrics.json",
+   "field": "excluded.invalid_filename",
+   "kind": "int",
+   "value": "10"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/splits/utkface_metrics.json",
+   "field": "excluded.exact_duplicate",
+   "kind": "int",
+   "value": "323"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/splits/utkface_metrics.json",
+   "field": "excluded.perceptual_duplicate",
+   "kind": "int",
+   "value": "411"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/splits/utkface_metrics.json",
+   "field": "excluded.conflicting_duplicate_group",
+   "kind": "int",
+   "value": "509"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/splits/expression_metrics.json",
+   "field": "partitions.affectnet_train.excluded_by_reason.exact_duplicate",
+   "kind": "int",
+   "value": "103"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/splits/expression_metrics.json",
+   "field": "partitions.affectnet_train.excluded_by_reason.perceptual_duplicate",
+   "kind": "int",
+   "value": "701"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/D1/metrics.json",
+   "field": "images",
+   "kind": "int",
+   "value": "3 226"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.overall_at_05.gt_count",
+   "kind": "int",
+   "value": "39 123"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/splits/utkface_metrics.json",
+   "field": "partitions.train",
+   "kind": "int",
+   "value": "15 999"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/splits/utkface_metrics.json",
+   "field": "partitions.validation",
+   "kind": "int",
+   "value": "3 430"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/splits/utkface_metrics.json",
+   "field": "partitions.test",
+   "kind": "int",
+   "value": "3 426"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/splits/expression_metrics.json",
+   "field": "partitions.affectnet_train.kept",
+   "kind": "int",
+   "value": "32 984"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/splits/expression_metrics.json",
+   "field": "partitions.affectnet_validation.kept",
+   "kind": "int",
+   "value": "691"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/splits/expression_metrics.json",
+   "field": "partitions.affectnet_test.kept",
+   "kind": "int",
+   "value": "2 799"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/splits/expression_metrics.json",
+   "field": "partitions.btfer_test.kept",
+   "kind": "int",
+   "value": "2 100"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/perf_ab/metrics.json",
+   "field": "environment.gpu_name",
+   "kind": "str",
+   "value": "NVIDIA GeForce RTX 3070 Ti Laptop GPU"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/perf_ab/metrics.json",
+   "field": "environment.gpu_mem_total_mib",
+   "kind": "int",
+   "value": "8 192"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/perf_ab/metrics.json",
+   "field": "environment.cpu_count_physical",
+   "kind": "int",
+   "value": "14"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/perf_ab/metrics.json",
+   "field": "environment.cpu_count_logical",
+   "kind": "int",
+   "value": "20"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/perf_ab/metrics.json",
+   "field": "environment.python_version",
+   "kind": "str",
+   "value": "3.11.9"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/perf_ab/metrics.json",
+   "field": "environment.onnxruntime_version",
+   "kind": "str",
+   "value": "1.31.1"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/D4/metrics.json",
+   "field": "num_images",
+   "kind": "int",
+   "value": "200"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/D4/metrics.json",
+   "field": "warmup_runs",
+   "kind": "int",
+   "value": "50"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/D4/metrics.json",
+   "field": "timed_runs",
+   "kind": "int",
+   "value": "500"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/perf_ab/metrics.json",
+   "field": "environment.pre_run_cpu_5s_percent",
+   "kind": "pct_val",
+   "value": "6,3%"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/perf_ab/metrics.json",
+   "field": "environment.gpu_util_percent",
+   "kind": "pct_val",
+   "value": "1,0%"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/perf_ab/metrics.json",
+   "field": "environment.battery.percent",
+   "kind": "pct_val",
+   "value": "99,0%"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/B2_regression/val_metrics.json",
+   "field": "val_age.mae",
+   "kind": "f2",
+   "value": "4,86"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.val_summary.age_mae",
+   "kind": "f2",
+   "value": "4,83"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/E1_weighted/val_metrics.json",
+   "field": "val_classification.macro_f1",
+   "kind": "f4",
+   "value": "0,6167"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_val.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,6034"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D0/metrics.json",
+   "field": "images",
+   "kind": "int",
+   "value": "20"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D0/metrics.json",
+   "field": "models.scrfd_10g.box_max_abs_error",
+   "kind": "f4",
+   "value": "0,0000"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D0/metrics.json",
+   "field": "models.scrfd_10g.landmark_max_abs_error",
+   "kind": "f4",
+   "value": "0,0000"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_10g.total_predictions",
+   "kind": "int",
+   "value": "848 099"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "reference_parity_check.max_abs_diff",
+   "kind": "f4",
+   "value": "0,0000"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_10g.ap.easy",
+   "kind": "f4",
+   "value": "0,9485"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_10g.ap.medium",
+   "kind": "f4",
+   "value": "0,9346"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_10g.ap.hard",
+   "kind": "f4",
+   "value": "0,8128"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_10g.ap.easy",
+   "kind": "f4",
+   "value": "0,9485"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_10g.ap.medium",
+   "kind": "f4",
+   "value": "0,9346"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_10g.ap.hard",
+   "kind": "f4",
+   "value": "0,8128"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_10g.published_reference.easy",
+   "kind": "f4",
+   "value": "0,9516"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_10g.published_reference.medium",
+   "kind": "f4",
+   "value": "0,9387"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_10g.published_reference.hard",
+   "kind": "f4",
+   "value": "0,8305"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_500m.ap.easy",
+   "kind": "f4",
+   "value": "0,9064"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_500m.ap.medium",
+   "kind": "f4",
+   "value": "0,8810"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_500m.ap.hard",
+   "kind": "f4",
+   "value": "0,6821"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_500m.published_reference.easy",
+   "kind": "f4",
+   "value": "0,9057"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_500m.published_reference.medium",
+   "kind": "f4",
+   "value": "0,8812"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.scrfd_500m.published_reference.hard",
+   "kind": "f4",
+   "value": "0,6851"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.yunet.ap.easy",
+   "kind": "f4",
+   "value": "0,8780"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.yunet.ap.medium",
+   "kind": "f4",
+   "value": "0,8376"
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "source": "results/D1/metrics.json",
+   "field": "detectors.yunet.ap.hard",
+   "kind": "f4",
+   "value": "0,6036"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[0].easy_ap",
+   "kind": "f4",
+   "value": "0,9219"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[0].medium_ap",
+   "kind": "f4",
+   "value": "0,8618"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[0].hard_ap",
+   "kind": "f4",
+   "value": "0,5032"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[0].median_ms",
+   "kind": "f2",
+   "value": "4,79"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[0].p95_ms",
+   "kind": "f2",
+   "value": "5,13"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[6].median_ms",
+   "kind": "f2",
+   "value": "13,73"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[6].p95_ms",
+   "kind": "f2",
+   "value": "14,78"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[1].easy_ap",
+   "kind": "f4",
+   "value": "0,9438"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[1].medium_ap",
+   "kind": "f4",
+   "value": "0,9187"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[1].hard_ap",
+   "kind": "f4",
+   "value": "0,7038"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[1].median_ms",
+   "kind": "f2",
+   "value": "6,53"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[1].p95_ms",
+   "kind": "f2",
+   "value": "7,15"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[7].median_ms",
+   "kind": "f2",
+   "value": "29,43"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[7].p95_ms",
+   "kind": "f2",
+   "value": "164,93"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[2].easy_ap",
+   "kind": "f4",
+   "value": "0,9485"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[2].medium_ap",
+   "kind": "f4",
+   "value": "0,9346"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[2].hard_ap",
+   "kind": "f4",
+   "value": "0,8128"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[2].median_ms",
+   "kind": "f2",
+   "value": "10,38"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[2].p95_ms",
+   "kind": "f2",
+   "value": "11,17"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[8].median_ms",
+   "kind": "f2",
+   "value": "47,93"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[8].p95_ms",
+   "kind": "f2",
+   "value": "51,82"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[3].easy_ap",
+   "kind": "f4",
+   "value": "0,8493"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[3].medium_ap",
+   "kind": "f4",
+   "value": "0,7528"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[3].hard_ap",
+   "kind": "f4",
+   "value": "0,3705"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[3].median_ms",
+   "kind": "f2",
+   "value": "3,21"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[3].p95_ms",
+   "kind": "f2",
+   "value": "3,75"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[9].median_ms",
+   "kind": "f2",
+   "value": "3,22"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[9].p95_ms",
+   "kind": "f2",
+   "value": "3,98"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[4].easy_ap",
+   "kind": "f4",
+   "value": "0,8916"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[4].medium_ap",
+   "kind": "f4",
+   "value": "0,8510"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[4].hard_ap",
+   "kind": "f4",
+   "value": "0,5490"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[4].median_ms",
+   "kind": "f2",
+   "value": "4,59"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[4].p95_ms",
+   "kind": "f2",
+   "value": "5,21"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[10].median_ms",
+   "kind": "f2",
+   "value": "5,87"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[10].p95_ms",
+   "kind": "f2",
+   "value": "7,07"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[5].easy_ap",
+   "kind": "f4",
+   "value": "0,9064"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[5].medium_ap",
+   "kind": "f4",
+   "value": "0,8810"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[5].hard_ap",
+   "kind": "f4",
+   "value": "0,6821"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[5].median_ms",
+   "kind": "f2",
+   "value": "6,69"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[5].p95_ms",
+   "kind": "f2",
+   "value": "7,44"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[11].median_ms",
+   "kind": "f2",
+   "value": "8,97"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[11].p95_ms",
+   "kind": "f2",
+   "value": "10,02"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[6].easy_ap",
+   "kind": "f4",
+   "value": "0,7888"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[6].medium_ap",
+   "kind": "f4",
+   "value": "0,6788"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[6].hard_ap",
+   "kind": "f4",
+   "value": "0,3173"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[12].median_ms",
+   "kind": "f2",
+   "value": "3,05"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[12].p95_ms",
+   "kind": "f2",
+   "value": "3,34"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[7].easy_ap",
+   "kind": "f4",
+   "value": "0,8515"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[7].medium_ap",
+   "kind": "f4",
+   "value": "0,7903"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[7].hard_ap",
+   "kind": "f4",
+   "value": "0,4737"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[13].median_ms",
+   "kind": "f2",
+   "value": "5,46"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[13].p95_ms",
+   "kind": "f2",
+   "value": "5,95"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[8].easy_ap",
+   "kind": "f4",
+   "value": "0,8780"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[8].medium_ap",
+   "kind": "f4",
+   "value": "0,8376"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D2/metrics.json",
+   "field": "results[8].hard_ap",
+   "kind": "f4",
+   "value": "0,6036"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[14].median_ms",
+   "kind": "f2",
+   "value": "9,56"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[14].p95_ms",
+   "kind": "f2",
+   "value": "10,41"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[8].median_ms",
+   "kind": "f2",
+   "value": "47,93"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[11].median_ms",
+   "kind": "f2",
+   "value": "8,97"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[14].median_ms",
+   "kind": "f2",
+   "value": "9,56"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[7].p95_ms",
+   "kind": "f2",
+   "value": "164,93"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[7].median_ms",
+   "kind": "f2",
+   "value": "29,43"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.overall_at_05.precision",
+   "kind": "f4",
+   "value": "0,9644"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.overall_at_05.recall",
+   "kind": "f4",
+   "value": "0,5143"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.overall_at_05.precision",
+   "kind": "f4",
+   "value": "0,7799"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.overall_at_05.fp",
+   "kind": "int",
+   "value": "4 935"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.overall_at_05.fp",
+   "kind": "int",
+   "value": "742"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.height_bins[0].recall",
+   "kind": "f4",
+   "value": "0,0347"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.height_bins[0].recall",
+   "kind": "f4",
+   "value": "0,1170"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.height_bins[4].recall",
+   "kind": "f4",
+   "value": "0,9281"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.height_bins[4].recall",
+   "kind": "f4",
+   "value": "0,9583"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.pose[1].recall",
+   "kind": "f4",
+   "value": "0,5101"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.pose[0].recall",
+   "kind": "f4",
+   "value": "0,5145"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.illumination[1].recall",
+   "kind": "f4",
+   "value": "0,6570"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.illumination[0].recall",
+   "kind": "f4",
+   "value": "0,5054"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.expression[1].recall",
+   "kind": "f4",
+   "value": "0,8650"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.expression[0].recall",
+   "kind": "f4",
+   "value": "0,5107"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.crowd_groups[0].f1",
+   "kind": "f4",
+   "value": "0,9475"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.crowd_groups[3].recall",
+   "kind": "f4",
+   "value": "0,3997"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.crowd_groups[3].precision",
+   "kind": "f4",
+   "value": "0,9613"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.crowd_groups[0].ap",
+   "kind": "f4",
+   "value": "0,9606"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.crowd_groups[1].ap",
+   "kind": "f4",
+   "value": "0,9347"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.height_bins[0].gt_count",
+   "kind": "int",
+   "value": "15 276"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.height_bins[0].recall",
+   "kind": "f4",
+   "value": "0,1170"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.height_bins[0].recall",
+   "kind": "f4",
+   "value": "0,0347"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.height_bins[0].recall",
+   "kind": "f4",
+   "value": "0,0698"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.height_bins[1].gt_count",
+   "kind": "int",
+   "value": "11 185"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.height_bins[1].recall",
+   "kind": "f4",
+   "value": "0,6253"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.height_bins[1].recall",
+   "kind": "f4",
+   "value": "0,4348"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.height_bins[1].recall",
+   "kind": "f4",
+   "value": "0,5253"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.height_bins[2].gt_count",
+   "kind": "int",
+   "value": "7 553"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.height_bins[2].recall",
+   "kind": "f4",
+   "value": "0,8628"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.height_bins[2].recall",
+   "kind": "f4",
+   "value": "0,7499"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.height_bins[2].recall",
+   "kind": "f4",
+   "value": "0,7845"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.height_bins[3].gt_count",
+   "kind": "int",
+   "value": "3 191"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.height_bins[3].recall",
+   "kind": "f4",
+   "value": "0,9351"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.height_bins[3].recall",
+   "kind": "f4",
+   "value": "0,8577"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.height_bins[3].recall",
+   "kind": "f4",
+   "value": "0,8825"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.height_bins[4].gt_count",
+   "kind": "int",
+   "value": "1 918"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.height_bins[4].recall",
+   "kind": "f4",
+   "value": "0,9583"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.height_bins[4].recall",
+   "kind": "f4",
+   "value": "0,9281"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.height_bins[4].recall",
+   "kind": "f4",
+   "value": "0,9380"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.occlusion[0].gt_count",
+   "kind": "int",
+   "value": "23 434"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.occlusion[0].recall",
+   "kind": "f4",
+   "value": "0,6894"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.attributes.occlusion[0].recall",
+   "kind": "f4",
+   "value": "0,5671"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.attributes.occlusion[0].recall",
+   "kind": "f4",
+   "value": "0,6143"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.occlusion[1].gt_count",
+   "kind": "int",
+   "value": "7 099"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.occlusion[1].recall",
+   "kind": "f4",
+   "value": "0,3115"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.attributes.occlusion[1].recall",
+   "kind": "f4",
+   "value": "0,1962"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.attributes.occlusion[1].recall",
+   "kind": "f4",
+   "value": "0,2516"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.occlusion[2].gt_count",
+   "kind": "int",
+   "value": "8 590"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.occlusion[2].recall",
+   "kind": "f4",
+   "value": "0,2041"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.attributes.occlusion[2].recall",
+   "kind": "f4",
+   "value": "0,1038"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.attributes.occlusion[2].recall",
+   "kind": "f4",
+   "value": "0,1515"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.blur[2].gt_count",
+   "kind": "int",
+   "value": "23 373"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.blur[2].recall",
+   "kind": "f4",
+   "value": "0,2947"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.attributes.blur[2].recall",
+   "kind": "f4",
+   "value": "0,1726"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.attributes.blur[2].recall",
+   "kind": "f4",
+   "value": "0,2316"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.pose[0].gt_count",
+   "kind": "int",
+   "value": "37 486"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.pose[0].recall",
+   "kind": "f4",
+   "value": "0,5145"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.attributes.pose[0].recall",
+   "kind": "f4",
+   "value": "0,4021"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.attributes.pose[0].recall",
+   "kind": "f4",
+   "value": "0,4514"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.pose[1].gt_count",
+   "kind": "int",
+   "value": "1 637"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.pose[1].recall",
+   "kind": "f4",
+   "value": "0,5101"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.attributes.pose[1].recall",
+   "kind": "f4",
+   "value": "0,3067"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.attributes.pose[1].recall",
+   "kind": "f4",
+   "value": "0,3439"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.illumination[0].gt_count",
+   "kind": "int",
+   "value": "36 843"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.illumination[0].recall",
+   "kind": "f4",
+   "value": "0,5054"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.attributes.illumination[0].recall",
+   "kind": "f4",
+   "value": "0,3908"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.attributes.illumination[0].recall",
+   "kind": "f4",
+   "value": "0,4407"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.illumination[1].gt_count",
+   "kind": "int",
+   "value": "2 280"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.illumination[1].recall",
+   "kind": "f4",
+   "value": "0,6570"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.attributes.illumination[1].recall",
+   "kind": "f4",
+   "value": "0,5154"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.attributes.illumination[1].recall",
+   "kind": "f4",
+   "value": "0,5474"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.expression[0].gt_count",
+   "kind": "int",
+   "value": "38 723"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.expression[0].recall",
+   "kind": "f4",
+   "value": "0,5107"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.attributes.expression[0].recall",
+   "kind": "f4",
+   "value": "0,3942"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.attributes.expression[0].recall",
+   "kind": "f4",
+   "value": "0,4433"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.expression[1].gt_count",
+   "kind": "int",
+   "value": "400"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.attributes.expression[1].recall",
+   "kind": "f4",
+   "value": "0,8650"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.attributes.expression[1].recall",
+   "kind": "f4",
+   "value": "0,7775"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.attributes.expression[1].recall",
+   "kind": "f4",
+   "value": "0,7925"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.crowd_groups[0].gt_count",
+   "kind": "int",
+   "value": "1 123"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.crowd_groups[0].recall",
+   "kind": "f4",
+   "value": "0,9475"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.crowd_groups[0].recall",
+   "kind": "f4",
+   "value": "0,8887"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.crowd_groups[0].recall",
+   "kind": "f4",
+   "value": "0,8958"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.crowd_groups[1].gt_count",
+   "kind": "int",
+   "value": "3 042"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.crowd_groups[1].recall",
+   "kind": "f4",
+   "value": "0,8820"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.crowd_groups[1].recall",
+   "kind": "f4",
+   "value": "0,7978"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.crowd_groups[1].recall",
+   "kind": "f4",
+   "value": "0,8268"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.crowd_groups[2].gt_count",
+   "kind": "int",
+   "value": "8 207"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.crowd_groups[2].recall",
+   "kind": "f4",
+   "value": "0,6921"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.crowd_groups[2].recall",
+   "kind": "f4",
+   "value": "0,5666"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.crowd_groups[2].recall",
+   "kind": "f4",
+   "value": "0,6237"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.crowd_groups[3].gt_count",
+   "kind": "int",
+   "value": "26 751"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.crowd_groups[3].recall",
+   "kind": "f4",
+   "value": "0,3997"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_500m.crowd_groups[3].recall",
+   "kind": "f4",
+   "value": "0,2803"
+  },
+  {
+   "section": "Etapa C  Rostos pequenos, oclusão, pose e número de rostos",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.yunet.crowd_groups[3].recall",
+   "kind": "f4",
+   "value": "0,3306"
+  },
+  {
+   "section": "Etapa A  Dados e modelos",
+   "source": "results/B2_regression/val_metrics.json",
+   "field": "train_samples",
+   "kind": "int",
+   "value": "15 060"
+  },
+  {
+   "section": "Etapa A  Dados e modelos",
+   "source": "results/splits/utkface_metrics.json",
+   "field": "partitions.train",
+   "kind": "int",
+   "value": "15 999"
+  },
+  {
+   "section": "Etapa A  Dados e modelos",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.val_detection.matched",
+   "kind": "int",
+   "value": "3 210"
+  },
+  {
+   "section": "Etapa A  Dados e modelos",
+   "source": "results/splits/utkface_metrics.json",
+   "field": "partitions.validation",
+   "kind": "int",
+   "value": "3 430"
+  },
+  {
+   "section": "Etapa A  Dados e modelos",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.val_detection.coverage",
+   "kind": "pct",
+   "value": "93,6%"
+  },
+  {
+   "section": "Etapa A  Dados e modelos",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_detection.matched",
+   "kind": "int",
+   "value": "3 243"
+  },
+  {
+   "section": "Etapa A  Dados e modelos",
+   "source": "results/splits/utkface_metrics.json",
+   "field": "partitions.test",
+   "kind": "int",
+   "value": "3 426"
+  },
+  {
+   "section": "Etapa A  Dados e modelos",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_detection.coverage",
+   "kind": "pct",
+   "value": "94,7%"
+  },
+  {
+   "section": "Etapa A  Dados e modelos",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.stages_ms.age_gender.median",
+   "kind": "f2",
+   "value": "7,29"
+  },
+  {
+   "section": "Etapa A  Dados e modelos",
+   "source": "results/B2_regression/val_metrics.json",
+   "field": "train_samples",
+   "kind": "int",
+   "value": "15 060"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_age.mae",
+   "kind": "f2",
+   "value": "4,75"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_age.mae",
+   "kind": "f2",
+   "value": "5,57"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_age.mae",
+   "kind": "f2",
+   "value": "9,31"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/B2_groups/val_metrics.json",
+   "field": "best_epoch",
+   "kind": "int",
+   "value": "4"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/B2_groups/val_metrics.json",
+   "field": "epochs_ran",
+   "kind": "int",
+   "value": "9"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/B2_regression/val_metrics.json",
+   "field": "best_epoch",
+   "kind": "int",
+   "value": "27"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/B2_regression/val_metrics.json",
+   "field": "epochs_ran",
+   "kind": "int",
+   "value": "30"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_age.by_age_group[1].mae",
+   "kind": "f2",
+   "value": "18,76"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_age.by_age_group[1].mae",
+   "kind": "f2",
+   "value": "2,74"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_age.by_age_group[8].mae",
+   "kind": "f2",
+   "value": "8,38"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_age.mae",
+   "kind": "f2",
+   "value": "4,75"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.val_summary.age_mae",
+   "kind": "f2",
+   "value": "4,83"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.val_summary.age_mae",
+   "kind": "f2",
+   "value": "9,36"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_age.mae",
+   "kind": "f2",
+   "value": "9,31"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_age.rmse",
+   "kind": "f2",
+   "value": "12,44"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.val_summary.q",
+   "kind": "f2",
+   "value": "15,32"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_age.interval.coverage",
+   "kind": "pct",
+   "value": "80,9%"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_age.interval.mean_width",
+   "kind": "f2",
+   "value": "29,93"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_gender.macro_f1",
+   "kind": "f4",
+   "value": "0,9006"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.val_summary.age_mae",
+   "kind": "f2",
+   "value": "5,62"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_age.mae",
+   "kind": "f2",
+   "value": "5,57"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_age.rmse",
+   "kind": "f2",
+   "value": "8,23"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.val_summary.q",
+   "kind": "f2",
+   "value": "9,00"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_age.interval.coverage",
+   "kind": "pct",
+   "value": "82,1%"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_age.interval.mean_width",
+   "kind": "f2",
+   "value": "17,21"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_gender.macro_f1",
+   "kind": "f4",
+   "value": "0,9487"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.val_summary.age_mae",
+   "kind": "f2",
+   "value": "4,83"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_age.mae",
+   "kind": "f2",
+   "value": "4,75"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_age.rmse",
+   "kind": "f2",
+   "value": "6,78"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.val_summary.q",
+   "kind": "f2",
+   "value": "7,75"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_age.interval.coverage",
+   "kind": "pct",
+   "value": "81,8%"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_age.interval.mean_width",
+   "kind": "f2",
+   "value": "14,90"
+  },
+  {
+   "section": "Etapa B  Regressão e classificação por faixas",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.macro_f1",
+   "kind": "f4",
+   "value": "0,9589"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.A_age_quantile[2].q_val",
+   "kind": "f2",
+   "value": "7,75"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.A_age_quantile[4].q_val",
+   "kind": "f2",
+   "value": "11,04"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.A_age_quantile[5].q_val",
+   "kind": "f2",
+   "value": "14,05"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_age.interval.coverage",
+   "kind": "pct",
+   "value": "81,8%"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_age.interval.mean_width",
+   "kind": "f2",
+   "value": "14,90"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.per_class[0].f1",
+   "kind": "f4",
+   "value": "0,9606"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.per_class[1].f1",
+   "kind": "f4",
+   "value": "0,9572"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[4].val_accepted_errors",
+   "kind": "int",
+   "value": "159"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[4].val_total",
+   "kind": "int",
+   "value": "3 210"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[4].tau_g_val",
+   "kind": "f4",
+   "value": "0,5035"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].tau_g_val",
+   "kind": "f4",
+   "value": "0,9891"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].val_accepted",
+   "kind": "int",
+   "value": "2 972"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].val_total",
+   "kind": "int",
+   "value": "3 210"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].val_acceptance_rate",
+   "kind": "pct",
+   "value": "92,6%"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].val_accepted_errors",
+   "kind": "int",
+   "value": "89"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].test_accepted",
+   "kind": "int",
+   "value": "3 009"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].test_total",
+   "kind": "int",
+   "value": "3 243"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].test_accepted_error_rate",
+   "kind": "pct",
+   "value": "2,0%"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_gender.per_class[0].support",
+   "kind": "int",
+   "value": "1 682"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_gender.per_class[0].precision",
+   "kind": "f4",
+   "value": "0,9072"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_gender.per_class[0].recall",
+   "kind": "f4",
+   "value": "0,9007"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_gender.per_class[0].f1",
+   "kind": "f4",
+   "value": "0,9039"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_gender.confusion_matrix.counts[0][0]",
+   "kind": "int",
+   "value": "1 515"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_gender.confusion_matrix.counts[0][1]",
+   "kind": "int",
+   "value": "167"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_gender.per_class[1].support",
+   "kind": "int",
+   "value": "1 561"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_gender.per_class[1].precision",
+   "kind": "f4",
+   "value": "0,8938"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_gender.per_class[1].recall",
+   "kind": "f4",
+   "value": "0,9007"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_gender.per_class[1].f1",
+   "kind": "f4",
+   "value": "0,8973"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_gender.confusion_matrix.counts[1][0]",
+   "kind": "int",
+   "value": "155"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_gender.confusion_matrix.counts[1][1]",
+   "kind": "int",
+   "value": "1 406"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_gender.per_class[0].support",
+   "kind": "int",
+   "value": "1 682"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_gender.per_class[0].precision",
+   "kind": "f4",
+   "value": "0,9402"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_gender.per_class[0].recall",
+   "kind": "f4",
+   "value": "0,9625"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_gender.per_class[0].f1",
+   "kind": "f4",
+   "value": "0,9512"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_gender.confusion_matrix.counts[0][0]",
+   "kind": "int",
+   "value": "1 619"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_gender.confusion_matrix.counts[0][1]",
+   "kind": "int",
+   "value": "63"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_gender.per_class[1].support",
+   "kind": "int",
+   "value": "1 561"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_gender.per_class[1].precision",
+   "kind": "f4",
+   "value": "0,9586"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_gender.per_class[1].recall",
+   "kind": "f4",
+   "value": "0,9340"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_gender.per_class[1].f1",
+   "kind": "f4",
+   "value": "0,9461"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_gender.confusion_matrix.counts[1][0]",
+   "kind": "int",
+   "value": "103"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_groups.test_gender.confusion_matrix.counts[1][1]",
+   "kind": "int",
+   "value": "1 458"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.per_class[0].support",
+   "kind": "int",
+   "value": "1 682"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.per_class[0].precision",
+   "kind": "f4",
+   "value": "0,9569"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.per_class[0].recall",
+   "kind": "f4",
+   "value": "0,9643"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.per_class[0].f1",
+   "kind": "f4",
+   "value": "0,9606"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.confusion_matrix.counts[0][0]",
+   "kind": "int",
+   "value": "1 622"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.confusion_matrix.counts[0][1]",
+   "kind": "int",
+   "value": "60"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.per_class[1].support",
+   "kind": "int",
+   "value": "1 561"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.per_class[1].precision",
+   "kind": "f4",
+   "value": "0,9612"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.per_class[1].recall",
+   "kind": "f4",
+   "value": "0,9532"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.per_class[1].f1",
+   "kind": "f4",
+   "value": "0,9572"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.confusion_matrix.counts[1][0]",
+   "kind": "int",
+   "value": "73"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.confusion_matrix.counts[1][1]",
+   "kind": "int",
+   "value": "1 488"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[0].target_error_percent",
+   "kind": "int",
+   "value": "1"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[0].tau_g_val",
+   "kind": "f4",
+   "value": "1,0000"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[0].val_accepted",
+   "kind": "int",
+   "value": "2 319"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[0].val_total",
+   "kind": "int",
+   "value": "3 210"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[0].val_accepted_errors",
+   "kind": "int",
+   "value": "23"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[0].test_accepted",
+   "kind": "int",
+   "value": "2 341"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[0].test_total",
+   "kind": "int",
+   "value": "3 243"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[0].test_accepted_error_rate",
+   "kind": "pct",
+   "value": "0,8%"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[1].target_error_percent",
+   "kind": "int",
+   "value": "2"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[1].tau_g_val",
+   "kind": "f4",
+   "value": "0,9994"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[1].val_accepted",
+   "kind": "int",
+   "value": "2 790"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[1].val_total",
+   "kind": "int",
+   "value": "3 210"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[1].val_accepted_errors",
+   "kind": "int",
+   "value": "55"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[1].test_accepted",
+   "kind": "int",
+   "value": "2 812"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[1].test_total",
+   "kind": "int",
+   "value": "3 243"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[1].test_accepted_error_rate",
+   "kind": "pct",
+   "value": "1,3%"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].target_error_percent",
+   "kind": "int",
+   "value": "3"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].tau_g_val",
+   "kind": "f4",
+   "value": "0,9891"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].val_accepted",
+   "kind": "int",
+   "value": "2 972"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].val_total",
+   "kind": "int",
+   "value": "3 210"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].val_accepted_errors",
+   "kind": "int",
+   "value": "89"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].test_accepted",
+   "kind": "int",
+   "value": "3 009"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].test_total",
+   "kind": "int",
+   "value": "3 243"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].test_accepted_error_rate",
+   "kind": "pct",
+   "value": "2,0%"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[3].target_error_percent",
+   "kind": "int",
+   "value": "4"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[3].tau_g_val",
+   "kind": "f4",
+   "value": "0,8746"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[3].val_accepted",
+   "kind": "int",
+   "value": "3 109"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[3].val_total",
+   "kind": "int",
+   "value": "3 210"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[3].val_accepted_errors",
+   "kind": "int",
+   "value": "124"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[3].test_accepted",
+   "kind": "int",
+   "value": "3 145"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[3].test_total",
+   "kind": "int",
+   "value": "3 243"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[3].test_accepted_error_rate",
+   "kind": "pct",
+   "value": "2,9%"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[4].target_error_percent",
+   "kind": "int",
+   "value": "5"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[4].tau_g_val",
+   "kind": "f4",
+   "value": "0,5035"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[4].val_accepted",
+   "kind": "int",
+   "value": "3 210"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[4].val_total",
+   "kind": "int",
+   "value": "3 210"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[4].val_accepted_errors",
+   "kind": "int",
+   "value": "159"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[4].test_accepted",
+   "kind": "int",
+   "value": "3 242"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[4].test_total",
+   "kind": "int",
+   "value": "3 243"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[4].test_accepted_error_rate",
+   "kind": "pct",
+   "value": "4,1%"
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender_by_race.Asian.accuracy",
+   "kind": "f4",
+   "value": "0,9067"
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender_by_race.Indian.accuracy",
+   "kind": "f4",
+   "value": "0,9609"
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender_by_race.Black.accuracy",
+   "kind": "f4",
+   "value": "0,9731"
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_age.by_race.Asian.mae",
+   "kind": "f2",
+   "value": "3,51"
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender_by_age_group.0-2.accuracy",
+   "kind": "f4",
+   "value": "0,7500"
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender_by_age_group.3-9.accuracy",
+   "kind": "f4",
+   "value": "0,9227"
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender_by_age_group.10-19.accuracy",
+   "kind": "f4",
+   "value": "0,9598"
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_imaging_conditions.face_height_px[0].mae",
+   "kind": "f2",
+   "value": "4,50"
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_imaging_conditions.face_height_px[3].mae",
+   "kind": "f2",
+   "value": "5,03"
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_imaging_conditions.crop_brightness[0].mae",
+   "kind": "f2",
+   "value": "4,98"
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_imaging_conditions.crop_brightness[3].mae",
+   "kind": "f2",
+   "value": "4,26"
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_imaging_conditions.laplacian_var[0].mae",
+   "kind": "f2",
+   "value": "5,09"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[1].matched",
+   "kind": "int",
+   "value": "691"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[0].matched",
+   "kind": "int",
+   "value": "141"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[0].match_rate",
+   "kind": "pct",
+   "value": "20,4%"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[0].no_face",
+   "kind": "int",
+   "value": "549"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[0].multiple_faces",
+   "kind": "int",
+   "value": "1"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[1].matched",
+   "kind": "int",
+   "value": "691"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[1].match_rate",
+   "kind": "pct",
+   "value": "100,0%"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[1].no_face",
+   "kind": "int",
+   "value": "0"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[1].multiple_faces",
+   "kind": "int",
+   "value": "0"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[2].matched",
+   "kind": "int",
+   "value": "690"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[2].match_rate",
+   "kind": "pct",
+   "value": "99,9%"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[2].no_face",
+   "kind": "int",
+   "value": "0"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[2].multiple_faces",
+   "kind": "int",
+   "value": "1"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[3].matched",
+   "kind": "int",
+   "value": "690"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[3].match_rate",
+   "kind": "pct",
+   "value": "99,9%"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[3].no_face",
+   "kind": "int",
+   "value": "0"
+  },
+  {
+   "section": "Etapa A  Dados e margem para a deteção",
+   "source": "results/C_pad_select/metrics.json",
+   "field": "candidates[3].multiple_faces",
+   "kind": "int",
+   "value": "1"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/splits/expression_metrics.json",
+   "field": "partitions.affectnet_train.kept_by_label.disgust",
+   "kind": "int",
+   "value": "3 624"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted/val_metrics.json",
+   "field": "class_weights.disgust",
+   "kind": "f4",
+   "value": "1,2855"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_unweighted/val_metrics.json",
+   "field": "val_classification.macro_f1",
+   "kind": "f4",
+   "value": "0,6125"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted/val_metrics.json",
+   "field": "val_classification.macro_f1",
+   "kind": "f4",
+   "value": "0,6167"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted/val_metrics.json",
+   "field": "val_classification.count",
+   "kind": "int",
+   "value": "691"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_unweighted/val_metrics.json",
+   "field": "val_classification.per_class[0].recall",
+   "kind": "f4",
+   "value": "0,6633"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted/val_metrics.json",
+   "field": "val_classification.per_class[0].recall",
+   "kind": "f4",
+   "value": "0,6122"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_unweighted/val_metrics.json",
+   "field": "val_classification.per_class[6].recall",
+   "kind": "f4",
+   "value": "0,5300"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted/val_metrics.json",
+   "field": "val_classification.per_class[6].recall",
+   "kind": "f4",
+   "value": "0,5000"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted_rep/val_metrics.json",
+   "field": "val_classification.macro_f1",
+   "kind": "f4",
+   "value": "0,6043"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted_rep/val_metrics.json",
+   "field": "val_classification.per_class[5].recall",
+   "kind": "f4",
+   "value": "0,4242"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted/val_metrics.json",
+   "field": "best_epoch",
+   "kind": "int",
+   "value": "10"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted/val_metrics.json",
+   "field": "epochs_ran",
+   "kind": "int",
+   "value": "10"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted/val_metrics.json",
+   "field": "val_classification.accuracy",
+   "kind": "f4",
+   "value": "0,6194"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted/val_metrics.json",
+   "field": "val_classification.balanced_accuracy",
+   "kind": "f4",
+   "value": "0,6187"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted/val_metrics.json",
+   "field": "val_classification.macro_f1",
+   "kind": "f4",
+   "value": "0,6167"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted/val_metrics.json",
+   "field": "val_selective.accepted_error_rate",
+   "kind": "pct",
+   "value": "31,1%"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_unweighted/val_metrics.json",
+   "field": "best_epoch",
+   "kind": "int",
+   "value": "8"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_unweighted/val_metrics.json",
+   "field": "epochs_ran",
+   "kind": "int",
+   "value": "10"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_unweighted/val_metrics.json",
+   "field": "val_classification.accuracy",
+   "kind": "f4",
+   "value": "0,6151"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_unweighted/val_metrics.json",
+   "field": "val_classification.balanced_accuracy",
+   "kind": "f4",
+   "value": "0,6141"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_unweighted/val_metrics.json",
+   "field": "val_classification.macro_f1",
+   "kind": "f4",
+   "value": "0,6125"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_unweighted/val_metrics.json",
+   "field": "val_selective.accepted_error_rate",
+   "kind": "pct",
+   "value": "31,8%"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted_rep/val_metrics.json",
+   "field": "best_epoch",
+   "kind": "int",
+   "value": "6"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted_rep/val_metrics.json",
+   "field": "epochs_ran",
+   "kind": "int",
+   "value": "10"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted_rep/val_metrics.json",
+   "field": "val_classification.accuracy",
+   "kind": "f4",
+   "value": "0,6064"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted_rep/val_metrics.json",
+   "field": "val_classification.balanced_accuracy",
+   "kind": "f4",
+   "value": "0,6066"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted_rep/val_metrics.json",
+   "field": "val_classification.macro_f1",
+   "kind": "f4",
+   "value": "0,6043"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted_rep/val_metrics.json",
+   "field": "val_selective.accepted_error_rate",
+   "kind": "pct",
+   "value": "34,0%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_val.classification.count",
+   "kind": "int",
+   "value": "691"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_val.classification.accuracy",
+   "kind": "pct",
+   "value": "60,6%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.D_expression_gender_error_rule[0].val_accepted",
+   "kind": "int",
+   "value": "2"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.D_expression_gender_error_rule[0].val_total",
+   "kind": "int",
+   "value": "691"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.D_expression_gender_error_rule[1].val_accepted",
+   "kind": "int",
+   "value": "53"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.C_expression_acceptance_ratio[4].val_accepted_error_rate",
+   "kind": "pct",
+   "value": "39,4%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.C_expression_acceptance_ratio[2].val_accepted_error_rate",
+   "kind": "pct",
+   "value": "32,9%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.C_expression_acceptance_ratio[0].val_accepted_error_rate",
+   "kind": "pct",
+   "value": "27,0%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,5870"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.affectnet_test.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,3477"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.btfer_test.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,6160"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.btfer_test.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,5068"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.affectnet_test.classification.count",
+   "kind": "int",
+   "value": "2 799"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.affectnet_test.classification.per_class[5].recall",
+   "kind": "f4",
+   "value": "0,0800"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.affectnet_test.classification.per_class[4].recall",
+   "kind": "f4",
+   "value": "0,1100"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/v2/affectnet_pad_selected/analysis/reliability.csv",
+   "field": "rows[9].samples",
+   "kind": "int",
+   "value": "269"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/v2/affectnet_pad_selected/analysis/reliability.csv",
+   "field": "rows[9].accuracy",
+   "kind": "pct",
+   "value": "50,9%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.per_class[0].support",
+   "kind": "int",
+   "value": "400"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.affectnet_test.classification.per_class[0].recall",
+   "kind": "f4",
+   "value": "0,9675"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.per_class[0].recall",
+   "kind": "f4",
+   "value": "0,5675"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.btfer_test.classification.per_class[0].recall",
+   "kind": "f4",
+   "value": "0,9433"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.btfer_test.classification.per_class[0].recall",
+   "kind": "f4",
+   "value": "0,5733"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.confusion_matrix.counts[4][3]",
+   "kind": "int",
+   "value": "71"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.confusion_matrix.counts[3][4]",
+   "kind": "int",
+   "value": "66"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.confusion_matrix.counts[6][5]",
+   "kind": "int",
+   "value": "56"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.confusion_matrix.counts[5][6]",
+   "kind": "int",
+   "value": "57"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.confusion_matrix.counts[2][0]",
+   "kind": "int",
+   "value": "63"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.confusion_matrix.counts[6][0]",
+   "kind": "int",
+   "value": "59"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.selective.acceptance_rate",
+   "kind": "pct",
+   "value": "78,7%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.selective.accepted_error_rate",
+   "kind": "pct",
+   "value": "35,2%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.btfer_test.selective.acceptance_rate",
+   "kind": "pct",
+   "value": "81,0%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.btfer_test.selective.accepted_error_rate",
+   "kind": "pct",
+   "value": "31,9%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.affectnet_test.classification.accuracy",
+   "kind": "f4",
+   "value": "0,3783"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.affectnet_test.classification.balanced_accuracy",
+   "kind": "f4",
+   "value": "0,3783"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.affectnet_test.classification.macro_precision",
+   "kind": "f4",
+   "value": "0,5837"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.affectnet_test.classification.macro_recall",
+   "kind": "f4",
+   "value": "0,3783"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.affectnet_test.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,3477"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.affectnet_test.selective.acceptance_rate",
+   "kind": "pct",
+   "value": "76,4%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.affectnet_test.selective.accepted_error_rate",
+   "kind": "pct",
+   "value": "58,7%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.accuracy",
+   "kind": "f4",
+   "value": "0,5884"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.balanced_accuracy",
+   "kind": "f4",
+   "value": "0,5884"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.macro_precision",
+   "kind": "f4",
+   "value": "0,5880"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.macro_recall",
+   "kind": "f4",
+   "value": "0,5884"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,5870"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.selective.acceptance_rate",
+   "kind": "pct",
+   "value": "78,7%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.selective.accepted_error_rate",
+   "kind": "pct",
+   "value": "35,2%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.btfer_test.classification.accuracy",
+   "kind": "f4",
+   "value": "0,5533"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.btfer_test.classification.balanced_accuracy",
+   "kind": "f4",
+   "value": "0,5533"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.btfer_test.classification.macro_precision",
+   "kind": "f4",
+   "value": "0,6762"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.btfer_test.classification.macro_recall",
+   "kind": "f4",
+   "value": "0,5533"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.btfer_test.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,5068"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.btfer_test.selective.acceptance_rate",
+   "kind": "pct",
+   "value": "75,7%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.btfer_test.selective.accepted_error_rate",
+   "kind": "pct",
+   "value": "37,3%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.btfer_test.classification.accuracy",
+   "kind": "f4",
+   "value": "0,6167"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.btfer_test.classification.balanced_accuracy",
+   "kind": "f4",
+   "value": "0,6167"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.btfer_test.classification.macro_precision",
+   "kind": "f4",
+   "value": "0,6260"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.btfer_test.classification.macro_recall",
+   "kind": "f4",
+   "value": "0,6167"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.btfer_test.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,6160"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.btfer_test.selective.acceptance_rate",
+   "kind": "pct",
+   "value": "81,0%"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.btfer_test.selective.accepted_error_rate",
+   "kind": "pct",
+   "value": "31,9%"
+  },
+  {
+   "section": "Etapa A  Método",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.stages_ms.alignment_embedding.median",
+   "kind": "f2",
+   "value": "3,91"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "video.frames",
+   "kind": "int",
+   "value": "150"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "warmup_frames",
+   "kind": "int",
+   "value": "30"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.B.headless_throughput_fps.median",
+   "kind": "f2",
+   "value": "31,39"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.headless_throughput_fps.median",
+   "kind": "f2",
+   "value": "34,86"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.B.stages_ms.expression.median",
+   "kind": "f2",
+   "value": "7,32"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.stages_ms.expression.median",
+   "kind": "f2",
+   "value": "4,39"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "b_vs_c_output_parity.mismatched_frames",
+   "kind": "int",
+   "value": "0"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "b_vs_c_output_parity.frames_compared",
+   "kind": "int",
+   "value": "150"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.headless_throughput_fps.median",
+   "kind": "f2",
+   "value": "34,86"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.D.headless_throughput_fps.median",
+   "kind": "f2",
+   "value": "34,49"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.stages_ms.detection.median",
+   "kind": "f2",
+   "value": "10,67"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.E.stages_ms.detection.median",
+   "kind": "f2",
+   "value": "6,88"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.E.headless_throughput_fps.median",
+   "kind": "f2",
+   "value": "39,50"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.F.headless_throughput_fps.median",
+   "kind": "f2",
+   "value": "1,88"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.F.stages_ms.detection.median",
+   "kind": "f2",
+   "value": "69,52"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[11].median_ms",
+   "kind": "f2",
+   "value": "8,97"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.F.resources.cpu_percent.median",
+   "kind": "pct_val",
+   "value": "1 920,3%"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "environment.cpu_count_logical",
+   "kind": "int",
+   "value": "20"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "environment.gpu_mem_used_mib",
+   "kind": "f2",
+   "value": "763,00"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.A.headless_throughput_fps.median",
+   "kind": "f2",
+   "value": "40,70"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.A.end_to_end_latency_ms.median",
+   "kind": "f2",
+   "value": "23,41"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.A.end_to_end_latency_ms.p95",
+   "kind": "f2",
+   "value": "24,57"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.A.stages_ms.detection.median",
+   "kind": "f2",
+   "value": "10,80"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.A.stages_ms.alignment_embedding.median",
+   "kind": "f2",
+   "value": "4,03"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.A.stages_ms.age_gender.median",
+   "kind": "f2",
+   "value": "1,60"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.A.stages_ms.expression.median",
+   "kind": "f2",
+   "value": "5,33"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.A.resources.memory_mib.median",
+   "kind": "f2",
+   "value": "1 165,07"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.B.headless_throughput_fps.median",
+   "kind": "f2",
+   "value": "31,39"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.B.end_to_end_latency_ms.median",
+   "kind": "f2",
+   "value": "30,88"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.B.end_to_end_latency_ms.p95",
+   "kind": "f2",
+   "value": "31,73"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.B.stages_ms.detection.median",
+   "kind": "f2",
+   "value": "10,65"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.B.stages_ms.alignment_embedding.median",
+   "kind": "f2",
+   "value": "3,98"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.B.stages_ms.age_gender.median",
+   "kind": "f2",
+   "value": "7,30"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.B.stages_ms.expression.median",
+   "kind": "f2",
+   "value": "7,32"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.B.resources.memory_mib.median",
+   "kind": "f2",
+   "value": "1 211,39"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.headless_throughput_fps.median",
+   "kind": "f2",
+   "value": "34,86"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.end_to_end_latency_ms.median",
+   "kind": "f2",
+   "value": "27,92"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.end_to_end_latency_ms.p95",
+   "kind": "f2",
+   "value": "28,80"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.stages_ms.detection.median",
+   "kind": "f2",
+   "value": "10,67"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.stages_ms.alignment_embedding.median",
+   "kind": "f2",
+   "value": "3,91"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.stages_ms.age_gender.median",
+   "kind": "f2",
+   "value": "7,29"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.stages_ms.expression.median",
+   "kind": "f2",
+   "value": "4,39"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.resources.memory_mib.median",
+   "kind": "f2",
+   "value": "1 212,46"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.D.headless_throughput_fps.median",
+   "kind": "f2",
+   "value": "34,49"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.D.end_to_end_latency_ms.median",
+   "kind": "f2",
+   "value": "28,08"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.D.end_to_end_latency_ms.p95",
+   "kind": "f2",
+   "value": "29,03"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.D.stages_ms.detection.median",
+   "kind": "f2",
+   "value": "10,74"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.D.stages_ms.alignment_embedding.median",
+   "kind": "f2",
+   "value": "3,97"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.D.stages_ms.age_gender.median",
+   "kind": "f2",
+   "value": "7,26"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.D.stages_ms.expression.median",
+   "kind": "f2",
+   "value": "4,44"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.D.resources.memory_mib.median",
+   "kind": "f2",
+   "value": "1 211,79"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.E.headless_throughput_fps.median",
+   "kind": "f2",
+   "value": "39,50"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.E.end_to_end_latency_ms.median",
+   "kind": "f2",
+   "value": "24,21"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.E.end_to_end_latency_ms.p95",
+   "kind": "f2",
+   "value": "25,47"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.E.stages_ms.detection.median",
+   "kind": "f2",
+   "value": "6,88"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.E.stages_ms.alignment_embedding.median",
+   "kind": "f2",
+   "value": "3,96"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.E.stages_ms.age_gender.median",
+   "kind": "f2",
+   "value": "7,40"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.E.stages_ms.expression.median",
+   "kind": "f2",
+   "value": "4,38"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.E.resources.memory_mib.median",
+   "kind": "f2",
+   "value": "1 141,89"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.F.headless_throughput_fps.median",
+   "kind": "f2",
+   "value": "1,88"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.F.end_to_end_latency_ms.median",
+   "kind": "f2",
+   "value": "490,45"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.F.end_to_end_latency_ms.p95",
+   "kind": "f2",
+   "value": "747,37"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.F.stages_ms.detection.median",
+   "kind": "f2",
+   "value": "69,52"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.F.stages_ms.alignment_embedding.median",
+   "kind": "f2",
+   "value": "174,10"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.F.stages_ms.age_gender.median",
+   "kind": "f2",
+   "value": "108,46"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.F.stages_ms.expression.median",
+   "kind": "f2",
+   "value": "101,21"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.F.resources.memory_mib.median",
+   "kind": "f2",
+   "value": "248,79"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/D2/metrics.json",
+   "field": "results[2].medium_ap",
+   "kind": "f4",
+   "value": "0,9346"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[2].median_ms",
+   "kind": "f2",
+   "value": "10,38"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/D2/metrics.json",
+   "field": "results[1].medium_ap",
+   "kind": "f4",
+   "value": "0,9187"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/D4/metrics.json",
+   "field": "benchmarks[1].median_ms",
+   "kind": "f2",
+   "value": "6,53"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B0_genderage.test_age.mae",
+   "kind": "f2",
+   "value": "9,31"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_age.mae",
+   "kind": "f2",
+   "value": "4,75"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.affectnet_test.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,3477"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,5870"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E0_ferplus.btfer_test.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,5068"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.btfer_test.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,6160"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.B_gender_error_target[2].test_accepted_error_rate",
+   "kind": "pct",
+   "value": "2,0%"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.B.headless_throughput_fps.median",
+   "kind": "f2",
+   "value": "31,39"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.C.headless_throughput_fps.median",
+   "kind": "f2",
+   "value": "34,86"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_age.mae",
+   "kind": "f2",
+   "value": "4,75"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.test_gender.macro_f1",
+   "kind": "f4",
+   "value": "0,9589"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,5870"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.btfer_test.classification.macro_f1",
+   "kind": "f4",
+   "value": "0,6160"
+  }
+ ],
+ "derived": [
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "formula": "max(abs(e1-e2), abs(m1-m2), abs(h1-h2))*100",
+   "kind": "f2",
+   "value": "0,30",
+   "raw": 0.30193426533511314,
+   "inputs": [
+    {
+     "var": "e1",
+     "source": "results/D1/metrics.json",
+     "field": "detectors.scrfd_500m.ap.easy"
+    },
+    {
+     "var": "e2",
+     "source": "results/D1/metrics.json",
+     "field": "detectors.scrfd_500m.published_reference.easy"
+    },
+    {
+     "var": "m1",
+     "source": "results/D1/metrics.json",
+     "field": "detectors.scrfd_500m.ap.medium"
+    },
+    {
+     "var": "m2",
+     "source": "results/D1/metrics.json",
+     "field": "detectors.scrfd_500m.published_reference.medium"
+    },
+    {
+     "var": "h1",
+     "source": "results/D1/metrics.json",
+     "field": "detectors.scrfd_500m.ap.hard"
+    },
+    {
+     "var": "h2",
+     "source": "results/D1/metrics.json",
+     "field": "detectors.scrfd_500m.published_reference.hard"
+    }
+   ]
+  },
+  {
+   "section": "Etapa A  Verificação da implementação e AP de referência",
+   "formula": "(p - a)*100",
+   "kind": "f2",
+   "value": "1,77",
+   "raw": 1.7748647861739908,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/D1/metrics.json",
+     "field": "detectors.scrfd_10g.ap.hard"
+    },
+    {
+     "var": "p",
+     "source": "results/D1/metrics.json",
+     "field": "detectors.scrfd_10g.published_reference.hard"
+    }
+   ]
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "formula": "a - b",
+   "kind": "f2",
+   "value": "0,16",
+   "raw": 0.15764999989187345,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/D4/metrics.json",
+     "field": "benchmarks[5].median_ms"
+    },
+    {
+     "var": "b",
+     "source": "results/D4/metrics.json",
+     "field": "benchmarks[1].median_ms"
+    }
+   ]
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "formula": "a - b",
+   "kind": "f4",
+   "value": "0,0377",
+   "raw": 0.037675427346377965,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/D2/metrics.json",
+     "field": "results[1].medium_ap"
+    },
+    {
+     "var": "b",
+     "source": "results/D2/metrics.json",
+     "field": "results[5].medium_ap"
+    }
+   ]
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "formula": "a - b",
+   "kind": "f4",
+   "value": "0,0434",
+   "raw": 0.043426729393883035,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/D2/metrics.json",
+     "field": "results[5].medium_ap"
+    },
+    {
+     "var": "b",
+     "source": "results/D2/metrics.json",
+     "field": "results[8].medium_ap"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "formula": "b - a",
+   "kind": "f2",
+   "value": "3,28",
+   "raw": 3.284996414184569,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.A_age_quantile[2].q_val"
+    },
+    {
+     "var": "b",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.A_age_quantile[4].q_val"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "formula": "(b - a)*100",
+   "kind": "f1",
+   "value": "8,9",
+   "raw": 8.940809968847352,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.A_age_quantile[2].val_coverage"
+    },
+    {
+     "var": "b",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.A_age_quantile[4].val_coverage"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "formula": "min(a4-a3, a3-a2, a2-a1, a1-a0)",
+   "kind": "int",
+   "value": "32",
+   "raw": 32.0,
+   "inputs": [
+    {
+     "var": "a0",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[0].val_accepted_errors"
+    },
+    {
+     "var": "a1",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[1].val_accepted_errors"
+    },
+    {
+     "var": "a2",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[2].val_accepted_errors"
+    },
+    {
+     "var": "a3",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[3].val_accepted_errors"
+    },
+    {
+     "var": "a4",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[4].val_accepted_errors"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "formula": "max(a4-a3, a3-a2, a2-a1, a1-a0)",
+   "kind": "int",
+   "value": "35",
+   "raw": 35.0,
+   "inputs": [
+    {
+     "var": "a0",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[0].val_accepted_errors"
+    },
+    {
+     "var": "a1",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[1].val_accepted_errors"
+    },
+    {
+     "var": "a2",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[2].val_accepted_errors"
+    },
+    {
+     "var": "a3",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[3].val_accepted_errors"
+    },
+    {
+     "var": "a4",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[4].val_accepted_errors"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "formula": "b - a",
+   "kind": "int",
+   "value": "101",
+   "raw": 101.0,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[3].val_accepted"
+    },
+    {
+     "var": "b",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[4].val_accepted"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "formula": "b - a",
+   "kind": "int",
+   "value": "137",
+   "raw": 137.0,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[2].val_accepted"
+    },
+    {
+     "var": "b",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[3].val_accepted"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "formula": "b - a",
+   "kind": "int",
+   "value": "182",
+   "raw": 182.0,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[1].val_accepted"
+    },
+    {
+     "var": "b",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[2].val_accepted"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "formula": "b - a",
+   "kind": "int",
+   "value": "471",
+   "raw": 471.0,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[0].val_accepted"
+    },
+    {
+     "var": "b",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[1].val_accepted"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "formula": "a - b",
+   "kind": "int",
+   "value": "182",
+   "raw": 182.0,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[2].val_accepted"
+    },
+    {
+     "var": "b",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[1].val_accepted"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "formula": "b - a",
+   "kind": "int",
+   "value": "34",
+   "raw": 34.0,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[1].val_accepted_errors"
+    },
+    {
+     "var": "b",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[2].val_accepted_errors"
+    }
+   ]
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "formula": "a/t",
+   "kind": "pct",
+   "value": "21,9%",
+   "raw": 0.21946564885496184,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/splits/utkface.csv",
+     "field": "test.Asian.age_le_2"
+    },
+    {
+     "var": "t",
+     "source": "results/splits/utkface.csv",
+     "field": "test.Asian.total"
+    }
+   ]
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "formula": "a/t",
+   "kind": "pct",
+   "value": "0,8%",
+   "raw": 0.00794912559618442,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/splits/utkface.csv",
+     "field": "test.Black.age_le_2"
+    },
+    {
+     "var": "t",
+     "source": "results/splits/utkface.csv",
+     "field": "test.Black.total"
+    }
+   ]
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "formula": "a/t",
+   "kind": "pct",
+   "value": "5,6%",
+   "raw": 0.056218057921635436,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/splits/utkface.csv",
+     "field": "test.Indian.age_le_2"
+    },
+    {
+     "var": "t",
+     "source": "results/splits/utkface.csv",
+     "field": "test.Indian.total"
+    }
+   ]
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "formula": "min(a, b, c, d, e, f)",
+   "kind": "f4",
+   "value": "0,9643",
+   "raw": 0.9642857142857143,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_gender_by_age_group.20-29.accuracy"
+    },
+    {
+     "var": "b",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_gender_by_age_group.30-39.accuracy"
+    },
+    {
+     "var": "c",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_gender_by_age_group.40-49.accuracy"
+    },
+    {
+     "var": "d",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_gender_by_age_group.50-59.accuracy"
+    },
+    {
+     "var": "e",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_gender_by_age_group.60-69.accuracy"
+    },
+    {
+     "var": "f",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_gender_by_age_group.70+.accuracy"
+    }
+   ]
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "formula": "max(a, b, c, d, e, f)",
+   "kind": "f4",
+   "value": "0,9942",
+   "raw": 0.9941860465116279,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_gender_by_age_group.20-29.accuracy"
+    },
+    {
+     "var": "b",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_gender_by_age_group.30-39.accuracy"
+    },
+    {
+     "var": "c",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_gender_by_age_group.40-49.accuracy"
+    },
+    {
+     "var": "d",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_gender_by_age_group.50-59.accuracy"
+    },
+    {
+     "var": "e",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_gender_by_age_group.60-69.accuracy"
+    },
+    {
+     "var": "f",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_gender_by_age_group.70+.accuracy"
+    }
+   ]
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "formula": "a - b",
+   "kind": "int",
+   "value": "3",
+   "raw": 3.0,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/E1_weighted/val_metrics.json",
+     "field": "val_classification.correct"
+    },
+    {
+     "var": "b",
+     "source": "results/E1_unweighted/val_metrics.json",
+     "field": "val_classification.correct"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "formula": "-((-0.8*n)//1)",
+   "kind": "int",
+   "value": "553",
+   "raw": 553.0,
+   "inputs": [
+    {
+     "var": "n",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E1_mobilenetv3.affectnet_val.classification.count"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "formula": "(a - b)*100",
+   "kind": "f1",
+   "value": "5,9",
+   "raw": 5.923440597834373,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.C_expression_acceptance_ratio[2].val_accepted_error_rate"
+    },
+    {
+     "var": "b",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.C_expression_acceptance_ratio[0].val_accepted_error_rate"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "formula": "c0+c1+c2+c3+c4+c5+c6",
+   "kind": "int",
+   "value": "1 695",
+   "raw": 1695.0,
+   "inputs": [
+    {
+     "var": "c0",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E0_ferplus.affectnet_test.classification.confusion_matrix.counts[0][0]"
+    },
+    {
+     "var": "c1",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E0_ferplus.affectnet_test.classification.confusion_matrix.counts[1][0]"
+    },
+    {
+     "var": "c2",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E0_ferplus.affectnet_test.classification.confusion_matrix.counts[2][0]"
+    },
+    {
+     "var": "c3",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E0_ferplus.affectnet_test.classification.confusion_matrix.counts[3][0]"
+    },
+    {
+     "var": "c4",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E0_ferplus.affectnet_test.classification.confusion_matrix.counts[4][0]"
+    },
+    {
+     "var": "c5",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E0_ferplus.affectnet_test.classification.confusion_matrix.counts[5][0]"
+    },
+    {
+     "var": "c6",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E0_ferplus.affectnet_test.classification.confusion_matrix.counts[6][0]"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "formula": "c0+c1+c2+c3+c4+c5+c6",
+   "kind": "int",
+   "value": "464",
+   "raw": 464.0,
+   "inputs": [
+    {
+     "var": "c0",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E1_mobilenetv3.affectnet_test.classification.confusion_matrix.counts[0][0]"
+    },
+    {
+     "var": "c1",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E1_mobilenetv3.affectnet_test.classification.confusion_matrix.counts[1][0]"
+    },
+    {
+     "var": "c2",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E1_mobilenetv3.affectnet_test.classification.confusion_matrix.counts[2][0]"
+    },
+    {
+     "var": "c3",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E1_mobilenetv3.affectnet_test.classification.confusion_matrix.counts[3][0]"
+    },
+    {
+     "var": "c4",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E1_mobilenetv3.affectnet_test.classification.confusion_matrix.counts[4][0]"
+    },
+    {
+     "var": "c5",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E1_mobilenetv3.affectnet_test.classification.confusion_matrix.counts[5][0]"
+    },
+    {
+     "var": "c6",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E1_mobilenetv3.affectnet_test.classification.confusion_matrix.counts[6][0]"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "formula": "1 - a",
+   "kind": "pct",
+   "value": "41,2%",
+   "raw": 0.4115755627009646,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E1_mobilenetv3.affectnet_test.classification.accuracy"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "formula": "1 - a",
+   "kind": "pct",
+   "value": "38,3%",
+   "raw": 0.3833333333333333,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E1_mobilenetv3.btfer_test.classification.accuracy"
+    }
+   ]
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "formula": "c/b - 1",
+   "kind": "signed_pct",
+   "value": "+⁠11,1%",
+   "raw": 0.11066739950953841,
+   "inputs": [
+    {
+     "var": "b",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.B.headless_throughput_fps.median"
+    },
+    {
+     "var": "c",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.C.headless_throughput_fps.median"
+    }
+   ]
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "formula": "c - a",
+   "kind": "f2",
+   "value": "4,52",
+   "raw": 4.515849985182285,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.A.end_to_end_latency_ms.median"
+    },
+    {
+     "var": "c",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.C.end_to_end_latency_ms.median"
+    }
+   ]
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "formula": "1 - c/a",
+   "kind": "pct",
+   "value": "14,3%",
+   "raw": 0.14337703676516778,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.A.headless_throughput_fps.median"
+    },
+    {
+     "var": "c",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.C.headless_throughput_fps.median"
+    }
+   ]
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "formula": "a - b",
+   "kind": "f4",
+   "value": "0,2393",
+   "raw": 0.23929136193855366,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E1_mobilenetv3.affectnet_test.classification.macro_f1"
+    },
+    {
+     "var": "b",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E0_ferplus.affectnet_test.classification.macro_f1"
+    }
+   ]
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "formula": "min(a, b, c, d, e)/100",
+   "kind": "pct",
+   "value": "46,0%",
+   "raw": 0.46,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.A.resources.gpu_percent.median"
+    },
+    {
+     "var": "b",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.B.resources.gpu_percent.median"
+    },
+    {
+     "var": "c",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.C.resources.gpu_percent.median"
+    },
+    {
+     "var": "d",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.D.resources.gpu_percent.median"
+    },
+    {
+     "var": "e",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.E.resources.gpu_percent.median"
+    }
+   ]
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "formula": "max(a, b, c, d, e)/100",
+   "kind": "pct",
+   "value": "51,0%",
+   "raw": 0.51,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.A.resources.gpu_percent.median"
+    },
+    {
+     "var": "b",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.B.resources.gpu_percent.median"
+    },
+    {
+     "var": "c",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.C.resources.gpu_percent.median"
+    },
+    {
+     "var": "d",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.D.resources.gpu_percent.median"
+    },
+    {
+     "var": "e",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.E.resources.gpu_percent.median"
+    }
+   ]
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "formula": "min(a, b, c, d, e)",
+   "kind": "f2",
+   "value": "1 141,89",
+   "raw": 1141.89453125,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.A.resources.memory_mib.median"
+    },
+    {
+     "var": "b",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.B.resources.memory_mib.median"
+    },
+    {
+     "var": "c",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.C.resources.memory_mib.median"
+    },
+    {
+     "var": "d",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.D.resources.memory_mib.median"
+    },
+    {
+     "var": "e",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.E.resources.memory_mib.median"
+    }
+   ]
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "formula": "max(a, b, c, d, e)",
+   "kind": "f2",
+   "value": "1 212,46",
+   "raw": 1212.46484375,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.A.resources.memory_mib.median"
+    },
+    {
+     "var": "b",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.B.resources.memory_mib.median"
+    },
+    {
+     "var": "c",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.C.resources.memory_mib.median"
+    },
+    {
+     "var": "d",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.D.resources.memory_mib.median"
+    },
+    {
+     "var": "e",
+     "source": "results/perf_ab/metrics.json",
+     "field": "variants.E.resources.memory_mib.median"
+    }
+   ]
+  },
+  {
+   "section": "5 Conclusões",
+   "formula": "1 - a/t",
+   "kind": "pct",
+   "value": "7,2%",
+   "raw": 0.07215541165587414,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[2].test_accepted"
+    },
+    {
+     "var": "t",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.B_gender_error_target[2].test_total"
+    }
+   ]
+  }
+ ],
+ "pending": [
+  "[Etapa B  Resolução, latência e escolha do detetor] PENDENTE: decisão final após o ensaio em janela",
+  "[Etapa E  Alinhamento por cinco pontos] PENDENTE: ablação A1, Rank-1 e semelhança com e sem alinhamento, na validação",
+  "[Etapa C  Resultados] PENDENTE: b, c, τ e N",
+  "[Etapa C  Resultados] PENDENTE: k/n",
+  "[Etapa C  Resultados] PENDENTE: k/n",
+  "[Etapa C  Resultados] PENDENTE: k/n",
+  "[Etapa C  Resultados] PENDENTE: k/n",
+  "[Etapa C  Resultados] PENDENTE: k/n",
+  "[Etapa C  Resultados] PENDENTE: k/n",
+  "[Etapa C  Resultados] PENDENTE: por condição",
+  "[Etapa C  Resultados] PENDENTE: média e desvio",
+  "[Etapa C  Resultados] PENDENTE: por largura",
+  "[Etapa C  Resultados] PENDENTE: curva de falsas aceitações e falsas rejeições em função de τ no teste, com o τ fixado na validação",
+  "[Etapa B  Cadência em janela e escolha final do detetor] PENDENTE: FPS da janela, latência, CPU, GPU e memória",
+  "[Etapa B  Cadência em janela e escolha final do detetor] PENDENTE: decisão",
+  "[Etapa B  Cadência em janela e escolha final do detetor] PENDENTE: mudanças por segundo e desvio-padrão da idade",
+  "[Parte 6  Testes de sistema] PENDENTE: k/n",
+  "[Parte 6  Testes de sistema] PENDENTE: contagens",
+  "[Parte 6  Testes de sistema] PENDENTE: por condição",
+  "[Parte 6  Testes de sistema] PENDENTE: k/n por pessoa",
+  "[Parte 6  Testes de sistema] PENDENTE: k/n",
+  "[5 Conclusões] PENDENTE: resultados nas fotografias de teste"
+ ]
+}

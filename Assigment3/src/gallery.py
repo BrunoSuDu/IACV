@@ -35,6 +35,13 @@ def check_enrollment_name(name: str, names: Collection[str], *, replace: bool) -
         raise ValueError(f"The gallery is full ({MAX_ENROLLED} people).")
 
 
+def enrollment_template(embeddings: list[np.ndarray]) -> np.ndarray:
+    template = unit_vector(np.mean(embeddings, axis=0))
+    if template is None or template.shape != (EMBEDDING_SIZE,):
+        raise ValueError("The enrollment frames did not produce a usable template.")
+    return template.astype(_TEMPLATE_DTYPE, copy=False)
+
+
 @dataclass(frozen=True)
 class GallerySnapshot:
     names: tuple[str, ...]
@@ -82,9 +89,7 @@ class Gallery:
         self, name: str, embeddings: list[np.ndarray], encoder_id: str, *,
         replace: bool = False,
     ) -> None:
-        template = unit_vector(np.mean(embeddings, axis=0))
-        if template is None or template.shape != (EMBEDDING_SIZE,):
-            raise ValueError("The enrollment frames did not produce a usable template.")
+        template = enrollment_template(embeddings)
 
         with closing(self._connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
@@ -97,7 +102,7 @@ class Gallery:
                 """INSERT INTO templates (name, vector, encoder_id, revision) VALUES (?, ?, ?, ?)
                    ON CONFLICT(name) DO UPDATE SET vector = excluded.vector,
                        encoder_id = excluded.encoder_id, revision = excluded.revision""",
-                (name, template.astype(_TEMPLATE_DTYPE, copy=False).tobytes(), encoder_id, uuid4().hex),
+                (name, template.tobytes(), encoder_id, uuid4().hex),
             )
 
     def delete(self, name: str) -> bool:

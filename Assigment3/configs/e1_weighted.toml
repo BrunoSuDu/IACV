@@ -1,0 +1,14 @@
+# E1 (weighted): MobileNetV3-Large 7-class expression fine-tuning with inverse-frequency class weights + label smoothing 0.1.
+experiment = "E1_weighted"
+seed = 42
+cache_dir = "data/cache/affectnet_224"
+output_dir = "results/E1_weighted"
+onnx_path = "models/e1_mobilenetv3.onnx"
+backbone = "mobilenet_v3_large"
+use_class_weights = true
+label_smoothing = 0.1
+epochs = 10
+batch_size = 64
+num_workers = 0
+lr = 3e-4
+weight_decay = 1e-4

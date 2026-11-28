@@ -1,6 +1,7 @@
 """Run detection once and keep each module's output with its source face."""
 from __future__ import annotations
 
+import os
 import sys
 from collections.abc import Callable
 from time import perf_counter
@@ -10,13 +11,36 @@ import cv2
 import numpy as np
 
 from .app_config import Settings, attribute_id, load_tight_crop_padding
-from .attributes.models import AgeGenderModel, AgeGenderPrediction, Classification, ExpressionModel
+from .attributes.models import (
+    ALIGNED_AGE_GENDER_PROFILES,
+    ALIGNED_EXPRESSION_PROFILES,
+    AgeGenderModel,
+    AgeGenderPrediction,
+    Classification,
+    ExpressionModel,
+    aligned_imagenet_tensors,
+)
 from .detection import FaceDetector
+from .eval.attribute_metrics import age_interval
 from .gallery import GallerySnapshot
 from .recognition import ArcFace, IdentityResult, align_faces, identify
 from .structures import Detection, FaceResult, Frame
 
 Prediction = TypeVar("Prediction", AgeGenderPrediction, Classification)
+SHARED_ATTR_CROP_ENV = "A3_SHARED_ATTR_CROP"
+
+
+def shared_attr_crop_enabled() -> bool:
+    """Return whether aligned B2/E1 models share one 224x224 crop per face (benchmark toggle)."""
+    raw = os.environ.get(SHARED_ATTR_CROP_ENV)
+    if raw is None or not raw.strip():
+        return True
+    value = raw.strip().lower()
+    if value in ("1", "true", "yes", "on"):
+        return True
+    if value in ("0", "false", "no", "off"):
+        return False
+    raise ValueError(f"{SHARED_ATTR_CROP_ENV} must be 0 or 1, got {raw!r}")
 
 
 class _AttributeModel(Protocol[Prediction]):
@@ -28,7 +52,12 @@ class _AttributeModel(Protocol[Prediction]):
     @property
     def batch_mode(self) -> str: ...
 
-    def predict(self, image: np.ndarray, detections: list[Detection]) -> list[Prediction | None]: ...
+    def predict(
+        self,
+        image: np.ndarray,
+        detections: list[Detection],
+        aligned_tensors: list[np.ndarray | None] | None = None,
+    ) -> list[Prediction | None]: ...
 
 
 class AttributeModule(Generic[Prediction]):
@@ -57,9 +86,17 @@ class AttributeModule(Generic[Prediction]):
         self.error = str(exc)
         print(f"{self.name} unavailable. {exc}", file=sys.stderr)
 
-    def predict(self, image: np.ndarray, detections: list[Detection]) -> list[Prediction | None]:
+    def predict(
+        self,
+        image: np.ndarray,
+        detections: list[Detection],
+        *,
+        aligned_tensors: list[np.ndarray | None] | None = None,
+    ) -> list[Prediction | None]:
         if self.enabled and self.model is not None:
             try:
+                if aligned_tensors is not None:
+                    return self.model.predict(image, detections, aligned_tensors=aligned_tensors)
                 return self.model.predict(image, detections)
             except (RuntimeError, cv2.error) as exc:
                 self.mark_unavailable(exc)
@@ -87,8 +124,8 @@ def apparent_age_readout(age: float | None, q: float | None, *, enabled: bool) -
     if age is None:
         return {"state": "unavailable", "estimate": None, "interval": None, "display": "unavailable"}
     if q is None:
-        return {"state": "estimate", "estimate": age, "interval": None, "display": f"~{round(age)}"}
-    low, high = round(age - q), round(age + q)
+        return {"state": "estimate", "estimate": age, "interval": None, "display": f"~{max(0, round(age))}"}
+    low, high = age_interval(age, q)
     return {"state": "interval", "estimate": age, "interval": [low, high], "display": f"{low}-{high}"}
 
 
@@ -155,12 +192,24 @@ class FramePipeline:
             "expression": {**self.expression.metadata(), "tau_expression": tau_expression},
         }
 
+    def _uses_shared_aligned_crops(self) -> bool:
+        if not shared_attr_crop_enabled():
+            return False
+        age_model = self.age_gender.model if self.age_gender.enabled else None
+        expr_model = self.expression.model if self.expression.enabled else None
+        return (
+            age_model is not None
+            and expr_model is not None
+            and age_model.profile in ALIGNED_AGE_GENDER_PROFILES
+            and expr_model.profile in ALIGNED_EXPRESSION_PROFILES
+        )
+
     def process(
         self, frame: Frame, *,
         encoder: ArcFace | None = None,
         gallery: GallerySnapshot | None = None,
         tau: float | None = None,
-        identity_verified: bool = False,
+        identity_validated: bool = False,
         show_aligned: bool = False,
         timings_ms: dict[str, float] | None = None,
     ) -> list[FaceResult]:
@@ -180,16 +229,40 @@ class FramePipeline:
             face.aligned = crop
             if encoder is not None and gallery is not None:
                 face.embedding_valid = (vector is not None) if has_templates else None
-                face.identity = identify(*gallery.match(vector), tau, validated=identity_verified)
+                face.identity = identify(*gallery.match(vector), tau, validated=identity_validated)
 
-        started = perf_counter()
-        age_gender = self.age_gender.predict(frame.image, detections)
-        if timings_ms is not None:
-            timings_ms["age_gender"] = (perf_counter() - started) * 1000
-        started = perf_counter()
-        expressions = self.expression.predict(frame.image, detections)
-        if timings_ms is not None:
-            timings_ms["expression"] = (perf_counter() - started) * 1000
+        # Share one 224x224 aligned crop per face when both B2 and E1 are active.
+        # Crop time is credited to the first consumer (age_gender) so stage sums remain consistent.
+        if self._uses_shared_aligned_crops():
+            started = perf_counter()
+            try:
+                shared_tensors: list[np.ndarray | None] | None = aligned_imagenet_tensors(frame.image, detections)
+            except cv2.error as exc:
+                self.age_gender.mark_unavailable(exc)
+                self.expression.mark_unavailable(exc)
+                shared_tensors = None
+                age_gender: list[AgeGenderPrediction | None] = [None] * len(detections)
+            else:
+                age_gender = self.age_gender.predict(frame.image, detections, aligned_tensors=shared_tensors)
+            if timings_ms is not None:
+                timings_ms["age_gender"] = (perf_counter() - started) * 1000
+            started = perf_counter()
+            expressions = (
+                self.expression.predict(frame.image, detections, aligned_tensors=shared_tensors)
+                if shared_tensors is not None
+                else [None] * len(detections)
+            )
+            if timings_ms is not None:
+                timings_ms["expression"] = (perf_counter() - started) * 1000
+        else:
+            started = perf_counter()
+            age_gender = self.age_gender.predict(frame.image, detections)
+            if timings_ms is not None:
+                timings_ms["age_gender"] = (perf_counter() - started) * 1000
+            started = perf_counter()
+            expressions = self.expression.predict(frame.image, detections)
+            if timings_ms is not None:
+                timings_ms["expression"] = (perf_counter() - started) * 1000
         q, tau_gender, tau_expression = self.thresholds()
         for face, attributes, expression in zip(faces, age_gender, expressions, strict=True):
             face.attributes = {

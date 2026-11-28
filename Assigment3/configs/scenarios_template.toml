@@ -1,0 +1,103 @@
+# Template scenario annotation file for experiments/scenario_score.py.
+# Copy to a local working file after recording clips and replace paths/timestamps with actual values.
+# Target-box CSV schema (optional per scenario, required for two_enrolled):
+#   frame_index,x1,y1,x2,y2,identity,role,condition
+#   (identity is empty for unenrolled targets; role is "enrolled" or "unenrolled")
+
+iou_threshold = 0.5
+
+[[scenarios]]
+name = "Scene 1 - Single and multiple faces"
+type = "single_multi"
+log = "../results/system_tests/scene1.jsonl"
+expected_behavior = "Detected face count matches annotated count on >= 85% of frames"
+min_exact_count_rate = 0.85
+
+  [[scenarios.segments]]
+  start_s = 0.0
+  end_s = 10.0
+  expected_count = 1
+  present_identities = ["PersonA"]
+
+  [[scenarios.segments]]
+  start_s = 10.0
+  end_s = 20.0
+  expected_count = 2
+  present_identities = ["PersonA", "PersonB"]
+
+[[scenarios]]
+name = "Scene 2 - Enter and leave field of view"
+type = "enter_leave"
+log = "../results/system_tests/scene2.jsonl"
+boxes_csv = "../results/system_tests/scene2_boxes.csv"
+expected_behavior = "Zero false boxes after everyone leaves; count extra boxes while present"
+max_false_box_frames = 0
+
+  [[scenarios.segments]]
+  start_s = 0.0
+  end_s = 8.0
+  expected_count = 1
+  present_identities = ["PersonA"]
+
+  [[scenarios.segments]]
+  start_s = 8.0
+  end_s = 15.0
+  expected_count = 0
+  present_identities = []
+
+[[scenarios]]
+name = "Scene 3 - Pose, distance, and illumination changes"
+type = "conditions"
+log = "../results/system_tests/scene3.jsonl"
+boxes_csv = "../results/system_tests/scene3_boxes.csv"
+expected_behavior = "Report detection coverage and uncertain/unavailable rates by condition"
+min_detection_coverage = 0.70
+
+  [[scenarios.segments]]
+  start_s = 0.0
+  end_s = 8.0
+  expected_count = 1
+  present_identities = ["PersonA"]
+  condition = "pose"
+
+  [[scenarios.segments]]
+  start_s = 8.0
+  end_s = 16.0
+  expected_count = 1
+  present_identities = ["PersonA"]
+  condition = "distance"
+
+  [[scenarios.segments]]
+  start_s = 16.0
+  end_s = 24.0
+  expected_count = 1
+  present_identities = ["PersonA"]
+  condition = "light"
+
+[[scenarios]]
+name = "Scene 4 - Two enrolled people simultaneously"
+type = "two_enrolled"
+log = "../results/system_tests/scene4.jsonl"
+boxes_csv = "../results/system_tests/scene4_boxes.csv"
+expected_behavior = "Both PersonA and PersonB confirmed on >= 80% of target faces using validated tau"
+min_person_correct_rate = 0.80
+
+  [[scenarios.segments]]
+  start_s = 0.0
+  end_s = 15.0
+  expected_count = 2
+  present_identities = ["PersonA", "PersonB"]
+
+[[scenarios]]
+name = "Scene 5 - Unenrolled person appears"
+type = "unenrolled"
+log = "../results/system_tests/scene5.jsonl"
+boxes_csv = "../results/system_tests/scene5_boxes.csv"
+expected_behavior = "Unenrolled person rejected as Unknown (valid embedding < validated tau) on >= 90% of target faces"
+min_rejection_rate = 0.90
+
+  [[scenarios.segments]]
+  start_s = 0.0
+  end_s = 15.0
+  expected_count = 1
+  present_identities = []

@@ -1,0 +1,12 @@
+# D4: Detector latency benchmark (median & p95 over 500 timed runs after 50 warmups on 200 fixed WIDER val images).
+seed = 42
+dataset_root = "data/widerface"
+output_dir = "results/D4"
+num_images = 200
+warmup_runs = 50
+timed_runs = 500
+score_thresh = 0.5
+nms_thresh = 0.4
+resolutions = [320, 480, 640]
+cpu_detectors = ["scrfd_10g", "scrfd_500m", "yunet"]
+gpu_detectors = ["scrfd_10g", "scrfd_500m"]

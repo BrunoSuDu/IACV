@@ -1,0 +1,14 @@
+# E1-ablation (unweighted): identical to E1_weighted without inverse-frequency class weights (val comparison only).
+experiment = "E1_unweighted"
+seed = 42
+cache_dir = "data/cache/affectnet_224"
+output_dir = "results/E1_unweighted"
+onnx_path = "models/e1_mobilenetv3_unweighted.onnx"
+backbone = "mobilenet_v3_large"
+use_class_weights = false
+label_smoothing = 0.1
+epochs = 10
+batch_size = 64
+num_workers = 0
+lr = 3e-4
+weight_decay = 1e-4

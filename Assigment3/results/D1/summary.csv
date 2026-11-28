@@ -1,0 +1,4 @@
+detector,device,input_size,score_thresh,nms_thresh,easy_ap,medium_ap,hard_ap,easy_max_recall,medium_max_recall,hard_max_recall,total_predictions,inference_elapsed_s,mean_ms_per_image
+scrfd_10g,cuda,640,0.02,0.4,0.948459,0.934614,0.812751,0.983636,0.975449,0.877621,848099,211.648,65.607
+scrfd_500m,cuda,640,0.02,0.4,0.906418,0.881037,0.682081,0.983081,0.964487,0.785750,1543357,223.941,69.417
+yunet,cpu,640,0.02,0.4,0.877974,0.837610,0.603582,0.950076,0.927397,0.727955,688634,101.149,31.354

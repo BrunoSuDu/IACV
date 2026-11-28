@@ -1,0 +1,12 @@
+# D2: Resolution sweep (320, 480, 640) x 3 detectors on WIDER FACE val, reusing D1 640 predictions and D4 latency.
+seed = 42
+dataset_root = "data/widerface"
+output_dir = "results/D2"
+d1_dir = "results/D1"
+d4_metrics = "results/D4/metrics.json"
+resolutions = [320, 480, 640]
+detectors = ["scrfd_10g", "scrfd_500m", "yunet"]
+score_thresh = 0.02
+nms_thresh = 0.4
+iou_thresh = 0.5
+device = "auto"

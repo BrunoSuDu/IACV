@@ -39,9 +39,10 @@ class LiveStatus:
 def identity_status_text(state: str, tau: float | None) -> str:
     if state == "verified" and tau is not None:
         return f"Validated threshold {tau:.3f}"
+    if state == "default" and tau is not None:
+        return f"Default threshold {tau:.3f}"
     return {
         "empty": "Gallery is empty",
-        "unverified": "Threshold unverified for this gallery",
         "disabled": "Identity off",
         "unavailable": "Identity unavailable",
     }[state]

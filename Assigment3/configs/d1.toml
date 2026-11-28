@@ -1,0 +1,11 @@
+# D1: WIDER FACE validation benchmark at 640x640 letterbox.
+seed = 42
+dataset_root = "data/widerface"
+output_dir = "results/D1"
+input_size = 640
+score_thresh = 0.02
+nms_thresh = 0.4
+iou_thresh = 0.5
+device = "auto"
+detectors = ["scrfd_10g", "scrfd_500m", "yunet"]
+reference_check_detector = "scrfd_10g"

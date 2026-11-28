@@ -1,0 +1,25 @@
+{
+  "images": 20,
+  "device": "cpu",
+  "score_thresh": 0.02,
+  "nms_reference_passed": true,
+  "models": {
+    "scrfd_10g": {
+      "candidates": 14001,
+      "box_max_abs_error": 0.0,
+      "landmark_max_abs_error": 0.0,
+      "final_unmatched": 0,
+      "final_min_iou": 1.0,
+      "final_max_score_error": 0.0
+    },
+    "scrfd_500m": {
+      "candidates": 25083,
+      "box_max_abs_error": 0.0,
+      "landmark_max_abs_error": 0.0,
+      "final_unmatched": 0,
+      "final_min_iou": 1.0,
+      "final_max_score_error": 0.0
+    }
+  },
+  "elapsed_s": 3.940654000001814
+}

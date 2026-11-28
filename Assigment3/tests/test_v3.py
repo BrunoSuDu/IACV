@@ -77,7 +77,15 @@ class PlaybackTests(unittest.TestCase):
             self.assertEqual(app.live(args, self.settings, self.gallery), 0)
         show.assert_not_called()
         self.assertTrue(source.released)
-        rows = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+        all_rows = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+        header = all_rows[0]
+        self.assertEqual(header["type"], "header")
+        self.assertEqual(header["source_resolution"], [192, 136])
+        self.assertIsNone(header["source_fps"])
+        self.assertTrue(header["is_camera"])
+        self.assertEqual(header["detector"]["name"], "mock")
+        self.assertEqual(header["detector"]["device"], "cpu")
+        rows = all_rows[1:]
         self.assertEqual([row["frame_index"] for row in rows], list(range(8)))
         self.assertEqual([row["frame_index"] for row in rows if row["processed"]], [0, 3, 6])
         self.assertEqual([int(call.args[0][0, 0, 0]) for call in self.detector.detect.call_args_list], [0, 3, 6])
@@ -87,8 +95,43 @@ class PlaybackTests(unittest.TestCase):
         self.assertEqual(set(rows[0]["timings_ms"]), {
             "read", "detection", "alignment_embedding", "age_gender", "expression", "draw", "display_latency",
         })
+        self.assertEqual(
+            set(rows[0]["resources"]),
+            {"cpu_percent", "memory_bytes", "gpu_percent", "gpu_used", "gpu_total"},
+        )
         self.assertIsNone(rows[0]["timings_ms"]["display_latency"])
         self.assertFalse(rows[0]["displayed"])
+
+    def test_live_logs_provisional_state_with_default_threshold(self):
+        self.gallery.enroll("PersonA", [embedding(0)] * 5, "encoder")
+        face = Detection(np.array([35, 24, 93, 110], np.float32), 0.95, ARCFACE_TEMPLATE.copy())
+        self.detector.detect.return_value = [face]
+        encoder = Mock(device="cpu")
+        encoder.embed_crops.return_value = [embedding(0)]
+        identity = app.IdentitySession(encoder, "encoder", "identity-config")
+        source = FrameListSource([0.0])
+        log = self.root / "provisional.jsonl"
+        args = app.parse_args([
+            "live", "--source", "0", "--no-gui", "--identity", "--no-age-gender", "--no-expression",
+            "--log", str(log),
+        ])
+        with (
+            patch("app.FrameSource", return_value=source),
+            patch("app.open_identity", return_value=identity),
+        ):
+            self.assertEqual(
+                app.live(args, self.settings, self.gallery, resources=lambda: Resources(12.5, 1024, 5, 10, 100)),
+                0,
+            )
+        rows = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(rows[0]["type"], "header")
+        self.assertEqual(rows[0]["recognition"]["config_id"], "identity-config")
+        frame_row_data = rows[1]
+        self.assertEqual(frame_row_data["calibration_state"], "default")
+        self.assertEqual(frame_row_data["resources"]["cpu_percent"], 12.5)
+        self.assertEqual(frame_row_data["faces"][0]["state"], "provisional")
+        self.assertEqual(frame_row_data["faces"][0]["name"], "PersonA")
+        self.assertEqual(frame_row_data["faces"][0]["display"], "PersonA (default τ)")
 
     def test_stop_releases_source_after_first_preview(self):
         source = FrameListSource(range(6))
@@ -243,6 +286,23 @@ class ConsistencyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "duplicate"):
                 read_frames(log)
 
+    def test_ignores_header_rows_and_resource_differences(self):
+        with tempfile.TemporaryDirectory() as folder:
+            first = Path(folder) / "first.jsonl"
+            second = Path(folder) / "second.jsonl"
+            header = json.dumps({"type": "header", "source_resolution": [640, 480], "source_fps": 30.0})
+            row_a = json.dumps({
+                "frame_index": 0, "processed": True, "faces": [{"box": [10, 10, 50, 50], "display": "PersonA"}],
+                "resources": {"cpu_percent": 10.0, "memory_bytes": 1000, "gpu_percent": 5, "gpu_used": 1, "gpu_total": 8},
+            })
+            row_b = json.dumps({
+                "frame_index": 0, "processed": True, "faces": [{"box": [10, 10, 50, 50], "display": "PersonA"}],
+                "resources": {"cpu_percent": 95.0, "memory_bytes": 9999, "gpu_percent": 80, "gpu_used": 4, "gpu_total": 8},
+            })
+            first.write_text(f"{header}\n{row_a}\n", encoding="utf-8")
+            second.write_text(f"{header}\n{row_b}\n", encoding="utf-8")
+            self.assertEqual(compare(read_frames(first), read_frames(second))["mismatched_frames"], 0)
+
 
 class GuiControllerTests(unittest.TestCase):
     def setUp(self):
@@ -280,7 +340,7 @@ class GuiControllerTests(unittest.TestCase):
 
     def _source(self, source, **kwargs):
         if source.isdigit():
-            fake = FrameListSource((0, 0.1, 0.52, 1.04, 1.56, 2.08))
+            fake = FrameListSource((0.0, 1.0, 2.0, 2.5, 3.05, 4.05, 5.05, 6.05))
             self.sources.append(fake)
             return fake
         return FrameSource(source, **kwargs)
@@ -311,7 +371,7 @@ class GuiControllerTests(unittest.TestCase):
         self.controller.enroll("0", "Bruno", consent=True, replace=False)
         enrolled = self._result()
         self.assertEqual(enrolled.names, ("Bruno",))
-        self.assertEqual(enrolled.identity_status, "Threshold unverified for this gallery")
+        self.assertEqual(enrolled.identity_status, "Default threshold 0.400")
         self.assertTrue(self.sources[0].released)
 
         self.controller.calibrate(0, ("Bruno",), 1, 1.0)
@@ -325,7 +385,7 @@ class GuiControllerTests(unittest.TestCase):
         self.assertTrue(all(camera.released for camera in self.cameras))
 
         self.controller.enroll("0", "Ari", consent=True, replace=False)
-        self.assertEqual(self._result().identity_status, "Threshold unverified for this gallery")
+        self.assertEqual(self._result().identity_status, "Validated threshold 0.500")
         self.controller.delete("Ari")
         deleted = self._result()
         self.assertEqual(deleted.names, ("Bruno",))
@@ -366,3 +426,64 @@ class GuiControllerTests(unittest.TestCase):
         self.assertEqual(result.message, "Calibration cancelled")
         self.assertEqual(self.cameras, [])
         self.assertIsNone(load_settings(self.config).calibration)
+
+    def test_live_enrollment_respects_countdown_interval_and_min_face_size(self):
+        # Frames at 0.0, 1.0 are during 2s countdown; frame at 2.0 has a tiny face (40x40 < 56);
+        # frame at 2.4 is valid (#1); frame at 3.0 is too soon (< 1.0s after 2.4);
+        # frames at 3.4, 4.4, 5.4, 6.4 are valid (#2-#5).
+        times = (0.0, 1.0, 2.0, 2.4, 3.0, 3.4, 4.4, 5.4, 6.4)
+        source = FrameListSource(times)
+        tiny_face = Detection(np.array([10, 10, 50, 50], np.float32), 0.95, ARCFACE_TEMPLATE.copy())
+        good_face = Detection(np.array([35, 24, 93, 110], np.float32), 0.95, ARCFACE_TEMPLATE.copy())
+        call_index = [0]
+
+        def detect(_image):
+            idx = call_index[0]
+            call_index[0] += 1
+            return [tiny_face] if idx == 2 else [good_face]
+
+        self.detector.detect.side_effect = detect
+        self.encoder.embed_crops.reset_mock()
+        with patch("app.FrameSource", return_value=source):
+            self.controller.enroll("0", "Bruno", consent=True, replace=False)
+            result = self._result()
+        self.assertEqual(result.names, ("Bruno",))
+        self.assertEqual(self.encoder.embed_crops.call_count, 5)
+        self.assertEqual(call_index[0], len(times))
+
+    def test_calibrate_files_uses_offline_videos_without_camera(self):
+        self.controller.enroll("0", "Bruno", consent=True, replace=False)
+        self._result()
+
+        known_path = self.root / "known_bruno.mp4"
+        unknown_path = self.root / "unknown_guest.mp4"
+        known_path.write_bytes(b"placeholder")
+        unknown_path.write_bytes(b"placeholder")
+
+        with self.assertRaisesRegex(ValueError, "only once"):
+            self.controller.calibrate_files([("Bruno", known_path)], [known_path])
+        with self.assertRaisesRegex(ValueError, "not found"):
+            self.controller.calibrate_files([("Bruno", known_path)], [self.root / "missing.mp4"])
+
+        class OfflineVideo(FrameListSource):
+            is_live = False
+            fps = 15
+
+            def __iter__(self):
+                for frame in super().__iter__():
+                    yield replace(frame, media_time=frame.timestamp)
+
+        def fake_source(path_str, **kwargs):
+            level = 205 if Path(path_str).name == known_path.name else 65
+            return OfflineVideo((0.0, 0.5, 1.0), level=level)
+
+        with patch("app.FrameSource", side_effect=fake_source):
+            self.controller.calibrate_files([("Bruno", known_path)], [unknown_path])
+            calibrated = self._result()
+        self.assertEqual(self.cameras, [])
+        self.assertEqual(calibrated.identity_status, "Validated threshold 0.500")
+        self.assertEqual(load_settings(self.config).calibration.tau, 0.5)
+        logs = list((self.root / "results/v1").glob("calibration_*.jsonl"))
+        self.assertEqual(len(logs), 1)
+        lines = [json.loads(line) for line in logs[0].read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(lines[-1]["status"], "fitted")

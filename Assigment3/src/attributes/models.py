@@ -25,6 +25,8 @@ _IMAGENET_STD = (0.229, 0.224, 0.225)
 _MEAN = np.asarray(_IMAGENET_MEAN, dtype=np.float32)[:, None, None]
 _STD = np.asarray(_IMAGENET_STD, dtype=np.float32)[:, None, None]
 _AGE_GROUPS = 9
+ALIGNED_AGE_GENDER_PROFILES = ("b2_regression", "b2_groups")
+ALIGNED_EXPRESSION_PROFILES = ("e1",)
 
 
 @dataclass(frozen=True)
@@ -73,6 +75,11 @@ def _aligned_imagenet(image: np.ndarray, detection: Detection) -> np.ndarray | N
     except (ValueError, np.linalg.LinAlgError):
         return None
     return (_rgb_chw(crop) / np.float32(255) - _MEAN) / _STD
+
+
+def aligned_imagenet_tensors(image: np.ndarray, detections: list[Detection]) -> list[np.ndarray | None]:
+    """Compute 224x224 5-point aligned ImageNet tensors once per face for shared attribute models."""
+    return [_aligned_imagenet(image, det) for det in detections]
 
 
 def _aligned_profile() -> tuple[object, ...]:
@@ -174,12 +181,23 @@ class AgeGenderModel:
         medians = self.medians if self.profile == "b2_groups" else ()
         return (self.profile, _aligned_profile(), medians, GENDER_LABELS)
 
-    def predict(self, image: np.ndarray, detections: list[Detection]) -> list[AgeGenderPrediction | None]:
+    def predict(
+        self,
+        image: np.ndarray,
+        detections: list[Detection],
+        aligned_tensors: list[np.ndarray | None] | None = None,
+    ) -> list[AgeGenderPrediction | None]:
         if self.profile == "genderage":
+            if aligned_tensors is not None:
+                raise ValueError("aligned_tensors is only supported for aligned B2 profiles.")
             crops = [square_box_crop(image, det, _GENDERAGE_SIZE, _GENDERAGE_MARGIN) for det in detections]
             tensors = [_rgb_chw(crop) if crop is not None else None for crop in crops]
+        elif aligned_tensors is not None:
+            if len(aligned_tensors) != len(detections):
+                raise ValueError("aligned_tensors length must match detections length.")
+            tensors = aligned_tensors
         else:
-            tensors = [_aligned_imagenet(image, det) for det in detections]
+            tensors = aligned_imagenet_tensors(image, detections)
 
         results = []
         for output in self.model.infer(tensors):
@@ -230,15 +248,26 @@ class ExpressionModel:
                     _FERPLUS_ORDER, EXPRESSION_LABELS)
         return (self.profile, _aligned_profile(), EXPRESSION_LABELS)
 
-    def predict(self, image: np.ndarray, detections: list[Detection]) -> list[Classification | None]:
+    def predict(
+        self,
+        image: np.ndarray,
+        detections: list[Detection],
+        aligned_tensors: list[np.ndarray | None] | None = None,
+    ) -> list[Classification | None]:
         if self.profile == "ferplus":
+            if aligned_tensors is not None:
+                raise ValueError("aligned_tensors is only supported for the aligned e1 profile.")
             crops = [square_box_crop(image, det, _FERPLUS_SIZE) for det in detections]
             tensors = [
                 cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)[None].astype(np.float32) if crop is not None else None
                 for crop in crops
             ]
+        elif aligned_tensors is not None:
+            if len(aligned_tensors) != len(detections):
+                raise ValueError("aligned_tensors length must match detections length.")
+            tensors = aligned_tensors
         else:
-            tensors = [_aligned_imagenet(image, det) for det in detections]
+            tensors = aligned_imagenet_tensors(image, detections)
         results = []
         expected = 8 if self.profile == "ferplus" else len(EXPRESSION_LABELS)
         for output in self.model.infer(tensors):

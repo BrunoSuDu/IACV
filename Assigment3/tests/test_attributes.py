@@ -1,4 +1,5 @@
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,10 +9,18 @@ from unittest.mock import Mock, patch
 import numpy as np
 
 import app
-from src.alignment import ARCFACE_TEMPLATE
-from src.app_config import attribute_id, save_calibration
-from src.attributes.models import AgeGenderModel, AgeGenderPrediction, Classification, ExpressionModel
+from src.alignment import ALIGNMENT_VERSION, ARCFACE_TEMPLATE
+from src.app_config import DEFAULT_CONFIG, attribute_id, load_settings, save_calibration
+from src.attributes.models import (
+    EXPRESSION_LABELS,
+    GENDER_LABELS,
+    AgeGenderModel,
+    AgeGenderPrediction,
+    Classification,
+    ExpressionModel,
+)
 from src.gallery import Gallery
+from src.pipeline import FramePipeline, apparent_age_readout
 from src.recognition import EMBEDDING_SIZE, ThresholdFit
 from src.structures import Detection, Frame
 
@@ -148,13 +157,22 @@ class AttributeTests(unittest.TestCase):
                     "live", "--config", str(config), "--gallery", str(root / "gallery"), "--log", str(log)
                 ]), 0)
 
-            rows = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+            all_rows = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(all_rows[0]["type"], "header")
+            self.assertEqual(all_rows[0]["source_resolution"], [760, 420])
+            self.assertTrue(all_rows[0]["is_camera"])
+            rows = all_rows[1:]
             self.assertEqual(detector.detect.call_count, len(rows))
             self.assertEqual(len(rows), len(keys))
+            self.assertEqual(
+                set(rows[0]["resources"]),
+                {"cpu_percent", "memory_bytes", "gpu_percent", "gpu_used", "gpu_total"},
+            )
             self.assertEqual(encoder.embed_crops.call_count, 2)
             self.assertEqual(load_ages.call_count, 1)
             first, second = rows[0]["faces"]
             self.assertEqual((first["display"], second["display"]), ("A", "Unknown"))
+            self.assertEqual((first["state"], second["state"]), ("confirmed", "unknown"))
             self.assertEqual(first["attributes"]["apparent_age"]["interval"], [29, 37])
             self.assertEqual(second["attributes"]["apparent_age"]["interval"], [36, 44])
             self.assertEqual(first["attributes"]["gender_label"]["state"], "accepted")
@@ -173,6 +191,183 @@ class AttributeTests(unittest.TestCase):
             self.assertEqual(second_overlay.args[1].box[0], image.shape[1] - 1 - right.box[2])
             self.assertIn("Apparent age 29-37", first_overlay.kwargs["attributes"])
             self.assertIn("Apparent age 36-44", second_overlay.kwargs["attributes"])
+
+    def test_apparent_age_readout_clamps_negative_bounds_to_zero(self):
+        infant = apparent_age_readout(1.0, 7.75, enabled=True)
+        self.assertEqual(infant["interval"], [0, 9])
+        self.assertEqual(infant["display"], "0-9")
+
+        adult = apparent_age_readout(30.0, 7.75, enabled=True)
+        self.assertEqual(adult["interval"], [22, 38])
+        self.assertEqual(adult["display"], "22-38")
+
+        no_q = apparent_age_readout(-0.6, None, enabled=True)
+        self.assertIsNone(no_q["interval"])
+        self.assertEqual(no_q["display"], "~0")
+
+    def test_shared_aligned_crop_matches_unshared_onnx_inputs_and_predictions_exactly(self):
+        rng = np.random.default_rng(7)
+        image = rng.integers(0, 256, size=(420, 760, 3), dtype=np.uint8)
+        face_a = make_detection(75, 80)
+        face_no_kps = Detection(np.array([250, 80, 362, 192], dtype=np.float32), 0.90, None)
+        face_b = make_detection(460, 120)
+        detections = [face_a, face_no_kps, face_b]
+
+        def make_recording_session(outputs, return_fn):
+            recorded: list[np.ndarray] = []
+            session = mock_onnx_session(["N", 3, 224, 224], outputs=outputs)
+
+            def run(_output_names, feed):
+                blob = next(iter(feed.values()))
+                recorded.append(blob.copy())
+                return return_fn(blob)
+
+            session.run.side_effect = run
+            return session, recorded
+
+        def b2_outputs(blob: np.ndarray):
+            n = blob.shape[0]
+            ages = np.linspace(24.5, 41.5, n, dtype=np.float32).reshape(n, 1)
+            genders = np.tile(np.array([[2.0, -1.0]], dtype=np.float32), (n, 1))
+            return [ages, genders]
+
+        def e1_outputs(blob: np.ndarray):
+            n = blob.shape[0]
+            logits = np.zeros((n, len(EXPRESSION_LABELS)), dtype=np.float32)
+            logits[:, 1] = 3.0
+            return [logits]
+
+        def run_once(env_value: str):
+            b2_sess, b2_inputs = make_recording_session(("age", "gender"), b2_outputs)
+            e1_sess, e1_inputs = make_recording_session(("logits",), e1_outputs)
+            with tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                b2_w = root / "b2.onnx"
+                e1_w = root / "e1.onnx"
+                b2_w.write_bytes(b"b2")
+                e1_w.write_bytes(b"e1")
+                cfg = root / "app.toml"
+                cfg.write_text(
+                    '[app]\ndevice = "cpu"\n'
+                    f'[age_gender]\nenabled = true\nprofile = "b2_regression"\nmodel = "{b2_w.as_posix()}"\n'
+                    'validation_id = "ag-ok"\nq = 7.75\ntau_gender = 0.5\n'
+                    f'[expression]\nenabled = true\nprofile = "e1"\nmodel = "{e1_w.as_posix()}"\n'
+                    'validation_id = "ex-ok"\ntau_expression = 0.48\n',
+                    encoding="utf-8",
+                )
+                settings = load_settings(cfg)
+                detector = Mock(device="cpu")
+                detector.name = "synthetic"
+                detector.detect.return_value = detections
+                with (
+                    patch("src.attributes.models.create_session", side_effect=[b2_sess, e1_sess]),
+                    patch("src.pipeline.attribute_id", side_effect=["ag-ok", "ex-ok"]),
+                    patch("src.attributes.models._aligned_imagenet", wraps=AgeGenderModel.__module__ and __import__("src.attributes.models", fromlist=["_aligned_imagenet"])._aligned_imagenet) as crop_spy,
+                    patch.dict(os.environ, {"A3_SHARED_ATTR_CROP": env_value}),
+                ):
+                    pipeline = FramePipeline(detector, settings, (), age_gender=True, expression=True)
+                    timings: dict[str, float] = {}
+                    faces = pipeline.process(Frame(image, 0.0, 0), timings_ms=timings)
+            return faces, b2_inputs, e1_inputs, crop_spy.call_count, timings
+
+        unshared_faces, b2_unshared, e1_unshared, unshared_calls, unshared_timings = run_once("0")
+        shared_faces, b2_shared, e1_shared, shared_calls, shared_timings = run_once("1")
+
+        self.assertEqual(len(b2_shared), 1)
+        self.assertEqual(len(e1_shared), 1)
+        self.assertTrue(np.array_equal(b2_shared[0], b2_unshared[0]))
+        self.assertTrue(np.array_equal(e1_shared[0], e1_unshared[0]))
+        self.assertTrue(np.array_equal(b2_shared[0], e1_shared[0]))
+        self.assertEqual(shared_calls, len(detections))
+        self.assertEqual(unshared_calls, 2 * len(detections))
+        self.assertEqual(
+            [f.attributes for f in shared_faces],
+            [f.attributes for f in unshared_faces],
+        )
+        self.assertEqual(set(shared_timings), set(unshared_timings))
+        self.assertIn("age_gender", shared_timings)
+        self.assertIn("expression", shared_timings)
+
+    def test_non_aligned_profiles_reject_aligned_tensors_and_keep_signatures_unchanged(self):
+        expected_aligned = (
+            ALIGNMENT_VERSION, ARCFACE_TEMPLATE.tolist(),
+            224, 0.25, "rgb-0-1", (0.485, 0.456, 0.406), (0.229, 0.224, 0.225),
+        )
+        with tempfile.TemporaryDirectory() as folder:
+            w = Path(folder) / "m.onnx"
+            w.touch()
+            with patch("src.attributes.models.create_session", return_value=mock_onnx_session(["N", 3, 224, 224], ("age", "gender"))):
+                b2_reg = AgeGenderModel(w, "b2_regression", device="cpu")
+                self.assertEqual(b2_reg.signature(), ("b2_regression", expected_aligned, (), GENDER_LABELS))
+                medians = (1.0, 5.0, 16.0, 26.0, 34.0, 44.0, 54.0, 63.0, 79.0)
+                b2_grp = AgeGenderModel(w, "b2_groups", medians, device="cpu")
+                self.assertEqual(b2_grp.signature(), ("b2_groups", expected_aligned, medians, GENDER_LABELS))
+            with patch("src.attributes.models.create_session", return_value=mock_onnx_session(["N", 3, 96, 96])):
+                ga = AgeGenderModel(w, "genderage", device="cpu")
+                self.assertEqual(
+                    ga.signature(),
+                    ("genderage", "box-bilinear-black-v1", 96, 1.5, "rgb-0-255", 100, (1, 0), GENDER_LABELS),
+                )
+                with self.assertRaises(ValueError):
+                    ga.predict(np.zeros((100, 100, 3), dtype=np.uint8), [], aligned_tensors=[])
+            with patch("src.attributes.models.create_session", return_value=mock_onnx_session(["N", 3, 224, 224])):
+                e1 = ExpressionModel(w, "e1", device="cpu")
+                self.assertEqual(e1.signature(), ("e1", expected_aligned, EXPRESSION_LABELS))
+            with patch("src.attributes.models.create_session", return_value=mock_onnx_session([1, 1, 64, 64])):
+                fp = ExpressionModel(w, "ferplus", device="cpu")
+                self.assertEqual(
+                    fp.signature(),
+                    ("ferplus", "box-bilinear-black-v1", 64, "gray-0-255", (0, 1, 3, 2, 6, 5, 4), EXPRESSION_LABELS),
+                )
+                with self.assertRaises(ValueError):
+                    fp.predict(np.zeros((100, 100, 3), dtype=np.uint8), [], aligned_tensors=[])
+
+    def test_default_app_toml_pipeline_thresholds_remain_validated_and_non_none(self):
+        settings = load_settings(DEFAULT_CONFIG, device="cpu")
+        if not (settings.age_gender.model.is_file() and settings.expression.model.is_file()):
+            self.skipTest("Local model weights are not present.")
+        b2_sess = mock_onnx_session(["N", 3, 224, 224], ("age", "gender"))
+        e1_sess = mock_onnx_session(["N", 3, 224, 224], ("logits",))
+        detector = Mock(device="cpu")
+        detector.name = settings.detector
+        with patch("src.attributes.models.create_session", side_effect=[b2_sess, e1_sess]):
+            pipeline = FramePipeline(
+                detector, settings, settings.detector_parts(), age_gender=True, expression=True,
+            )
+            q, tau_gender, tau_expression = pipeline.thresholds()
+        self.assertIsNotNone(q)
+        self.assertIsNotNone(tau_gender)
+        self.assertIsNotNone(tau_expression)
+        self.assertEqual(q, settings.age_gender.q)
+        self.assertEqual(tau_gender, settings.age_gender.tau_gender)
+        self.assertEqual(tau_expression, settings.expression.tau_expression)
+
+    def test_shared_crop_only_activates_when_both_modules_use_aligned_profiles(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            cfg = root / "app.toml"
+            cfg.write_text('[app]\ndevice = "cpu"\n', encoding="utf-8")
+            settings = load_settings(cfg)
+            detector = Mock(device="cpu")
+            detector.name = "synthetic"
+            for ag_profile, ex_profile, expected_shared in (
+                ("b2_regression", "e1", True),
+                ("b2_groups", "e1", True),
+                ("genderage", "e1", False),
+                ("b2_regression", "ferplus", False),
+                ("genderage", "ferplus", False),
+            ):
+                with self.subTest(ag_profile=ag_profile, ex_profile=ex_profile):
+                    ag_mock = Mock(profile=ag_profile, device="cpu", batch_mode="batch")
+                    ex_mock = Mock(profile=ex_profile, device="cpu", batch_mode="batch")
+                    with (
+                        patch("src.pipeline.FramePipeline.open_age_gender", return_value=(ag_mock, "ag")),
+                        patch("src.pipeline.FramePipeline.open_expression", return_value=(ex_mock, "ex")),
+                    ):
+                        pipeline = FramePipeline(detector, settings, (), age_gender=True, expression=True)
+                        self.assertEqual(pipeline._uses_shared_aligned_crops(), expected_shared)
+                        pipeline.expression.set_enabled(False)
+                        self.assertFalse(pipeline._uses_shared_aligned_crops())
 
 
 if __name__ == "__main__":

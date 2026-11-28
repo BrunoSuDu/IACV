@@ -14,6 +14,8 @@ def read_frames(path: Path) -> dict[int, dict]:
             row = json.loads(line)
             if not isinstance(row, dict):
                 raise ValueError(f"{path}:{line_number} must contain a frame record.")
+            if row.get("type") == "header":
+                continue
             index, processed = row.get("frame_index"), row.get("processed")
             if type(index) is not int or index < 0 or type(processed) is not bool or index in frames:
                 raise ValueError(f"{path}:{line_number} has an invalid or duplicate frame index or processed flag.")

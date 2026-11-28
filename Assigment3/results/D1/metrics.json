@@ -1,0 +1,159 @@
+{
+  "experiment": "D1",
+  "config_file": "configs\\d1.toml",
+  "seed": 42,
+  "dataset": "WIDER FACE val",
+  "images": 3226,
+  "input_size": 640,
+  "score_thresh": 0.02,
+  "nms_thresh": 0.4,
+  "iou_thresh": 0.5,
+  "dependencies": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "opencv-python": "5.0.0.93",
+    "onnxruntime-gpu": "1.31.1",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "detectors": {
+    "scrfd_10g": {
+      "weights": "scrfd_10g_kps.onnx",
+      "weights_sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+      "device": "cuda",
+      "input_size": 640,
+      "score_thresh": 0.02,
+      "nms_thresh": 0.4,
+      "yunet_top_k": null,
+      "reused_cached_predictions": false,
+      "inference_elapsed_s": 211.64753579999524,
+      "mean_ms_per_image": 65.60679969001713,
+      "total_predictions": 848099,
+      "unreadable_images": 0,
+      "eval_elapsed_s": 8.623170400001982,
+      "predictions_file": "preds_scrfd_10g_640.npz",
+      "ap": {
+        "easy": 0.9484590090090267,
+        "medium": 0.9346140941626624,
+        "hard": 0.8127513521382601
+      },
+      "max_recall": {
+        "easy": 0.983636111496325,
+        "medium": 0.9754486072527968,
+        "hard": 0.8776206270730333
+      },
+      "gt_count": {
+        "easy": 7211,
+        "medium": 13319,
+        "hard": 31958
+      },
+      "published_reference": {
+        "easy": 0.9516,
+        "medium": 0.9387,
+        "hard": 0.8305,
+        "source": "InsightFace SCRFD-10GF KPS (PyTorch/mmdet, NMS 0.45)"
+      },
+      "delta_vs_published_ap": {
+        "easy": -0.0031409909909733136,
+        "medium": -0.004085905837337589,
+        "hard": -0.017748647861739908
+      }
+    },
+    "scrfd_500m": {
+      "weights": "scrfd_500m_kps.onnx",
+      "weights_sha256": "5e4447f50245bbd7966bd6c0fa52938c61474a04ec7def48753668a9d8b4ea3a",
+      "device": "cuda",
+      "input_size": 640,
+      "score_thresh": 0.02,
+      "nms_thresh": 0.4,
+      "yunet_top_k": null,
+      "reused_cached_predictions": false,
+      "inference_elapsed_s": 223.9405811999968,
+      "mean_ms_per_image": 69.41741512709139,
+      "total_predictions": 1543357,
+      "unreadable_images": 0,
+      "eval_elapsed_s": 13.272274099996139,
+      "predictions_file": "preds_scrfd_500m_640.npz",
+      "ap": {
+        "easy": 0.9064183141342537,
+        "medium": 0.8810366463102706,
+        "hard": 0.6820806573466489
+      },
+      "max_recall": {
+        "easy": 0.9830814034114547,
+        "medium": 0.9644868233350852,
+        "hard": 0.7857500469366043
+      },
+      "gt_count": {
+        "easy": 7211,
+        "medium": 13319,
+        "hard": 31958
+      },
+      "published_reference": {
+        "easy": 0.9057,
+        "medium": 0.8812,
+        "hard": 0.6851,
+        "source": "InsightFace SCRFD-500M KPS (PyTorch/mmdet, NMS 0.45)"
+      },
+      "delta_vs_published_ap": {
+        "easy": 0.0007183141342537169,
+        "medium": -0.00016335368972941744,
+        "hard": -0.0030193426533511314
+      }
+    },
+    "yunet": {
+      "weights": "face_detection_yunet_2023mar.onnx",
+      "weights_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "device": "cpu",
+      "input_size": 640,
+      "score_thresh": 0.02,
+      "nms_thresh": 0.4,
+      "yunet_top_k": 5000,
+      "reused_cached_predictions": false,
+      "inference_elapsed_s": 101.14865439999994,
+      "mean_ms_per_image": 31.35420161190327,
+      "total_predictions": 688634,
+      "unreadable_images": 0,
+      "eval_elapsed_s": 8.856879899998603,
+      "predictions_file": "preds_yunet_640.npz",
+      "ap": {
+        "easy": 0.877974463848871,
+        "medium": 0.8376099169163875,
+        "hard": 0.6035819466561315
+      },
+      "max_recall": {
+        "easy": 0.9500762723616697,
+        "medium": 0.9273969517231023,
+        "hard": 0.7279554415169911
+      },
+      "gt_count": {
+        "easy": 7211,
+        "medium": 13319,
+        "hard": 31958
+      }
+    }
+  },
+  "reference_parity_check": {
+    "detector": "scrfd_10g",
+    "passed": true,
+    "tolerance": 1e-06,
+    "reference_elapsed_s": 244.77026620000106,
+    "ours_ap": {
+      "easy": 0.9484590090090267,
+      "medium": 0.9346140941626624,
+      "hard": 0.8127513521382601
+    },
+    "reference_ap": {
+      "easy": 0.9484590090090267,
+      "medium": 0.9346140941626624,
+      "hard": 0.8127513521382601
+    },
+    "abs_diff": {
+      "easy": 0.0,
+      "medium": 0.0,
+      "hard": 0.0
+    },
+    "max_abs_diff": 0.0
+  },
+  "total_elapsed_s": 844.1199004000009
+}

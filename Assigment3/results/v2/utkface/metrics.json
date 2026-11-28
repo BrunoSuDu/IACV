@@ -1,0 +1,45 @@
+{
+  "dataset": "utkface",
+  "partition": "validation",
+  "mode": "calibration",
+  "manifest": "utkface.csv",
+  "manifest_sha256": "7c273ec54fe6f58ea2059cb20d1cfea19fe4ebb82258764bd547db40d49bb96d",
+  "detector": {
+    "name": "scrfd_10g",
+    "device": "cuda",
+    "input_size": 640,
+    "score_thresh": 0.5,
+    "nms_thresh": 0.4
+  },
+  "model": {
+    "profile": "genderage",
+    "weights": "genderage.onnx",
+    "device": "cuda",
+    "config_id": "9bbe7864cdf04d672d079bc7276e9234a6b2a83891bee23a8f4e8e8be814a56d"
+  },
+  "input_adaptation": "raw",
+  "matches_offline_detector": true,
+  "samples": 3430,
+  "detection": {
+    "matched": 3210,
+    "no_face": 106,
+    "multiple_faces": 114,
+    "unreadable": 0
+  },
+  "inference_elapsed_s": 108.59166619999814,
+  "age": {
+    "valid": 3210,
+    "mae": 9.363387477843562,
+    "rmse": 12.547297780924042,
+    "q": 15.322942066192633,
+    "rounded_covered": 2616
+  },
+  "gender": {
+    "valid": 3210,
+    "correct": 2921,
+    "tau": 0.9520789322381137,
+    "accepted": 2720,
+    "accepted_errors": 136,
+    "macro_f1": 0.9099056752655539
+  }
+}

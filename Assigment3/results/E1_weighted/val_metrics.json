@@ -1,0 +1,305 @@
+{
+  "experiment": "E1_weighted",
+  "smoke": false,
+  "seed": 42,
+  "device": "cuda",
+  "cache_dir": "D:\\Desktop\\IACV\\Assigment3\\data\\cache\\affectnet_224",
+  "backbone": "mobilenet_v3_large",
+  "use_class_weights": true,
+  "class_weights": {
+    "neutral": 0.9380767941474915,
+    "happy": 0.9339393973350525,
+    "sad": 0.9522668719291687,
+    "surprise": 0.9455022215843201,
+    "fear": 0.9954037666320801,
+    "disgust": 1.2854551076889038,
+    "anger": 0.949355959892273
+  },
+  "label_smoothing": 0.1,
+  "best_epoch": 10,
+  "epochs_ran": 10,
+  "train_samples": 32984,
+  "train_class_counts": {
+    "neutral": 4966,
+    "happy": 4988,
+    "sad": 4892,
+    "surprise": 4927,
+    "fear": 4680,
+    "disgust": 3624,
+    "anger": 4907
+  },
+  "val_samples": 691,
+  "val_classification": {
+    "count": 691,
+    "correct": 428,
+    "accuracy": 0.6193921852387844,
+    "balanced_accuracy": 0.6187326386467095,
+    "macro_precision": 0.6192617203443669,
+    "macro_recall": 0.6187326386467095,
+    "macro_f1": 0.6166793671231315,
+    "per_class": [
+      {
+        "label": "neutral",
+        "support": 98,
+        "predicted": 114,
+        "tp": 60,
+        "precision": 0.5263157894736842,
+        "recall": 0.6122448979591837,
+        "f1": 0.5660377358490565
+      },
+      {
+        "label": "happy",
+        "support": 100,
+        "predicted": 114,
+        "tp": 85,
+        "precision": 0.7456140350877193,
+        "recall": 0.85,
+        "f1": 0.7943925233644861
+      },
+      {
+        "label": "sad",
+        "support": 100,
+        "predicted": 102,
+        "tp": 67,
+        "precision": 0.6568627450980392,
+        "recall": 0.67,
+        "f1": 0.6633663366336634
+      },
+      {
+        "label": "surprise",
+        "support": 99,
+        "predicted": 102,
+        "tp": 57,
+        "precision": 0.5588235294117647,
+        "recall": 0.5757575757575758,
+        "f1": 0.5671641791044776
+      },
+      {
+        "label": "fear",
+        "support": 95,
+        "predicted": 79,
+        "tp": 52,
+        "precision": 0.6582278481012658,
+        "recall": 0.5473684210526316,
+        "f1": 0.5977011494252874
+      },
+      {
+        "label": "disgust",
+        "support": 99,
+        "predicted": 96,
+        "tp": 57,
+        "precision": 0.59375,
+        "recall": 0.5757575757575758,
+        "f1": 0.5846153846153846
+      },
+      {
+        "label": "anger",
+        "support": 100,
+        "predicted": 84,
+        "tp": 50,
+        "precision": 0.5952380952380952,
+        "recall": 0.5,
+        "f1": 0.5434782608695652
+      }
+    ],
+    "confusion_matrix": {
+      "labels": [
+        "neutral",
+        "happy",
+        "sad",
+        "surprise",
+        "fear",
+        "disgust",
+        "anger"
+      ],
+      "counts": [
+        [
+          60,
+          7,
+          8,
+          9,
+          3,
+          4,
+          7
+        ],
+        [
+          5,
+          85,
+          0,
+          4,
+          1,
+          5,
+          0
+        ],
+        [
+          10,
+          4,
+          67,
+          1,
+          4,
+          7,
+          7
+        ],
+        [
+          11,
+          4,
+          8,
+          57,
+          12,
+          5,
+          2
+        ],
+        [
+          2,
+          6,
+          6,
+          23,
+          52,
+          3,
+          3
+        ],
+        [
+          10,
+          3,
+          8,
+          2,
+          4,
+          57,
+          15
+        ],
+        [
+          16,
+          5,
+          5,
+          6,
+          3,
+          15,
+          50
+        ]
+      ],
+      "row_normalized": [
+        [
+          0.6122448979591837,
+          0.07142857142857142,
+          0.08163265306122448,
+          0.09183673469387756,
+          0.030612244897959183,
+          0.04081632653061224,
+          0.07142857142857142
+        ],
+        [
+          0.05,
+          0.85,
+          0.0,
+          0.04,
+          0.01,
+          0.05,
+          0.0
+        ],
+        [
+          0.1,
+          0.04,
+          0.67,
+          0.01,
+          0.04,
+          0.07,
+          0.07
+        ],
+        [
+          0.1111111111111111,
+          0.04040404040404041,
+          0.08080808080808081,
+          0.5757575757575758,
+          0.12121212121212122,
+          0.050505050505050504,
+          0.020202020202020204
+        ],
+        [
+          0.021052631578947368,
+          0.06315789473684211,
+          0.06315789473684211,
+          0.24210526315789474,
+          0.5473684210526316,
+          0.031578947368421054,
+          0.031578947368421054
+        ],
+        [
+          0.10101010101010101,
+          0.030303030303030304,
+          0.08080808080808081,
+          0.020202020202020204,
+          0.04040404040404041,
+          0.5757575757575758,
+          0.15151515151515152
+        ],
+        [
+          0.16,
+          0.05,
+          0.05,
+          0.06,
+          0.03,
+          0.15,
+          0.5
+        ]
+      ]
+    },
+    "top_confusions": [
+      {
+        "actual": "fear",
+        "predicted": "surprise",
+        "count": 23
+      },
+      {
+        "actual": "anger",
+        "predicted": "neutral",
+        "count": 16
+      },
+      {
+        "actual": "anger",
+        "predicted": "disgust",
+        "count": 15
+      },
+      {
+        "actual": "disgust",
+        "predicted": "anger",
+        "count": 15
+      },
+      {
+        "actual": "surprise",
+        "predicted": "fear",
+        "count": 12
+      }
+    ]
+  },
+  "val_selective": {
+    "tau": 0.4787684977054596,
+    "total": 691,
+    "accepted": 553,
+    "acceptance_rate": 0.8002894356005789,
+    "accepted_correct": 381,
+    "accepted_errors": 172,
+    "accepted_accuracy": 0.6889692585895117,
+    "accepted_error_rate": 0.31103074141048825
+  },
+  "tau_expression": 0.4787684977054596,
+  "onnx": {
+    "onnx_path": "D:\\Desktop\\IACV\\Assigment3\\models\\e1_mobilenetv3.onnx",
+    "opset": 17,
+    "output_names": [
+      "logits"
+    ],
+    "tolerance": 0.001,
+    "parity_max_abs_diff": {
+      "batch_1": {
+        "logits": 4.649162292480469e-06
+      },
+      "batch_2": {
+        "logits": 5.7220458984375e-06
+      }
+    },
+    "passed": true,
+    "sha256": "15e0003ea3d410e367f81de2f7682af06ec4bad5f87f642d555a3f2c9bb52a50",
+    "batch_mode": "batch"
+  },
+  "total_elapsed_s": 605.4755007999993
+}

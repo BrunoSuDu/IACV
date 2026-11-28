@@ -1,0 +1,19 @@
+# Frozen configuration for P3 formal expression evaluation (AffectNet test intra-dataset + BTFER cross-dataset).
+# Frozen strictly before inspecting AffectNet test or BTFER; tau_expression is fitted exclusively on AffectNet package_val.
+seed = 42
+affectnet_cache_dir = "data/cache/affectnet_224"
+btfer_cache_dir = "data/cache/btfer_224"
+affectnet_data_root = "data/affectnet"
+btfer_data_root = "data/btfer"
+output_dir = "results/P3_test"
+device = "cuda"
+
+[[models]]
+name = "E0_ferplus"
+profile = "ferplus"
+weights = "models/emotion-ferplus-8.onnx"
+
+[[models]]
+name = "E1_mobilenetv3"
+profile = "e1"
+weights = "models/e1_mobilenetv3.onnx"

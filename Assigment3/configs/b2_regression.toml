@@ -1,0 +1,16 @@
+# B2 (regression): MobileNetV3-Large multi-task age (L1 regression) + gender label on UTKFace.
+experiment = "B2_regression"
+seed = 42
+cache_dir = "data/cache/utkface_224"
+output_dir = "results/B2_regression"
+onnx_path = "models/b2_regression.onnx"
+backbone = "mobilenet_v3_large"
+head_type = "regression"
+max_epochs = 30
+patience = 5
+batch_size = 64
+num_workers = 0
+lr = 3e-4
+weight_decay = 1e-4
+age_loss_weight = 0.1
+gender_loss_weight = 1.0
