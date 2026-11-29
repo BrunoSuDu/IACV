@@ -96,6 +96,9 @@ class EvaluationTests(unittest.TestCase):
         self.enterContext(patch("app.open_models", return_value=(detector, encoder)))
         self.enterContext(patch("experiments.identity_eval.open_models", return_value=(detector, encoder)))
         self.enterContext(patch("experiments.identity_eval.PROJECT_DIR", self.project))
+        self.enterContext(patch(
+            "experiments.identity_eval.detector_model_path", return_value=self.project / "models" / "det.onnx",
+        ))
         self.enterContext(patch("src.app_config.Settings.identities", return_value=("encoder", "config")))
         self.enterContext(patch("src.app_config.Settings.detector_parts", return_value=("synthetic", 640)))
         self.enterContext(patch("src.calibration_capture.draw_capture_status"))
