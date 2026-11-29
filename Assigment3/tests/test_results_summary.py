@@ -34,7 +34,7 @@ class ResultsSummaryTests(unittest.TestCase):
             self.assertIn("0.8128", md)
             self.assertIn("results/D1/metrics.json", md)
             # Missing sections must report missing rather than raising.
-            self.assertIn("结果文件缺失", md)
+            self.assertIn("Result files missing.", md)
 
     def test_generates_perf_ab_section_when_present(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -71,7 +71,7 @@ class ResultsSummaryTests(unittest.TestCase):
             }), encoding="utf-8")
 
             md = build_summary(root)
-            self.assertIn("性能对比（同会话 A/B）", md)
+            self.assertIn("Performance Comparison (Same-Session A/B)", md)
             self.assertIn("34.86", md)
             self.assertIn("0/150", md)
             self.assertIn("results/perf_ab/metrics.json", md)
@@ -95,9 +95,9 @@ class ResultsSummaryTests(unittest.TestCase):
             }}), encoding="utf-8")
 
             md = build_summary(root)
-            self.assertIn("`τ_g=0.9891`（接受错误率 ≤3%）", md)
-            self.assertIn("性别接受 2972/3210", md)
-            self.assertIn("退化为 0.5035", md)
+            self.assertIn("`τ_g=0.9891` (accepted error rate ≤3%)", md)
+            self.assertIn("gender accepted 2972/3210", md)
+            self.assertIn("collapsed to 0.5035", md)
             self.assertIn("results/threshold_sensitivity/metrics.json", md)
             self.assertNotIn("S1–S3", md)
 

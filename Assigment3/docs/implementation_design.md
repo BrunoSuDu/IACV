@@ -1,328 +1,328 @@
-# Assignment 3 开发与实验设计（合并定稿）
+# Assignment 3 Development and Experimental Design (Final Merged Specification)
 
-本文件是 Assignment 3 唯一的设计依据，合并了此前的 `experiment_design.md`（实验规格）和 Codex 的开发计划。旧版本放在 `docs/archive/`，不再使用。截止日期 2026-11-29。
+This document is the single design reference for Assignment 3, merging the earlier `experiment_design.md` (experimental specification) and the Codex development plan. Earlier drafts are archived under `docs/archive/` and no longer used. Deadline: 2026-11-29.
 
-**先交付一个能注册并识别身份的摄像头程序，再在同一套程序里加入年龄、性别标签和表情。** 数据准备和模型训练可并行推进。用验证集和实时回放选定提交配置，固定后按预定实验方案跑正式测试。
+**Deliver a working camera application that enrolls and recognizes identities first, then add apparent age, gender label (dataset-defined), and facial expression to the same application.** Data preparation and model training run in parallel. Select the submission configuration using validation sets and live replay, freeze it, and run formal tests according to the pre-specified protocol.
 
-每项标为【必做】或【补做】。主线和必做流程跑通后安排补做。涉及正式测试集的对照在首次测试前决定并冻结，之后只补验证实验或分析已有结果。进度落后时按第 11 节缩减工作量。
+Each item is marked `[Required]` or `[Optional]`. Optional items are scheduled after the main pipeline and required workflows pass. Comparisons involving formal test sets are decided and frozen before first test evaluation; afterward only validation experiments or analyses of existing results may be added. If behind schedule, trim scope according to Section 11.
 
 ---
 
-## 0. 当前状态
+## 0. Current Status
 
-| 项目 | 状态 |
+| Item | Status |
 |---|---|
-| 应用实现（V1 身份注册/识别/定阈、V2 属性接入、V3 Tkinter 界面/回放日志/资源监控） | 已完成 |
-| 检测基准与分析（D0 SCRFD 对照、D1–D5 WIDER FACE val） | 已完成 |
-| 属性数据划分、去重、紧裁剪补边选择与 224×224 对齐缓存 | 已完成 |
-| B2（`B2_regression`、`B2_groups`）与 E1（加权/去权重/复制填充）训练与 ONNX 导出 | 已完成 |
-| P2（UTKFace 测试）与 P3（AffectNet test 库内 + BTFER 跨库）冻结测试 | 已完成 |
-| 当前应用配置（`B2_regression` + `E1`）在验证集上的显示阈值标定（`results/v2/utkface_b2`、`results/v2/affectnet_e1`） | 已完成 |
-| 单元测试（对齐、NMS、WIDER 评估、属性指标、应用配置、身份与回放） | 已覆盖并全部通过 |
-| 身份识别正式评估（手机照片：A1 对齐消融、注册张数与人脸尺寸对照），脚本 `experiments/identity_photos.py` | 已完成（`results/identity/photos/`） |
-| 五个系统场景（`Evaluation recording` 录制、回放、自动计分）、检测器 25 FPS 确认、输出稳定性 | 已完成（`results/system_tests/20261128_222758/`）；帧率用无窗口吞吐确认，窗口帧率未单独测 |
-| 技术报告与演示 | 报告已完成；演示改为现场 GUI 演示，不录视频 |
-| FG-NET；LFW（是否使用待定） | 【补做】的数据 |
+| Application implementation (V1 identity enrollment/recognition/threshold calibration, V2 attributes, V3 Tkinter GUI/replay logs/resource monitoring) | Completed |
+| Detection benchmarks and analysis (D0 SCRFD parity, D1–D5 WIDER FACE val) | Completed |
+| Attribute data splits, deduplication, tight-crop padding selection, and 224×224 aligned caches | Completed |
+| B2 (`B2_regression`, `B2_groups`) and E1 (weighted/unweighted/replicate fill) training and ONNX export | Completed |
+| P2 (UTKFace test) and P3 (AffectNet test in-domain + BTFER cross-dataset) frozen tests | Completed |
+| Display threshold calibration for current app config (`B2_regression` + `E1`) on validation sets (`results/v2/utkface_b2`, `results/v2/affectnet_e1`) | Completed |
+| Unit tests (alignment, NMS, WIDER evaluation, attribute metrics, app config, identity, replay) | Covered and all passing |
+| Formal identity recognition evaluation (phone photos: A1 alignment ablation, enrollment-count and face-size comparisons), script `experiments/identity_photos.py` | Completed (`results/identity/photos/`) |
+| Five system scenarios (`Evaluation recording`, replay, automated scoring), 25 FPS detector confirmation, output stability | Completed (`results/system_tests/20261128_222758/`); frame rate verified via headless throughput, window FPS not measured separately |
+| Technical report and demonstration | Report completed; demonstration switched to live GUI demo without recorded video |
+| FG-NET; LFW (optional use TBD) | `[Optional]` datasets |
 
 ---
 
-## 1. 全局规则（任何阶段都不能违反）
+## 1. Global Rules (Must Hold at Every Stage)
 
-1. **划分只做一次。** 在 `results/splits/<dataset>.csv` 记录样本路径、标签、所属分区和 sha1。已有官方分区时保留来源。去重规则确定后生成实际使用的清单，之后各脚本共用同一份。
-2. **选择只在验证集上做。** 早停、选模型、调参与定阈都使用验证数据。UTKFace test、AffectNet 库内测试、BTFER、身份测试照片和五个系统场景用于独立评估。测试前把配置、划分、阈值和预定对照写进 `configs/frozen/<id>.toml`，按该方案跑一轮。WIDER 官方 val 用作开发基准和检测选型，见第 4 节。
-   - 只有两种情况允许复算：(a) 确认评估代码有 bug；(b) 实际运行偏离了冻结配置（例如阈值抄错、路径指错），此时恢复冻结值。只复算受影响的结果。
-   - 更换模型、阈值或超参数属于重新选型。用验证集开展新的选择，原正式测试的报告仍对应先前的冻结方案。
-   - 复算前先告诉用户：错在哪里、依据哪份冻结配置、要重跑哪些结果；然后在 `results/<id>/rerun.md` 记录错误、修改和复算结果。
-   - `metrics.json` 记录实际生效的配置、权重版本、划分清单和阈值来源。身份指标另记实际图库版本。
-3. **固定属性组件的离线检测配置。** 在 `configs/attribute_crop.toml` 固定本地 `scrfd_10g_kps.onnx`、640×640、分数门槛 0.5 和 NMS 0.4，沿用 D0 确认的缩放、回映和 `+1` 约定。训练、调参、定阈、库内和跨库测试共用这份配置。D0 后建立缓存。自训模型用 224×224 五点对齐和 margin 0.25，预训练基线用各自的裁剪与归一化。自训模型在训练、ONNX 验证与应用中共用 BGR→RGB 和 ImageNet 归一化。缓存保留原图、目标框、五点和裁剪状态的对应关系。
-   - **数据集输入适配。** 对已确认是紧裁剪的单脸图，在检测前四周补黑边：左右各补原宽的 p，上下各补原高的 p。p 只在去重后的 AffectNet 调参集（包内 val）上从 25%、50%、75%、100% 中选定，检测器、分数门槛和 NMS 不变。选单脸匹配率最高的 p，相同时取较小值。回映后框中心须落在原图内，否则记为匹配失败。测试集不参与选择。把选定的 p 随输入版本和配置记录，同一规则用于 AffectNet 和 BTFER 的离线训练、调参、正式测试及应用配置验证。检测框和五点扣除左、上补边量，回到输入原图坐标后用于匹配和裁剪。原始场景图和摄像头帧直接走逐帧检测。回退到数据集自带的裁剪图仅用于离线组件。
-   - **应用配置验证。** 第 8 节选定应用检测配置后，在原属性验证集上按实际应用流程跑一轮。两个检测配置接收同一套适配后的输入，各检测一次。标注只用于事后匹配目标。分别报告给定输入适配下的检测覆盖率，在两种流程都匹配到目标且有有效输出的样本上比较年龄 MAE、性别标签 macro-F1 和表情 macro-F1。在应用配置有效检出并预测的样本上另定 q、τ_g、τ_e，和所用权重、裁剪、检测配置一起写入 `configs/app.toml`。输入适配、模型和检测配置一致时可复用已有预测。
-4. **去重。** 用感知哈希（pHash）检查划分之间的重复图。与正式测试图重复时保留测试侧副本，从训练或调参移除重复样本。训练与调参重叠时从训练侧移除。表情两个测试库之间的重叠按第 6 节处理。保存去重规则及排除计数。
-5. **检测失败要计数。** 以相应分区清单为总分母，报告目标匹配成功数、失败数、回退数和可评估预测数。回退到数据集自带裁剪的样本仍计入检测失败，可以参与有效属性预测的指标。
-6. **不做人脸跟踪或跨帧关联**（作业明确排除）。降频只在整帧层面做。
-7. **只在本地运行。** 不调用任何云端服务。
-8. **不提交**模型权重、数据集、人脸图片、嵌入或图库（`.gitignore` 排除 `models/ data/ gallery/`；`results/` 只提交去标识的汇总文件，如 `metrics.json`、`summary.csv` 和图）。
-9. **固定种子 42。** 【补做】主模型再跑种子 43、44，报均值 ± 标准差。
-10. **报告实际分子和分母。** 身份识别和系统测试的小样本指标写成 `k/n`，同时报告参与人数和会话数。
+1. **Split once.** Record sample paths, labels, split assignment, and SHA1 in `results/splits/<dataset>.csv`. Preserve official split provenance where available. After deduplication rules are finalized, generate the active manifest shared by all scripts.
+2. **Select only on validation data.** Early stopping, model selection, hyperparameter tuning, and threshold calibration all use validation data. UTKFace test, AffectNet in-domain test, BTFER, identity test photos, and the five system scenarios are reserved for independent evaluation. Before testing, record the config, splits, thresholds, and planned comparisons in `configs/frozen/<id>.toml` and run once under that frozen protocol. WIDER official val serves as development benchmark and detector selection set (see Section 4).
+   - Reruns are allowed in only two cases: (a) a confirmed bug in evaluation code; (b) an actual run deviated from the frozen config (e.g., mistyped threshold or wrong path), in which case restore the frozen values. Rerun only affected outputs.
+   - Changing models, thresholds, or hyperparameters constitutes re-selection: run the new selection on validation data, while keeping the original frozen test report tied to the prior frozen protocol.
+   - Before any rerun, notify the user of the bug, the governing frozen config, and which outputs will be rerun, then log the bug, fix, and updated results in `results/<id>/rerun.md`.
+   - `metrics.json` records the effective config, weight versions, split manifests, and threshold sources. Identity metrics also record the active gallery version.
+3. **Fix the offline detection config for attribute components.** Lock local `scrfd_10g_kps.onnx`, 640×640, score threshold 0.5, and NMS 0.4 in `configs/attribute_crop.toml`, following the resize, coordinate mapping, and `+1` convention verified in D0. Training, tuning, threshold calibration, in-domain testing, and cross-dataset testing share this config. Build caches after D0. Self-trained models use 224×224 5-point alignment with margin 0.25; pretrained baselines use their own crops and normalization. Self-trained models share BGR→RGB and ImageNet normalization across training, ONNX verification, and the app. Caches record the mapping among source images, target boxes, 5 landmarks, and crop status.
+   - **Dataset input adaptation.** For confirmed tightly cropped single-face images, pad black borders before detection: `p` times original width on left and right, `p` times original height on top and bottom. Select `p` solely on the deduplicated AffectNet tuning set (package val) among 25%, 50%, 75%, and 100%, holding detector, score threshold, and NMS fixed. Pick the `p` with the highest single-face match rate (smallest `p` on ties). The mapped box center must fall inside the original image; otherwise count as match failure. Test sets do not participate in selection. Record the chosen `p` with the input version and config, and apply the same rule across offline training, tuning, formal testing, and app config validation for AffectNet and BTFER. Subtract left/top padding from boxes and landmarks to recover original image coordinates before matching and cropping. Raw scene images and camera frames run per-frame detection directly. Fallback to dataset-provided crops is restricted to offline components.
+   - **Application config validation.** After Section 8 selects the app detector config, run one pass over the original attribute validation sets using the actual app pipeline. Both detector configs receive the same adapted inputs and run detection once each. Annotations are used only for post-hoc target matching. Report detection coverage under the given input adaptation, and compare age MAE, gender label macro-F1, and expression macro-F1 on samples matched with valid outputs by both pipelines. Calibrate `q`, `τ_g`, and `τ_e` on samples validly detected and predicted by the app config, and write them to `configs/app.toml` together with the weights, crop, and detector config. Existing predictions may be reused when input adaptation, models, and detector config are identical.
+4. **Deduplication.** Check cross-split duplicates via perceptual hash (pHash). When a sample duplicates a formal test image, keep the test copy and drop it from train or tuning. When train and tuning overlap, drop from train. Handle overlap between the two expression test sets per Section 6. Save deduplication rules and exclusion counts.
+5. **Count detection failures.** Use the full split manifest as the denominator; report target match successes, failures, fallbacks, and evaluable predictions. Samples falling back to dataset crops still count as detection failures, though they may enter valid attribute prediction metrics.
+6. **No face tracking or cross-frame association** (explicitly excluded by the assignment). Frame rate reduction operates only at whole-frame granularity.
+7. **Run locally only.** Call no cloud services.
+8. **Do not commit** model weights, datasets, face images, embeddings, or galleries (`.gitignore` excludes `models/`, `data/`, `gallery/`; `results/` commits only de-identified summaries such as `metrics.json`, `summary.csv`, and plots).
+9. **Fixed seed 42.** `[Optional]` Run main models on seeds 43 and 44 and report mean ± std.
+10. **Report exact numerators and denominators.** Express small-sample identity and system test metrics as `k/n`, together with volunteer and session counts.
 
 ---
 
-## 2. 最终应用
+## 2. Final Application
 
 ```mermaid
 flowchart LR
-    V["摄像头或视频"] --> D["检测人脸框、置信度与五个关键点"]
-    D --> I["112×112 对齐 → ArcFace → 身份"]
-    D --> A["模型规定的裁剪 → 外观年龄和性别标签"]
-    D --> E["模型规定的裁剪 → 面部表情"]
-    I --> U["对应人脸的框和标签"]
+    V["Camera or video"] --> D["Detect face boxes, scores, and 5 landmarks"]
+    D --> I["112×112 alignment → ArcFace → Identity"]
+    D --> A["Model-specific crop → Apparent age & gender label"]
+    D --> E["Model-specific crop → Facial expression"]
+    I --> U["Boxes and labels per face"]
     A --> U
     E --> U
-    U --> P["实时画面、性能统计和 JSONL 日志"]
+    U --> P["Live video, performance stats, and JSONL log"]
 ```
 
-- 每个处理帧检测一次。三个模块接收同一帧的检测结果，各自取所需的裁剪，把输出填回对应的 `FaceResult`。
-- 模型支持批量时，同一处理帧的多张脸一起推理。固定 batch=1 的模型逐张推理，在性能记录里注明。
-- 叠加显示：
-  - 每张脸显示人脸框和检测置信度。身份标签显示姓名或 `Unknown`。
-  - 次标签显示外观年龄区间 `[max(0, round(预测−q)), max(low, round(预测+q))]`（下界截到 0）、表情和概率、`gender label (dataset): …`。未定 q 时显示标为近似值的非负点估计。
-  - 低置信分类显示 `uncertain`。未得到预测时显示 `unavailable`。界面和日志区分这两种状态。
+- Run detection once per processed frame. All three modules receive the same frame's detections, extract their own crops, and write outputs back to the matching `FaceResult`.
+- When a model supports batching, infer all faces in the same processed frame in one batch. Fixed `batch=1` models run per face and are noted in performance records.
+- Overlay display:
+  - Every face shows a bounding box and detection confidence. Identity displays the name or `Unknown`.
+  - Secondary labels show apparent age interval `[max(0, round(pred−q)), max(low, round(pred+q))]` (lower bound clamped to 0), expression and probability, and `gender label (dataset): …`. When `q` is uncalibrated, display a non-negative approximate point estimate.
+  - Low-confidence classifications show `uncertain`; missing predictions show `unavailable`. UI and logs distinguish the two states.
 
 ---
 
-## 3. 开发顺序和验收
+## 3. Development Order and Acceptance
 
-### 版本 1｜摄像头身份识别【必做】
+### Version 1 | Camera Identity Recognition `[Required]`
 
-- 用现有的 SCRFD 和 `models/downloads/buffalo_s/w600k_mbf.onnx`。五点对齐到 112×112，输入为 RGB FP32、`(像素−127.5)/127.5`，输出特征做 L2 归一化。D0 可与版本 1 并行。 [InsightFace ArcFace 封装](https://github.com/deepinsight/insightface/blob/master/python-package/insightface/model_zoo/arcface_onnx.py#L28-L42)
-- **注册**按第 7 节的统一规则。说明并征得同意后，从摄像头或本地视频按源时间取最先满足条件的 5 帧。每帧只检出一张脸且能提取嵌入，相邻入选帧间隔 ≥0.5 s。将 5 份归一化特征取均值并再次归一化。完成采样后在 `gallery/` 为每人保存名字和模板，图库少于 20 人。
-- **识别**用余弦相似度，图库有模板时可查看最高分。V1 本地回放记录图库版本、top-1 候选和最高分。开发时用 `calibrate` 和与注册分开的片段定演示阈值，写入 `configs/app.toml`，另用独立片段验收；正式阈值按第 7 节由验证照片定出。
-  - **阈值**。最高分 ≥ τ 时：使用经验证照片定出的 τ 显示姓名（`confirmed`），使用默认 τ 显示 `<name> (default τ)`（`provisional`，仅作开发预览）；最高分 < τ 显示 `Unknown`。阈值取决于检测、对齐和嵌入配置，在 1:N 开集识别中也取决于图库：增删任何人都会改变误接收行为，定阈后新注册的人也不在验证探针里。因此实测 τ 只在识别配置和图库版本都与定阈时一致时使用，否则用 `recognition.default_tau`（默认 0.40，是开发阶段偏向拒识的保守默认值；开发时可用 `calibrate` 替换，正式评估由 `experiments.identity_photos --apply` 写入）。界面状态区区分默认阈值和实测阈值，日志记录当前图库版本、定阈时的图库版本、阈值来源和逐脸状态。身份测试和五个正式系统场景使用第 7 节的同一图库和配套验证阈值。
-- **删除**用 `python app.py delete --name X` 或 `python app.py clear`。
-- **验收**注册 A 后重启应用，用独立于注册和定阈的画面验证 A 显示名字、未注册的 B 显示 `Unknown`，两人同框时各自标签贴对框。再用本地视频验证一次。
+- Use existing SCRFD and `models/downloads/buffalo_s/w600k_mbf.onnx`. Align 5 landmarks to 112×112, RGB FP32 `(pixel−127.5)/127.5`, L2-normalize output embeddings. D0 can run in parallel with Version 1. [InsightFace ArcFace wrapper](https://github.com/deepinsight/insightface/blob/master/python-package/insightface/model_zoo/arcface_onnx.py#L28-L42)
+- **Enrollment** follows the unified rule in Section 7. After explanation and consent, capture the first 5 qualifying frames in source-time order from camera or local video: exactly one detected face with a valid embedding, spaced ≥0.5 s apart. Average the 5 unit embeddings and re-normalize. Save name and mean template under `gallery/` (fewer than 20 people).
+- **Recognition** uses cosine similarity and displays top-1 similarity when the gallery is non-empty. V1 local replay logs gallery version, top-1 candidate, and top similarity. During development, use `calibrate` on clips separate from enrollment to write a demo threshold to `configs/app.toml`, and verify on an independent clip. Formal thresholds come from validation photos per Section 7.
+  - **Threshold.** When top similarity ≥ τ: display the name (`confirmed`) if τ came from validated calibration, or `<name> (default τ)` (`provisional`, development preview only) if using default τ. When < τ, display `Unknown`. Because τ depends on detection, alignment, and embedding settings—and in 1:N open-set recognition also on the gallery, where adding/removing anyone shifts false-accept behavior and newly enrolled people never appeared as validation probes—validated τ applies only when both recognition config and gallery version match calibration. Otherwise fall back to `recognition.default_tau` (default 0.40, a conservative rejection-biased development default; replaceable via `calibrate` in development or written by `experiments.identity_photos --apply` for formal evaluation). Status UI distinguishes default vs. validated thresholds; logs record current gallery version, calibrated gallery version, threshold source, and per-face state. Identity testing and the five formal system scenarios share the Section 7 gallery and paired validated threshold.
+- **Deletion** via `python app.py delete --name X` or `python app.py clear`.
+- **Acceptance**: enroll person A, restart the app, verify on frames separate from enrollment and calibration that A displays their name, unenrolled B displays `Unknown`, and when both appear together each label attaches to the right box. Repeat once with a local video.
 
 ```powershell
 python app.py enroll --name PersonA --source 0
 python app.py live --source 0
 ```
 
-### 版本 2｜加入年龄、性别标签和表情【必做】
+### Version 2 | Add Apparent Age, Gender Label (Dataset-Defined), and Facial Expression `[Required]`
 
-- 先接入 `genderage.onnx` 和 FERPlus，按第 5、6 节的输入、类别顺序及分数口径接入。
-- B/E 的自训模型导出 ONNX 后可通过配置替换基线。应用可用预训练权重运行。性能选检测器前，基于各自离线验证集固定启用的属性模型，并记录各头的验证结果与选择理由。年龄与性别共用的模型以年龄 MAE 为主，另看性别 macro-F1。表情以 macro-F1 为主。
-- 对实际启用的模型和检测配置用第 1、5、6 节的验证流程定 q、τ_g、τ_e。冻结前如果更换模型或检测配置，重做受影响的选型实测和定阈。
-- **验收**两人同框时属性对应各自的框，每个模块开关切换一次，检查区间、低置信和不可用状态。
+- Integrate `genderage.onnx` and FERPlus first using the inputs, label ordering, and score definitions in Sections 5 and 6.
+- Once B/E self-trained models are exported to ONNX, swap baselines via config. The app remains runnable with pretrained weights only. Before performance-based detector confirmation, fix active attribute models using their offline validation sets and document per-head validation metrics and rationale. Shared age/gender models prioritize age MAE alongside gender macro-F1; expression prioritizes macro-F1.
+- Calibrate `q`, `τ_g`, and `τ_e` for the active models and detector config via Sections 1, 5, and 6. If models or detector config change before freezing, rerun affected measurements and calibrations.
+- **Acceptance**: with two people in frame, verify attributes match each box, toggle every module switch once, and check interval, `uncertain`, and `unavailable` states.
 
-### 版本 3｜操作界面、回放和性能【必做】
+### Version 3 | GUI, Replay, and Performance `[Required]`
 
-- **Tkinter 窗口**（标准库）：开始和停止、输入源选择、模块开关、注册、删除、清空图库。状态面板显示 FPS、各阶段延迟、CPU/内存、GPU 利用率和显存（有 NVML 时，缺少读数显示 N/A）。
-- 用 `python app.py live --source video.mp4 --no-gui --log out.jsonl` 回放。每个源帧记录帧号、源时间和 `processed` 标记，已处理帧再记录各阶段耗时、检测框与检测分数、模型输出及实际显示状态。身份显示与图库验证状态参照版本 1。视频用媒体时间，耗时用单调时钟。
-- **整帧降频**默认步长为 1。处理完成时同时更新整张画面和该帧的框。跳过时保持最近一次已处理的完整画面和框，日志将该源帧标为 `processed=false`。
-- **验收**在同一应用里完成注册、识别和删除。用相同配置和图库回放同一视频两次，按帧号对比人脸框和预测标签。
+- **Tkinter window** (standard library): start/stop, input source selection, module toggles, enrollment, deletion, and gallery clear. Status bar shows FPS, per-stage latency, CPU/memory, and GPU utilization/VRAM (when NVML is available; `N/A` otherwise).
+- Replay via `python app.py live --source video.mp4 --no-gui --log out.jsonl`. Every source frame logs frame index, source time, and `processed`; processed frames additionally log stage timings, boxes, detection scores, model outputs, and displayed states. Identity display and gallery validation state follow Version 1. Videos use media time; timings use a monotonic clock.
+- **Whole-frame step reduction** defaults to frame step 1. When a frame is processed, update the full image and its boxes together. When skipped, retain the last complete processed frame and boxes and log `processed=false`.
+- **Acceptance**: complete enroll, recognize, and delete in the same app. Replay the same video twice with identical config and gallery, comparing boxes and displayed labels by frame index.
 
 ---
 
-## 4. 检测评估（WIDER FACE val）
+## 4. Detection Evaluation (WIDER FACE val)
 
-**比较对象和理由**：SCRFD-10G、SCRFD-0.5G、YuNet。
-- SCRFD 是作业推荐的检测器族，有不同计算量的成员，适合研究速度和精度的权衡。
-- YuNet 极小，只跑 CPU，代表没有 GPU 的笔记本。
-- WIDER 官方 val 用作公开检测开发基准，D2 的结果也用于选应用检测配置。首轮全量评估前记录模型、尺寸、阈值和评估规则，报告注明 WIDER val 参与选型。最终应用效果用第 7、8 节的独立素材检验。
+**Candidates and rationale**: SCRFD-10G, SCRFD-0.5G, YuNet.
+- SCRFD is the assignment-recommended detector family with multiple compute budgets for studying speed–accuracy trade-offs.
+- YuNet is tiny and CPU-only, representing laptops without a discrete GPU.
+- WIDER official val serves as the public detection benchmark and D2 detector candidate selector. Record models, input sizes, thresholds, and evaluation rules before the first full run, and state in the report that WIDER val participated in selection. Final app behavior is checked on independent footage in Sections 7 and 8.
 
-| ID | 内容 | 级别 |
+| ID | Description | Priority |
 |---|---|---|
-| D0 | **SCRFD 推理对照（卡口，D1 之前）**，见本表下方说明 | 必做 |
-| D1 | 三个模型统一 640×640 letterbox、候选分数门槛 0.02 和 NMS 阈值 0.4，各自保留原生 NMS 约定（YuNet 的 `top_k=5000`）。计算 Easy/Medium/Hard AP 和 PR，按下文指定的 Python 参照复核。发布数字用于诊断，偏离约 1 AP 点时排查并记录来源、偏差与原因 | 必做 |
-| D2 | 320/480/640 × 三个模型，960【补做】。AP 沿用 D1，延迟沿用 D4。复用 D1 的 640 预测。用 AP–延迟曲线筛出 2–3 个 SCRFD 候选，应用 FPS 按第 8 节实测 | 必做 |
-| D3 | 按人脸高度、姿态、遮挡等标注属性报告召回率。按每图有效人脸数 1、2–5、6–20、>20 分组，以组内各图全部有效人脸为 GT 正例，invalid 框参与匹配但作为忽略区域。P/R 和分组召回用检测器原始分数 0.5，分组 AP 用 0.02 候选扫描 PR | 必做 |
-| D4 | 原始分数阈值 0.5、NMS 阈值 0.4。预读固定 200 张样图，同顺序循环。预热 50 次、计时 500 次，报告单次检测总耗时中位数和 p95。三者都报 CPU，SCRFD 另报 GPU。测时与训练分开 | 必做 |
-| D4+ | SCRFD 耗时拆成预处理、推理、后处理三段 | 补做 |
-| D5 | 小脸、大姿态、重遮挡各选 1 张典型失败图，GT 画绿框，检测结果画红框并解释原因。有余量时扩为各 4 张 | 必做 |
+| D0 | **SCRFD inference parity check (gate before D1)**; see below | Required |
+| D1 | 640×640 letterbox, candidate score threshold 0.02, NMS 0.4 for all three models, keeping native NMS conventions (YuNet `top_k=5000`). Compute Easy/Medium/Hard AP and PR, verified against the Python reference below. Published figures are diagnostic only; investigate and document causes if deviation reaches ~1 AP point | Required |
+| D2 | 320/480/640 × three models; 960 `[Optional]`. AP follows D1; latency follows D4; reuse D1 640 predictions. Screen 2–3 SCRFD candidates on the AP–latency curve; measure app FPS per Section 8 | Required |
+| D3 | Report recall grouped by face height, pose, occlusion, etc. Group images by valid face count (1, 2–5, 6–20, >20), treating all valid faces in each group as GT positives and invalid boxes as ignore regions. Use raw score 0.5 for P/R and grouped recall, and 0.02 candidates for grouped AP PR sweeps | Required |
+| D4 | Raw score 0.5, NMS 0.4. Preload 200 fixed images and cycle in identical order. 50 warmups, 500 timed runs; report median and p95 per-frame detection latency. Report CPU for all three and GPU for SCRFD. Run separately from training | Required |
+| D4+ | Break SCRFD latency into preprocess, inference, and postprocess | Optional |
+| D5 | Pick 1 typical failure image each for small faces, large pose, and heavy occlusion (green GT, red predictions) and explain causes; expand to 4 per category if time permits | Required |
 
-**D0 SCRFD 推理对照**。参照 InsightFace 的 ONNX 示例 `detection/scrfd/tools/scrfd.py`。将固定版本放入 `tests/third_party/scrfd_ref.py`，记录上游 commit，保留文件头和该目录的 Apache-2.0 许可证。移除未使用的 `import onnx` 时在副本中注明。 [ONNX 推理示例](https://github.com/deepinsight/insightface/blob/master/detection/scrfd/tools/scrfd.py) · [目录许可证](https://github.com/deepinsight/insightface/blob/master/detection/scrfd/LICENSE)
-1. **采用同一 ONNX 推理口径。** SCRFD 缩放尺寸用 `int()` 截断，坐标按 `det_scale = new_height / 原图高` 回映。SCRFD NMS 的面积和交集宽高采用 `+1`，默认阈值 0.4，与 InsightFace 的 ONNX 部署示例一致。YuNet 可共用实际补边画布，坐标按自身实际的横纵缩放比例回映，并使用 OpenCV 自带的 NMS。改完用现有 demo 验证画框和五点对齐。
-2. **必过的解码对照。** 固定约 20 张 WIDER val 图，写入清单，包含横竖图和不同脸尺寸。对 10G、0.5G 各用本地同一份 ONNX 和 CPU 后端，两边输入同一张 640×640 补边画布。先核对归一化后的输入张量，再给参照和项目的实际解码路径共享同一份 ONNX 原始输出。NMS 前按 stride 和 anchor 的顺序比对分数 ≥ 0.02 的候选，要求数量和分数一致，框与五点最大绝对误差 < 1e-3 px。差异沿输入张量、原始输出、候选筛选和解码顺序定位。
-3. **必过的 NMS 单测。** 用分数不同的人工重叠框验证保留索引，包括宽高仅几像素的小框。以 `+1` 约定手算期望结果，并与参照实现核对。
-4. **端到端附加检查。** 两边直接跑同一组原图，记录最终框数量及一一匹配的差异，参考容差为 IoU > 0.99、分数差 < 1e-4。遇到差异时记录缩放、坐标回映或同分框排序等原因。D1 的前置条件是第 2、3 项通过。
+**D0 SCRFD inference parity check**. Reference InsightFace's ONNX example `detection/scrfd/tools/scrfd.py`. Place a pinned copy at `tests/third_party/scrfd_ref.py`, recording the upstream commit and retaining the header and Apache-2.0 license; note removal of unused `import onnx`. [ONNX inference example](https://github.com/deepinsight/insightface/blob/master/detection/scrfd/tools/scrfd.py) · [Directory license](https://github.com/deepinsight/insightface/blob/master/detection/scrfd/LICENSE)
+1. **Unify ONNX inference conventions.** Truncate SCRFD resized dimensions with `int()` and rescale coordinates by `det_scale = new_height / orig_height`. SCRFD NMS area and intersection width/height use `+1` and default threshold 0.4, matching InsightFace's ONNX example. YuNet may share the padded canvas, maps coordinates by its own x/y scales, and uses OpenCV's built-in NMS. Verify boxes and 5-point alignment in the demo after updates.
+2. **Mandatory decode check.** Pin ~20 WIDER val images (landscape, portrait, varied face sizes) in a manifest. Run 10G and 0.5G on CPU with the same local ONNX model and identical 640×640 letterboxed canvas. Verify normalized input tensors first, then feed identical raw ONNX outputs into both the reference and project decode paths. Compare pre-NMS candidates (score ≥ 0.02) in stride/anchor order: counts and scores must match, and box/5-point max abs error must be < 1e-3 px. Isolate any discrepancy along input tensor, raw output, filtering, or decode order.
+3. **Mandatory NMS unit test.** Verify retained indices on synthetic overlapping boxes with distinct scores, including few-pixel boxes, checking against hand-computed `+1` expectations and the reference implementation.
+4. **End-to-end check.** Run both paths directly on the same raw images and record final box counts and 1-to-1 differences (reference tolerance: IoU > 0.99, score diff < 1e-4). Document any differences from scaling, coordinate mapping, or tie ordering. Items 2 and 3 gate D1.
 
-InsightFace 的发布评估入口用 `test_widerface.py`、PyTorch `.pth` 和 mmdet。公开 10G KPS 与 500M KPS 的 `test_cfg` 都使用 NMS IoU 0.45，经 MMCV 执行，项目 D1 使用 ONNX 示例的 `+1` 与 0.4。记录这一推理链和 NMS 设置差异作为发布 AP 偏差的排查依据。 [WIDER 评估入口](https://github.com/deepinsight/insightface/tree/master/detection/scrfd#widerface-evaluation) · [10G KPS 配置](https://github.com/deepinsight/insightface/blob/master/detection/scrfd/configs/scrfd/scrfd_10g_bnkps.py#L217-L233) · [500M KPS 配置](https://github.com/deepinsight/insightface/blob/master/detection/scrfd/configs/scrfd/scrfd_500m_bnkps.py#L200-L216)
+InsightFace's published evaluation uses `test_widerface.py`, PyTorch `.pth`, and mmdet; public `test_cfg` for 10G KPS and 500M KPS uses NMS IoU 0.45 via MMCV, whereas our D1 uses the ONNX example's `+1` and 0.4. Document this inference-chain and NMS difference when interpreting gaps from published AP. [WIDER eval entry](https://github.com/deepinsight/insightface/tree/master/detection/scrfd#widerface-evaluation) · [10G KPS config](https://github.com/deepinsight/insightface/blob/master/detection/scrfd/configs/scrfd/scrfd_10g_bnkps.py#L217-L233) · [500M KPS config](https://github.com/deepinsight/insightface/blob/master/detection/scrfd/configs/scrfd/scrfd_500m_bnkps.py#L200-L216)
 
-**D1 评估对照**。把同一上游版本的 `mmdet/core/evaluation/widerface.py` 放入 `tests/third_party/widerface_ref.py`，保留署名、Apache-2.0 许可及兼容变更记录。为 NumPy 2 替换旧的 `np.int`、`np.float`。两套实现都将零有效预测的 PR 点精确率记为 0，避免参照代码计算 0/0。Windows 下用有 `__main__` 守卫的入口调用 `wider_evaluation(pred, gt_path, iou_thresh=0.5)`。
-使用 D1 已保存的 10G 全量原始预测，按事件和图像基名组织为分数降序的 `(x,y,w,h,score)` 数组，为无检测图像保留空数组。参照入口在同一个临时目录读四份 MAT。两边分别读取预测的独立副本做全局 min-max 归一化。易、中、难三个未舍入 AP 均须有限，0–1 尺度的绝对差各 < 1e-6。把两边函数返回的结果写入 `metrics.json`，保留原始分数给 D3。 [Python 参照入口](https://github.com/deepinsight/insightface/blob/master/detection/scrfd/mmdet/core/evaluation/widerface.py#L322-L450)
+**D1 evaluator parity check**. Place the same upstream commit's `mmdet/core/evaluation/widerface.py` at `tests/third_party/widerface_ref.py`, preserving attribution, Apache-2.0 license, and compatibility notes (replacing deprecated `np.int`/`np.float` for NumPy 2). Both implementations assign precision 0 when a PR point has zero valid predictions, avoiding 0/0. Invoke `wider_evaluation(pred, gt_path, iou_thresh=0.5)` inside a `__main__` guard on Windows.
+Using saved full 10G raw predictions from D1 grouped by event and image basename as score-descending `(x,y,w,h,score)` arrays (empty arrays for no-detection images), run the reference on the four MAT files in a temporary directory. Both sides read independent prediction copies for global min-max normalization. Unrounded Easy/Medium/Hard APs must be finite with absolute difference < 1e-6 on the 0–1 scale. Record both outputs in `metrics.json` and retain raw scores for D3. [Python reference evaluator](https://github.com/deepinsight/insightface/blob/master/detection/scrfd/mmdet/core/evaluation/widerface.py#L322-L450)
 
-WIDER 基础 MAT 给出按事件与文件排列的脸框和属性。D1 从难度 MAT 取 1-based 正例索引，匹配用参照的 `+1` IoU 与 0.5 门槛。按分数匹配最大 IoU 的 GT，难度子集外标注作忽略区，重复命中有效框记误检，漏检保留在召回分母。D3 读取基础 MAT 的属性和 invalid 标记，报告各组有效 GT 数。图片人数分组只统计至少有一张有效 GT 的图，零张的图片数单列。人脸高度分箱用 `<16`、`[16,32)`、`[32,64)`、`[64,128)`、`≥128` px。 [WIDER 参考实现](https://github.com/deepinsight/insightface/blob/master/detection/scrfd/mmdet/core/evaluation/widerface.py#L235-L296)
+The base WIDER MAT lists boxes and attributes by event and image. D1 reads 1-based positive indices from the difficulty MATs and matches using reference `+1` IoU at 0.5. Predictions match highest-IoU GT in descending score order; annotations outside the difficulty subset act as ignore regions; duplicate hits on valid GT count as false positives; missed GTs stay in the recall denominator. D3 reads base MAT attributes and `invalid` flags, reporting valid GT counts per group. Crowd-size grouping counts images with at least one valid GT and reports zero-GT image count separately. Face-height bins are `<16`, `[16,32)`, `[32,64)`, `[64,128)`, and `≥128` px. [WIDER reference matching](https://github.com/deepinsight/insightface/blob/master/detection/scrfd/mmdet/core/evaluation/widerface.py#L235-L296)
 
-**A1 对齐消融**【必做】。使用主图库的五张注册照片和全部验证照片，两种裁剪从同一组检测结果出发。无对齐对照以检测框中心取正方形，边长 `max(w,h)`，在原图上双线性采样为 112×112，越界补黑。样本、嵌入模型和模板规则固定，比较闭集 Rank-1 和正确匹配相似度。同时用应用的工作阈值（在对齐分支的验证探针上定出，偏向对齐分支）和各分支在自己验证探针上重定的 τ 比较识别结果。只用验证照片，测试照片留给最终评估。由 `experiments/identity_photos.py` 一并输出到 `align_ablation/`。【补做】在 AffectNet 调参集做表情对照。
+**A1 alignment ablation** `[Required]`. Using the main gallery's 5 enrollment photos and all validation photos, build both crops from the same detection results. The unaligned baseline takes a square centered on the detection box with side `max(w,h)` and bilinearly resamples from the raw image to 112×112 (black border outside bounds). Hold samples, embedding model, and template rules fixed; compare closed-set Rank-1 and genuine match similarity. Compare recognition both at the app threshold (fitted on aligned validation probes, favoring the aligned branch) and at each branch's own validation-calibrated τ. Use validation photos only, keeping test photos for final evaluation. Output to `align_ablation/` via `experiments/identity_photos.py`. `[Optional]` Expression alignment ablation on AffectNet tuning set.
 
 ---
 
-## 5. 外观年龄与性别标签
+## 5. Apparent Age and Gender Label (Dataset-Defined)
 
-### 数据【必做】
-- 优先用 **UTKFace 原始 in-the-wild 图片**，以便评估原图检测覆盖率和成像条件。原图版无法取得时可用作业列出的对齐版，统一使用该版本划分、训练与评估，覆盖率标为已裁剪输入。
-- 官方 68 点文件的下载链接已失效（2026-11-18 核查），项目不使用 68 点，也不使用来源无法核实的第三方转存。原图按固定检测配置检测，只检出一张脸时作为标注目标，零张或多张记为匹配失败，计入覆盖率分母。单脸检出只是目标匹配的近似，漏检其他人时可能误用同框人脸，写进局限。紧裁剪的对齐版先按第 1 节补边后检测，框和五点回映原图。补边检测仍未匹配目标时，离线组件可用已知单脸的对齐原裁剪回退，按第 1 节计数。 [UTKFace 官方说明](https://susanqq.github.io/UTKFace/#parse-landmarks)
-- 用 SHA1 和 pHash（汉明距离 ≤4）去重。重复组的年龄、性别或种族标注发生冲突时排除该组并记录。按年龄组与性别标签分层为 70/15/15，种子 42。先写分区清单，再检测和裁剪。检测失败仍保留在分区清单中，用于计算覆盖率。
-- UTKFace 没有身份标签，同一个人可能同时出现在训练和测试集里，这一点写进局限。
-- 年龄组：0–2、3–9、10–19、20–29、30–39、40–49、50–59、60–69、70+。
+### Data `[Required]`
+- Prefer **UTKFace original in-the-wild images** to evaluate raw-image detection coverage and imaging conditions. If unavailable, use the aligned release listed in the assignment consistently across splitting, training, and evaluation, labeling coverage as pre-cropped input.
+- The official 68-landmark download link is dead (verified 2026-11-18); neither 68 landmarks nor unverified third-party mirrors are used. Detect on raw images with the fixed offline config; accept as target only when exactly one face is detected, counting zero or multiple detections as match failure in the coverage denominator. Single-face matching is an approximation that could pick the wrong person if another face is missed; note this in limitations. For tightly cropped aligned inputs, apply Section 1 padding before detection and map boxes/landmarks back; offline components may fall back to known single-face original crops, counted per Section 1. [UTKFace official notes](https://susanqq.github.io/UTKFace/#parse-landmarks)
+- Deduplicate using SHA1 and pHash (Hamming distance ≤ 4). Exclude duplicate groups with conflicting age, gender, or race labels and log exclusions. Stratify 70/15/15 by age group and gender label with seed 42. Write split manifests before detection and cropping; keep detection failures in the manifest for coverage calculation.
+- UTKFace has no identity labels, so the same person can appear in both train and test; document in limitations.
+- Age groups: 0–2, 3–9, 10–19, 20–29, 30–39, 40–49, 50–59, 60–69, 70+.
 
-### 模型
-| ID | 内容 | 级别 |
+### Models
+| ID | Description | Priority |
 |---|---|---|
-| B0 | 本地 InsightFace `genderage.onnx`。以检测框为中心取边长 `1.5 × max(w,h)` 的正方形，双线性采样到 96×96，越界补黑，送入 RGB FP32 0–255（图内已做归一化）。年龄输出乘 100，保留浮点用于指标。前两维是性别 logits，交换为 UTKFace 的 `0=male、1=female` 后做 softmax。预训练数据可能与 UTKFace 重叠。 [封装](https://github.com/deepinsight/insightface/blob/master/python-package/insightface/model_zoo/attribute.py#L23-L87) · [标签映射](https://github.com/deepinsight/insightface/blob/master/python-package/insightface/app/common.py#L41-L45) | 必做 |
-| B2 | MobileNetV3-Large（ImageNet 预训练），多任务：共享骨干 + 性别头 + 年龄头。比较两种年龄头：**L1 回归**和**年龄组分类**。分类时每组的点估计取训练集该组的年龄中位数（70+ 是开口组，没有组中点）。AdamW，余弦学习率，最多 30 个 epoch，按 val MAE 早停，混合精度；增强用水平翻转、轻度颜色抖动、±5% 平移缩放 | 必做 |
-| B2-DLDL | 输出范围覆盖 UTKFace 的 0–116 岁。使用高斯标签分布 σ=2，KL 损失 + 期望值上的 L1 | 补做 |
-| B2-ConvNeXt | 在最好的年龄头上换 ConvNeXt-Tiny，比较精度和延迟 | 补做 |
-| B1 | 冻结 ArcFace 嵌入 + 线性头 | 补做 |
-| FG-NET | 1002 张全部只作跨库测试，不训练不调参（与文献中留一人法的数字不可比） | 补做 |
+| B0 | Local InsightFace `genderage.onnx`. Square crop of side `1.5 × max(w,h)` centered on box, bilinearly resized to 96×96 with black border, RGB FP32 0–255 (in-graph normalization). Multiply age output by 100 and keep float for metrics. Permute the first two gender logits to UTKFace order `0=male, 1=female` before softmax. Pretraining data may overlap with UTKFace. [Wrapper](https://github.com/deepinsight/insightface/blob/master/python-package/insightface/model_zoo/attribute.py#L23-L87) · [Label mapping](https://github.com/deepinsight/insightface/blob/master/python-package/insightface/app/common.py#L41-L45) | Required |
+| B2 | ImageNet-pretrained MobileNetV3-Large, multi-task: shared backbone + gender head + age head. Compare two age heads: **L1 regression** and **age-group classification**. For classification, point estimate equals each group's training median age (70+ is open-ended with no midpoint). AdamW, cosine LR, up to 30 epochs, early stopping on val MAE, mixed precision; augmentations: horizontal flip, mild color jitter, ±5% shift/scale | Required |
+| B2-DLDL | Output range covering UTKFace 0–116 yr, Gaussian label distribution σ=2, KL loss + L1 on expected value | Optional |
+| B2-ConvNeXt | Swap backbone to ConvNeXt-Tiny on the best age head to compare accuracy and latency | Optional |
+| B1 | Frozen ArcFace embedding + linear head | Optional |
+| FG-NET | All 1,002 images used solely for cross-dataset testing, no training or tuning (not comparable to leave-one-person-out literature scores) | Optional |
 
-MobileNetV3-Large 是带 torchvision 预训练权重的紧凑 CNN。多人同框的实时速度以整套应用的实测为准。
+MobileNetV3-Large is a compact CNN with torchvision pretrained weights; multi-face real-time speed is governed by full-application benchmarks.
 
-### 指标【必做】
-- **年龄**：MAE、RMSE、分组 MAE、年龄组混淆矩阵；按性别标签和 UTKFace 种族标签分组的 MAE（用于人群差异分析）。
-- **性别标签**：每类 precision/recall/F1、混淆矩阵；按种族和年龄组分组的 recall。
-- **覆盖率**以清单中该分区的全部样本作分母，记录成功匹配数和失败数。MAE 和分类指标在获得有效裁剪的样本上计算。
-- **成像条件**：在验证集确定输入图人脸尺寸、裁剪亮度、拉普拉斯方差和五点偏航代理量的分箱，再在测试集按箱报 MAE 与样本数。把五点偏航作为姿态代理，在缺少关键点时单列。
-- 【补做】合成扰动（缩小到 32 px、变暗、模糊、下半脸遮挡）前后的变化；bootstrap 置信区间。
+### Metrics `[Required]`
+- **Age**: MAE, RMSE, per-group MAE, age-group confusion matrix; MAE broken down by gender label and UTKFace race label (for demographic disparity analysis).
+- **Gender label**: per-class precision/recall/F1, confusion matrix; recall broken down by race and age group.
+- **Coverage**: denominator is all split manifest samples; report matched and failed counts. Compute MAE and classification metrics on valid crops.
+- **Imaging conditions**: define bins on validation for face size, crop brightness, Laplacian variance, and 5-point yaw proxy, then report test MAE and counts per bin (separating missing-landmark samples for yaw proxy).
+- `[Optional]` Changes under synthetic perturbations (downscale to 32 px, darken, blur, lower-face occlusion); bootstrap confidence intervals.
 
-### 不确定度【必做】
-- **年龄区间**在验证集取绝对误差的 80% 分位数 q。令预测年龄为 a，界面与测试覆盖率计算都用 `[low, high]`，其中 `low = max(0, round(a−q))`、`high = max(low, round(a+q))`（下界截到 0），测试同时报告平均区间宽度。【补做】DLDL 用归一化残差计算 q，将该样本的半宽改为 `q × 预测标准差` 后按同样规则取整。
-- **性别标签**使用 softmax 的最大概率。在验证集从有接受样本的候选中取满足接受样本错误率 ≤ 3% 的最小 τ_g（原定 ≤ 5%；`B2_regression` 验证准确率已约 95%，5% 时 τ_g 退化为约 0.50、几乎不拒识，在验证集比较 1%–5% 后改为 3%，见 `results/threshold_sensitivity/`）。概率低于 τ_g 时显示 `uncertain`。没有可用阈值时全部显示 `uncertain`。测试报告接受比例、接受样本的准确率和风险–覆盖曲线，检测覆盖率另报。
+### Uncertainty `[Required]`
+- **Age interval**: set `q` to the 80th percentile of validation absolute error. For predicted age `a`, both UI and test coverage use `[low, high]` with `low = max(0, round(a−q))` and `high = max(low, round(a+q))` (clamped at 0); test also reports mean interval width. `[Optional]` DLDL computes `q` on normalized residuals with half-width `q × predicted std`, rounded identically.
+- **Gender label**: use max softmax probability. On validation, choose the smallest `τ_g` (with non-empty accepted set) keeping accepted error rate ≤ 3% (originally ≤ 5%; because `B2_regression` reaches ~95% val accuracy, 5% collapsed `τ_g` to ~0.50 with almost no abstention, so after comparing 1%–5% on val it was set to 3%, `τ_g ≈ 0.9891`; see `results/threshold_sensitivity/`). Display `uncertain` below `τ_g`, or on all faces if no threshold exists. Test reports acceptance rate, accepted accuracy, and risk–coverage curve, with detection coverage reported separately.
 
 ---
 
-## 6. 面部表情
+## 6. Facial Expression
 
-### 数据【必做】
-1. 下载后先检查并汇报：AffectNet（Kaggle aligned 版本）和 BTFER 的目录结构、类别编号、各划分每类的数量、图片尺寸、是否已经对齐，每个数据集抽 16 张做成拼图。确认后再往下做。
-2. **类目取两个测试库共有的七类**（neutral, happy, sad, surprise, fear, disgust, anger）。分别核对原始标签映射，去掉 contempt 和其他类，训练和两个测试使用同一标签顺序。
-3. **划分**：
-   - 使用作业指定的 Kaggle 发布包 `yakhyokhuja/affectnetaligned`。发布页说明它是 AffectNet 的子集，图片已改名，没有对应官方分区和标签的清单，因此直接沿用包内的 train/val/test：train 训练，val（约每类 100 张）作**调参集**，test 作库内测试。报告注明分区来自发布包，无法确认为官方划分，库内结果不与文献数字直接比较。
-   - 包内类别只有编号 0–7。先每类抽 16 张人工确认编号对应的表情，再写标签映射。
-   - 训练集和调参集分别与两个测试集做 pHash 去重，三个分区之间也互相检查。库内与跨库测试若有相同图，保留 AffectNet 测试侧，BTFER 独立结果排除这些重叠图并记录各类排除数。
-   - BTFER 有官方 test 就用该分区，发布包只有一组时用整库；只评估。冻结前核对两个测试分区的类别覆盖。两套测试共享 E1 权重、固定离线配置和 AffectNet 调参集上确定的 τ_e。
-4. **预处理**。按第 1 节用固定检测器，并为已确认紧裁剪的 AffectNet 或 BTFER 单脸图统一补边。补边后仍未匹配目标时，离线组件可用数据集自带的裁剪图做模型规定的缩放，记为回退。按是否补边报告目标匹配数、检测失败数、回退数和不可用数。
+### Data `[Required]`
+1. After downloading, inspect and report AffectNet (Kaggle aligned release) and BTFER: folder layout, class IDs, per-split per-class counts, image sizes, alignment status, and a 16-image contact sheet per dataset before proceeding.
+2. **Use the seven classes shared by both test sets** (`neutral`, `happy`, `sad`, `surprise`, `fear`, `disgust`, `anger`). Verify raw label mappings, drop `contempt` and any other classes, and apply one label order across training and both tests.
+3. **Splits**:
+   - Use the assigned Kaggle release `yakhyokhuja/affectnetaligned`. As documented on its page, it is a renamed subset without official split manifests, so keep its train/val/test as-is: train for training, val (~100/class) as **tuning set**, test as in-domain test. Note release provenance in the report and do not compare in-domain scores directly against literature benchmarks.
+   - Package classes are numbered 0–7; manually inspect 16 images per class to verify the mapping before writing config.
+   - Deduplicate train and tuning against both test sets and against each other via pHash. If AffectNet test and BTFER share images, keep them in AffectNet test and exclude overlaps from independent BTFER scoring, recording per-class exclusion counts.
+   - Use BTFER's official test split if present, or the entire release if single-partition; evaluate only. Verify class coverage before freezing. Both test sets share E1 weights, fixed offline config, and `τ_e` calibrated on AffectNet tuning set.
+4. **Preprocessing**. Run the fixed detector per Section 1 with uniform padding for confirmed tight-cropped AffectNet/BTFER faces. If padded detection still fails to match a target, offline components may fall back to the dataset crop resized to model input and count it as fallback. Report target matches, detection failures, fallbacks, and unavailables by padding setting.
 
-### 模型
-| ID | 内容 | 级别 |
+### Models
+| ID | Description | Priority |
 |---|---|---|
-| E0 | FERPlus 预训练 ONNX。用 A1 的无对齐框裁剪方法，输出 64×64 灰度 FP32（0–255，回退时用数据集裁剪图）。删去 contempt 的 logit，映射到统一七类后做 softmax。AffectNet 与 BTFER 都是该零训练基线的外部数据。 [FERPlus 模型卡](https://github.com/onnx/models/blob/main/validated/vision/body_analysis/emotion_ferplus/README.md#inference) | 必做 |
-| E1 | MobileNetV3-Large（ImageNet 预训练）7 类微调，224 输入。**按类别频率倒数加权的交叉熵** + label smoothing 0.1，按调参集 macro-F1 选模型 | 必做 |
-| E1-消融 | 去掉类别权重，沿用基线的平滑、划分、种子和训练设置，只在调参集比较 | 必做 |
-| E1-ConvNeXt | 换 ConvNeXt-Tiny 骨干 | 补做 |
-| 校准 | 在调参集上做 temperature scaling，报告前后的 ECE | 补做 |
-| E2 | 冻结 ArcFace 嵌入 + 逻辑回归 | 补做 |
+| E0 | Pretrained FERPlus ONNX. Unaligned box crop per A1 resized to 64×64 grayscale FP32 (0–255; dataset crop on fallback). Drop `contempt` logit, permute to the unified 7 classes, then apply softmax. Both AffectNet and BTFER are external data for this zero-training baseline. [FERPlus model card](https://github.com/onnx/models/blob/main/validated/vision/body_analysis/emotion_ferplus/README.md#inference) | Required |
+| E1 | ImageNet-pretrained MobileNetV3-Large fine-tuned on 7 classes at 224 input. **Inverse-frequency-weighted cross-entropy** + label smoothing 0.1; select checkpoint by tuning-set macro-F1 | Required |
+| E1-ablation | Remove class weights while keeping smoothing, split, seed, and training settings identical; compare on tuning set only | Required |
+| E1-ConvNeXt | Swap backbone to ConvNeXt-Tiny | Optional |
+| Calibration | Temperature scaling on tuning set; report ECE before and after | Optional |
+| E2 | Frozen ArcFace embedding + logistic regression | Optional |
 
-先按实际发布包统计各类样本。按逆频率加权旨在提高少数类的训练贡献，效果以和不加权对照的验证 balanced accuracy、macro-F1 为准。
+Count actual class frequencies in the release first. Inverse-frequency weighting targets minority-class contribution; judge effectiveness by validation balanced accuracy and macro-F1 against the unweighted ablation.
 
-### 指标【必做】
-两个测试集分别报告 accuracy、balanced accuracy、macro precision/recall/F1、每类 recall、按行归一化的混淆矩阵和最常见的 5 对混淆。对每个评估模型，用 AffectNet 调参集的全部有效预测定 τ_e，最大类别概率降序第 `ceil(0.8 × n)` 位作为阈值。概率 ≥ τ_e 的样本接受，同分并入。没有有效预测时记录阈值不可定。测试分别报告有效预测内的接受比例和接受样本错误率，检测覆盖率另报。应用显示阈值按第 1 节在实际应用配置下另定。
-
----
-
-## 7. 身份识别与 Unknown 拒识
-
-### 采集【必做】
-- 身份数据用志愿者自己的手机照片，不在应用里录视频。每位志愿者先签同意书，按人分文件夹放到本地 `data/identity/photos/<名字>/`。文件夹名就是图库名字。有 `enroll/` 的人注册，没有的人作为未注册者。
-  - **注册照片** `enroll/frontal|yaw|smile/`：建议正脸 5 张、左右转头 2 张、微笑 2 张。只用“只有一张脸、人脸短边 ≥ 56 px”的照片，与应用 `Enroll` 同一规则。至少要有 5 张可用照片。三种姿态都有时，主模板按正脸、转头、微笑轮流取 5 张；正脸满 5 张才能做“全正脸 vs 混合”对照。
-  - **验证照片** `val/`：只用于定 τ，至少含 1 名注册者和 1 名未注册者。
-  - **测试照片** `test/frontal|yaw|far|dark|occluded/`：子文件夹名即条件，直接放在 `test/` 的照片记为 `unspecified`。未注册者也要有测试照片。
-  - 验证和测试照片与注册照片分开时间或地点拍，避免几乎相同的照片跨集合。HEIC/HEIF 先转 JPG，读图时应用 EXIF 方向。
-- **为什么用照片**：作业要求在不同表情、姿态和光照下为每人采集多张图像，照片可以由志愿者自己完成，不需要约多次录制；集合由文件夹分开，脚本按文件夹决定用途。代价是手机照片通常比笔记本摄像头更清晰，结果可能偏乐观，摄像头下的识别由第 8 节的场景 4、5 补充验证。
-- 脚本记录每张照片的检测和特征提取状态（无脸、多脸、人脸过小、提取失败）。尺寸实验只用 `test/frontal`（或 `unspecified`）中原始脸宽 ≥ 112 px 的照片。照片放本地，按同意书清理。
-
-### Unknown 探针【必做】
-
-1. 验证和测试优先使用不同的未注册者，两者均在主图库之外。4 人时可安排 2 人注册、1 人只拍验证照片、1 人只拍测试照片。主图库供验证、测试和正式系统场景共用，阈值与图库版本、检测、对齐和嵌入配置一起记录。
-2. 志愿者较少时，同一名未注册者可以同时出现在验证和测试中，但照片要分开拍，并在报告中说明。单人图库重点报告识别与拒识。两位已注册者同框、未见过的未注册者等正式场景如缺材料，分别报告限制和未验证的要求。
-3. 【待定】公开研究人脸库（例如 LFW）只可用作未注册探针，验证和测试使用不同身份。正式系统的未注册场景使用同意参与的真人录像。
-
-### 方法
-- 【必做】`w600k_mbf`（MobileFaceNet，ArcFace 损失训练）+ 均值模板 + 余弦相似度。
-- 【补做】`w600k_r50` 对比和保留全部嵌入的模板对照。每个嵌入模型与模板方案分别在验证照片上定阈值，冻结后在测试照片上评估。
-
-### 阈值与指标【必做】
-- 组件识别指标以成功提取特征的探针为分母。已注册探针最高分低于 τ 计为误拒，达到 τ 后分正确识别和认错名字。每个未注册探针查询整个图库一次，最高分 ≥ τ 计一次误接收。FAR 是误接收除以有效未注册探针数。FRR 是误拒除以有效已注册探针数。检测和提取失败单列，并报告有效探针占全部照片的比例。
-- **只用验证照片选 τ**。在有效未注册探针和 top-1 身份错误的已注册探针中取最高相似度为 `b`。在 top-1 正确且分数高于 `b` 的已注册探针中取最低相似度为 `c`。取 `τ = (b+c)/2`，在优先保证验证集零误接收和零认错的约束下，保留尽可能多的正确识别。记录 `b`、`c`、`τ`。
-- 验证照片缺少有效未注册探针，或没有高于 `b` 的正确匹配分数时，记为未得到可用阈值并报告原因，脚本不写入应用配置，正式身份验收标为未验证。
-- **测试照片使用正式图库和固定 τ**。报告闭集 Rank-1、正确识别、误拒、误接收、认错名字和有效探针覆盖率，各项给出 `k/n`，另按条件和按人分组。记录人数、图库规模及版本、模型和阈值。FAR/FRR–τ 曲线用于描述阈值敏感性，工作点仍采用验证集定值。
-- 加 `--apply` 时脚本把同一图库写入 `gallery/`（`--replace-gallery` 先清空其他模板），把 τ 写入 `configs/app.toml`，并写 `configs/frozen/identity_photos.toml`。写入后逐人核对存入的模板与评估所用模板一致（余弦 ≥ 0.9999）。所有输出用 ID_k / UNK_k 假名，对照表只存在 `data/identity/photos_eval/pseudonyms.json`。
-
-### 影响因素（在测试照片上沿用主图库和验证集 τ）
-
-- 【必做】按条件（正脸 / 偏转 / 远距离 / 暗光 / 遮挡）分组。
-- 【必做】注册图数量对照以正式的 k=5 为基准，另比较 k=1/3。k=10【补做】。从全部可用注册照片用种子 42 预先抽取每个可测 k 至多 20 个不同子集，记录实际次数，报告均值 ± 标准差。替换后的模板单独记录，把结果解释为固定工作点对注册输入变化的敏感性。
-- 【必做】在 k=5 对比全正脸和混合正脸、转头、表情的模板，使用同一固定工作点和测试照片。
-- 【必做】用 `test/frontal`（或 `unspecified`）中原始脸宽 ≥112 px 的照片，按检测到的脸宽等比例将整张照片缩至目标脸宽约 112/64/32/24 px，居中放在 1280×720 黑色画布上（与摄像头画面同尺寸，检测器同样把它缩到 640 px），再重新检测与识别。各尺寸用同一批照片，报告检测覆盖率和全部照片分母下的正确识别或拒识率。
-- 【补做】合成变暗和合成遮挡。
+### Metrics `[Required]`
+Report per test set: accuracy, balanced accuracy, macro precision/recall/F1, per-class recall, row-normalized confusion matrix, and top-5 confusion pairs. For each model, calibrate `τ_e` on all valid AffectNet tuning predictions as the `ceil(0.8 × n)`-th largest max probability (accepting `>= τ_e`, ties included; mark unavailable if zero valid predictions). Report acceptance rate and accepted error rate within valid predictions, plus detection coverage separately. Recalibrate app display thresholds under the active app config per Section 1.
 
 ---
 
-## 8. 系统评估【必做】
+## 7. Identity Recognition and Unknown Rejection
 
-### 五个必做场景（作业 6.2）
-- 先运行 `identity_photos --apply --replace-gallery`，让应用图库正好是参与评估的人，再用 GUI 的 `Evaluation recording` 录五个场景（`data/identity/eval/<时间>/scene/`）。对话框从图库名单中选两名注册者 P1、P2，另填一名不在图库中的场景 5 志愿者。录像独立于身份照片。场景 5 的人只出现在验证照片中时，独立拒识仍成立但要在报告中注明。
-- 预期行为和通过条件在录制脚本中固定：每段的起止时刻、应有人数、在场身份和条件随录像写入会话，导出为 `scenarios_manifest.toml`。导出的 `run_commands.txt` 依次重新安装照片图库和 τ、用整帧步长 1 无窗口回放五段、计分（`scenario_score --pseudonyms` 沿用照片评估的假名）和统计稳定性。以 JSONL 实际显示状态统计。
-- 不手工标框。有目标框时按 IoU 从高到低一对一匹配（最低 0.5）；没有框时：单人场景以该帧唯一的框为目标，场景 1 比较框数与人数，场景 2 统计空画面帧上的框和在场时的多余框，场景 4 逐帧检查两个名字是否都出现，出现第三个已确认名字即判失败。场景 4 这种做法发现不了两人名字互换，需要时用 `experiments/annotate_boxes.py` 补框。选择不标框是因为逐帧标框太费时，而单人和计数场景用不到框。
+### Capture `[Required]`
+- Identity data comes from volunteers' own phone photos rather than in-app video recordings. Each volunteer signs the consent form first and gets a folder `data/identity/photos/<name>/`, where the folder name is the gallery name. People with `enroll/` are enrolled; people without it serve as unenrolled subjects.
+  - **Enrollment photos** `enroll/frontal|yaw|smile/`: recommended 5 frontal, 2 left/right yaw, 2 smiling. Only photos with exactly one face and shorter face side ≥ 56 px qualify, matching the app's `Enroll` rule. At least 5 usable photos are required. With all three pose folders present, the main template draws 5 photos round-robin across frontal, yaw, and smile; 5 usable frontal photos are required for the frontal-only vs. mixed comparison.
+  - **Validation photos** `val/`: used only to calibrate `τ`; must include at least 1 enrolled person and 1 unenrolled person.
+  - **Test photos** `test/frontal|yaw|far|dark|occluded/`: subfolder names define conditions; files directly in `test/` are tagged `unspecified`. Unenrolled volunteers also provide test photos.
+  - Capture validation and test photos at a different time or location from enrollment to avoid near-duplicates across sets. Convert HEIC/HEIF to JPG first; EXIF orientation is applied on load.
+- **Why photos**: the assignment requests multiple images per person across expressions, poses, and lighting. Volunteers can take photos independently without scheduling multiple recording sessions, and folder layout cleanly separates splits. The trade-off is sharper image quality than a laptop webcam, so live recognition is verified separately in Section 8 Scenarios 4 and 5.
+- The script logs per-photo detection and extraction status (no face, multiple faces, small face, extraction failed). The face-size experiment uses only `test/frontal` (or `unspecified`) photos with original face width ≥ 112 px. Photos stay local and are deleted per the consent form.
 
-| 场景 | 统计量 |
+### Unknown Probes `[Required]`
+
+1. Prefer distinct unenrolled individuals for validation and test, both outside the gallery. With 4 people, assign 2 enrolled, 1 validation-only unenrolled, and 1 test-only unenrolled. Validation, test, and formal system scenarios share the main gallery, with threshold recorded alongside gallery version, detection, alignment, and embedding settings.
+2. With fewer volunteers, the same unenrolled person may appear in both validation and test using separately taken photos, documented in the report. A single-person gallery focuses on recognition and rejection; if material is missing for two-enrolled or unseen-unenrolled scenarios, document the limitation and unverified requirement separately.
+3. `[TBD]` Public research datasets (e.g., LFW) may only supply unenrolled probes with disjoint validation/test identities. Formal system unenrolled scenarios must use consenting live volunteers.
+
+### Methods
+- `[Required]` `w600k_mbf` (MobileFaceNet trained with ArcFace loss) + mean template + cosine similarity.
+- `[Optional]` `w600k_r50` comparison and multi-embedding template comparison. Calibrate each embedding/template scheme separately on validation photos and freeze before testing.
+
+### Thresholds and Metrics `[Required]`
+- Component recognition metrics use probes with successful feature extraction as the denominator. An enrolled probe scoring `< τ` is a false reject; `>= τ` splits into correct identification and wrong identity. Each unenrolled probe queries the full gallery once, counting as a false accept if top similarity `>= τ`. FAR = false accepts / valid unenrolled probes; FRR = false rejects / valid enrolled probes. Report detection/extraction failures separately along with valid probe coverage over all photos.
+- **Select `τ` on validation photos only.** Let `b` be the highest similarity among valid unenrolled probes and wrong-identity top-1 enrolled probes; let `c` be the lowest similarity among correct top-1 enrolled probes strictly above `b`. Set `τ = (b+c)/2` to prioritize zero validation false accepts and wrong identities while keeping maximum genuine margin. Record `b`, `c`, and `τ`.
+- If validation lacks usable unenrolled probes or has no correct match above `b`, report threshold unavailable with the reason, refuse to write app config, and mark formal identity acceptance unverified.
+- **Evaluate test photos with the formal gallery and fixed `τ`.** Report closed-set Rank-1, correct identification, FRR, FAR, wrong identity, and valid probe coverage as `k/n`, plus breakdowns by condition and person. Record volunteer count, gallery size/version, model, and threshold. FAR/FRR–τ curves describe sensitivity only; the operating point stays at the validation value.
+- With `--apply`, the script writes the gallery to `gallery/` (`--replace-gallery` clears other templates first), writes `τ` to `configs/app.toml`, and saves `configs/frozen/identity_photos.toml`. After writing, it verifies every stored template against the evaluated template (cosine ≥ 0.9999). All outputs use `ID_k` / `UNK_k` pseudonyms; the name map stays in `data/identity/photos_eval/pseudonyms.json`.
+
+### Sensitivity Factors (On Test Photos Using Main Gallery and Validation `τ`)
+
+- `[Required]` Breakdown by condition (frontal / yaw / far / dark / occluded).
+- `[Required]` Enrollment count sensitivity anchored at formal k=5, comparing k=1 and k=3 (k=10 `[Optional]`). Draw up to 20 distinct subsets per feasible k from all usable enrollment photos with seed 42, recording actual draw counts and mean ± std. Log substituted templates separately and interpret results as sensitivity of the fixed operating point to enrollment inputs.
+- `[Required]` At k=5, compare frontal-only vs. mixed (frontal + yaw + expression) templates under the same fixed operating point and test photos.
+- `[Required]` Take `test/frontal` (or `unspecified`) photos with raw face width ≥ 112 px, proportionally rescale the whole image to target face widths ~112/64/32/24 px, center on a 1280×720 black canvas (matching webcam size so the detector scales it identically to 640 px), and re-run detection and recognition. Use the same photo set across sizes and report detection coverage and correct-identification/rejection rate over all photos.
+- `[Optional]` Synthetic darkening and synthetic occlusion.
+
+---
+
+## 8. System Evaluation `[Required]`
+
+### Five Required Scenarios (Assignment Section 6.2)
+- Run `identity_photos --apply --replace-gallery` first so the app gallery matches the evaluated volunteers, then record all five scenarios via GUI `Evaluation recording` (`data/identity/eval/<timestamp>/scene/`). Select two enrolled volunteers (`P1`, `P2`) from the gallery list and enter one unenrolled Scene 5 volunteer. Recordings are independent of identity photos. If the Scene 5 volunteer appeared only in validation photos, independent rejection still holds and is noted in the report.
+- Expected behavior and pass criteria are fixed in the recording script: segment start/end times, expected face counts, present identities, and conditions are saved with the session and exported to `scenarios_manifest.toml`. The exported `run_commands.txt` reinstalls the photo gallery and `τ`, replays all five clips headless at frame step 1, scores them (`scenario_score --pseudonyms` reusing photo pseudonyms), and computes stability. Scoring uses actual JSONL display states.
+- No manual target boxes. When target boxes are provided, match 1-to-1 by descending IoU (≥ 0.5). Without boxes: single-person scenes use the sole box; Scene 1 compares box count to expected count; Scene 2 counts boxes on empty frames and extra boxes while present; Scene 4 checks per frame whether both names appear and fails if a third confirmed name appears (cannot detect a name swap between P1 and P2; use `experiments/annotate_boxes.py` if boxes are needed). Manual per-frame boxing was omitted as overly time-consuming and unnecessary for single-person and count scenarios.
+
+| Scenario | Metric |
 |---|---|
-| 单人 / 多人 | 检测人数等于标注人数的帧占比 |
-| 进出画面 | 所有人离开后的有框帧数。仍有人在画面中时，另计有位置标注帧上的多余框 |
-| 转头、远近、光照 | 各条件下分别报检测覆盖率、性别和表情在各自有效输出中的 `uncertain` 比例及不可用数 |
-| 两位已注册者同框 | 每人正确显示其名字的 `k/n`，标注目标人脸为分母，漏检计入分母 |
-| 未注册者出现 | 正确拒识 `k/n`，标注目标人脸为分母。匹配到目标、成功提取嵌入且因最高分低于有效 τ 显示 `Unknown` 才计入分子，漏检计入分母 |
+| Single / multiple faces | Fraction of frames where detected face count equals annotated count |
+| Enter / leave frame | Count of frames with boxes after everyone has left; extra boxes on position-annotated frames while someone is present |
+| Pose, distance, illumination | Per-condition detection coverage, `uncertain` rates within valid gender and expression outputs, and `unavailable` counts |
+| Two enrolled people simultaneously | Per-person correct-name display `k/n` over annotated target faces (missed detections stay in denominator) |
+| Unenrolled person appears | Correct rejection `k/n` over annotated target faces (numerator requires matched target, valid embedding, and `Unknown` due to score < validated `τ`; misses stay in denominator) |
 
-两项正式身份场景使用与图库及识别配置相配的验证照片阈值。缺少配套阈值时，两项均记为未验证。结果写成“预期 / 实际 / 是否通过”表，并附计数。演示原计划在 GUI 中回放场景 4、5 时录屏，最终改为现场 GUI 演示，覆盖多人、属性叠加、身份匹配和 Unknown，只有同意演示的志愿者参与。
+Both formal identity scenarios require the validation-photo threshold paired with the active gallery and recognition config; without it, both are marked unverified. Report results as an Expected / Actual / Pass table with exact counts. The demonstration was originally planned as a GUI screen recording of Scenes 4 and 5, but changed to a live GUI demo covering multiple people, attribute overlays, identity matching, and Unknown with consenting volunteers only.
 
-### 性能剖析
-- 作业 6.1 要求的系统指标是 FPS、端到端延迟、内存、CPU/GPU 利用率和定性稳定性。分两部分测：
-  - **无窗口吞吐**（已完成，`results/perf_ab/`）：同一会话内交替运行 6 种配置（基线 vs 自训、是否共享属性裁剪、ORT 内存设置、10G@480、纯 CPU），用 6 张脸的合成视频，报告吞吐、延迟和各阶段耗时。
-  - **两人场景实测**：原计划在 GUI 中回放场景 4（两位注册者、15 s）测窗口帧率；最终改为无窗口回放场景 4 三次（全部模块、整帧步长 1，接通电源、关闭其他 GPU 程序），用 `experiments.system_profile` 汇总，结果是窗口帧率的上限。用场景视频而不另录性能视频，是为了减少志愿者录制次数；场景 4 全程有两位注册者。
-- 分别报告窗口实际更新 FPS、从收到帧到提交同一帧至窗口的延迟、采集读取及各阶段耗时。延迟报中位数和 p95。记录各模型所用推理后端、CPU%、内存、GPU 利用率和显存。CUDA 不可用时按实测设备记录。性能测量与训练分开。
-- 窗口 FPS 按视频源帧率回放计算，计数唯一实际更新的画面帧。GUI 回放按源帧率限速，窗口 FPS 不会超过源帧率，所以场景按 30 fps 录制；摄像头达不到目标帧率时录制界面会警告，场景 4 需要重录。记下源分辨率和帧率。
-- **检测器确认**：应用使用 D2 候选中 WIDER Medium AP 最高的 SCRFD-10G@640。场景 4 达到 25 FPS 时保留；低于 25 时改用 SCRFD-10G@480 重测，两者都低于 25 则选帧率高的。实测无窗口吞吐 48.5 帧/s，保留 SCRFD-10G@640。换检测器后属性阈值的签名失效，要按第 1 节重定 q、τ_g、τ_e，身份 τ 也要重跑照片评估。
-- 【补做】同一回放下比较只检测与完整应用、整帧步长 1/2/3。
+### Performance Profiling
+- Assignment Section 6.1 requires FPS, end-to-end latency, memory, CPU/GPU utilization, and qualitative stability. Measured in two parts:
+  - **Headless throughput** (completed, `results/perf_ab/`): 6 configurations alternated in one session (baseline vs. self-trained, shared vs. unshared attribute crop, ORT memory arena, 10G@480, CPU-only) on a 6-face synthetic video, reporting throughput, latency, and per-stage timings.
+  - **Two-person scenario measurement**: originally planned as GUI replay of Scene 4 (two enrolled people, 15 s) for window FPS; changed to three headless replays of Scene 4 (all modules enabled, frame step 1, AC power, other GPU apps closed) aggregated by `experiments.system_profile`, giving an upper bound on window FPS. Reusing Scene 4 avoids extra volunteer recordings and keeps two enrolled people in frame throughout.
+- Report actual window update FPS, frame-read-to-window-commit latency, capture read time, and per-stage timings (median and p95), along with execution provider per model, CPU%, memory, GPU utilization, and VRAM (recording actual device if CUDA is unavailable). Run separately from training.
+- Window FPS replays at source frame rate and counts unique committed frames; because GUI replay is paced to source FPS, scenarios are recorded at 30 fps so the 25 FPS target is testable. The recorder warns if the camera drops behind, and Scene 4 must be re-recorded. Record source resolution and FPS.
+- **Detector confirmation**: start with `SCRFD-10G@640` (highest WIDER Medium AP among D2 candidates). Keep it if Scene 4 reaches 25 FPS; otherwise retest `SCRFD-10G@480` and pick the higher FPS if both fall below 25. Measured headless throughput is 48.5 frames/s, so `SCRFD-10G@640` is kept. Switching detectors invalidates attribute signatures (requiring `q`, `τ_g`, `τ_e` recalibration per Section 1) and requires re-running photo identity evaluation for `τ`.
+- `[Optional]` Compare detection-only vs. full pipeline and frame step 1/2/3 on the same replay.
 
-### 输出稳定性
+### Output Stability
 
-用场景 1 的前 10 s（录制脚本要求只有 P1、坐着不动），在整帧步长 1 的回放日志上测，不另录片段。仅用目标脸上有效的输出。身份、表情和性别标签（含 `Unknown` 或 `uncertain`）用连续有效帧对之间的标签变更次数除以这些帧对的源时间间隔之和。年龄报有效逐帧点估计的标准差（ddof=0），以及显示区间任一端点改变的次数除以相邻且均显示区间的帧对数。无有效帧对时记为 N/A。漏检和输出缺失另外计数，前后帧分属不同有效片段时不相连。报告在 `method_notes` 说明 Stage 2 稳定性要求、固定预处理和逐帧置信度处理的选择理由，以及禁止跟踪和跨帧关联的限制。
-
----
-
-## 9. 隐私、同意和用词【必做】
-
-- `docs/consent_form.md` 写清应用注册保存的名字和特征，以及正式实验另行保存的身份照片、场景录像、名字与假名对照表和评估日志。分别说明用途、保存时长和删除方式，使用范围限于课程演示与评估。照片、注册、场景录像和演示视频分开勾选同意。
-- 图库放本地 `gallery/`，应用提供删除某人和清空图库。采集素材与逐帧身份日志保存在本地，代码提交包只包含代码、去标识汇总结果和文档。课程演示按第 8 节处理。
-- 报告、README 和界面统一用词：apparent age、dataset-defined gender label、facial expression（不是 emotion）。不描述为监控、考勤或门禁用途。
-- InsightFace 模型仅限非商业研究，不随作业分发；README 写明每个模型的来源和许可。
+Measured on the first 10 s of Scene 1 (scripted as P1 sitting still alone) using frame-step 1 replay logs, without recording an extra clip. Only valid outputs on the target face enter calculations. For identity, facial expression, and gender label (including `Unknown` and `uncertain`), divide label transitions across consecutive valid frame pairs by the sum of source-time deltas across those pairs. For apparent age, report point-estimate standard deviation (`ddof=0`) and the fraction of adjacent interval-displaying frame pairs where either endpoint changed (`N/A` if no valid pairs). Missed detections and missing outputs are counted separately; non-adjacent valid segments are not bridged. Document Stage 2 stability requirements, fixed preprocessing and per-frame confidence choices, and the no-tracking constraint in `method_notes`.
 
 ---
 
-## 10. 文件和交付
+## 9. Privacy, Consent, and Terminology `[Required]`
 
-| 位置 | 职责 |
+- `docs/consent_form.md` specifies what enrollment stores (name and template) and what formal experiments store separately (identity photos, scene videos, name-to-pseudonym map, and evaluation logs), including purpose, retention, and deletion, restricted to course demonstration and assessment. Photos, enrollment, scene recordings, and demo videos have separate consent checkboxes.
+- Gallery stays in local `gallery/`, with per-person deletion and clear-gallery support. Raw captures and per-frame identity logs stay local; the submission package includes only code, de-identified summary results, and documentation. Handle demonstrations per Section 8.
+- Use consistent terms across the report, README, and UI: `apparent age`, `dataset-defined gender label`, `facial expression` (not emotion). Do not frame the app for surveillance, attendance, or access control.
+- InsightFace models are non-commercial research only and not redistributed; README documents every model's source and license.
+
+---
+
+## 10. Files and Deliverables
+
+| Path | Responsibility |
 |---|---|
-| `app.py` | `enroll` / `live` / `delete` / `clear` 子命令；不带子命令时启动 Tkinter 界面 |
-| `src/recognition.py`、`src/gallery.py` | 嵌入、模板、图库存取、匹配 |
-| `src/pipeline.py`、`src/attributes/`、`src/monitor.py` | 处理一帧（批量调用各模型）；计时和资源统计 |
-| `src/data/`、`src/eval/` | 数据集读取和划分清单；WIDER 评估和各项指标 |
-| `train/` | 属性训练与 ONNX 导出。用同一 FP32 输入检查 batch=1 和 batch=2 下的 ONNX 与 PyTorch 输出，最大绝对差 < 1e-3 |
-| `experiments/` | 每个实验一个脚本，复用应用里的模型封装 |
-| `tests/` | 对齐、D0 解码和 NMS、WIDER 评估、指标、阈值及区间计算的检查 |
-| `configs/*.toml`、`configs/app.toml`、`configs/frozen/` | 实验配置、应用配置、正式冻结配置。提交可运行的样例配置，使用本地相对路径和不含志愿者数据的示例值 |
-| `results/<id>/` | `metrics.json` 含实际配置、权重、清单、种子、版本及设备，另存逐样本 CSV、图和日志 |
-| `docs/method_notes.md` | 记录方法和选型理由、Stage 2 稳定性评估、标注与人群分组的局限，以及典型失败 |
-| `docs/results_summary.md` | 从各 `metrics.json` 自动生成的报告表格 |
-| `README.md` | 安装（含纯 CPU 回退）、模型和数据获取及许可、预训练版命令、自训权重生成与切换、照片身份评估、录制与评估五个场景、已知局限、同意与删除流程 |
+| `app.py` | `enroll` / `live` / `delete` / `clear` subcommands; launches Tkinter GUI when run without a subcommand |
+| `src/recognition.py`, `src/gallery.py` | Embeddings, templates, gallery storage, matching |
+| `src/pipeline.py`, `src/attributes/`, `src/monitor.py` | Per-frame processing (batched model calls); timing and resource stats |
+| `src/data/`, `src/eval/` | Dataset loaders and split manifests; WIDER evaluator and metrics |
+| `train/` | Attribute training and ONNX export; checks ONNX vs. PyTorch on identical FP32 inputs at batch=1 and batch=2 (max abs diff < 1e-3) |
+| `experiments/` | One script per experiment, reusing app model wrappers |
+| `tests/` | Checks for alignment, D0 decode and NMS, WIDER evaluation, metrics, thresholds, and intervals |
+| `configs/*.toml`, `configs/app.toml`, `configs/frozen/` | Experiment configs, app config, formal frozen configs; runnable sample configs with relative local paths and no volunteer data |
+| `results/<id>/` | `metrics.json` with effective config, weights, manifests, seeds, versions, and devices, plus per-sample CSVs, plots, and logs |
+| `docs/method_notes.md` | Method and selection rationales, Stage 2 stability evaluation, annotation/demographic limitations, and typical failures |
+| `docs/results_summary.md` | Report tables auto-generated from `metrics.json` files |
+| `README.md` | Setup (including CPU fallback), model/data acquisition and licenses, pretrained run commands, self-trained export/switching, photo identity evaluation, scenario recording/scoring, limitations, consent and deletion |
 
 ---
 
-## 11. 时间表
+## 11. Schedule
 
-| 日期 | 主线（应用） | 并行（数据和实验） |
+| Dates | Main Track (Application) | Parallel Track (Data & Experiments) |
 |---|---|---|
-| 11-18 – 11-19 | 版本 1，取得同意后用现有检测器完成开发验收 | 准备 UTKFace / AffectNet / BTFER / FERPlus，执行 D0 与 WIDER 评估冒烟检查 |
-| 11-19 – 11-20 | 版本 2，接入预训练基线 | 先记好 WIDER 基准配置，D1 对照通过后跑 D2–D5。D0 后开始 UTKFace 裁剪、B0 验证和 B2 冒烟训练 |
-| 11-20 – 11-22 | 验证并接入可用的自训模型 | 核查表情数据源与分区，完成 E0、E1 调参与离线选模。准备正式采集同意书与场景标注表 |
-| 11-22 – 11-23 | 版本 3 接入窗口、回放、计时，固定启用的属性模型 | 用独立双人验证视频实测并选定检测配置。在属性验证集做应用对照并定显示阈值 |
-| 11-23 – 11-24 | 用选定配置录 S1 并生成正式图库，S2 定 τ | 留好 A1 原帧，采集并标注 S3 与独立的五个系统场景 |
-| 11-25 | 冻结各正式实验配置，系统按 S1 图库和 S2 阈值运行 | 跑 UTKFace、AffectNet、BTFER、S3 和五个系统场景。完成性能与稳定性统计 |
-| 11-25 – 11-26 | 有余量时补验证实验或分析已有结果 | 整理结果表和失败样例 |
-| 11-26 – 11-28 | README、method_notes、演示准备 | 报告 |
-| 11-29 | 提交 | |
+| 11-18 – 11-19 | Version 1: obtain consent and complete dev acceptance with existing detector | Prepare UTKFace / AffectNet / BTFER / FERPlus; run D0 and WIDER eval smoke checks |
+| 11-19 – 11-20 | Version 2: integrate pretrained baselines | Lock WIDER benchmark config; run D2–D5 after D1 parity passes. Start UTKFace crops, B0 validation, and B2 smoke training after D0 |
+| 11-20 – 11-22 | Validate and wire available self-trained models | Audit expression sources/splits; complete E0, E1 tuning, and offline model selection. Prepare consent form and scenario sheets |
+| 11-22 – 11-23 | Version 3: GUI, replay, timings; freeze active attribute models | Benchmark and pick detector on independent two-person validation video; run app validation and display threshold calibration |
+| 11-23 – 11-24 | Record S1 with chosen config to build formal gallery; calibrate `τ` on S2 | Save A1 raw frames; record and annotate S3 and five independent system scenarios |
+| 11-25 | Freeze formal experiment configs; run system with S1 gallery and S2 threshold | Run UTKFace, AffectNet, BTFER, S3, and five system scenarios; complete performance and stability summaries |
+| 11-25 – 11-26 | Optional validation experiments or deeper analysis if time allows | Compile tables and failure cases |
+| 11-26 – 11-28 | README, method_notes, demonstration prep | Report |
+| 11-29 | Submission | |
 
-上表 11-22 – 11-25 三行中的双人选型视频和 S1/S2/S3 视频会话是原计划，已按下面的备注改为照片和场景录像。
+The two-person selection video and S1/S2/S3 video sessions in rows 11-22 – 11-25 represent the original plan, later replaced by phone photos and scenario recordings as noted below.
 
-进度备注：截至 11-25，D0–D5、P2、P3 与应用 V1–V3 已完成，身份识别与系统评估顺延至完成素材采集后执行。11-27 起身份采集改为志愿者手机照片（第 7 节），系统评估只录五个场景，窗口 FPS 与检测器确认用场景 4 回放，输出稳定性用场景 1 前 10 s（第 8 节）；原定的 S1/S2/S3 视频会话和单独的性能、选型视频不再录制。改动原因见 `design_changes.md`。
+Progress note: by 11-25, D0–D5, P2, P3, and app V1–V3 were complete, while identity and system evaluation waited on volunteer capture. Starting 11-27, identity capture switched to volunteer phone photos (Section 7), system evaluation recorded only the five scenarios, window FPS / detector confirmation used Scene 4 replay, and output stability used the first 10 s of Scene 1 (Section 8); separate S1/S2/S3 video sessions and standalone performance/selection videos were dropped. Rationale is in `design_changes.md`.
 
-进度落后时先跳过 960 输入、k=10、额外种子和计时拆分，D5 保留每种条件一张失败图。优先保证可运行的预训练版、表情库内及跨库测试和五类系统场景。若 E1 全量训练来不及，在看正式测试结果前可改用 AffectNet 发布包训练分区内固定的类别分层子集，并记录规模与种子。
+If behind schedule, first drop 960 input, k=10, extra seeds, and timing breakdowns, and keep 1 failure image per D5 category. Prioritize a runnable pretrained build, in-domain and cross-dataset expression tests, and the five system scenarios. If full E1 training cannot finish in time, switch before viewing test results to a fixed class-stratified subset of AffectNet package train and record its size and seed.
 
 ---
 
-## 12. 待定事项（已关闭）
+## 12. Open Items (Closed)
 
-以下是开题时的待定项，现已全部确定：志愿者为 2 名注册者和 1 名未注册者；未使用公开人脸库当未注册探针；测试用 `unittest`（`python -B -m unittest discover -s tests`），未引入 pytest。原列表保留如下。
+All items open at project start are now resolved: volunteer pool is 2 enrolled and 1 unenrolled; no public face dataset was used for unenrolled probes; tests use `unittest` (`python -B -m unittest discover -s tests`) without adding pytest. Original list kept below for record.
 
-1. 志愿者人数；有没有人愿意只当“未注册者”（只拍验证或测试照片，或只出现在场景 5）。
-2. 是否用公开研究人脸库（如 LFW）的图片只当未注册探针。
-3. 需新增的依赖按阶段确认。D1 读取 MAT 需 SciPy，训练模型的 ONNX 导出需 onnx 和 onnxscript，测试可用 pytest。其余按实际选择的补做项目或性能监测需求决定。
+1. Number of volunteers, and whether anyone is willing to participate solely as an unenrolled volunteer (validation/test photos or Scene 5 only).
+2. Whether to use a public research face dataset (e.g., LFW) solely for unenrolled probes.
+3. Additional dependencies confirmed per stage: SciPy for D1 MAT loading, `onnx` and `onnxscript` for exporting trained models, optional pytest for tests, plus any dependencies needed by optional extensions or profiling.
