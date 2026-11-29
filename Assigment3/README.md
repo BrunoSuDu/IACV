@@ -158,9 +158,9 @@ CLI 实时窗口快捷键：`I` / `G` / `E` 开关身份 / 年龄性别 / 表情
 
 | 模块 | 配置项（`configs/app.toml`） | 绑定阈值与状态 | 验证来源 |
 | --- | --- | --- | --- |
-| 检测 | `model = "scrfd_10g"`, `input_size = 640`, `score_thresh = 0.5`, `nms_thresh = 0.4` | D2 GPU 候选中 Medium AP 最高者；场景 4 的 GUI 回放窗口 FPS ≥ 25 时保留，否则改用 `input_size = 480`（属性阈值随之失效，需按第 7 节重定） | `results/D1/metrics.json`、`results/D2/selection.md` |
+| 检测 | `model = "scrfd_10g"`, `input_size = 640`, `score_thresh = 0.5`, `nms_thresh = 0.4` | D2 GPU 候选中 Medium AP 最高者；场景 4（两人）无窗口回放 3 次中位 48.5 帧/s（≥ 25），保留 640 | `results/D1/metrics.json`、`results/D2/selection.md`、`results/system_tests/20261128_222758/profile_scene4/metrics.json` |
 | 属性分析门槛 | `[analysis] min_face_px = 32` | 检测框短边 < 32 px 的人脸不估计属性（显示 `unavailable (small face)`） | `results/D3/metrics.json`（人脸高度分箱召回） |
-| 身份识别 | `model = "models/downloads/buffalo_s/w600k_mbf.onnx"` | `default_tau = 0.40`（尚未用验证照片定阈，命中标为 `provisional`）；定阈后 τ 与图库版本一起写入 `[identity_calibration]` | 待 `experiments.identity_photos --apply` 定阈 |
+| 身份识别 | `model = "models/downloads/buffalo_s/w600k_mbf.onnx"` | `[identity_calibration] tau = 0.3978`（验证照片拟合 `τ = (b + c) / 2`，与图库版本绑定）；图库改变后回到 `default_tau = 0.40`（`provisional`） | `results/identity/photos/fit_threshold/metrics.json`、`configs/frozen/identity_photos.toml` |
 | 外观年龄与性别标签 | `profile = "b2_regression"`, `model = "models/b2_regression.onnx"` | `q = 7.7503` 岁（下界截零），`tau_gender = 0.9891`（验证集接受错误率 ≤ 3%） | `results/v2/utkface_b2/metrics.json`（UTKFace val 3,210/3,430）、`results/threshold_sensitivity/metrics.json` |
 | 面部表情 | `profile = "e1"`, `model = "models/e1_mobilenetv3.onnx"` | `tau_expression = 0.4812` | `results/v2/affectnet_e1/metrics.json`（AffectNet val 691/691，50% 补边） |
 
@@ -345,7 +345,8 @@ data/identity/photos/
 
 4. 录完后再打开 `Evaluation recording`，点 `Export evaluation manifests`。会话目录里会生成 `identity_manifest.toml`、`scenarios_manifest.toml`、`stability_segment.json` 和 `run_commands.txt`。
 5. 在项目根目录按顺序执行 `run_commands.txt` 里的命令：重新安装照片图库和 τ，用 `app.py live --no-gui --frame-step 1` 回放五个场景，`scenario_score` 计分（不需要手工标框；`--pseudonyms` 沿用照片评估的假名），`output_stability` 统计 scene1 前 10 s。结果写入 `results/system_tests/<时间>/`。
-6. 窗口 FPS 和演示视频：按 `run_commands.txt` 末尾的说明，在 GUI 中用 `Open video…` 打开 `scene4.mp4`（两人），模块全开、`Frame step 1`、勾选 `Save replay log` 后 `Start`，同时录屏（scene5 也可录屏）；再用 `experiments.system_profile` 汇总新生成的 `results/v3/replay_<时间>.jsonl`。
+6. Scene 2 的进出边界：按提示时间计分时，提示出现后人还要几秒才真正离开画面，这些帧会被误算成"空画面有框"。正式结果改为看视频逐帧标注边界：画面里看不到脸的任何部分算无人（身体可以还在），整张脸都在画面里算有人，脸被画面边缘切掉的过渡帧不计分。标注写在会话目录的 `scenarios_manifest.toml` 里（有注释），按提示时间的原版另存为 `scenarios_manifest.prompt_times.toml`，其计分结果在 `results/system_tests/<时间>/scenarios_prompt_times/`，供报告对照。
+7. 性能：在接通电源、关闭其他占用 GPU 的程序后，把 `scene4.mp4`（两人）用同样的 `app.py live --no-gui --frame-step 1` 命令再回放 3 次，日志另存为 `logs/scene4_perf_r<k>.jsonl`，不覆盖计分用的日志；再用 `experiments.system_profile --logs <三份日志> --output results/system_tests/<时间>/profile_scene4` 汇总。这是无窗口吞吐，是窗口帧率的上限。演示在现场用 GUI 进行，不录制演示视频。
 
 ---
 
@@ -368,7 +369,8 @@ data/identity/photos/
 - **表情测试集内部有重复图**：去重只在分区之间做，分区内部沿用发布包。按文件 SHA1，BTFER 2,100 张中有 162 组完全相同的图（341 张，相当于 179 张重复，其中 5 组两份副本标签不同），AffectNet test 有 5 组（10 张，2 组标签不同）。这些副本按发布包原样计入 P3 指标（来源：`results/splits/btfer.csv`、`results/splits/affectnet.csv`）。
 - **面部表情类别混淆与 `neutral` 召回下降**：`E1` 在 `fear ↔ surprise`（AffectNet test 71+66 例，BTFER 58+38 例）与 `anger ↔ disgust`（AffectNet test 57+56 例，BTFER 55+20 例）上混淆较多，且 `neutral` 召回由 `E0` 的 0.9675 / 0.9433 降至 0.5675 / 0.5733（来源：`results/P3_test/metrics.json`）。表情标签仅描述可见面部构型，不反映内在心理状态。
 - **AffectNet 发布包划分来源**：所使用的 Kaggle `affectnetaligned` 图像已改名，无法确认为官方原划分，库内结果仅在本项目相同划分下可比（来源：`docs/method_notes.md`）。
-- **身份识别与实时系统验收待补**：当前默认配置尚未用验证照片定阈（使用 `default_tau=0.40` 的 `provisional` 状态）。正式身份识别指标（Rank-1、FAR/FRR、注册张数、人脸尺寸、A1）需待志愿者照片；窗口 FPS、输出稳定性与五个系统场景需待场景录像后完成（来源：`configs/app.toml`）。
+- **身份识别样本很小**：只有 2 名注册者和 1 名未注册者，测试照片 45 张。测试集 0 错误（Rank-1 30/30，FAR 0/15，FRR 0/30）只能说明这组人分得开，真实错误率仍可能有几个百分点；k = 1/3/5、正脸与混合注册、脸宽缩小等对比在这组数据上都没有分出差别（来源：`results/identity/photos/`）。scene4 中 ID_1 有 84/450 帧低于 τ 显示 Unknown，确认率 81.3%，离 80% 门槛很近（来源：`results/system_tests/20261128_222758/scenarios/metrics.json`）。
+- **帧率只测了无窗口吞吐**：场景 4 无窗口吞吐（48.5 帧/s）是窗口帧率的上限，界面绘制和显示的开销没有单独测量。后台有其他程序占用 GPU 时，同一段视频只有 21.0 帧/s（来源：`results/system_tests/20261128_222758/profile_scene4/`、`profile_all/`），演示时要接通电源并关闭其他程序。
 - **照片评估与视频的差别**：身份识别用的是手机照片，通常比实时摄像头画面更清晰、光线更好，因此照片上的识别率可能高于实时画面；实时情况由五个系统场景（尤其是 scene3–scene5）补充验证。
 - **逐帧处理无跟踪导致的跳变风险**：作业禁止人脸跟踪与跨帧身份关联，边界帧上的标签与年龄区间端点仍可能逐帧跳变（来源：`docs/implementation_design.md`）。
 - **纯 CPU 下重型检测难以实时**：`SCRFD-10G@640` 在 CPU 上单检测中位耗时 47.93 ms（20.9 FPS），再加上属性和身份模块后会更慢。无独显设备建议切换 `SCRFD-0.5G` 或增大 `frame_step`（来源：`results/D4/metrics.json`）。

@@ -1,0 +1,50 @@
+{
+  "log": "scene1.jsonl",
+  "window_s": {
+    "start": 0.0,
+    "end": 10.067
+  },
+  "time_source": "source_time_s",
+  "processed_frames_in_window": 303,
+  "single_face_frames": 303,
+  "missed_detection_frames": 0,
+  "multiple_face_frames": 0,
+  "identity": {
+    "valid_frames": 303,
+    "missing_frames": 0,
+    "segments": 1,
+    "valid_pairs": 302,
+    "flips": 0,
+    "total_pair_time_s": 10.066666666666666,
+    "flips_per_second": 0.0
+  },
+  "gender_label": {
+    "valid_frames": 303,
+    "missing_frames": 0,
+    "segments": 1,
+    "valid_pairs": 302,
+    "flips": 0,
+    "total_pair_time_s": 10.066666666666666,
+    "flips_per_second": 0.0
+  },
+  "facial_expression": {
+    "valid_frames": 303,
+    "missing_frames": 0,
+    "segments": 1,
+    "valid_pairs": 302,
+    "flips": 11,
+    "total_pair_time_s": 10.066666666666666,
+    "flips_per_second": 1.0927152317880795
+  },
+  "apparent_age": {
+    "valid_estimate_frames": 303,
+    "missing_estimate_frames": 0,
+    "mean": 61.80065433262992,
+    "std_ddof0": 2.8408405478257204,
+    "valid_interval_frames": 303,
+    "missing_interval_frames": 0,
+    "valid_interval_pairs": 302,
+    "interval_endpoint_changes": 270,
+    "interval_endpoint_change_rate": 0.8940397350993378
+  }
+}

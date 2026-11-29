@@ -1,7 +1,6 @@
 # 实验结果汇总
 
 本文件由 `experiments/make_results_summary.py` 从本地 `results/` 下的结果文件自动生成。
-身份识别正式评估（手机照片：定阈、Rank-1、FAR/FRR、注册张数、人脸尺寸与 A1）、场景 4 窗口 FPS 与检测器确认、输出稳定性和五个系统场景，待志愿者照片与场景录像完成后补充。
 
 ## 1. 数据划分与紧裁剪补边选择
 
@@ -329,3 +328,46 @@
 - 注：上表为 6 张脸静图的无窗口全速吞吐，不等同于实时窗口 FPS；应用检测器的最终选择按设计第 8 节，用系统场景 4（两名注册者，30 fps）的 GUI 回放实测窗口 FPS。
 
 来源：`results/perf_ab/metrics.json`、`results/perf_ab/summary.csv`、`results/perf_ab/summary.md`
+
+## 8. 身份识别（手机照片）
+
+- 定阈（val）：b = 0.0873，c = 0.7082，τ = 0.3978；注册 2 人、未注册 1 人，有效验证探针 15。
+
+| 指标（test） | 结果 |
+| --- | --- |
+| 有效探针 | 45/45 |
+| 闭集 Rank-1 | 30/30 |
+| 正确识别（≥ τ） | 30/30 |
+| 误拒（FRR） | 0/30 |
+| 认错人 | 0/30 |
+| 误接收（FAR） | 0/15 |
+
+| 条件 | 正确识别 | 误接收 |
+| --- | --- | --- |
+| `dark` | 6/6 | 0/3 |
+| `far` | 6/6 | 0/3 |
+| `frontal` | 6/6 | 0/3 |
+| `occluded` | 6/6 | 0/3 |
+| `yaw` | 6/6 | 0/3 |
+
+- 注册张数（正确识别率 均值 ± 标准差）：k = 1: 100.0% ± 0.0%；k = 3: 100.0% ± 0.0%；k = 5: 100.0% ± 0.0%。
+- 人脸尺寸：112 px 检测 9/9、正确 6/6；64 px 检测 9/9、正确 6/6；32 px 检测 9/9、正确 6/6；24 px 检测 9/9、正确 6/6。
+- A1 对齐消融（val）：正确匹配平均相似度 对齐 0.8214、不对齐 0.5110；用应用 τ 时不对齐误拒 3/10。
+
+来源：`results/identity/photos/*/metrics.json`
+
+## 9. 系统场景、稳定性与两人场景吞吐
+
+| 场景 | 实际 | 是否通过 |
+| --- | --- | --- |
+| Scene 1 - Single and multiple faces | 579/600 (96.5%) | 通过 |
+| Scene 2 - Enter and leave field of view | empty false-box 0/250; extra boxes while present 0 (329 frames) | 通过 |
+| Scene 3 - Pose, distance, and illumination changes | distance: cov 240/240; light: cov 239/239; pose: cov 241/241 | 通过 |
+| Scene 4 - Two enrolled people simultaneously | ID_1: 366/450 confirmed; ID_2: 450/450 confirmed; name shown per frame, no target boxes; unexpected confirmed names 0 | 通过 |
+| Scene 5 - Unenrolled person appears | 450/450 rejected (100.0%); false_accept=0; provisional=0; missed=0 | 通过 |
+
+- Scene 2 的进出边界按视频逐帧标注（过渡帧不计分）；按提示时间计分的对照结果见 `results/system_tests/20261128_222758/scenarios_prompt_times/`。
+- 输出稳定性（scene1 前 10 s，303 帧）：每秒跳变 身份 0.00、性别 0.00、表情 1.09；年龄标准差 2.84 岁。
+- 场景 4（两人，SCRFD-10G@640，全部模块，无窗口）3 次回放吞吐 47.53–48.47 帧/s，中位 48.46 帧/s，≥ 25，检测器保持 640。这是无窗口吞吐，是窗口帧率的上限。
+
+来源：`results/system_tests/20261128_222758/`

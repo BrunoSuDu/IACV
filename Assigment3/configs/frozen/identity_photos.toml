@@ -1,0 +1,14 @@
+# Frozen identity threshold and gallery configuration fitted exclusively on S2.
+# Used unchanged for S3 formal evaluation, enroll-count, face-size, and A1 ablation.
+
+tau = 0.3977555073797703
+b = 0.0872836783528328
+c = 0.7082273364067078
+gallery_version = "36db7daa5b3665749ff57cb55cff9e7817555846323703137198c8159e0b5182"
+gallery_size = 2
+identity_config_id = "6469745bc62e2e64d5a3585da7f217a7919026ddc005db9090e4388dab4d0b60"
+encoder_id = "33d88305a6e20ee8869198cf39ea01605156d7799349f5f2d1f9bd41f041c8d8"
+source = "phone photos (val split)"
+detector = "scrfd_10g"
+detector_input_size = 640
+created_at = "2026-11-28T23:19:30+00:00"

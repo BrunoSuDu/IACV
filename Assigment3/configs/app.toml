@@ -41,3 +41,12 @@ validation_id = "5a0bc8fe14676f3c6a061d1e48479402cc85d5967eee83db339f452a57ffe47
 tau_expression = 0.4811757666943868
 
 # Optional: the calibrate command appends a validated identity threshold here.
+
+# BEGIN identity calibration
+[identity_calibration]
+tau = 0.3977555073797703
+b = 0.0872836783528328
+c = 0.7082273364067078
+gallery_version = "36db7daa5b3665749ff57cb55cff9e7817555846323703137198c8159e0b5182"
+config_id = "6469745bc62e2e64d5a3585da7f217a7919026ddc005db9090e4388dab4d0b60"
+# END identity calibration

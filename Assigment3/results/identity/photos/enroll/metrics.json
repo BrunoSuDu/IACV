@@ -1,0 +1,64 @@
+{
+  "photos_root": "photos",
+  "identity_config_id": "6469745bc62e2e64d5a3585da7f217a7919026ddc005db9090e4388dab4d0b60",
+  "encoder_id": "33d88305a6e20ee8869198cf39ea01605156d7799349f5f2d1f9bd41f041c8d8",
+  "detector": {
+    "name": "scrfd_10g",
+    "input_size": 640,
+    "score_thresh": 0.5,
+    "nms_thresh": 0.4
+  },
+  "operating_point": {
+    "tau": 0.3977555073797703,
+    "b": 0.0872836783528328,
+    "c": 0.7082273364067078,
+    "source": "val photos"
+  },
+  "created_at": "2026-11-28T23:19:30+00:00",
+  "identities": {
+    "ID_1": {
+      "photos": 9,
+      "usable": 9,
+      "skipped": {
+        "no_face": 0,
+        "multiple_faces": 0,
+        "small_face": 0,
+        "embedding_failed": 0
+      },
+      "pose_counts": {
+        "expression": 2,
+        "frontal": 5,
+        "yaw": 2
+      },
+      "template_poses": [
+        "frontal",
+        "yaw",
+        "expression",
+        "frontal",
+        "yaw"
+      ]
+    },
+    "ID_2": {
+      "photos": 9,
+      "usable": 9,
+      "skipped": {
+        "no_face": 0,
+        "multiple_faces": 0,
+        "small_face": 0,
+        "embedding_failed": 0
+      },
+      "pose_counts": {
+        "expression": 2,
+        "frontal": 5,
+        "yaw": 2
+      },
+      "template_poses": [
+        "frontal",
+        "yaw",
+        "expression",
+        "frontal",
+        "yaw"
+      ]
+    }
+  }
+}

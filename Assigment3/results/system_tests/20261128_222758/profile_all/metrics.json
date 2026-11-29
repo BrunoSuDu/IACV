@@ -1,0 +1,425 @@
+{
+  "warmup_frames": 30,
+  "runs": [
+    {
+      "log": "scene1.jsonl",
+      "source_resolution": [
+        1280,
+        720
+      ],
+      "source_fps": 30.0,
+      "is_camera": false,
+      "frame_step": 1,
+      "total_source_frames": 600,
+      "processed_frames": 600,
+      "warmup_frames_excluded": 30,
+      "steady_processed_frames": 570,
+      "steady_displayed_frames": 0,
+      "mean_faces_per_frame": 1.4859649122807017,
+      "window_fps": null,
+      "headless_throughput_fps": 23.378277832779496,
+      "end_to_end_latency_ms": {
+        "median": 39.18664999946486,
+        "p95": 51.209345011739046,
+        "basis": "pipeline_stages_sum"
+      },
+      "stages_ms": {
+        "read": {
+          "median": 2.1594499994535,
+          "p95": 3.400480003620032
+        },
+        "detection": {
+          "median": 18.601349991513416,
+          "p95": 22.440085001289845
+        },
+        "alignment_embedding": {
+          "median": 4.087799999979325,
+          "p95": 7.75794498622417
+        },
+        "age_gender": {
+          "median": 8.270449994597584,
+          "p95": 15.257700000074689
+        },
+        "expression": {
+          "median": 5.039450014010072,
+          "p95": 8.000419999007136
+        },
+        "draw": {
+          "median": null,
+          "p95": null
+        },
+        "display_latency": {
+          "median": null,
+          "p95": null
+        }
+      },
+      "resources": {
+        "cpu_percent": {
+          "median": 181.7,
+          "peak": 216.8
+        },
+        "memory_mib": {
+          "median": 1216.2890625,
+          "peak": 1225.078125
+        },
+        "gpu_percent": {
+          "median": 51.0,
+          "peak": 60.0
+        },
+        "gpu_used_mib": {
+          "median": 2957.1328125,
+          "peak": 2995.296875
+        },
+        "gpu_total_mib": 8192.0
+      },
+      "devices": {
+        "detector": "cuda",
+        "encoder": "cuda",
+        "age_gender": "cuda",
+        "expression": "cuda"
+      },
+      "config_ids": {
+        "detector": "b30f73be1ccea81cef596941fe8f312091446a8710485bd94928084c81d11cc9",
+        "recognition": "6469745bc62e2e64d5a3585da7f217a7919026ddc005db9090e4388dab4d0b60",
+        "age_gender": "39274bd8d11266b1d4993c1cda90184c1b61667a6b882d80269c292f63be3a1e",
+        "expression": "5a0bc8fe14676f3c6a061d1e48479402cc85d5967eee83db339f452a57ffe474"
+      }
+    },
+    {
+      "log": "scene2.jsonl",
+      "source_resolution": [
+        1280,
+        720
+      ],
+      "source_fps": 30.0,
+      "is_camera": false,
+      "frame_step": 1,
+      "total_source_frames": 600,
+      "processed_frames": 600,
+      "warmup_frames_excluded": 30,
+      "steady_processed_frames": 570,
+      "steady_displayed_frames": 0,
+      "mean_faces_per_frame": 0.5982456140350877,
+      "window_fps": null,
+      "headless_throughput_fps": 26.43037864804712,
+      "end_to_end_latency_ms": {
+        "median": 37.21904997655656,
+        "p95": 50.66849995782831,
+        "basis": "pipeline_stages_sum"
+      },
+      "stages_ms": {
+        "read": {
+          "median": 3.059349997784011,
+          "p95": 4.719395012944001
+        },
+        "detection": {
+          "median": 20.510950009338558,
+          "p95": 25.540459998592265
+        },
+        "alignment_embedding": {
+          "median": 3.2871500006876886,
+          "p95": 6.557760004943702
+        },
+        "age_gender": {
+          "median": 5.777200000011362,
+          "p95": 12.15642501192633
+        },
+        "expression": {
+          "median": 3.7828000058652833,
+          "p95": 7.324990001507102
+        },
+        "draw": {
+          "median": null,
+          "p95": null
+        },
+        "display_latency": {
+          "median": null,
+          "p95": null
+        }
+      },
+      "resources": {
+        "cpu_percent": {
+          "median": 159.9,
+          "peak": 281.4
+        },
+        "memory_mib": {
+          "median": 1210.18359375,
+          "peak": 1216.12109375
+        },
+        "gpu_percent": {
+          "median": 49.0,
+          "peak": 68.0
+        },
+        "gpu_used_mib": {
+          "median": 2931.4765625,
+          "peak": 2946.234375
+        },
+        "gpu_total_mib": 8192.0
+      },
+      "devices": {
+        "detector": "cuda",
+        "encoder": "cuda",
+        "age_gender": "cuda",
+        "expression": "cuda"
+      },
+      "config_ids": {
+        "detector": "b30f73be1ccea81cef596941fe8f312091446a8710485bd94928084c81d11cc9",
+        "recognition": "6469745bc62e2e64d5a3585da7f217a7919026ddc005db9090e4388dab4d0b60",
+        "age_gender": "39274bd8d11266b1d4993c1cda90184c1b61667a6b882d80269c292f63be3a1e",
+        "expression": "5a0bc8fe14676f3c6a061d1e48479402cc85d5967eee83db339f452a57ffe474"
+      }
+    },
+    {
+      "log": "scene3.jsonl",
+      "source_resolution": [
+        1280,
+        720
+      ],
+      "source_fps": 30.0,
+      "is_camera": false,
+      "frame_step": 1,
+      "total_source_frames": 720,
+      "processed_frames": 720,
+      "warmup_frames_excluded": 30,
+      "steady_processed_frames": 690,
+      "steady_displayed_frames": 0,
+      "mean_faces_per_frame": 1.0,
+      "window_fps": null,
+      "headless_throughput_fps": 23.070222821752928,
+      "end_to_end_latency_ms": {
+        "median": 40.42594999191351,
+        "p95": 52.573499998834436,
+        "basis": "pipeline_stages_sum"
+      },
+      "stages_ms": {
+        "read": {
+          "median": 3.0929500062484294,
+          "p95": 4.85571500030346
+        },
+        "detection": {
+          "median": 20.58830001624301,
+          "p95": 25.721515000623185
+        },
+        "alignment_embedding": {
+          "median": 4.05660000978969,
+          "p95": 8.108849996642675
+        },
+        "age_gender": {
+          "median": 7.354150002356619,
+          "p95": 13.579600001685318
+        },
+        "expression": {
+          "median": 4.738599993288517,
+          "p95": 7.306255013099871
+        },
+        "draw": {
+          "median": null,
+          "p95": null
+        },
+        "display_latency": {
+          "median": null,
+          "p95": null
+        }
+      },
+      "resources": {
+        "cpu_percent": {
+          "median": 171.9,
+          "peak": 212.5
+        },
+        "memory_mib": {
+          "median": 1216.26953125,
+          "peak": 1222.18359375
+        },
+        "gpu_percent": {
+          "median": 49.0,
+          "peak": 60.0
+        },
+        "gpu_used_mib": {
+          "median": 2932.6015625,
+          "peak": 2942.7265625
+        },
+        "gpu_total_mib": 8192.0
+      },
+      "devices": {
+        "detector": "cuda",
+        "encoder": "cuda",
+        "age_gender": "cuda",
+        "expression": "cuda"
+      },
+      "config_ids": {
+        "detector": "b30f73be1ccea81cef596941fe8f312091446a8710485bd94928084c81d11cc9",
+        "recognition": "6469745bc62e2e64d5a3585da7f217a7919026ddc005db9090e4388dab4d0b60",
+        "age_gender": "39274bd8d11266b1d4993c1cda90184c1b61667a6b882d80269c292f63be3a1e",
+        "expression": "5a0bc8fe14676f3c6a061d1e48479402cc85d5967eee83db339f452a57ffe474"
+      }
+    },
+    {
+      "log": "scene4.jsonl",
+      "source_resolution": [
+        1280,
+        720
+      ],
+      "source_fps": 30.0,
+      "is_camera": false,
+      "frame_step": 1,
+      "total_source_frames": 450,
+      "processed_frames": 450,
+      "warmup_frames_excluded": 30,
+      "steady_processed_frames": 420,
+      "steady_displayed_frames": 0,
+      "mean_faces_per_frame": 2.0,
+      "window_fps": null,
+      "headless_throughput_fps": 21.02967449686828,
+      "end_to_end_latency_ms": {
+        "median": 45.033949994831346,
+        "p95": 58.36227993422653,
+        "basis": "pipeline_stages_sum"
+      },
+      "stages_ms": {
+        "read": {
+          "median": 2.919749982538633,
+          "p95": 4.5133200139389364
+        },
+        "detection": {
+          "median": 20.35514998715371,
+          "p95": 24.615835024451364
+        },
+        "alignment_embedding": {
+          "median": 4.5661000040126964,
+          "p95": 9.194890008075157
+        },
+        "age_gender": {
+          "median": 10.245500001474284,
+          "p95": 17.67363998369546
+        },
+        "expression": {
+          "median": 5.594799993559718,
+          "p95": 8.154890000878366
+        },
+        "draw": {
+          "median": null,
+          "p95": null
+        },
+        "display_latency": {
+          "median": null,
+          "p95": null
+        }
+      },
+      "resources": {
+        "cpu_percent": {
+          "median": 192.2,
+          "peak": 228.1
+        },
+        "memory_mib": {
+          "median": 1203.390625,
+          "peak": 1209.09765625
+        },
+        "gpu_percent": {
+          "median": 49.0,
+          "peak": 60.0
+        },
+        "gpu_used_mib": {
+          "median": 2960.6640625,
+          "peak": 2961.2265625
+        },
+        "gpu_total_mib": 8192.0
+      },
+      "devices": {
+        "detector": "cuda",
+        "encoder": "cuda",
+        "age_gender": "cuda",
+        "expression": "cuda"
+      },
+      "config_ids": {
+        "detector": "b30f73be1ccea81cef596941fe8f312091446a8710485bd94928084c81d11cc9",
+        "recognition": "6469745bc62e2e64d5a3585da7f217a7919026ddc005db9090e4388dab4d0b60",
+        "age_gender": "39274bd8d11266b1d4993c1cda90184c1b61667a6b882d80269c292f63be3a1e",
+        "expression": "5a0bc8fe14676f3c6a061d1e48479402cc85d5967eee83db339f452a57ffe474"
+      }
+    },
+    {
+      "log": "scene5.jsonl",
+      "source_resolution": [
+        1280,
+        720
+      ],
+      "source_fps": 30.0,
+      "is_camera": false,
+      "frame_step": 1,
+      "total_source_frames": 450,
+      "processed_frames": 450,
+      "warmup_frames_excluded": 30,
+      "steady_processed_frames": 420,
+      "steady_displayed_frames": 0,
+      "mean_faces_per_frame": 1.0,
+      "window_fps": null,
+      "headless_throughput_fps": 23.376559586115473,
+      "end_to_end_latency_ms": {
+        "median": 40.087850007694215,
+        "p95": 50.801664996834006,
+        "basis": "pipeline_stages_sum"
+      },
+      "stages_ms": {
+        "read": {
+          "median": 3.11879999935627,
+          "p95": 4.707285005133597
+        },
+        "detection": {
+          "median": 20.358499998110346,
+          "p95": 25.194440009363458
+        },
+        "alignment_embedding": {
+          "median": 4.059000013512559,
+          "p95": 7.2323049971600915
+        },
+        "age_gender": {
+          "median": 7.316150004044175,
+          "p95": 12.332285023876464
+        },
+        "expression": {
+          "median": 4.639149992726743,
+          "p95": 7.24148499430157
+        },
+        "draw": {
+          "median": null,
+          "p95": null
+        },
+        "display_latency": {
+          "median": null,
+          "p95": null
+        }
+      },
+      "resources": {
+        "cpu_percent": {
+          "median": 174.0,
+          "peak": 206.2
+        },
+        "memory_mib": {
+          "median": 1210.046875,
+          "peak": 1219.62890625
+        },
+        "gpu_percent": {
+          "median": 51.0,
+          "peak": 58.0
+        },
+        "gpu_used_mib": {
+          "median": 2930.7265625,
+          "peak": 2930.7265625
+        },
+        "gpu_total_mib": 8192.0
+      },
+      "devices": {
+        "detector": "cuda",
+        "encoder": "cuda",
+        "age_gender": "cuda",
+        "expression": "cuda"
+      },
+      "config_ids": {
+        "detector": "b30f73be1ccea81cef596941fe8f312091446a8710485bd94928084c81d11cc9",
+        "recognition": "6469745bc62e2e64d5a3585da7f217a7919026ddc005db9090e4388dab4d0b60",
+        "age_gender": "39274bd8d11266b1d4993c1cda90184c1b61667a6b882d80269c292f63be3a1e",
+        "expression": "5a0bc8fe14676f3c6a061d1e48479402cc85d5967eee83db339f452a57ffe474"
+      }
+    }
+  ]
+}

@@ -1,8 +1,22 @@
 {
  "docx": "D:\\Desktop\\IACV\\Assigment3\\report\\Análise facial em tempo real e reconhecimento de identidade.docx",
  "tables": 17,
- "figures": 12,
+ "figures": 13,
  "numbers": [
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.height_bins[1].recall",
+   "kind": "f4",
+   "value": "0,6253"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/D3/metrics.json",
+   "field": "detectors.scrfd_10g.height_bins[2].recall",
+   "kind": "f4",
+   "value": "0,8628"
+  },
   {
    "section": "2 Sistema e protocolo experimental",
    "source": "results/splits/utkface_metrics.json",
@@ -811,6 +825,13 @@
   {
    "section": "Etapa B  Resolução, latência e escolha do detetor",
    "source": "results/D4/metrics.json",
+   "field": "benchmarks[7].mean_ms",
+   "kind": "f2",
+   "value": "71,36"
+  },
+  {
+   "section": "Etapa B  Resolução, latência e escolha do detetor",
+   "source": "results/D4/metrics.json",
    "field": "benchmarks[7].median_ms",
    "kind": "f2",
    "value": "29,43"
@@ -1488,6 +1509,55 @@
    "value": "0,3306"
   },
   {
+   "section": "Etapa E  Alinhamento por cinco pontos",
+   "source": "results/identity/photos/align_ablation/metrics.json",
+   "field": "aligned_5pt.closed_set_rank1.fraction",
+   "kind": "str",
+   "value": "10/10"
+  },
+  {
+   "section": "Etapa E  Alinhamento por cinco pontos",
+   "source": "results/identity/photos/align_ablation/metrics.json",
+   "field": "unaligned_box.closed_set_rank1.fraction",
+   "kind": "str",
+   "value": "10/10"
+  },
+  {
+   "section": "Etapa E  Alinhamento por cinco pontos",
+   "source": "results/identity/photos/align_ablation/metrics.json",
+   "field": "aligned_5pt.correct_match_similarity.mean",
+   "kind": "f4",
+   "value": "0,8214"
+  },
+  {
+   "section": "Etapa E  Alinhamento por cinco pontos",
+   "source": "results/identity/photos/align_ablation/metrics.json",
+   "field": "unaligned_box.correct_match_similarity.mean",
+   "kind": "f4",
+   "value": "0,5110"
+  },
+  {
+   "section": "Etapa E  Alinhamento por cinco pontos",
+   "source": "results/identity/photos/align_ablation/metrics.json",
+   "field": "paired_correct_similarity_delta_aligned_minus_unaligned.min",
+   "kind": "f4",
+   "value": "0,1156"
+  },
+  {
+   "section": "Etapa E  Alinhamento por cinco pontos",
+   "source": "results/identity/photos/align_ablation/metrics.json",
+   "field": "unaligned_box.at_app_tau.false_reject.fraction",
+   "kind": "str",
+   "value": "3/10"
+  },
+  {
+   "section": "Etapa E  Alinhamento por cinco pontos",
+   "source": "results/identity/photos/align_ablation/metrics.json",
+   "field": "unaligned_box.own_val_fit.tau",
+   "kind": "f4",
+   "value": "0,1758"
+  },
+  {
    "section": "Etapa A  Dados e modelos",
    "source": "results/B2_regression/val_metrics.json",
    "field": "train_samples",
@@ -1913,6 +1983,13 @@
    "field": "sensitivity.B_gender_error_target[2].test_accepted_error_rate",
    "kind": "pct",
    "value": "2,0%"
+  },
+  {
+   "section": "Etapa C  Intervalo de idade e rejeição no género",
+   "source": "results/P2_test/metrics.json",
+   "field": "models.B2_regression.val_summary.tau_gender",
+   "kind": "f4",
+   "value": "0,5049"
   },
   {
    "section": "Etapa C  Intervalo de idade e rejeição no género",
@@ -2938,6 +3015,55 @@
   },
   {
    "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/splits/btfer.csv",
+   "field": "splits.test.dup_groups",
+   "kind": "int",
+   "value": "162"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/splits/btfer.csv",
+   "field": "splits.test.dup_rows",
+   "kind": "int",
+   "value": "341"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/splits/btfer.csv",
+   "field": "splits.test.total",
+   "kind": "int",
+   "value": "2 100"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/splits/btfer.csv",
+   "field": "splits.test.conflicting_groups",
+   "kind": "int",
+   "value": "5"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/splits/affectnet.csv",
+   "field": "splits.test.dup_groups",
+   "kind": "int",
+   "value": "5"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/splits/affectnet.csv",
+   "field": "splits.test.dup_rows",
+   "kind": "int",
+   "value": "10"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/splits/affectnet.csv",
+   "field": "splits.test.conflicting_groups",
+   "kind": "int",
+   "value": "2"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
    "source": "results/P3_test/metrics.json",
    "field": "models.E0_ferplus.affectnet_test.classification.count",
    "kind": "int",
@@ -3280,6 +3406,314 @@
    "value": "3,91"
   },
   {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "by_condition.frontal.correct_identified.fraction",
+   "kind": "str",
+   "value": "6/6"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "by_condition.frontal.false_accept.fraction",
+   "kind": "str",
+   "value": "0/3"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "by_condition.yaw.correct_identified.fraction",
+   "kind": "str",
+   "value": "6/6"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "by_condition.yaw.false_accept.fraction",
+   "kind": "str",
+   "value": "0/3"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "by_condition.far.correct_identified.fraction",
+   "kind": "str",
+   "value": "6/6"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "by_condition.far.false_accept.fraction",
+   "kind": "str",
+   "value": "0/3"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "by_condition.dark.correct_identified.fraction",
+   "kind": "str",
+   "value": "6/6"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "by_condition.dark.false_accept.fraction",
+   "kind": "str",
+   "value": "0/3"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "by_condition.occluded.correct_identified.fraction",
+   "kind": "str",
+   "value": "6/6"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "by_condition.occluded.false_accept.fraction",
+   "kind": "str",
+   "value": "0/3"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/enroll_count/metrics.json",
+   "field": "by_k.1.correct_identification_rate.mean",
+   "kind": "pct",
+   "value": "100,0%"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/enroll_count/metrics.json",
+   "field": "by_k.1.correct_identification_rate.std",
+   "kind": "pct",
+   "value": "0,0%"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/enroll_count/metrics.json",
+   "field": "by_k.1.actual_subsets",
+   "kind": "int",
+   "value": "20"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/enroll_count/metrics.json",
+   "field": "by_k.3.correct_identification_rate.mean",
+   "kind": "pct",
+   "value": "100,0%"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/enroll_count/metrics.json",
+   "field": "by_k.3.correct_identification_rate.std",
+   "kind": "pct",
+   "value": "0,0%"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/enroll_count/metrics.json",
+   "field": "by_k.3.actual_subsets",
+   "kind": "int",
+   "value": "20"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/enroll_count/metrics.json",
+   "field": "by_k.5.correct_identification_rate.mean",
+   "kind": "pct",
+   "value": "100,0%"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/enroll_count/metrics.json",
+   "field": "by_k.5.correct_identification_rate.std",
+   "kind": "pct",
+   "value": "0,0%"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/enroll_count/metrics.json",
+   "field": "by_k.5.actual_subsets",
+   "kind": "int",
+   "value": "20"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/enroll_count/metrics.json",
+   "field": "diversity_k5.frontal_only_k5.metrics.correct_identified.fraction",
+   "kind": "str",
+   "value": "30/30"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/enroll_count/metrics.json",
+   "field": "diversity_k5.mixed_diversity_k5.metrics.correct_identified.fraction",
+   "kind": "str",
+   "value": "30/30"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/face_size/metrics.json",
+   "field": "by_target_width_px.112.detection_coverage.fraction",
+   "kind": "str",
+   "value": "9/9"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/face_size/metrics.json",
+   "field": "by_target_width_px.112.correct_identification_rate.fraction",
+   "kind": "str",
+   "value": "6/6"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/face_size/metrics.json",
+   "field": "by_target_width_px.64.detection_coverage.fraction",
+   "kind": "str",
+   "value": "9/9"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/face_size/metrics.json",
+   "field": "by_target_width_px.64.correct_identification_rate.fraction",
+   "kind": "str",
+   "value": "6/6"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/face_size/metrics.json",
+   "field": "by_target_width_px.32.detection_coverage.fraction",
+   "kind": "str",
+   "value": "9/9"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/face_size/metrics.json",
+   "field": "by_target_width_px.32.correct_identification_rate.fraction",
+   "kind": "str",
+   "value": "6/6"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/face_size/metrics.json",
+   "field": "by_target_width_px.24.detection_coverage.fraction",
+   "kind": "str",
+   "value": "9/9"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/face_size/metrics.json",
+   "field": "by_target_width_px.24.correct_identification_rate.fraction",
+   "kind": "str",
+   "value": "6/6"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/fit_threshold/metrics.json",
+   "field": "enrolled_people",
+   "kind": "int",
+   "value": "2"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/fit_threshold/metrics.json",
+   "field": "unenrolled_people",
+   "kind": "int",
+   "value": "1"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/enroll/metrics.json",
+   "field": "identities.ID_1.usable",
+   "kind": "int",
+   "value": "9"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "overall.valid_probes",
+   "kind": "int",
+   "value": "45"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/fit_threshold/metrics.json",
+   "field": "b",
+   "kind": "f4",
+   "value": "0,0873"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/fit_threshold/metrics.json",
+   "field": "c",
+   "kind": "f4",
+   "value": "0,7082"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/fit_threshold/metrics.json",
+   "field": "tau",
+   "kind": "f4",
+   "value": "0,3978"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/fit_threshold/metrics.json",
+   "field": "enrolled_people",
+   "kind": "int",
+   "value": "2"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/fit_threshold/metrics.json",
+   "field": "valid_probes",
+   "kind": "int",
+   "value": "15"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "overall.valid_probe_coverage.fraction",
+   "kind": "str",
+   "value": "45/45"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "overall.closed_set_rank1.fraction",
+   "kind": "str",
+   "value": "30/30"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "overall.correct_identified.fraction",
+   "kind": "str",
+   "value": "30/30"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "overall.false_reject.fraction",
+   "kind": "str",
+   "value": "0/30"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "overall.wrong_identity.fraction",
+   "kind": "str",
+   "value": "0/30"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "overall.false_accept.fraction",
+   "kind": "str",
+   "value": "0/15"
+  },
+  {
    "section": "Etapa A  Custo por etapa",
    "source": "results/perf_ab/metrics.json",
    "field": "video.frames",
@@ -3397,6 +3831,13 @@
    "field": "variants.F.resources.cpu_percent.median",
    "kind": "pct_val",
    "value": "1 920,3%"
+  },
+  {
+   "section": "Etapa A  Custo por etapa",
+   "source": "results/perf_ab/metrics.json",
+   "field": "variants.F.resources.cpu_percent.peak",
+   "kind": "pct_val",
+   "value": "1 986,3%"
   },
   {
    "section": "Etapa A  Custo por etapa",
@@ -3749,6 +4190,286 @@
    "value": "248,79"
   },
   {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+   "field": "warmup_frames",
+   "kind": "int",
+   "value": "30"
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "source": "results/system_tests/20261128_222758/profile_all/metrics.json",
+   "field": "runs[3].headless_throughput_fps",
+   "kind": "f1",
+   "value": "21,0"
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "source": "results/system_tests/20261128_222758/profile_all/metrics.json",
+   "field": "runs[3].stages_ms.detection.median",
+   "kind": "f2",
+   "value": "20,36"
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "source": "results/system_tests/20261128_222758/stability/metrics.json",
+   "field": "processed_frames_in_window",
+   "kind": "int",
+   "value": "303"
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "source": "results/system_tests/20261128_222758/stability/metrics.json",
+   "field": "identity.flips_per_second",
+   "kind": "f2",
+   "value": "0,00"
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "source": "results/system_tests/20261128_222758/stability/metrics.json",
+   "field": "gender_label.flips_per_second",
+   "kind": "f2",
+   "value": "0,00"
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "source": "results/system_tests/20261128_222758/stability/metrics.json",
+   "field": "facial_expression.flips_per_second",
+   "kind": "f2",
+   "value": "1,09"
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "source": "results/system_tests/20261128_222758/stability/metrics.json",
+   "field": "apparent_age.std_ddof0",
+   "kind": "f2",
+   "value": "2,84"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios_prompt_times/metrics.json",
+   "field": "scenarios[1].false_box_frames_after_leave",
+   "kind": "int",
+   "value": "101"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios_prompt_times/metrics.json",
+   "field": "scenarios[1].empty_frames",
+   "kind": "int",
+   "value": "360"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[2].conditions.pose.matched",
+   "kind": "int",
+   "value": "241"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[2].conditions.pose.targets",
+   "kind": "int",
+   "value": "241"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[2].conditions.pose.expression_uncertain_rate",
+   "kind": "pct",
+   "value": "36,5%"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[2].conditions.distance.matched",
+   "kind": "int",
+   "value": "240"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[2].conditions.distance.targets",
+   "kind": "int",
+   "value": "240"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[2].conditions.distance.expression_uncertain_rate",
+   "kind": "pct",
+   "value": "11,7%"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[2].conditions.light.matched",
+   "kind": "int",
+   "value": "239"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[2].conditions.light.targets",
+   "kind": "int",
+   "value": "239"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[2].conditions.light.expression_uncertain_rate",
+   "kind": "pct",
+   "value": "10,0%"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[3].per_person.ID_1.confirmed_correct",
+   "kind": "int",
+   "value": "366"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[3].per_person.ID_1.targets",
+   "kind": "int",
+   "value": "450"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[3].per_person.ID_1.confirmed_correct_rate",
+   "kind": "pct",
+   "value": "81,3%"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[3].per_person.ID_1.unknown",
+   "kind": "int",
+   "value": "84"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[3].per_person.ID_1.wrong_name",
+   "kind": "int",
+   "value": "0"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[3].per_person.ID_2.confirmed_correct",
+   "kind": "int",
+   "value": "450"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[3].per_person.ID_2.targets",
+   "kind": "int",
+   "value": "450"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[3].per_person.ID_2.confirmed_correct_rate",
+   "kind": "pct",
+   "value": "100,0%"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[3].per_person.ID_2.unknown",
+   "kind": "int",
+   "value": "0"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[3].per_person.ID_2.wrong_name",
+   "kind": "int",
+   "value": "0"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[3].per_person.ID_1.unknown",
+   "kind": "int",
+   "value": "84"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[0].exact_count_frames",
+   "kind": "int",
+   "value": "579"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[0].total_frames",
+   "kind": "int",
+   "value": "600"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[0].exact_count_rate",
+   "kind": "pct",
+   "value": "96,5%"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[1].false_box_frames_after_leave",
+   "kind": "int",
+   "value": "0"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[1].empty_frames",
+   "kind": "int",
+   "value": "250"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[1].extra_boxes_on_present_frames",
+   "kind": "int",
+   "value": "0"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[1].annotated_present_frames",
+   "kind": "int",
+   "value": "329"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[4].correct_rejected",
+   "kind": "int",
+   "value": "450"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[4].targets",
+   "kind": "int",
+   "value": "450"
+  },
+  {
+   "section": "Parte 6  Testes de sistema",
+   "source": "results/system_tests/20261128_222758/scenarios/metrics.json",
+   "field": "scenarios[4].false_accept_confirmed",
+   "kind": "int",
+   "value": "0"
+  },
+  {
    "section": "5 Conclusões",
    "source": "results/D2/metrics.json",
    "field": "results[2].medium_ap",
@@ -3866,6 +4587,20 @@
    "field": "models.E1_mobilenetv3.btfer_test.classification.macro_f1",
    "kind": "f4",
    "value": "0,6160"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "overall.correct_identified.fraction",
+   "kind": "str",
+   "value": "30/30"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/identity/photos/evaluate/metrics.json",
+   "field": "overall.false_accept.fraction",
+   "kind": "str",
+   "value": "0/15"
   }
  ],
  "derived": [
@@ -4720,6 +5455,270 @@
    ]
   },
   {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "formula": "min(a, b, c)",
+   "kind": "f1",
+   "value": "47,5",
+   "raw": 47.53223902467421,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[0].headless_throughput_fps"
+    },
+    {
+     "var": "b",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[1].headless_throughput_fps"
+    },
+    {
+     "var": "c",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[2].headless_throughput_fps"
+    }
+   ]
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "formula": "max(a, b, c)",
+   "kind": "f1",
+   "value": "48,5",
+   "raw": 48.47318266862558,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[0].headless_throughput_fps"
+    },
+    {
+     "var": "b",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[1].headless_throughput_fps"
+    },
+    {
+     "var": "c",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[2].headless_throughput_fps"
+    }
+   ]
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "formula": "(a + b + c) - max(a, b, c) - min(a, b, c)",
+   "kind": "f2",
+   "value": "10,18",
+   "raw": 10.184250000747852,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[0].stages_ms.detection.median"
+    },
+    {
+     "var": "b",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[1].stages_ms.detection.median"
+    },
+    {
+     "var": "c",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[2].stages_ms.detection.median"
+    }
+   ]
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "formula": "(a + b + c) - max(a, b, c) - min(a, b, c)",
+   "kind": "f1",
+   "value": "48,5",
+   "raw": 48.46481173598478,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[0].headless_throughput_fps"
+    },
+    {
+     "var": "b",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[1].headless_throughput_fps"
+    },
+    {
+     "var": "c",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[2].headless_throughput_fps"
+    }
+   ]
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "formula": "(a + b + c) - max(a, b, c) - min(a, b, c)",
+   "kind": "f2",
+   "value": "19,69",
+   "raw": 19.690300017828122,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[0].end_to_end_latency_ms.median"
+    },
+    {
+     "var": "b",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[1].end_to_end_latency_ms.median"
+    },
+    {
+     "var": "c",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[2].end_to_end_latency_ms.median"
+    }
+   ]
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "formula": "(a + b + c) - max(a, b, c) - min(a, b, c)",
+   "kind": "f2",
+   "value": "21,19",
+   "raw": 21.1888999780058,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[0].end_to_end_latency_ms.p95"
+    },
+    {
+     "var": "b",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[1].end_to_end_latency_ms.p95"
+    },
+    {
+     "var": "c",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[2].end_to_end_latency_ms.p95"
+    }
+   ]
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "formula": "(a + b + c) - max(a, b, c) - min(a, b, c)",
+   "kind": "f2",
+   "value": "10,18",
+   "raw": 10.184250000747852,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[0].stages_ms.detection.median"
+    },
+    {
+     "var": "b",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[1].stages_ms.detection.median"
+    },
+    {
+     "var": "c",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[2].stages_ms.detection.median"
+    }
+   ]
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "formula": "(a + b + c) - max(a, b, c) - min(a, b, c)",
+   "kind": "pct_val",
+   "value": "206,2%",
+   "raw": 206.2,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[0].resources.cpu_percent.median"
+    },
+    {
+     "var": "b",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[1].resources.cpu_percent.median"
+    },
+    {
+     "var": "c",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[2].resources.cpu_percent.median"
+    }
+   ]
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "formula": "(a + b + c) - max(a, b, c) - min(a, b, c)",
+   "kind": "pct_val",
+   "value": "48,0%",
+   "raw": 48.0,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[0].resources.gpu_percent.median"
+    },
+    {
+     "var": "b",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[1].resources.gpu_percent.median"
+    },
+    {
+     "var": "c",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[2].resources.gpu_percent.median"
+    }
+   ]
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "formula": "(a + b + c) - max(a, b, c) - min(a, b, c)",
+   "kind": "int",
+   "value": "1 208",
+   "raw": 1207.578125,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[0].resources.memory_mib.median"
+    },
+    {
+     "var": "b",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[1].resources.memory_mib.median"
+    },
+    {
+     "var": "c",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[2].resources.memory_mib.median"
+    }
+   ]
+  },
+  {
+   "section": "Etapa B  Cadência com duas pessoas e escolha final do detetor",
+   "formula": "(a + b + c) - max(a, b, c) - min(a, b, c)",
+   "kind": "int",
+   "value": "1 498",
+   "raw": 1497.8515625,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[0].resources.gpu_used_mib.median"
+    },
+    {
+     "var": "b",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[1].resources.gpu_used_mib.median"
+    },
+    {
+     "var": "c",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[2].resources.gpu_used_mib.median"
+    }
+   ]
+  },
+  {
    "section": "5 Conclusões",
    "formula": "1 - a/t",
    "kind": "pct",
@@ -4737,30 +5736,31 @@
      "field": "sensitivity.B_gender_error_target[2].test_total"
     }
    ]
+  },
+  {
+   "section": "5 Conclusões",
+   "formula": "(a + b + c) - max(a, b, c) - min(a, b, c)",
+   "kind": "f1",
+   "value": "48,5",
+   "raw": 48.46481173598478,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[0].headless_throughput_fps"
+    },
+    {
+     "var": "b",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[1].headless_throughput_fps"
+    },
+    {
+     "var": "c",
+     "source": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+     "field": "runs[2].headless_throughput_fps"
+    }
+   ]
   }
  ],
- "pending": [
-  "[Etapa B  Resolução, latência e escolha do detetor] PENDENTE: decisão final após o ensaio em janela",
-  "[Etapa E  Alinhamento por cinco pontos] PENDENTE: ablação A1, Rank-1 e semelhança com e sem alinhamento, na validação",
-  "[Etapa C  Resultados] PENDENTE: b, c, τ e N",
-  "[Etapa C  Resultados] PENDENTE: k/n",
-  "[Etapa C  Resultados] PENDENTE: k/n",
-  "[Etapa C  Resultados] PENDENTE: k/n",
-  "[Etapa C  Resultados] PENDENTE: k/n",
-  "[Etapa C  Resultados] PENDENTE: k/n",
-  "[Etapa C  Resultados] PENDENTE: k/n",
-  "[Etapa C  Resultados] PENDENTE: por condição",
-  "[Etapa C  Resultados] PENDENTE: média e desvio",
-  "[Etapa C  Resultados] PENDENTE: por largura",
-  "[Etapa C  Resultados] PENDENTE: curva de falsas aceitações e falsas rejeições em função de τ no teste, com o τ fixado na validação",
-  "[Etapa B  Cadência em janela e escolha final do detetor] PENDENTE: FPS da janela, latência, CPU, GPU e memória",
-  "[Etapa B  Cadência em janela e escolha final do detetor] PENDENTE: decisão",
-  "[Etapa B  Cadência em janela e escolha final do detetor] PENDENTE: mudanças por segundo e desvio-padrão da idade",
-  "[Parte 6  Testes de sistema] PENDENTE: k/n",
-  "[Parte 6  Testes de sistema] PENDENTE: contagens",
-  "[Parte 6  Testes de sistema] PENDENTE: por condição",
-  "[Parte 6  Testes de sistema] PENDENTE: k/n por pessoa",
-  "[Parte 6  Testes de sistema] PENDENTE: k/n",
-  "[5 Conclusões] PENDENTE: resultados nas fotografias de teste"
- ]
+ "pending": []
 }

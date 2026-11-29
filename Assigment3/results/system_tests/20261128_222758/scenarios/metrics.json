@@ -1,0 +1,138 @@
+{
+  "config": "scenarios_manifest.toml",
+  "iou_threshold": 0.5,
+  "scenarios": [
+    {
+      "name": "Scene 1 - Single and multiple faces",
+      "type": "single_multi",
+      "expected": "Detected face count matches annotated count on >= 85% of frames",
+      "log": "scene1.jsonl",
+      "exact_count_frames": 579,
+      "total_frames": 600,
+      "exact_count_rate": 0.965,
+      "actual_summary": "579/600 (96.5%)",
+      "status": "pass"
+    },
+    {
+      "name": "Scene 2 - Enter and leave field of view",
+      "type": "enter_leave",
+      "expected": "Zero false boxes while the frame is empty. Count extra boxes while present.",
+      "log": "scene2.jsonl",
+      "empty_frames": 250,
+      "false_box_frames_after_leave": 0,
+      "annotated_present_frames": 329,
+      "extra_boxes_on_present_frames": 0,
+      "present_frames_method": "count (no target boxes)",
+      "actual_summary": "empty false-box 0/250; extra boxes while present 0 (329 frames)",
+      "status": "pass"
+    },
+    {
+      "name": "Scene 3 - Pose, distance, and illumination changes",
+      "type": "conditions",
+      "expected": "Report detection coverage and uncertain/unavailable rates by condition",
+      "log": "scene3.jsonl",
+      "conditions": {
+        "distance": {
+          "matched": 240,
+          "targets": 240,
+          "detection_coverage": 1.0,
+          "gender_uncertain": 19,
+          "gender_valid": 240,
+          "gender_uncertain_rate": 0.07916666666666666,
+          "gender_unavailable": 0,
+          "expression_uncertain": 28,
+          "expression_valid": 240,
+          "expression_uncertain_rate": 0.11666666666666667,
+          "expression_unavailable": 0
+        },
+        "light": {
+          "matched": 239,
+          "targets": 239,
+          "detection_coverage": 1.0,
+          "gender_uncertain": 8,
+          "gender_valid": 239,
+          "gender_uncertain_rate": 0.03347280334728033,
+          "gender_unavailable": 0,
+          "expression_uncertain": 24,
+          "expression_valid": 239,
+          "expression_uncertain_rate": 0.100418410041841,
+          "expression_unavailable": 0
+        },
+        "pose": {
+          "matched": 241,
+          "targets": 241,
+          "detection_coverage": 1.0,
+          "gender_uncertain": 0,
+          "gender_valid": 241,
+          "gender_uncertain_rate": 0.0,
+          "gender_unavailable": 0,
+          "expression_uncertain": 88,
+          "expression_valid": 241,
+          "expression_uncertain_rate": 0.3651452282157676,
+          "expression_unavailable": 0
+        }
+      },
+      "overall_detection_coverage": 1.0,
+      "warnings": [],
+      "actual_summary": "distance: cov 240/240; light: cov 239/239; pose: cov 241/241",
+      "status": "pass"
+    },
+    {
+      "name": "Scene 4 - Two enrolled people simultaneously",
+      "type": "two_enrolled",
+      "expected": "Both ID_1 and ID_2 confirmed on >= 80% of target faces using validated tau",
+      "log": "scene4.jsonl",
+      "per_person": {
+        "ID_1": {
+          "targets": 450,
+          "matched": 366,
+          "confirmed_correct": 366,
+          "provisional_correct": 0,
+          "wrong_name": 0,
+          "unknown": 84,
+          "missed": 0,
+          "confirmed_correct_rate": 0.8133333333333334
+        },
+        "ID_2": {
+          "targets": 450,
+          "matched": 450,
+          "confirmed_correct": 450,
+          "provisional_correct": 0,
+          "wrong_name": 0,
+          "unknown": 0,
+          "missed": 0,
+          "confirmed_correct_rate": 1.0
+        }
+      },
+      "scoring_method": "name presence per frame (no target boxes; a swapped pair is not detected)",
+      "unexpected_confirmed_names": 0,
+      "verified_frames": 450,
+      "unverified_frames": 0,
+      "unverified_segments": [],
+      "warnings": [],
+      "actual_summary": "ID_1: 366/450 confirmed; ID_2: 450/450 confirmed; name shown per frame, no target boxes; unexpected confirmed names 0",
+      "status": "pass"
+    },
+    {
+      "name": "Scene 5 - Unenrolled person appears",
+      "type": "unenrolled",
+      "expected": "Unenrolled person rejected as Unknown (valid embedding < validated tau) on >= 90% of target faces",
+      "log": "scene5.jsonl",
+      "targets": 450,
+      "matched": 450,
+      "missed": 0,
+      "embedding_failed": 0,
+      "correct_rejected": 450,
+      "false_accept_confirmed": 0,
+      "provisional_hits": 0,
+      "correct_rejection_rate": 1.0,
+      "verified_frames": 450,
+      "unverified_frames": 0,
+      "unverified_segments": [],
+      "warnings": [],
+      "actual_summary": "450/450 rejected (100.0%); false_accept=0; provisional=0; missed=0",
+      "status": "pass"
+    }
+  ],
+  "identities": "pseudonymised (ID_k enrolled, UNK_k unenrolled; same IDs as the identity evaluation pseudonym map)"
+}

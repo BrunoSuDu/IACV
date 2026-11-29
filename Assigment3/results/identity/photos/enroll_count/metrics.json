@@ -1,0 +1,249 @@
+{
+  "photos_root": "photos",
+  "identity_config_id": "6469745bc62e2e64d5a3585da7f217a7919026ddc005db9090e4388dab4d0b60",
+  "encoder_id": "33d88305a6e20ee8869198cf39ea01605156d7799349f5f2d1f9bd41f041c8d8",
+  "detector": {
+    "name": "scrfd_10g",
+    "input_size": 640,
+    "score_thresh": 0.5,
+    "nms_thresh": 0.4
+  },
+  "operating_point": {
+    "tau": 0.3977555073797703,
+    "b": 0.0872836783528328,
+    "c": 0.7082273364067078,
+    "source": "val photos"
+  },
+  "created_at": "2026-11-28T23:19:30+00:00",
+  "available_photos_by_subject": {
+    "ID_1": 9,
+    "ID_2": 9
+  },
+  "by_k": {
+    "1": {
+      "k": 1,
+      "requested_max_subsets": 20,
+      "actual_subsets": 20,
+      "closed_set_rank1": {
+        "count": 20,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "correct_identification_rate": {
+        "count": 20,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "far": {
+        "count": 20,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "frr": {
+        "count": 20,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "3": {
+      "k": 3,
+      "requested_max_subsets": 20,
+      "actual_subsets": 20,
+      "closed_set_rank1": {
+        "count": 20,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "correct_identification_rate": {
+        "count": 20,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "far": {
+        "count": 20,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "frr": {
+        "count": 20,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "5": {
+      "k": 5,
+      "requested_max_subsets": 20,
+      "actual_subsets": 20,
+      "closed_set_rank1": {
+        "count": 20,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "correct_identification_rate": {
+        "count": 20,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "far": {
+        "count": 20,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "frr": {
+        "count": 20,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "diversity_k5": {
+    "frontal_only_k5": {
+      "available": true,
+      "metrics": {
+        "valid_probes": 45,
+        "valid_enrolled_probes": 30,
+        "valid_unenrolled_probes": 15,
+        "closed_set_rank1": {
+          "k": 30,
+          "n": 30,
+          "fraction": "30/30",
+          "rate": 1.0
+        },
+        "correct_identified": {
+          "k": 30,
+          "n": 30,
+          "fraction": "30/30",
+          "rate": 1.0
+        },
+        "false_reject": {
+          "k": 0,
+          "n": 30,
+          "fraction": "0/30",
+          "rate": 0.0
+        },
+        "wrong_identity": {
+          "k": 0,
+          "n": 30,
+          "fraction": "0/30",
+          "rate": 0.0
+        },
+        "false_accept": {
+          "k": 0,
+          "n": 15,
+          "fraction": "0/15",
+          "rate": 0.0
+        },
+        "correct_reject": {
+          "k": 15,
+          "n": 15,
+          "fraction": "15/15",
+          "rate": 1.0
+        },
+        "far": {
+          "k": 0,
+          "n": 15,
+          "fraction": "0/15",
+          "rate": 0.0
+        },
+        "frr": {
+          "k": 0,
+          "n": 30,
+          "fraction": "0/30",
+          "rate": 0.0
+        }
+      }
+    },
+    "mixed_diversity_k5": {
+      "available": true,
+      "metrics": {
+        "valid_probes": 45,
+        "valid_enrolled_probes": 30,
+        "valid_unenrolled_probes": 15,
+        "closed_set_rank1": {
+          "k": 30,
+          "n": 30,
+          "fraction": "30/30",
+          "rate": 1.0
+        },
+        "correct_identified": {
+          "k": 30,
+          "n": 30,
+          "fraction": "30/30",
+          "rate": 1.0
+        },
+        "false_reject": {
+          "k": 0,
+          "n": 30,
+          "fraction": "0/30",
+          "rate": 0.0
+        },
+        "wrong_identity": {
+          "k": 0,
+          "n": 30,
+          "fraction": "0/30",
+          "rate": 0.0
+        },
+        "false_accept": {
+          "k": 0,
+          "n": 15,
+          "fraction": "0/15",
+          "rate": 0.0
+        },
+        "correct_reject": {
+          "k": 15,
+          "n": 15,
+          "fraction": "15/15",
+          "rate": 1.0
+        },
+        "far": {
+          "k": 0,
+          "n": 15,
+          "fraction": "0/15",
+          "rate": 0.0
+        },
+        "frr": {
+          "k": 0,
+          "n": 30,
+          "fraction": "0/30",
+          "rate": 0.0
+        }
+      }
+    }
+  }
+}

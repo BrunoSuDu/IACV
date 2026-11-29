@@ -1,0 +1,298 @@
+{
+  "photos_root": "photos",
+  "identity_config_id": "6469745bc62e2e64d5a3585da7f217a7919026ddc005db9090e4388dab4d0b60",
+  "encoder_id": "33d88305a6e20ee8869198cf39ea01605156d7799349f5f2d1f9bd41f041c8d8",
+  "detector": {
+    "name": "scrfd_10g",
+    "input_size": 640,
+    "score_thresh": 0.5,
+    "nms_thresh": 0.4
+  },
+  "operating_point": {
+    "tau": 0.3977555073797703,
+    "b": 0.0872836783528328,
+    "c": 0.7082273364067078,
+    "source": "val photos"
+  },
+  "created_at": "2026-11-28T23:19:30+00:00",
+  "available": true,
+  "probe_split": "val",
+  "note": "Same template photos, val photos and detections in both branches. at_app_tau uses the tau fitted on the aligned val probes, which favours the aligned branch; own_val_fit refits tau = (b + c) / 2 on each branch's own val probes.",
+  "template_photos_by_subject": {
+    "ID_1": 5,
+    "ID_2": 5
+  },
+  "failures": {
+    "not_valid": 0,
+    "unaligned_embedding_failed": 0,
+    "match_failed": 0
+  },
+  "aligned_5pt": {
+    "valid_probes": 15,
+    "valid_enrolled_probes": 10,
+    "closed_set_rank1": {
+      "k": 10,
+      "n": 10,
+      "fraction": "10/10",
+      "rate": 1.0
+    },
+    "correct_match_similarity": {
+      "count": 10,
+      "mean": 0.8214008271694183,
+      "std": 0.06045431812216602,
+      "median": 0.8149583339691162,
+      "min": 0.7082273364067078,
+      "max": 0.899161696434021
+    },
+    "at_app_tau": {
+      "valid_probes": 15,
+      "valid_enrolled_probes": 10,
+      "valid_unenrolled_probes": 5,
+      "closed_set_rank1": {
+        "k": 10,
+        "n": 10,
+        "fraction": "10/10",
+        "rate": 1.0
+      },
+      "correct_identified": {
+        "k": 10,
+        "n": 10,
+        "fraction": "10/10",
+        "rate": 1.0
+      },
+      "false_reject": {
+        "k": 0,
+        "n": 10,
+        "fraction": "0/10",
+        "rate": 0.0
+      },
+      "wrong_identity": {
+        "k": 0,
+        "n": 10,
+        "fraction": "0/10",
+        "rate": 0.0
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 5,
+        "fraction": "0/5",
+        "rate": 0.0
+      },
+      "correct_reject": {
+        "k": 5,
+        "n": 5,
+        "fraction": "5/5",
+        "rate": 1.0
+      },
+      "far": {
+        "k": 0,
+        "n": 5,
+        "fraction": "0/5",
+        "rate": 0.0
+      },
+      "frr": {
+        "k": 0,
+        "n": 10,
+        "fraction": "0/10",
+        "rate": 0.0
+      }
+    },
+    "own_val_fit": {
+      "available": true,
+      "tau": 0.3977555073797703,
+      "b": 0.0872836783528328,
+      "c": 0.7082273364067078,
+      "metrics": {
+        "valid_probes": 15,
+        "valid_enrolled_probes": 10,
+        "valid_unenrolled_probes": 5,
+        "closed_set_rank1": {
+          "k": 10,
+          "n": 10,
+          "fraction": "10/10",
+          "rate": 1.0
+        },
+        "correct_identified": {
+          "k": 10,
+          "n": 10,
+          "fraction": "10/10",
+          "rate": 1.0
+        },
+        "false_reject": {
+          "k": 0,
+          "n": 10,
+          "fraction": "0/10",
+          "rate": 0.0
+        },
+        "wrong_identity": {
+          "k": 0,
+          "n": 10,
+          "fraction": "0/10",
+          "rate": 0.0
+        },
+        "false_accept": {
+          "k": 0,
+          "n": 5,
+          "fraction": "0/5",
+          "rate": 0.0
+        },
+        "correct_reject": {
+          "k": 5,
+          "n": 5,
+          "fraction": "5/5",
+          "rate": 1.0
+        },
+        "far": {
+          "k": 0,
+          "n": 5,
+          "fraction": "0/5",
+          "rate": 0.0
+        },
+        "frr": {
+          "k": 0,
+          "n": 10,
+          "fraction": "0/10",
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "unaligned_box": {
+    "valid_probes": 15,
+    "valid_enrolled_probes": 10,
+    "closed_set_rank1": {
+      "k": 10,
+      "n": 10,
+      "fraction": "10/10",
+      "rate": 1.0
+    },
+    "correct_match_similarity": {
+      "count": 10,
+      "mean": 0.51097874045372,
+      "std": 0.15682180106917126,
+      "median": 0.5410686135292053,
+      "min": 0.22523784637451172,
+      "max": 0.75467848777771
+    },
+    "at_app_tau": {
+      "valid_probes": 15,
+      "valid_enrolled_probes": 10,
+      "valid_unenrolled_probes": 5,
+      "closed_set_rank1": {
+        "k": 10,
+        "n": 10,
+        "fraction": "10/10",
+        "rate": 1.0
+      },
+      "correct_identified": {
+        "k": 7,
+        "n": 10,
+        "fraction": "7/10",
+        "rate": 0.7
+      },
+      "false_reject": {
+        "k": 3,
+        "n": 10,
+        "fraction": "3/10",
+        "rate": 0.3
+      },
+      "wrong_identity": {
+        "k": 0,
+        "n": 10,
+        "fraction": "0/10",
+        "rate": 0.0
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 5,
+        "fraction": "0/5",
+        "rate": 0.0
+      },
+      "correct_reject": {
+        "k": 5,
+        "n": 5,
+        "fraction": "5/5",
+        "rate": 1.0
+      },
+      "far": {
+        "k": 0,
+        "n": 5,
+        "fraction": "0/5",
+        "rate": 0.0
+      },
+      "frr": {
+        "k": 3,
+        "n": 10,
+        "fraction": "3/10",
+        "rate": 0.3
+      }
+    },
+    "own_val_fit": {
+      "available": true,
+      "tau": 0.1757795214653015,
+      "b": 0.1263211965560913,
+      "c": 0.22523784637451172,
+      "metrics": {
+        "valid_probes": 15,
+        "valid_enrolled_probes": 10,
+        "valid_unenrolled_probes": 5,
+        "closed_set_rank1": {
+          "k": 10,
+          "n": 10,
+          "fraction": "10/10",
+          "rate": 1.0
+        },
+        "correct_identified": {
+          "k": 10,
+          "n": 10,
+          "fraction": "10/10",
+          "rate": 1.0
+        },
+        "false_reject": {
+          "k": 0,
+          "n": 10,
+          "fraction": "0/10",
+          "rate": 0.0
+        },
+        "wrong_identity": {
+          "k": 0,
+          "n": 10,
+          "fraction": "0/10",
+          "rate": 0.0
+        },
+        "false_accept": {
+          "k": 0,
+          "n": 5,
+          "fraction": "0/5",
+          "rate": 0.0
+        },
+        "correct_reject": {
+          "k": 5,
+          "n": 5,
+          "fraction": "5/5",
+          "rate": 1.0
+        },
+        "far": {
+          "k": 0,
+          "n": 5,
+          "fraction": "0/5",
+          "rate": 0.0
+        },
+        "frr": {
+          "k": 0,
+          "n": 10,
+          "fraction": "0/10",
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "paired_correct_similarity_delta_aligned_minus_unaligned": {
+    "count": 10,
+    "mean": 0.31042208671569826,
+    "std": 0.1559006782213664,
+    "median": 0.28816959261894226,
+    "min": 0.11563938856124878,
+    "max": 0.6594852209091187
+  }
+}

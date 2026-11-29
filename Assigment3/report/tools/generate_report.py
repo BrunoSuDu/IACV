@@ -49,13 +49,24 @@ SOURCES = {
     "E0REL": "results/v2/affectnet_pad_selected/analysis/reliability.csv",
     "BTFERCSV": "results/splits/btfer.csv",
     "AFFCSV": "results/splits/affectnet.csv",
+    "IDFIT": "results/identity/photos/fit_threshold/metrics.json",
+    "IDENR": "results/identity/photos/enroll/metrics.json",
+    "IDEV": "results/identity/photos/evaluate/metrics.json",
+    "IDK": "results/identity/photos/enroll_count/metrics.json",
+    "IDFS": "results/identity/photos/face_size/metrics.json",
+    "IDA1": "results/identity/photos/align_ablation/metrics.json",
+    "SYS": "results/system_tests/20261128_222758/scenarios/metrics.json",
+    "SYSPT": "results/system_tests/20261128_222758/scenarios_prompt_times/metrics.json",
+    "STAB": "results/system_tests/20261128_222758/stability/metrics.json",
+    "PROF4": "results/system_tests/20261128_222758/profile_scene4/metrics.json",
+    "PROFALL": "results/system_tests/20261128_222758/profile_all/metrics.json",
 }
 # Manifests summarised as byte-identical duplicates inside each split (same SHA1).
 DUP_ALIASES = ("BTFERCSV", "AFFCSV")
 
 # Ordem das figuras no relatório; o texto refere-as por chave com F().
 FIG_ORDER = ["pr", "aplat", "breakdown", "b2r_curves", "b2g_curves", "agemae", "thr", "demo",
-             "e1_curves", "recall", "conf_aff", "conf_btfer"]
+             "e1_curves", "recall", "conf_aff", "conf_btfer", "farfrr"]
 
 
 def F(key: str) -> str:
@@ -457,11 +468,6 @@ def build() -> None:
         "binária segundo a anotação do UTKFace e não determina a identidade de género de ninguém. A expressão descreve "
         "a configuração visível da face e não o estado emocional da pessoa (Kopalidis et al., 2024)."
     )
-    R.p(
-        "Esta versão ainda não inclui os resultados que dependem das fotografias e dos vídeos dos voluntários: a "
-        "identificação, a cadência em janela e os testes de sistema. Estas partes têm o protocolo definido e os "
-        "resultados assinalados como pendentes."
-    )
 
     # =======================================================================
     R.h1("2 Sistema e protocolo experimental")
@@ -656,7 +662,8 @@ def build() -> None:
         + D("a - b", "f4", a=("D2", "results[1].medium_ap"), b=("D2", "results[5].medium_ap"))
         + " de Medium AP. Ficámos com os dois pontos da fronteira com maior Medium AP, o SCRFD-10G@640 e o SCRFD-10G@480. "
         "A aplicação usa o SCRFD-10G@640, o de maior Medium AP, e mantém-no se a janela atingir 25 FPS com duas pessoas "
-        "(Parte 5); caso contrário, passa ao SCRFD-10G@480. [[PENDENTE: decisão final após o ensaio em janela]]"
+        "(Parte 5); caso contrário, passa ao SCRFD-10G@480. Na Parte 5, o @640 ficou acima deste objetivo, por isso a "
+        "aplicação mantém o SCRFD-10G@640."
     )
     R.p(
         f"Na CPU, o SCRFD-10G@640 demorou {d4(8, 'median_ms')} ms só na deteção. Escolhemos o SCRFD-0.5G@640 como "
@@ -758,8 +765,23 @@ def build() -> None:
         "recorte quadrado da caixa redimensionado para 112 × 112, sem alinhamento (ablação A1). As duas variantes usam "
         "as mesmas fotografias de registo e de validação da Parte 4 e as mesmas deteções; só muda o recorte dado ao "
         "ArcFace. Usámos a validação e não o teste, porque se trata de uma escolha de método. Comparamos o Rank-1 e a "
-        "semelhança das identificações corretas. [[PENDENTE: ablação A1, Rank-1 e semelhança com e sem alinhamento, na "
-        "validação]]"
+        "semelhança das identificações corretas."
+    )
+    a1 = "aligned_5pt"
+    u1 = "unaligned_box"
+    R.p(
+        f"As duas variantes acertaram o Rank-1 em todas as amostras de pessoas registadas da validação "
+        f"({N('IDA1', f'{a1}.closed_set_rank1.fraction', 'str')} com alinhamento e "
+        f"{N('IDA1', f'{u1}.closed_set_rank1.fraction', 'str')} sem). A diferença está na margem: a semelhança média "
+        f"das identificações corretas foi {N('IDA1', f'{a1}.correct_match_similarity.mean', 'f4')} com alinhamento e "
+        f"{N('IDA1', f'{u1}.correct_match_similarity.mean', 'f4')} sem, e o alinhamento subiu a semelhança em todos os "
+        f"pares (diferença mínima de "
+        f"{N('IDA1', 'paired_correct_similarity_delta_aligned_minus_unaligned.min', 'f4')}). Com o τ da aplicação, o "
+        f"recorte sem alinhamento rejeitaria como Unknown "
+        f"{N('IDA1', f'{u1}.at_app_tau.false_reject.fraction', 'str')} pessoas registadas. Este τ foi ajustado na "
+        f"variante alinhada; com um τ próprio ({N('IDA1', f'{u1}.own_val_fit.tau', 'f4')}) o recorte simples também "
+        f"separa a validação, mas com uma margem muito menor. Com tão poucas amostras, o resultado mostra sobretudo que "
+        f"o alinhamento afasta as pessoas registadas do limiar, e por isso mantivemo-lo."
     )
 
     # =======================================================================
@@ -1182,26 +1204,69 @@ def build() -> None:
     )
     R.h2("Etapa C  Resultados")
     t_id = R.next_table()
-    R.p(f"A Tabela {t_id} reserva os resultados, que dependem das fotografias dos voluntários.")
+    ov = "overall"
+    cond_names = (("frontal", "frontal"), ("yaw", "pose"), ("far", "distância"), ("dark", "pouca luz"),
+                  ("occluded", "oclusão"))
+    cond_txt = "; ".join(
+        f"{lab}: {N('IDEV', f'by_condition.{c}.correct_identified.fraction', 'str')} corretas, "
+        f"{N('IDEV', f'by_condition.{c}.false_accept.fraction', 'str')} FA"
+        for c, lab in cond_names)
+    k_txt = "; ".join(
+        f"k = {k}: {N('IDK', f'by_k.{k}.correct_identification_rate.mean', 'pct')} ± "
+        f"{N('IDK', f'by_k.{k}.correct_identification_rate.std', 'pct')} "
+        f"({N('IDK', f'by_k.{k}.actual_subsets', 'int')} subconjuntos)"
+        for k in ("1", "3", "5"))
+    k_txt += (f"; só frontal {N('IDK', 'diversity_k5.frontal_only_k5.metrics.correct_identified.fraction', 'str')}, "
+              f"misto {N('IDK', 'diversity_k5.mixed_diversity_k5.metrics.correct_identified.fraction', 'str')}")
+    fs_txt = "; ".join(
+        f"{w} px: deteção {N('IDFS', f'by_target_width_px.{w}.detection_coverage.fraction', 'str')}, corretas "
+        f"{N('IDFS', f'by_target_width_px.{w}.correct_identification_rate.fraction', 'str')}"
+        for w in ("112", "64", "32", "24"))
+    R.p(
+        f"Participaram três voluntários: {N('IDFIT', 'enrolled_people', 'int')} registados (ID_1 e ID_2) e "
+        f"{N('IDFIT', 'unenrolled_people', 'int')} não registado (UNK_1). Cada pessoa registada tinha "
+        f"{N('IDENR', 'identities.ID_1.usable', 'int')} fotografias de registo utilizáveis, e nenhuma fotografia de "
+        f"validação ou de teste foi rejeitada por falta de rosto ou por ter vários rostos (Tabela {t_id}). No teste, "
+        f"o sistema identificou corretamente todas as amostras das pessoas registadas e rejeitou todas as da pessoa "
+        f"não registada, em todas as condições. A {F('farfrr')} mostra porquê: no teste, as falsas aceitações desaparecem com um τ muito "
+        f"abaixo do escolhido e as falsas rejeições só começam bem acima dele, pelo que o τ fixado na validação fica "
+        f"no meio de um intervalo largo sem erros. O número de imagens de registo, a sua diversidade e a redução do "
+        f"rosto até 24 px também não produziram erros."
+    )
+    R.p(
+        "Estes resultados não mostram que a identificação seja perfeita. Há só duas pessoas registadas e uma não "
+        f"registada, e {N('IDEV', f'{ov}.valid_probes', 'int')} fotografias de teste, por isso nenhum erro observado "
+        "é compatível com uma taxa real de alguns por cento. Com tão poucas pessoas, a comparação entre k = 1, 3 e 5, "
+        "entre registo frontal e misto e entre tamanhos de rosto não consegue separar as variantes. As fotografias de "
+        "telemóvel são também mais nítidas do que a câmara do portátil (Etapa B); os cenários 4 e 5 da Parte 6 "
+        "verificam a identificação com a câmara."
+    )
     R.table(
         "Identificação em conjunto fechado: galeria das fotografias de registo, τ fixado na validação, teste nas "
         "fotografias de teste.",
         ["Medida", "Definição", "Resultado"],
         [
-            ["Calibração", "b, c e τ na validação; tamanho da galeria", "[[PENDENTE: b, c, τ e N]]"],
-            ["Amostras válidas", "Fotografias de teste com exatamente um rosto detetado", "[[PENDENTE: k/n]]"],
-            ["Rank-1", "Primeiro candidato correto, sem limiar", "[[PENDENTE: k/n]]"],
-            ["Identificação correta", "Primeiro candidato correto e semelhança ≥ τ", "[[PENDENTE: k/n]]"],
-            ["Falsa rejeição", "Pessoa registada mostrada como Unknown", "[[PENDENTE: k/n]]"],
-            ["Troca de identidade", "Pessoa registada com outro nome", "[[PENDENTE: k/n]]"],
-            ["Falsa aceitação", "Pessoa não registada com um nome", "[[PENDENTE: k/n]]"],
-            ["Condições", "Frontal, pose, distância, pouca luz, oclusão", "[[PENDENTE: por condição]]"],
-            ["Registo", "k = 1, 3, 5; só frontal vs. misto", "[[PENDENTE: média e desvio]]"],
-            ["Tamanho do rosto", "Larguras de 112, 64, 32 e 24 px", "[[PENDENTE: por largura]]"],
+            ["Calibração", "b, c e τ na validação; tamanho da galeria",
+             f"b = {N('IDFIT', 'b', 'f4')}, c = {N('IDFIT', 'c', 'f4')}, τ = {N('IDFIT', 'tau', 'f4')}; "
+             f"N = {N('IDFIT', 'enrolled_people', 'int')}; {N('IDFIT', 'valid_probes', 'int')} amostras de validação"],
+            ["Amostras válidas", "Fotografias de teste com exatamente um rosto detetado",
+             N("IDEV", f"{ov}.valid_probe_coverage.fraction", "str")],
+            ["Rank-1", "Primeiro candidato correto, sem limiar", N("IDEV", f"{ov}.closed_set_rank1.fraction", "str")],
+            ["Identificação correta", "Primeiro candidato correto e semelhança ≥ τ",
+             N("IDEV", f"{ov}.correct_identified.fraction", "str")],
+            ["Falsa rejeição", "Pessoa registada mostrada como Unknown", N("IDEV", f"{ov}.false_reject.fraction", "str")],
+            ["Troca de identidade", "Pessoa registada com outro nome", N("IDEV", f"{ov}.wrong_identity.fraction", "str")],
+            ["Falsa aceitação", "Pessoa não registada com um nome", N("IDEV", f"{ov}.false_accept.fraction", "str")],
+            ["Condições", "Frontal, pose, distância, pouca luz, oclusão (corretas; FA = falsas aceitações)", cond_txt],
+            ["Registo", "k = 1, 3, 5 (média ± desvio da identificação correta); k = 5 só frontal vs. misto", k_txt],
+            ["Tamanho do rosto", "Fotografias frontais reduzidas até o rosto ter 112, 64, 32 e 24 px", fs_txt],
         ],
-        [3.6, 7.4, 6.0], "LLL",
+        [3.2, 5.6, 8.2], "LLL",
     )
-    R.p("[[PENDENTE: curva de falsas aceitações e falsas rejeições em função de τ no teste, com o τ fixado na validação]]")
+    R.figure("farfrr", "identity/photos/evaluate/far_frr_curve.png",
+             "Falsas aceitações (pessoa não registada) e falsas rejeições (pessoas registadas) nas fotografias de "
+             "teste em função de τ. A linha tracejada é o τ fixado na validação; a curva é apenas descritiva e não "
+             "serviu para escolher τ.", 14.0)
 
     # =======================================================================
     R.h1("Parte 5  Desempenho em tempo real")
@@ -1275,18 +1340,35 @@ def build() -> None:
         ["Variante", "FPS", "Total", "Deteção", "ArcFace", "Idade e género", "Expressão", "RAM"],
         prow, [4.1, 1.4, 2.9, 1.6, 1.6, 1.8, 1.8, 1.8], "LCCCCCCC",
     )
-    R.h2("Etapa B  Cadência em janela e escolha final do detetor")
+    R.h2("Etapa B  Cadência com duas pessoas e escolha final do detetor")
     t_win = R.next_table()
+
+    def med3(field: str, kind: str) -> str:
+        return D("(a + b + c) - max(a, b, c) - min(a, b, c)", kind,
+                 a=("PROF4", f"runs[0].{field}"), b=("PROF4", f"runs[1].{field}"), c=("PROF4", f"runs[2].{field}"))
+
+    fps_lo = D("min(a, b, c)", "f1", a=("PROF4", "runs[0].headless_throughput_fps"),
+               b=("PROF4", "runs[1].headless_throughput_fps"), c=("PROF4", "runs[2].headless_throughput_fps"))
+    fps_hi = D("max(a, b, c)", "f1", a=("PROF4", "runs[0].headless_throughput_fps"),
+               b=("PROF4", "runs[1].headless_throughput_fps"), c=("PROF4", "runs[2].headless_throughput_fps"))
     R.p(
-        f"O ensaio em janela usa a cena 4 da Parte 6, com duas pessoas registadas durante 15 s. Reproduzimos o vídeo na "
-        f"interface com todos os módulos, salto de fotogramas 1 e o registo JSONL ligado (Tabela {t_win}). A interface "
-        f"reproduz o vídeo ao ritmo da fonte, pelo que os cenários são gravados a 30 fps, acima do objetivo. A cadência da "
-        f"janela conta só as atualizações reais do ecrã; registamos também a latência desde a chegada do fotograma até à "
-        f"sua apresentação, a CPU, a GPU e a memória. Usamos os vídeos dos cenários em vez de gravar vídeos só para medir "
-        f"o desempenho, para reduzir o número de gravações com voluntários; escolhemos a cena 4 porque tem duas pessoas "
-        f"registadas durante todo o vídeo. Seguimos a regra da Parte 1: fica o candidato de maior Medium AP que atinja "
-        f"25 FPS e, se nenhum atingir, o de maior cadência. Como o SCRFD-10G@640 tem o maior Medium AP, só repetimos o "
-        f"ensaio com o SCRFD-10G@480 se o @640 ficar abaixo de 25 FPS."
+        f"Para decidir entre o SCRFD-10G@640 e o @480 com duas pessoas, usamos a cena 4 da Parte 6, com duas pessoas "
+        f"registadas durante 15 s. Reproduzimo-la 3 vezes sem janela, com todos os módulos e salto de fotogramas 1, "
+        f"ligada à corrente e sem outras aplicações a usar a GPU, e descartámos os primeiros "
+        f"{N('PROF4', 'warmup_frames', 'int')} fotogramas de cada execução (Tabela {t_win}). Usamos os vídeos dos "
+        f"cenários em vez de gravar vídeos só para medir o desempenho, para reduzir o número de gravações com "
+        f"voluntários; escolhemos a cena 4 porque tem duas pessoas registadas durante todo o vídeo. Não medimos a "
+        f"cadência na janela, que inclui o desenho e a apresentação no ecrã; o débito sem janela é por isso um limite "
+        f"superior, e a demonstração ao vivo mostra a aplicação com a interface."
+    )
+    R.p(
+        f"O SCRFD-10G@640 processou {fps_lo} a {fps_hi} fotogramas/s, quase o dobro dos 25 FPS pedidos, e a deteção "
+        f"continuou a ser a etapa mais cara. Seguindo a regra da Parte 1, mantivemos o SCRFD-10G@640 e não repetimos o "
+        f"ensaio com o @480. A carga do portátil conta: na primeira reprodução dos cenários, com outras aplicações "
+        f"abertas a usar a GPU, a mesma cena deu só {N('PROFALL', 'runs[3].headless_throughput_fps', 'f1')} "
+        f"fotogramas/s, com a deteção a demorar {N('PROFALL', 'runs[3].stages_ms.detection.median', 'f2')} ms em vez de "
+        f"{med3('stages_ms.detection.median', 'f2')} ms. Por isso a demonstração corre com o portátil ligado à corrente "
+        f"e sem outras aplicações pesadas."
     )
     R.p(
         "A aplicação não segue os rostos, por isso medimos também a estabilidade das saídas. Usamos os primeiros 10 s da "
@@ -1295,15 +1377,22 @@ def build() -> None:
         "da idade estimada; os fotogramas sem deteção são contados à parte."
     )
     R.table(
-        "Ensaios em janela e estabilidade.",
+        "Cadência com duas pessoas e estabilidade. Valores da cadência: mediana de 3 execuções.",
         ["Ensaio", "Condição", "Resultado"],
         [
-            ["Cadência em janela", "Cena 4 (2 pessoas), todos os módulos, salto 1",
-             "[[PENDENTE: FPS da janela, latência, CPU, GPU e memória]]"],
+            ["Cadência sem janela", "Cena 4 (2 pessoas), SCRFD-10G@640, todos os módulos, salto 1",
+             f"{med3('headless_throughput_fps', 'f1')} fotogramas/s; total {med3('end_to_end_latency_ms.median', 'f2')} / "
+             f"{med3('end_to_end_latency_ms.p95', 'f2')} ms (mediana / p95); deteção "
+             f"{med3('stages_ms.detection.median', 'f2')} ms; CPU {med3('resources.cpu_percent.median', 'pct_val')}; GPU "
+             f"{med3('resources.gpu_percent.median', 'pct_val')}; RAM {med3('resources.memory_mib.median', 'int')} MiB; "
+             f"memória da GPU {med3('resources.gpu_used_mib.median', 'int')} MiB"],
             ["Escolha do detetor", "SCRFD-10G@640; o @480 só se o @640 ficar abaixo de 25 FPS",
-             "[[PENDENTE: decisão]]"],
+             "SCRFD-10G@640, acima do objetivo de 25 FPS"],
             ["Estabilidade", "Primeiros 10 s da cena 1 (1 pessoa parada), salto 1",
-             "[[PENDENTE: mudanças por segundo e desvio-padrão da idade]]"],
+             f"{N('STAB', 'processed_frames_in_window', 'int')} fotogramas, todos com 1 rosto; mudanças/s: identidade "
+             f"{N('STAB', 'identity.flips_per_second', 'f2')}, género {N('STAB', 'gender_label.flips_per_second', 'f2')}, "
+             f"expressão {N('STAB', 'facial_expression.flips_per_second', 'f2')}; desvio-padrão da idade "
+             f"{N('STAB', 'apparent_age.std_ddof0', 'f2')} anos"],
         ],
         [3.8, 6.2, 7.0], "LLL",
     )
@@ -1325,8 +1414,7 @@ def build() -> None:
         "enquanto o campo está vazio. No cenário 4 verificamos, em cada fotograma, se cada um dos dois nomes aparece; "
         "um nome de outra pessoa faz falhar o cenário. Este método não deteta uma troca dos dois nomes entre si, que "
         "exigiria caixas anotadas; escolhemo-lo porque anotar caixas em todos os fotogramas custaria muito mais tempo. "
-        "O vídeo de demonstração é uma gravação do ecrã durante a reprodução das cenas 4 e 5 na interface, só com "
-        "voluntários que o autorizaram."
+        "A demonstração é feita ao vivo, com a câmara do portátil, só com voluntários que a autorizaram."
     )
     R.p(
         "Fixámos os critérios antes de gravar e não os ajustámos aos resultados. No cenário 1, a entrada de P2 cria "
@@ -1338,20 +1426,56 @@ def build() -> None:
         "pede Unknown em vez de uma correspondência forçada: a margem de 10% cobre só falhas de deteção e de embedding, "
         "e uma única falsa aceitação confirmada faz falhar o cenário."
     )
+    s2 = "scenarios[1]"
+    R.p(
+        "No cenário 2, os instantes dos avisos não serviram como anotação. Entre o aviso e a saída do campo passam "
+        "alguns segundos, e o mesmo acontece, ao contrário, na entrada; com os instantes dos avisos, o cenário falhou "
+        f"com {N('SYSPT', f'{s2}.false_box_frames_after_leave', 'int')} de {N('SYSPT', f'{s2}.empty_frames', 'int')} "
+        "fotogramas \"vazios\" com caixa, mas em todos eles o rosto de P1 ainda estava, total ou parcialmente, no "
+        "campo. Por isso anotámos as fronteiras deste cenário fotograma a fotograma no vídeo, com uma regra fixada "
+        "antes de voltar a pontuar: o campo está vazio quando nenhuma parte do rosto é visível (o corpo pode estar), e "
+        "a pessoa está presente quando o rosto inteiro está dentro do campo. Os fotogramas em que o bordo superior "
+        "corta o rosto ficam numa transição que não é pontuada. O critério de aprovação não mudou."
+    )
+    s3 = "scenarios[2].conditions"
+    s4 = "scenarios[3].per_person"
+    sys_c3 = "; ".join(
+        f"{lab}: {N('SYS', f'{s3}.{c}.matched', 'int')}/{N('SYS', f'{s3}.{c}.targets', 'int')} detetados, expressão "
+        f"uncertain {N('SYS', f'{s3}.{c}.expression_uncertain_rate', 'pct')}"
+        for c, lab in (("pose", "pose"), ("distance", "distância"), ("light", "luz")))
+    sys_c4 = "; ".join(
+        f"{p}: {N('SYS', f'{s4}.{p}.confirmed_correct', 'int')}/{N('SYS', f'{s4}.{p}.targets', 'int')} "
+        f"({N('SYS', f'{s4}.{p}.confirmed_correct_rate', 'pct')}), Unknown {N('SYS', f'{s4}.{p}.unknown', 'int')}, "
+        f"outro nome {N('SYS', f'{s4}.{p}.wrong_name', 'int')}"
+        for p in ("ID_1", "ID_2"))
+    R.p(
+        f"Os cinco cenários passaram (Tabela {t_sys6}). O caso mais próximo do limite foi ID_1 no cenário 4: em "
+        f"{N('SYS', f'{s4}.ID_1.unknown', 'int')} fotogramas a semelhança ficou abaixo de τ e o rosto apareceu como "
+        f"Unknown, mas nunca com o nome de outra pessoa. É o efeito esperado de um τ que privilegia zero falsas "
+        f"aceitações. No cenário 5, a pessoa não registada nunca recebeu um nome. No cenário 3, a deteção cobriu "
+        f"todas as condições, mas a pose fez subir a fração de expressões marcadas como uncertain."
+    )
     R.table(
         "Testes de sistema: guião, critério de aprovação e resultado. P1 e P2 são pessoas registadas.",
         ["Cenário", "Guião", "Critério", "Resultado"],
         [
             ["1. Uma e várias pessoas", "20 s: só P1, parado (10 s); depois P1 e P2",
-             "Número de rostos certo em ≥ 85% dos fotogramas", "[[PENDENTE: k/n]]"],
-            ["2. Entrada e saída", "20 s: campo vazio; P1 entra e fica; P1 sai",
-             "0 fotogramas com caixas com o campo vazio", "[[PENDENTE: contagens]]"],
+             "Número de rostos certo em ≥ 85% dos fotogramas",
+             f"{N('SYS', 'scenarios[0].exact_count_frames', 'int')}/{N('SYS', 'scenarios[0].total_frames', 'int')} "
+             f"({N('SYS', 'scenarios[0].exact_count_rate', 'pct')}); passou"],
+            ["2. Entrada e saída", "20 s: campo vazio; P1 entra e fica; P1 sai (fronteiras anotadas no vídeo)",
+             "0 fotogramas com caixas com o campo vazio",
+             f"{N('SYS', f'{s2}.false_box_frames_after_leave', 'int')}/{N('SYS', f'{s2}.empty_frames', 'int')} vazios "
+             f"com caixa; {N('SYS', f'{s2}.extra_boxes_on_present_frames', 'int')} caixas a mais em "
+             f"{N('SYS', f'{s2}.annotated_present_frames', 'int')} com P1; passou"],
             ["3. Pose, distância e luz", "24 s: P1 roda a cabeça, afasta-se e volta, luz apagada ou lateral",
-             "Rosto detetado em ≥ 70% dos fotogramas; resultados por condição", "[[PENDENTE: por condição]]"],
+             "Rosto detetado em ≥ 70% dos fotogramas; resultados por condição", sys_c3 + "; passou"],
             ["4. Duas pessoas registadas", "15 s: P1 e P2 juntos",
-             "Nome certo em ≥ 80% dos fotogramas de cada pessoa", "[[PENDENTE: k/n por pessoa]]"],
+             "Nome certo em ≥ 80% dos fotogramas de cada pessoa", sys_c4 + "; passou"],
             ["5. Pessoa não registada", "15 s: uma pessoa fora da galeria",
-             "Unknown em ≥ 90% dos fotogramas e nenhuma falsa aceitação confirmada", "[[PENDENTE: k/n]]"],
+             "Unknown em ≥ 90% dos fotogramas e nenhuma falsa aceitação confirmada",
+             f"{N('SYS', 'scenarios[4].correct_rejected', 'int')}/{N('SYS', 'scenarios[4].targets', 'int')} Unknown; "
+             f"{N('SYS', 'scenarios[4].false_accept_confirmed', 'int')} falsas aceitações; passou"],
         ],
         [3.2, 5.0, 5.0, 3.8], "LLLL",
     )
@@ -1370,8 +1494,8 @@ def build() -> None:
         "Treinámos cada modelo com uma única semente, "
         "pelo que diferenças pequenas, como entre as variantes do E1, podem não se repetir. Sem seguimento, um rosto "
         "perto de um limiar pode mudar de etiqueta entre fotogramas seguidos. Rostos com menos de 32 px não recebem "
-        "atributos, pelo que pessoas distantes aparecem sem idade, género nem expressão. A identificação, a cadência em janela e os "
-        "testes de sistema ainda não foram medidos. A identificação é avaliada em fotografias de telemóvel, em geral "
+        "atributos, pelo que pessoas distantes aparecem sem idade, género nem expressão. A cadência foi medida sem "
+        "janela e é um limite superior da cadência no ecrã. A identificação é avaliada em fotografias de telemóvel, em geral "
         "melhores do que a câmara do portátil, e com poucos voluntários; os cenários com a câmara só a verificam em "
         "duas pessoas registadas e uma não registada."
     )
@@ -1451,13 +1575,20 @@ def build() -> None:
         "Escolhas por componente.",
         ["Componente", "Escolha", "Motivo"],
         [
-            ["Deteção com GPU", "SCRFD-10G@640 (@480 se não atingir 25 FPS)", f"Maior Medium AP na fronteira de Pareto; decisão final no ensaio em janela."],
+            ["Deteção com GPU", "SCRFD-10G@640",
+             f"Maior Medium AP na fronteira de Pareto; "
+             + D("(a + b + c) - max(a, b, c) - min(a, b, c)", "f1",
+                 a=("PROF4", "runs[0].headless_throughput_fps"), b=("PROF4", "runs[1].headless_throughput_fps"),
+                 c=("PROF4", "runs[2].headless_throughput_fps"))
+             + " FPS sem janela com duas pessoas, acima do objetivo de 25."],
             ["Deteção só com CPU", "SCRFD-0.5G@640", f"Mais rápido e com mais AP do que o YuNet@640; mesmos cinco pontos."],
             ["Idade e género", "B2_regression", f"MAE de teste de {N('P2', f'{br}.test_age.mae', 'f2')} anos; Macro-F1 de género de {N('P2', f'{br}.test_gender.macro_f1', 'f4')}."],
             ["Expressão", "E1, pesos inversos, zeros na borda", f"Macro-F1 de {N('P3', f'{p1}.affectnet_test.classification.macro_f1', 'f4')} intrabase e {N('P3', f'{p1}.btfer_test.classification.macro_f1', 'f4')} entre bases."],
             ["Limiares", "q a 80%; τ_g com meta de 3%; τ_e com 80% aceites",
              "Escolhidos na validação; com 5%, o τ_g não rejeitava nenhum rosto."],
-            ["Identidade", "ArcFace w600k_mbf, média por pessoa", "[[PENDENTE: resultados nas fotografias de teste]]"],
+            ["Identidade", "ArcFace w600k_mbf, média por pessoa, alinhamento de cinco pontos",
+             f"Teste: {N('IDEV', 'overall.correct_identified.fraction', 'str')} corretas e "
+             f"{N('IDEV', 'overall.false_accept.fraction', 'str')} falsas aceitações; amostra pequena (3 pessoas)."],
         ],
         [3.4, 5.0, 8.6], "LLL",
     )

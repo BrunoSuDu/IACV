@@ -690,13 +690,107 @@ def _section_perf_ab(results_dir: Path) -> list[str]:
     return lines
 
 
+def _frac(block: object) -> str:
+    return str(block.get("fraction", "—")) if isinstance(block, dict) else "—"
+
+
+def _section_identity_photos(results_dir: Path) -> list[str]:
+    lines = ["## 8. 身份识别（手机照片）", ""]
+    base = results_dir / "identity" / "photos"
+    fit = _load_json(base / "fit_threshold" / "metrics.json")
+    ev = _load_json(base / "evaluate" / "metrics.json")
+    if fit is None or ev is None:
+        lines.extend(["结果文件缺失。", ""])
+        return lines
+    ov = ev.get("overall", {})
+    lines.extend([
+        f"- 定阈（val）：b = {_f4(fit.get('b'))}，c = {_f4(fit.get('c'))}，τ = {_f4(fit.get('tau'))}；"
+        f"注册 {_num(fit.get('enrolled_people'))} 人、未注册 {_num(fit.get('unenrolled_people'))} 人，"
+        f"有效验证探针 {_num(fit.get('valid_probes'))}。",
+        "",
+        "| 指标（test） | 结果 |",
+        "| --- | --- |",
+        f"| 有效探针 | {_frac(ov.get('valid_probe_coverage'))} |",
+        f"| 闭集 Rank-1 | {_frac(ov.get('closed_set_rank1'))} |",
+        f"| 正确识别（≥ τ） | {_frac(ov.get('correct_identified'))} |",
+        f"| 误拒（FRR） | {_frac(ov.get('frr'))} |",
+        f"| 认错人 | {_frac(ov.get('wrong_identity'))} |",
+        f"| 误接收（FAR） | {_frac(ov.get('far'))} |",
+        "",
+        "| 条件 | 正确识别 | 误接收 |",
+        "| --- | --- | --- |",
+    ])
+    for cond, block in ev.get("by_condition", {}).items():
+        lines.append(f"| `{cond}` | {_frac(block.get('correct_identified'))} | {_frac(block.get('false_accept'))} |")
+    lines.append("")
+    k = _load_json(base / "enroll_count" / "metrics.json")
+    if k is not None:
+        parts = [f"k = {key}: {_pct(v.get('correct_identification_rate', {}).get('mean'))} ± "
+                 f"{_pct(v.get('correct_identification_rate', {}).get('std'))}"
+                 for key, v in k.get("by_k", {}).items()]
+        lines.append(f"- 注册张数（正确识别率 均值 ± 标准差）：{'；'.join(parts)}。")
+    fs = _load_json(base / "face_size" / "metrics.json")
+    if fs is not None:
+        parts = [f"{w} px 检测 {_frac(v.get('detection_coverage'))}、正确 {_frac(v.get('correct_identification_rate'))}"
+                 for w, v in fs.get("by_target_width_px", {}).items()]
+        lines.append(f"- 人脸尺寸：{'；'.join(parts)}。")
+    a1 = _load_json(base / "align_ablation" / "metrics.json")
+    if a1 is not None:
+        al, un = a1.get("aligned_5pt", {}), a1.get("unaligned_box", {})
+        lines.append(
+            f"- A1 对齐消融（val）：正确匹配平均相似度 对齐 {_f4(al.get('correct_match_similarity', {}).get('mean'))}、"
+            f"不对齐 {_f4(un.get('correct_match_similarity', {}).get('mean'))}；用应用 τ 时不对齐误拒 "
+            f"{_frac(un.get('at_app_tau', {}).get('false_reject'))}。")
+    lines.extend(["", "来源：`results/identity/photos/*/metrics.json`", ""])
+    return lines
+
+
+def _section_system_tests(results_dir: Path) -> list[str]:
+    lines = ["## 9. 系统场景、稳定性与两人场景吞吐", ""]
+    root = results_dir / "system_tests"
+    sessions = sorted(p for p in root.iterdir() if p.is_dir()) if root.is_dir() else []
+    sessions = [p for p in sessions if (p / "scenarios" / "metrics.json").is_file()]
+    if not sessions:
+        lines.extend(["结果文件缺失。", ""])
+        return lines
+    sess = sessions[-1]
+    rel = f"results/system_tests/{sess.name}"
+    sc = _load_json(sess / "scenarios" / "metrics.json") or {}
+    lines.extend(["| 场景 | 实际 | 是否通过 |", "| --- | --- | --- |"])
+    for s in sc.get("scenarios", []):
+        status = {"pass": "通过", "fail": "未通过"}.get(s.get("status"), str(s.get("status")))
+        lines.append(f"| {s.get('name', '—')} | {s.get('actual_summary', '—')} | {status} |")
+    lines.append("")
+    if (sess / "scenarios_prompt_times" / "metrics.json").is_file():
+        lines.append(
+            "- Scene 2 的进出边界按视频逐帧标注（过渡帧不计分）；按提示时间计分的对照结果见 "
+            f"`{rel}/scenarios_prompt_times/`。")
+    stab = _load_json(sess / "stability" / "metrics.json")
+    if stab is not None:
+        lines.append(
+            f"- 输出稳定性（scene1 前 10 s，{_num(stab.get('processed_frames_in_window'))} 帧）：每秒跳变 身份 "
+            f"{_f2(stab.get('identity', {}).get('flips_per_second'))}、性别 "
+            f"{_f2(stab.get('gender_label', {}).get('flips_per_second'))}、表情 "
+            f"{_f2(stab.get('facial_expression', {}).get('flips_per_second'))}；年龄标准差 "
+            f"{_f2(stab.get('apparent_age', {}).get('std_ddof0'))} 岁。")
+    prof = _load_json(sess / "profile_scene4" / "metrics.json")
+    if prof is not None:
+        fps = sorted(r.get("headless_throughput_fps") for r in prof.get("runs", [])
+                     if isinstance(r.get("headless_throughput_fps"), (int, float)))
+        if fps:
+            lines.append(
+                f"- 场景 4（两人，SCRFD-10G@640，全部模块，无窗口）{len(fps)} 次回放吞吐 "
+                f"{_f2(fps[0])}–{_f2(fps[-1])} 帧/s，中位 {_f2(fps[len(fps) // 2])} 帧/s，≥ 25，检测器保持 640。"
+                "这是无窗口吞吐，是窗口帧率的上限。")
+    lines.extend(["", f"来源：`{rel}/`", ""])
+    return lines
+
+
 def build_summary(results_dir: Path) -> str:
     lines = [
         "# 实验结果汇总",
         "",
         "本文件由 `experiments/make_results_summary.py` 从本地 `results/` 下的结果文件自动生成。",
-        "身份识别正式评估（手机照片：定阈、Rank-1、FAR/FRR、注册张数、人脸尺寸与 A1）、场景 4 窗口 FPS 与检测器确认、"
-        "输出稳定性和五个系统场景，待志愿者照片与场景录像完成后补充。",
         "",
     ]
     lines.extend(_section_splits_and_padding(results_dir))
@@ -706,6 +800,8 @@ def build_summary(results_dir: Path) -> str:
     lines.extend(_section_app_validation(results_dir))
     lines.extend(_section_smoke_performance(results_dir))
     lines.extend(_section_perf_ab(results_dir))
+    lines.extend(_section_identity_photos(results_dir))
+    lines.extend(_section_system_tests(results_dir))
     return "\n".join(lines).rstrip() + "\n"
 
 
