@@ -114,7 +114,7 @@ class ThreadedBatchLoader:
 
 
 def build_train_transform() -> transforms.Compose:
-    """Standard augmentation per implementation_design.md: hflip, mild color jitter, +-5% affine."""
+    """Standard augmentation: hflip, mild color jitter, +-5% affine."""
     return transforms.Compose([
         transforms.ToPILImage(),
         transforms.RandomHorizontalFlip(p=0.5),

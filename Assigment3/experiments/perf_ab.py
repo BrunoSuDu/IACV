@@ -483,21 +483,21 @@ def build_summary_markdown(report: dict[str, object]) -> str:
     parity = report.get("b_vs_c_output_parity")
 
     lines = [
-        "# 同会话 A/B 性能对比（`results/perf_ab`）",
+        "# Same-Session A/B Performance Comparison (`results/perf_ab`)",
         "",
-        "## 测试条件与运行前检查",
+        "## Test Conditions and Pre-Run Checks",
         "",
-        f"- 时间：`{env['timestamp']}`；Python `{env['python_version']}`；ONNX Runtime `{env['onnxruntime_version']}`。",
-        f"- GPU：`{env['gpu_name']}`（驱动 `{env['driver_version']}`）；运行前 GPU 利用率 `{_fmt(env['gpu_util_percent'], 1)}%`，其他计算进程数 `{len(env['gpu_compute_processes'])}`。",
-        f"- 电源：接通电源=`{env['battery']['power_plugged']}`（电量 `{_fmt(env['battery']['percent'], 0)}%`）；运行前 5 s 系统 CPU 占用 `{_fmt(env['pre_run_cpu_5s_percent'], 1)}%`（阈值 ≤ `{_fmt(env['cpu_idle_threshold_percent'], 0)}%`）。",
-        f"- 测试素材：由 `{video['source_image']}`（`{video['source_image_resolution'][0]}×{video['source_image_resolution'][1]}`）等比缩放补黑边生成 `{video['resolution'][0]}×{video['resolution'][1]}`、{video['fps']:.0f} fps、{video['frames']} 帧 MP4（每帧 6 张脸）；开启身份（合成图库 `PersonA`）、外观年龄与性别标签、面部表情，`frame_step=1`，无窗口全速运行。",
-        f"- 调度与预热：每个变体在独立子进程中重复 3 次，按 `A B C D E F / F E D C B A / A B C D E F` 顺序交替运行；每次去除前 {report['warmup_frames']} 帧后统计稳态 120 帧。",
+        f"- Time: `{env['timestamp']}`; Python `{env['python_version']}`; ONNX Runtime `{env['onnxruntime_version']}`.",
+        f"- GPU: `{env['gpu_name']}` (driver `{env['driver_version']}`); GPU utilisation before the run `{_fmt(env['gpu_util_percent'], 1)}%`, other compute processes `{len(env['gpu_compute_processes'])}`.",
+        f"- Power: plugged in=`{env['battery']['power_plugged']}` (battery `{_fmt(env['battery']['percent'], 0)}%`); system CPU load over the 5 s before the run `{_fmt(env['pre_run_cpu_5s_percent'], 1)}%` (threshold ≤ `{_fmt(env['cpu_idle_threshold_percent'], 0)}%`).",
+        f"- Test input: `{video['source_image']}` (`{video['source_image_resolution'][0]}×{video['source_image_resolution'][1]}`) scaled with preserved aspect ratio and black padding to a `{video['resolution'][0]}×{video['resolution'][1]}`, {video['fps']:.0f} fps, {video['frames']}-frame MP4 (6 faces per frame); identity (synthetic gallery `PersonA`), apparent age and gender label, and facial expression enabled, `frame_step=1`, headless at full speed.",
+        f"- Schedule and warm-up: each variant is repeated 3 times in separate subprocesses, alternating in the order `A B C D E F / F E D C B A / A B C D E F`; the first {report['warmup_frames']} frames of each run are dropped and the steady-state 120 frames are measured.",
         "",
-        "> **重要说明**：本表数据为 **6 张脸静图的无窗口全速吞吐**，不等同于真实实时窗口 FPS；应用检测器的正式选型仍按设计文档第 8 节，使用独立录制的双人验证视频在窗口模式下实测。",
+        "> **Important**: this table reports **headless full-speed throughput on a 6-face still image**, which is not real-time window FPS; the application detector is still selected with the separately recorded two-person video of system Scene 4.",
         "",
-        "## 变体对比表（3 次重复中位数；阶段耗时为中位数 / p95，单位 ms）",
+        "## Variant Comparison (median of 3 repeats; stage times are median / p95 in ms)",
         "",
-        "| 变体 | 配置说明 | 设备（检/嵌/龄/表） | 平均脸数 | 吞吐中位 [范围]（帧/s） | 管线合计（ms） | 检测（ms） | 对齐+嵌入（ms） | 年龄性别（ms） | 表情（ms） | 进程 CPU / 内存 | GPU / 显存 |",
+        "| Variant | Configuration | Device (det/emb/age/expr) | Mean faces | Throughput median [range] (frames/s) | Pipeline total (ms) | Detection (ms) | Alignment+embedding (ms) | Age & gender (ms) | Expression (ms) | Process CPU / memory | GPU / VRAM |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for code in ("A", "B", "C", "D", "E", "F"):
@@ -523,7 +523,7 @@ def build_summary_markdown(report: dict[str, object]) -> str:
             f"{cpu_mem} | {gpu_vram} |"
         )
 
-    lines.extend(["", "## 对比结论（仅基于上述实测数据）", ""])
+    lines.extend(["", "## Comparison Conclusions (based only on the measurements above)", ""])
     if "B" in variants and "C" in variants:
         b, c = variants["B"], variants["C"]
         b_fps, c_fps = b["headless_throughput_fps"]["median"], c["headless_throughput_fps"]["median"]
@@ -532,11 +532,11 @@ def build_summary_markdown(report: dict[str, object]) -> str:
         parity_txt = ""
         if isinstance(parity, dict):
             compared = parity.get("frames_compared")
-            parity_txt = f"；B/C 首轮逐帧回放输出对比不一致帧数={parity.get('mismatched_frames')}/{compared}"
+            parity_txt = f"; first-round B/C frame-by-frame replay output comparison: mismatched frames={parity.get('mismatched_frames')}/{compared}"
         lines.append(
-            f"- **B 对 C（共用 224×224 对齐裁剪）**：开启共用裁剪后，吞吐由 {_fmt(b_fps)} 帧/s 变为 {_fmt(c_fps)} 帧/s（{_pct_delta(c_fps, b_fps)}），"
-            f"属性两阶段（年龄性别 + 表情，共用裁剪计入年龄性别阶段）中位耗时合计由 {_fmt(b_attr)} ms 变为 {_fmt(c_attr)} ms（{_pct_delta(c_attr, b_attr)}），"
-            f"其中表情阶段由 {_fmt(b['stages_ms']['expression']['median'])} ms 变为 {_fmt(c['stages_ms']['expression']['median'])} ms{parity_txt}。"
+            f"- **B vs C (shared 224×224 aligned crop)**: with the shared crop, throughput goes from {_fmt(b_fps)} frames/s to {_fmt(c_fps)} frames/s ({_pct_delta(c_fps, b_fps)}), "
+            f"the median total of the two attribute stages (age & gender + expression; the shared crop is counted in the age & gender stage) goes from {_fmt(b_attr)} ms to {_fmt(c_attr)} ms ({_pct_delta(c_attr, b_attr)}), "
+            f"and the expression stage goes from {_fmt(b['stages_ms']['expression']['median'])} ms to {_fmt(c['stages_ms']['expression']['median'])} ms{parity_txt}."
         )
     if "C" in variants and "D" in variants:
         c, d = variants["C"], variants["D"]
@@ -544,8 +544,8 @@ def build_summary_markdown(report: dict[str, object]) -> str:
         c_mem, d_mem = c["resources"]["memory_mib"]["median"], d["resources"]["memory_mib"]["median"]
         c_vram, d_vram = c["resources"]["gpu_used_mib"]["median"], d["resources"]["gpu_used_mib"]["median"]
         lines.append(
-            f"- **C 对 D（ORT arena：`lean` vs `default`）**：`default` 相比 `lean` 吞吐由 {_fmt(c_fps)} 帧/s 变为 {_fmt(d_fps)} 帧/s（{_pct_delta(d_fps, c_fps)}），"
-            f"进程内存中位数由 {_fmt(c_mem, 0)} MiB 变为 {_fmt(d_mem, 0)} MiB，显存中位数由 {_fmt(c_vram, 0)} MiB 变为 {_fmt(d_vram, 0)} MiB。"
+            f"- **C vs D (ORT arena: `lean` vs `default`)**: with `default` instead of `lean`, throughput goes from {_fmt(c_fps)} frames/s to {_fmt(d_fps)} frames/s ({_pct_delta(d_fps, c_fps)}), "
+            f"median process memory from {_fmt(c_mem, 0)} MiB to {_fmt(d_mem, 0)} MiB, and median VRAM from {_fmt(c_vram, 0)} MiB to {_fmt(d_vram, 0)} MiB."
         )
     if "A" in variants and "C" in variants:
         a, c = variants["A"], variants["C"]
@@ -553,28 +553,28 @@ def build_summary_markdown(report: dict[str, object]) -> str:
         a_attr = (a["stages_ms"]["age_gender"]["median"] or 0.0) + (a["stages_ms"]["expression"]["median"] or 0.0)
         c_attr = (c["stages_ms"]["age_gender"]["median"] or 0.0) + (c["stages_ms"]["expression"]["median"] or 0.0)
         lines.append(
-            f"- **A 对 C（旧基线 `genderage`+`ferplus` vs 自训 `B2_regression`+`E1`）**：同为 `scrfd_10g@640` GPU 与 `lean` arena 下，"
-            f"A 吞吐为 {_fmt(a_fps)} 帧/s（属性两阶段中位合计 {_fmt(a_attr)} ms），C 吞吐为 {_fmt(c_fps)} 帧/s（属性两阶段中位合计 {_fmt(c_attr)} ms，吞吐变化 {_pct_delta(c_fps, a_fps)}）。"
+            f"- **A vs C (old baseline `genderage`+`ferplus` vs self-trained `B2_regression`+`E1`)**: both with `scrfd_10g@640` on GPU and the `lean` arena, "
+            f"A reaches {_fmt(a_fps)} frames/s (two attribute stages, median total {_fmt(a_attr)} ms) and C reaches {_fmt(c_fps)} frames/s (two attribute stages, median total {_fmt(c_attr)} ms; throughput change {_pct_delta(c_fps, a_fps)})."
         )
     if "C" in variants and "E" in variants:
         c, e = variants["C"], variants["E"]
         c_fps, e_fps = c["headless_throughput_fps"]["median"], e["headless_throughput_fps"]["median"]
         lines.append(
-            f"- **C 对 E（GPU 检测候选 `scrfd_10g@640` vs `scrfd_10g@480`）**：检测中位耗时由 {_fmt(c['stages_ms']['detection']['median'])} ms "
-            f"变为 {_fmt(e['stages_ms']['detection']['median'])} ms，无窗口吞吐由 {_fmt(c_fps)} 帧/s 变为 {_fmt(e_fps)} 帧/s（{_pct_delta(e_fps, c_fps)}）。"
-            "两者均仅反映 6 张脸静图无窗口吞吐，不替代设计第 8 节的双人视频窗口选型。"
+            f"- **C vs E (GPU detector candidates `scrfd_10g@640` vs `scrfd_10g@480`)**: median detection time goes from {_fmt(c['stages_ms']['detection']['median'])} ms "
+            f"to {_fmt(e['stages_ms']['detection']['median'])} ms, and headless throughput from {_fmt(c_fps)} frames/s to {_fmt(e_fps)} frames/s ({_pct_delta(e_fps, c_fps)}). "
+            "Both reflect only headless throughput on a 6-face still image and do not replace the two-person video check of system Scene 4."
         )
     if "F" in variants:
         f_var = variants["F"]
         f_fps = f_var["headless_throughput_fps"]["median"]
         lines.append(
-            f"- **F（CPU 回退 `scrfd_500m@640` + `B2` + `E1` + `ArcFace`）**：纯 CPU 6 张脸无窗口吞吐中位数为 {_fmt(f_fps)} 帧/s"
-            f"（管线合计中位 {_fmt(f_var['end_to_end_latency_ms']['median'])} ms，其中检测 {_fmt(f_var['stages_ms']['detection']['median'])} ms、"
-            f"对齐+嵌入 {_fmt(f_var['stages_ms']['alignment_embedding']['median'])} ms、年龄性别 {_fmt(f_var['stages_ms']['age_gender']['median'])} ms、"
-            f"表情 {_fmt(f_var['stages_ms']['expression']['median'])} ms）。"
+            f"- **F (CPU fallback `scrfd_500m@640` + `B2` + `E1` + `ArcFace`)**: median CPU-only headless throughput with 6 faces is {_fmt(f_fps)} frames/s"
+            f" (median pipeline total {_fmt(f_var['end_to_end_latency_ms']['median'])} ms: detection {_fmt(f_var['stages_ms']['detection']['median'])} ms, "
+            f"alignment+embedding {_fmt(f_var['stages_ms']['alignment_embedding']['median'])} ms, age & gender {_fmt(f_var['stages_ms']['age_gender']['median'])} ms, "
+            f"expression {_fmt(f_var['stages_ms']['expression']['median'])} ms)."
         )
 
-    lines.extend(["", "来源：`results/perf_ab/metrics.json`、`results/perf_ab/summary.csv`", ""])
+    lines.extend(["", "Sources: `results/perf_ab/metrics.json`, `results/perf_ab/summary.csv`", ""])
     return "\n".join(lines)
 
 

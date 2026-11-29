@@ -824,13 +824,13 @@ def _write_outputs(report: dict[str, object], output_dir: Path) -> None:
         json.dump(report, stream, ensure_ascii=False, indent=2, allow_nan=False)
         stream.write("\n")
     md_lines = [
-        "# 系统场景验收表",
+        "# System Scenario Acceptance Table",
         "",
-        "| 场景 | 类型 | 预期 | 实际 | 是否通过 |",
+        "| Scenario | Type | Expected | Actual | Result |",
         "| --- | --- | --- | --- | --- |",
     ]
     for row in results:
-        status_text = {"pass": "通过", "fail": "未通过", "unverified": "未验证"}[str(row["status"])]
+        status_text = {"pass": "Pass", "fail": "Fail", "unverified": "Unverified"}[str(row["status"])]
         md_lines.append(
             f"| {row['name']} | {row['type']} | {row['expected']} | {row['actual_summary']} | {status_text} |"
         )

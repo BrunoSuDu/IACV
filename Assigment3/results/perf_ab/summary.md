@@ -1,18 +1,18 @@
-# 同会话 A/B 性能对比（`results/perf_ab`）
+# Same-Session A/B Performance Comparison (`results/perf_ab`)
 
-## 测试条件与运行前检查
+## Test Conditions and Pre-Run Checks
 
-- 时间：`2026-11-25T16:11:38+00:00`；Python `3.11.9`；ONNX Runtime `1.31.1`。
-- GPU：`NVIDIA GeForce RTX 3070 Ti Laptop GPU`（驱动 `610.47`）；运行前 GPU 利用率 `1.0%`，其他计算进程数 `0`。
-- 电源：接通电源=`True`（电量 `99%`）；运行前 5 s 系统 CPU 占用 `6.3%`（阈值 ≤ `15%`）。
-- 测试素材：由 `data/samples/t1.jpg`（`1280×886`）等比缩放补黑边生成 `1280×720`、30 fps、150 帧 MP4（每帧 6 张脸）；开启身份（合成图库 `PersonA`）、外观年龄与性别标签、面部表情，`frame_step=1`，无窗口全速运行。
-- 调度与预热：每个变体在独立子进程中重复 3 次，按 `A B C D E F / F E D C B A / A B C D E F` 顺序交替运行；每次去除前 30 帧后统计稳态 120 帧。
+- Time: `2026-11-25T16:11:38+00:00`; Python `3.11.9`; ONNX Runtime `1.31.1`.
+- GPU: `NVIDIA GeForce RTX 3070 Ti Laptop GPU` (driver `610.47`); GPU utilisation before the run `1.0%`, other compute processes `0`.
+- Power: plugged in=`True` (battery `99%`); system CPU load over the 5 s before the run `6.3%` (threshold ≤ `15%`).
+- Test input: `data/samples/t1.jpg` (`1280×886`) scaled with preserved aspect ratio and black padding to a `1280×720`, 30 fps, 150-frame MP4 (6 faces per frame); identity (synthetic gallery `PersonA`), apparent age and gender label, and facial expression enabled, `frame_step=1`, headless at full speed.
+- Schedule and warm-up: each variant is repeated 3 times in separate subprocesses, alternating in the order `A B C D E F / F E D C B A / A B C D E F`; the first 30 frames of each run are dropped and the steady-state 120 frames are measured.
 
-> **重要说明**：本表数据为 **6 张脸静图的无窗口全速吞吐**，不等同于真实实时窗口 FPS；应用检测器的正式选型仍按设计文档第 8 节，使用独立录制的双人验证视频在窗口模式下实测。
+> **Important**: this table reports **headless full-speed throughput on a 6-face still image**, which is not real-time window FPS; the application detector is still selected with the separately recorded two-person video of system Scene 4.
 
-## 变体对比表（3 次重复中位数；阶段耗时为中位数 / p95，单位 ms）
+## Variant Comparison (median of 3 repeats; stage times are median / p95 in ms)
 
-| 变体 | 配置说明 | 设备（检/嵌/龄/表） | 平均脸数 | 吞吐中位 [范围]（帧/s） | 管线合计（ms） | 检测（ms） | 对齐+嵌入（ms） | 年龄性别（ms） | 表情（ms） | 进程 CPU / 内存 | GPU / 显存 |
+| Variant | Configuration | Device (det/emb/age/expr) | Mean faces | Throughput median [range] (frames/s) | Pipeline total (ms) | Detection (ms) | Alignment+embedding (ms) | Age & gender (ms) | Expression (ms) | Process CPU / memory | GPU / VRAM |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **A** | genderage+ferplus (scrfd_10g@640, lean) | `cuda/cuda/cuda/cuda` | 6.0 | 40.70 [40.63–40.83] | 23.41 / 24.57 | 10.80 / 11.29 | 4.03 / 4.34 | 1.60 / 2.04 | 5.33 / 5.84 | 216% / 1165 MiB | 51% / 1399 MiB |
 | **B** | B2+E1 unshared crop (scrfd_10g@640, lean) | `cuda/cuda/cuda/cuda` | 6.0 | 31.39 [31.35–31.64] | 30.88 / 31.73 | 10.65 / 11.10 | 3.98 / 4.32 | 7.30 / 7.70 | 7.32 / 7.85 | 344% / 1211 MiB | 46% / 1513 MiB |
@@ -21,12 +21,12 @@
 | **E** | B2+E1 shared crop (scrfd_10g@480, lean) | `cuda/cuda/cuda/cuda` | 6.0 | 39.50 [39.16–39.61] | 24.21 / 25.47 | 6.88 / 7.27 | 3.96 / 4.39 | 7.40 / 8.37 | 4.38 / 4.70 | 337% / 1142 MiB | 48% / 1465 MiB |
 | **F** | CPU fallback (scrfd_500m@640, B2+E1 shared, lean) | `cpu/cpu/cpu/cpu` | 6.0 | 1.88 [1.87–2.02] | 490.45 / 747.37 | 69.52 / 161.91 | 174.10 / 324.74 | 108.46 / 246.77 | 101.21 / 233.55 | 1920% / 249 MiB | 0% / 925 MiB |
 
-## 对比结论（仅基于上述实测数据）
+## Comparison Conclusions (based only on the measurements above)
 
-- **B 对 C（共用 224×224 对齐裁剪）**：开启共用裁剪后，吞吐由 31.39 帧/s 变为 34.86 帧/s（+11.1%），属性两阶段（年龄性别 + 表情，共用裁剪计入年龄性别阶段）中位耗时合计由 14.62 ms 变为 11.68 ms（-20.1%），其中表情阶段由 7.32 ms 变为 4.39 ms；B/C 首轮逐帧回放输出对比不一致帧数=0/150。
-- **C 对 D（ORT arena：`lean` vs `default`）**：`default` 相比 `lean` 吞吐由 34.86 帧/s 变为 34.49 帧/s（-1.1%），进程内存中位数由 1212 MiB 变为 1212 MiB，显存中位数由 1511 MiB 变为 1465 MiB。
-- **A 对 C（旧基线 `genderage`+`ferplus` vs 自训 `B2_regression`+`E1`）**：同为 `scrfd_10g@640` GPU 与 `lean` arena 下，A 吞吐为 40.70 帧/s（属性两阶段中位合计 6.93 ms），C 吞吐为 34.86 帧/s（属性两阶段中位合计 11.68 ms，吞吐变化 -14.3%）。
-- **C 对 E（GPU 检测候选 `scrfd_10g@640` vs `scrfd_10g@480`）**：检测中位耗时由 10.67 ms 变为 6.88 ms，无窗口吞吐由 34.86 帧/s 变为 39.50 帧/s（+13.3%）。两者均仅反映 6 张脸静图无窗口吞吐，不替代设计第 8 节的双人视频窗口选型。
-- **F（CPU 回退 `scrfd_500m@640` + `B2` + `E1` + `ArcFace`）**：纯 CPU 6 张脸无窗口吞吐中位数为 1.88 帧/s（管线合计中位 490.45 ms，其中检测 69.52 ms、对齐+嵌入 174.10 ms、年龄性别 108.46 ms、表情 101.21 ms）。
+- **B vs C (shared 224×224 aligned crop)**: with the shared crop, throughput goes from 31.39 frames/s to 34.86 frames/s (+11.1%), the median total of the two attribute stages (age & gender + expression; the shared crop is counted in the age & gender stage) goes from 14.62 ms to 11.68 ms (-20.1%), and the expression stage goes from 7.32 ms to 4.39 ms; first-round B/C frame-by-frame replay output comparison: mismatched frames=0/150.
+- **C vs D (ORT arena: `lean` vs `default`)**: with `default` instead of `lean`, throughput goes from 34.86 frames/s to 34.49 frames/s (-1.1%), median process memory from 1212 MiB to 1212 MiB, and median VRAM from 1511 MiB to 1465 MiB.
+- **A vs C (old baseline `genderage`+`ferplus` vs self-trained `B2_regression`+`E1`)**: both with `scrfd_10g@640` on GPU and the `lean` arena, A reaches 40.70 frames/s (two attribute stages, median total 6.93 ms) and C reaches 34.86 frames/s (two attribute stages, median total 11.68 ms; throughput change -14.3%).
+- **C vs E (GPU detector candidates `scrfd_10g@640` vs `scrfd_10g@480`)**: median detection time goes from 10.67 ms to 6.88 ms, and headless throughput from 34.86 frames/s to 39.50 frames/s (+13.3%). Both reflect only headless throughput on a 6-face still image and do not replace the two-person video check of system Scene 4.
+- **F (CPU fallback `scrfd_500m@640` + `B2` + `E1` + `ArcFace`)**: median CPU-only headless throughput with 6 faces is 1.88 frames/s (median pipeline total 490.45 ms: detection 69.52 ms, alignment+embedding 174.10 ms, age & gender 108.46 ms, expression 101.21 ms).
 
-来源：`results/perf_ab/metrics.json`、`results/perf_ab/summary.csv`
+Sources: `results/perf_ab/metrics.json`, `results/perf_ab/summary.csv`

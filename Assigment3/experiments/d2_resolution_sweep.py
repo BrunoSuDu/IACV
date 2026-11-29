@@ -96,10 +96,10 @@ def write_selection_markdown(
     cpu_fallback: dict[str, object] | None,
 ) -> None:
     lines = [
-        "# D2 检测分辨率权衡与候选筛选",
+        "# D2 Detection Resolution Trade-off and Candidate Selection",
         "",
-        "WIDER FACE 官方 val 用于开发基准与候选筛选（报告需注明 WIDER val 参与选型）。",
-        "以下综合了 D1/D2 的 Easy/Medium/Hard AP 与 D4（200 图预热 50 次、计时 500 次，score=0.5、NMS=0.4）的单帧中位数/p95 延迟。",
+        "The official WIDER FACE val split is the development benchmark and is also used for candidate selection, so it is not an independent test set.",
+        "The table combines the Easy/Medium/Hard AP from D1/D2 with the per-frame median/p95 latency from D4 (200 images, 50 warm-up runs, 500 timed runs, score=0.5, NMS=0.4).",
         "",
         "| Detector | Input | Easy AP | Medium AP | Hard AP | GPU median / p95 (ms) | CPU median / p95 (ms) |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -121,11 +121,11 @@ def write_selection_markdown(
         )
     lines.extend([
         "",
-        "## GPU 应用候选（由第 8 节系统场景 4 的窗口 FPS 确认）",
+        "## GPU Application Candidates (confirmed with system Scene 4)",
         "",
-        "GPU 上 SCRFD 的 Medium AP–中位延迟帕累托前沿（延迟从低到高）："
-        + "、".join(f"`{_key(r)}`" for r in gpu_front) + "。",
-        f"取前沿上 Medium AP 最高的 {len(candidates)} 个配置，进入全流水线（检测 + ArcFace + B2 + E1）25 FPS 实测：",
+        "Pareto front of SCRFD on GPU, Medium AP vs. median latency (lowest latency first): "
+        + ", ".join(f"`{_key(r)}`" for r in gpu_front) + ".",
+        f"The {len(candidates)} configurations on the front with the highest Medium AP go to the full-pipeline (detection + ArcFace + B2 + E1) 25 FPS check:",
         "",
     ])
     for i, c in enumerate(candidates, 1):
@@ -136,22 +136,22 @@ def write_selection_markdown(
         )
     lines.extend([
         "",
-        "## CPU 回退候选",
+        "## CPU Fallback Candidate",
         "",
-        "三种检测器在 CPU 上的帕累托前沿（延迟从低到高）："
-        + "、".join(f"`{_key(r)}`" for r in cpu_front) + "。",
+        "Pareto front of the three detectors on CPU (lowest latency first): "
+        + ", ".join(f"`{_key(r)}`" for r in cpu_front) + ".",
     ])
     if cpu_fallback is not None:
         on_front = any(r is cpu_fallback for r in cpu_front)
         lines.append(
-            f"无独显时的回退候选为 **`{_key(cpu_fallback)}`**：CPU 中位 {cpu_fallback['cpu_median_ms']:.2f} ms，"
-            f"Medium AP {cpu_fallback['medium_ap']:.4f}，"
-            + ("位于 CPU 前沿上" if on_front else "不在 CPU 前沿上")
-            + "。它输出与应用相同的五点关键点，在 CPU 模式下单独实测，不参与 GPU 候选比较。"
+            f"Without a discrete GPU, the fallback candidate is **`{_key(cpu_fallback)}`**: CPU median {cpu_fallback['cpu_median_ms']:.2f} ms, "
+            f"Medium AP {cpu_fallback['medium_ap']:.4f}, "
+            + ("on the CPU front" if on_front else "not on the CPU front")
+            + ". It outputs the same five landmarks as the application, is measured separately in CPU mode, and is not compared with the GPU candidates."
         )
     lines.extend([
         "",
-        "> **最终确认**：按主设计第 8 节，用系统场景 4（两名注册者，30 fps）确认帧率：`scrfd_10g@640` 达到 25 FPS 则保留，否则改用 `scrfd_10g@480`。实测为无窗口回放（整帧步长 1、全模块开启，3 次中位 48.5 帧/s，`results/system_tests/20261128_222758/profile_scene4/`），保留 `scrfd_10g@640`；窗口帧率未单独测，无窗口吞吐是它的上限。",
+        "> **Final confirmation**: the frame rate is confirmed with system Scene 4 (two enrolled people, 30 fps): keep `scrfd_10g@640` if it reaches 25 FPS, otherwise switch to `scrfd_10g@480`. It was measured as headless replay (frame step 1, all modules on, median of 3 runs 48.5 frames/s, `results/system_tests/20261128_222758/profile_scene4/`), so `scrfd_10g@640` is kept; window frame rate was not measured separately, and headless throughput is its upper bound.",
     ])
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

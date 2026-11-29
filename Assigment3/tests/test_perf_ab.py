@@ -176,8 +176,8 @@ class PerfAbTests(unittest.TestCase):
             "b_vs_c_output_parity": {"frames_compared": 150, "mismatched_frames": 0},
             "variants": {"B": agg_b, "C": agg_c},
         })
-        self.assertIn("6 张脸静图的无窗口全速吞吐", md)
-        self.assertIn("不一致帧数=0/150", md)
+        self.assertIn("headless full-speed throughput on a 6-face still image", md)
+        self.assertIn("mismatched frames=0/150", md)
 
 
 if __name__ == "__main__":

@@ -172,13 +172,11 @@ Default settings in [configs/app.toml](configs/app.toml) and their validation so
 
 The identity threshold is stored inside each config file separately. To run formal identity evaluation against this config, pass `--config configs\app_pretrained.toml` to `identity_photos`.
 
-For all supported ONNX interface specifications and internal details, see [docs/how_it_works.md](docs/how_it_works.md).
-
 ---
 
 ## 7. Experiment Reproduction Commands
 
-Run all commands below in PowerShell from the project root. Aggregated metrics are in [docs/results_summary.md](docs/results_summary.md), and method rationales are in [docs/method_notes.md](docs/method_notes.md).
+Run all commands below in PowerShell from the project root. Each command writes its outputs to the `results/` folder named in its comment.
 
 ### Detection Evaluation (D0–D5)
 
@@ -368,11 +366,11 @@ The project uses Python's standard library `unittest` (no `pytest` dependency):
 - **Small faces skip attribute estimation**: faces with box short side < 32 px (`[analysis] min_face_px`) still receive bounding boxes and identity matching, but display `unavailable (small face)` for age, gender label, and expression; distant crowd faces therefore produce no attribute outputs.
 - **Within-split duplicates in expression test sets**: deduplication ran across splits only, keeping each release package intact internally. By file SHA1, BTFER (2,100 images) contains 162 exact-duplicate groups (341 files, i.e., 179 duplicates, 5 groups with conflicting labels), and AffectNet test has 5 groups (10 files, 2 with conflicting labels). These files are kept as released in the P3 metrics (sources: `results/splits/btfer.csv`, `results/splits/affectnet.csv`).
 - **Facial expression class confusions and lower `neutral` recall**: `E1` frequently confuses `fear ↔ surprise` (71+66 cases on AffectNet test, 58+38 on BTFER) and `anger ↔ disgust` (57+56 on AffectNet test, 55+20 on BTFER), and `neutral` recall drops from 0.9675 / 0.9433 (`E0`) to 0.5675 / 0.5733 (source: `results/P3_test/metrics.json`). Expression labels describe visible facial configurations only and do not reflect internal emotional state.
-- **AffectNet release split provenance**: images in Kaggle `affectnetaligned` are renamed and cannot be verified as official splits; in-domain numbers are comparable only under this project's split (source: `docs/method_notes.md`).
+- **AffectNet release split provenance**: images in Kaggle `affectnetaligned` are renamed and cannot be verified as official splits; in-domain numbers are comparable only under this project's split (split manifest: `results/splits/affectnet.csv`).
 - **Small identity evaluation sample**: only 2 enrolled people and 1 unenrolled person, with 45 test photos. Zero test errors (Rank-1 30/30, FAR 0/15, FRR 0/30) only show that these individuals separate cleanly; true error rates may still be several percentage points. Comparisons for k = 1/3/5 and frontal vs. mixed enrollment showed no difference on this set. In the face-width scaling experiment (on a 1280×720 canvas), there were 0 errors at ≥32 px and 1/9 missed detection at 24 px with 8/8 detected faces classified correctly; the sample is too small to estimate failure rates reliably (source: `results/identity/photos/`). In scene4, `ID_1` fell below τ and displayed Unknown on 84/450 frames (81.3% confirmed, close to the 80% threshold; source: `results/system_tests/20261128_222758/scenarios/metrics.json`).
 - **Only headless throughput was measured**: Scene 4 headless throughput (48.5 frames/s) is an upper bound on window FPS; GUI drawing and display overhead was not measured separately. With another program using the GPU in the background, the same video dropped to 21.0 frames/s (sources: `results/system_tests/20261128_222758/profile_scene4/`, `profile_all/`), so run demonstrations on AC power with other GPU programs closed.
 - **Gap between photo evaluation and live video**: identity evaluation uses phone photos, which are usually sharper and better lit than webcam frames, so photo accuracy can exceed live camera performance. Live behavior is validated separately by the five system scenarios (especially scene3–scene5).
-- **Frame-to-frame flicker without tracking**: face tracking and cross-frame identity association are prohibited by the assignment, so labels and age interval endpoints can still flicker across frames near decision boundaries (source: `docs/implementation_design.md`).
+- **Frame-to-frame flicker without tracking**: face tracking and cross-frame identity association are prohibited by the assignment, so labels and age interval endpoints can still flicker across frames near decision boundaries.
 - **Heavy detection is not real-time on CPU alone**: `SCRFD-10G@640` alone has a median latency of 47.93 ms (20.9 FPS) on CPU, and adding attribute and identity modules slows it further. On CPU-only hardware, switch to `SCRFD-0.5G` or increase `frame_step` (source: `results/D4/metrics.json`).
 
 ---
@@ -384,12 +382,3 @@ The project uses Python's standard library `unittest` (no `pytest` dependency):
 - **De-identification of evaluation outputs**: results under `results/identity/photos/` and `results/system_tests/` use only pseudonyms (`ID_k` / `UNK_k`) and check for leaked real names before writing `metrics.json`. No face images appear in the report.
 - **Deletion procedure**: click `Delete` or `Clear gallery` in the GUI, or run `app.py delete --name <ALIAS>` / `app.py clear` to delete templates. After the course demonstration and assessment, manually delete volunteer photos, pseudonym maps, and recording session folders under `data/identity/`, along with logs under `results/v1/` and `results/v3/` containing aliases or personal replay data. The demonstration is conducted live without recording a demo video; if any recording is made separately, use it strictly within the consented scope and delete it afterward.
 - **Intended-use boundary**: this application is strictly for controlled course demonstration and experimental evaluation. **It must not be used for surveillance, attendance tracking, access control, or any consequential automated decision-making.**
-
-## Related Documentation
-
-- [docs/implementation_design.md](docs/implementation_design.md): finalized development and experimental design
-- [docs/method_notes.md](docs/method_notes.md): method selection rationales, ablations, and failure-case analysis
-- [docs/results_summary.md](docs/results_summary.md): automatically generated summary of experimental results
-- [docs/how_it_works.md](docs/how_it_works.md): pipeline and interface implementation guide
-- [docs/design_changes.md](docs/design_changes.md): log of design revisions
-- [docs/consent_form.md](docs/consent_form.md): volunteer informed consent template
