@@ -27,7 +27,7 @@ python -m venv .venv
 
 若无 NVIDIA 独显，参考 [requirements.txt](requirements.txt) 中的注释：将 `torch==2.14.0+cu130`、`torchvision==0.29.0+cu130` 替换为 `torch==2.14.0`、`torchvision==0.29.0`（去掉 `--extra-index-url`），并将 `onnxruntime-gpu==1.31.1` 替换为 `onnxruntime==1.31.1` 后安装。
 
-运行时可通过 `--device cpu` 强制 CPU 推理（或在 [configs/app.toml](configs/app.toml) 中设 `device = "cpu"`）。在纯 CPU 环境下，`SCRFD-10G@640` 中位延迟 47.93 ms（约 21 FPS），加上其余模块后达不到实时，建议将 `[detection]` 切换为 `model = "scrfd_500m"`（640 输入中位 8.97 ms，Medium AP 0.8810）；`yunet` 速度相近（640 输入中位 9.56 ms），但 AP 较低（见 `results/D4/metrics.json`、`results/D2/metrics.json`）。
+运行 `live` / `enroll` / `calibrate` 子命令时可通过 `--device cpu` 强制 CPU 推理；GUI 入口（`python app.py`）没有 `--device` 参数，纯 CPU 运行请在 [configs/app.toml](configs/app.toml) 中设 `device = "cpu"`。在纯 CPU 环境下，`SCRFD-10G@640` 中位延迟 47.93 ms（约 21 FPS），加上其余模块后达不到实时，建议将 `[detection]` 切换为 `model = "scrfd_500m"`（640 输入中位 8.97 ms，Medium AP 0.8810）；`yunet` 速度相近（640 输入中位 9.56 ms），但 AP 较低（见 `results/D4/metrics.json`、`results/D2/metrics.json`）。
 
 ---
 
@@ -315,7 +315,7 @@ data/identity/photos/
 2. `fit_threshold/`：只在 `val/` 上拟合 `τ = (b + c) / 2`；
 3. `evaluate/`：固定 τ 在 `test/` 上的闭集 Rank-1、正确识别率、FAR/FRR，按条件和按人分组，以及 FAR/FRR 曲线；
 4. `enroll_count/`：注册张数 k = 1/3/5（种子 42，至多 20 个子集），以及 k = 5 时只用正脸与混合姿态的对比；
-5. `face_size/`：把大脸测试照片缩到脸宽 112/64/32/24 px 后重新检测和识别；
+5. `face_size/`：把大脸测试照片缩到脸宽 112/64/32/24 px、放在 1280×720 黑色画布上后重新检测和识别；
 6. `align_ablation/`：A1 消融，在 `val/` 上用同一检测框比较五点对齐和不对齐的方框裁剪。
 
 名字与假名的对照表只保存在本地 `data/identity/photos_eval/pseudonyms.json`。加 `--apply` 时还会写入 `configs/frozen/identity_photos.toml`，记录 τ、图库版本和配置。之后若再注册、删除或替换人员（包括在 GUI 里点 `Enroll`），图库版本会变，应用回到默认 τ（`provisional`），需要重新运行这条命令。[experiments/identity_eval.py](experiments/identity_eval.py) 是同一套评估的视频清单版本，照片流程复用它的指标函数。
@@ -369,7 +369,7 @@ data/identity/photos/
 - **表情测试集内部有重复图**：去重只在分区之间做，分区内部沿用发布包。按文件 SHA1，BTFER 2,100 张中有 162 组完全相同的图（341 张，相当于 179 张重复，其中 5 组两份副本标签不同），AffectNet test 有 5 组（10 张，2 组标签不同）。这些副本按发布包原样计入 P3 指标（来源：`results/splits/btfer.csv`、`results/splits/affectnet.csv`）。
 - **面部表情类别混淆与 `neutral` 召回下降**：`E1` 在 `fear ↔ surprise`（AffectNet test 71+66 例，BTFER 58+38 例）与 `anger ↔ disgust`（AffectNet test 57+56 例，BTFER 55+20 例）上混淆较多，且 `neutral` 召回由 `E0` 的 0.9675 / 0.9433 降至 0.5675 / 0.5733（来源：`results/P3_test/metrics.json`）。表情标签仅描述可见面部构型，不反映内在心理状态。
 - **AffectNet 发布包划分来源**：所使用的 Kaggle `affectnetaligned` 图像已改名，无法确认为官方原划分，库内结果仅在本项目相同划分下可比（来源：`docs/method_notes.md`）。
-- **身份识别样本很小**：只有 2 名注册者和 1 名未注册者，测试照片 45 张。测试集 0 错误（Rank-1 30/30，FAR 0/15，FRR 0/30）只能说明这组人分得开，真实错误率仍可能有几个百分点；k = 1/3/5、正脸与混合注册、脸宽缩小等对比在这组数据上都没有分出差别（来源：`results/identity/photos/`）。scene4 中 ID_1 有 84/450 帧低于 τ 显示 Unknown，确认率 81.3%，离 80% 门槛很近（来源：`results/system_tests/20261128_222758/scenarios/metrics.json`）。
+- **身份识别样本很小**：只有 2 名注册者和 1 名未注册者，测试照片 45 张。测试集 0 错误（Rank-1 30/30，FAR 0/15，FRR 0/30）只能说明这组人分得开，真实错误率仍可能有几个百分点；k = 1/3/5、正脸与混合注册的对比在这组数据上没有分出差别；脸宽缩小实验（放在 1280×720 画布上）在 32 px 及以上没有错误，24 px 时 1/9 张漏检、检出的 8 张全部正确，样本太少，不能据此估计失败率（来源：`results/identity/photos/`）。scene4 中 ID_1 有 84/450 帧低于 τ 显示 Unknown，确认率 81.3%，离 80% 门槛很近（来源：`results/system_tests/20261128_222758/scenarios/metrics.json`）。
 - **帧率只测了无窗口吞吐**：场景 4 无窗口吞吐（48.5 帧/s）是窗口帧率的上限，界面绘制和显示的开销没有单独测量。后台有其他程序占用 GPU 时，同一段视频只有 21.0 帧/s（来源：`results/system_tests/20261128_222758/profile_scene4/`、`profile_all/`），演示时要接通电源并关闭其他程序。
 - **照片评估与视频的差别**：身份识别用的是手机照片，通常比实时摄像头画面更清晰、光线更好，因此照片上的识别率可能高于实时画面；实时情况由五个系统场景（尤其是 scene3–scene5）补充验证。
 - **逐帧处理无跟踪导致的跳变风险**：作业禁止人脸跟踪与跨帧身份关联，边界帧上的标签与年龄区间端点仍可能逐帧跳变（来源：`docs/implementation_design.md`）。

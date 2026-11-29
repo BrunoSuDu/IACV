@@ -14,7 +14,7 @@
     "c": 0.7082273364067078,
     "source": "val photos"
   },
-  "created_at": "2026-11-28T23:19:30+00:00",
+  "created_at": "2026-11-29T15:51:53+00:00",
   "available": true,
   "probe_split": "val",
   "note": "Same template photos, val photos and detections in both branches. at_app_tau uses the tau fitted on the aligned val probes, which favours the aligned branch; own_val_fit refits tau = (b + c) / 2 on each branch's own val probes.",

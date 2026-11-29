@@ -103,6 +103,9 @@ results/v2/utkface_b2/*
 !results/v2/affectnet_pad_selected/
 results/v2/affectnet_pad_selected/*
 !results/v2/affectnet_pad_selected/metrics.json
+!results/v2/affectnet_pad_selected/analysis/
+results/v2/affectnet_pad_selected/analysis/*
+!results/v2/affectnet_pad_selected/analysis/reliability.csv
 !results/v2/affectnet_e1/
 results/v2/affectnet_e1/*
 !results/v2/affectnet_e1/metrics.json
@@ -120,10 +123,14 @@ results/threshold_sensitivity/*
 !results/threshold_sensitivity/*.csv
 !results/threshold_sensitivity/*.png
 
-# Split and de-duplication counts (the per-image manifests stay local)
+# Split, de-duplication counts, public dataset manifests and AffectNet cache metadata (no volunteer data)
 !results/splits/
 results/splits/*
 !results/splits/*_metrics.json
+!results/splits/utkface.csv
+!results/splits/affectnet.csv
+!results/splits/btfer.csv
+!results/splits/affectnet_cache_metadata.json
 
 # Smoke runs on the local sample image (summary metrics only; replay logs stay local)
 !results/v3/
@@ -165,3 +172,7 @@ results/identity/photos/*/*
 
 # Identity gallery: biometric data, never committed
 gallery/
+
+# Local probe tables and replay/calibration logs
+**/probes.csv
+*.jsonl

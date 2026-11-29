@@ -28,13 +28,14 @@ def _axis(index: int) -> np.ndarray:
 
 
 class FakeDetector:
-    """One 120 px face per photo; nothing once a photo is downscaled below 80 px wide."""
+    """One 120 px face per photo; nothing once the non-black content is downscaled below 80 px wide."""
     name = "fake_det"
     device = "cpu"
 
     def detect(self, image):
-        h, w = image.shape[:2]
-        if w < 80:
+        cols = np.flatnonzero(np.any(image > 0, axis=(0, 2)))
+        content_w = int(cols[-1] - cols[0] + 1) if cols.size else 0
+        if content_w < 80:
             return []
         box = np.array([40.0, 40.0, 160.0, 160.0], dtype=np.float32)
         kps = (ARCFACE_TEMPLATE + np.array([40.0, 40.0], dtype=np.float32)).astype(np.float32)
@@ -48,7 +49,8 @@ class FakeEncoder:
     def embed_crops(self, crops):
         out = []
         for crop in crops:
-            level = float(np.mean(crop))
+            mask = np.any(crop > 0, axis=2) if crop.ndim == 3 else (crop > 0)
+            level = float(np.mean(crop[mask])) if np.any(mask) else 0.0
             out.append(_axis(0) if level > 170 else _axis(1) if level > 100 else _axis(2))
         return out
 
@@ -123,6 +125,57 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(ip.gallery_indices(["frontal"] * 5 + ["yaw", "expression"]), [0, 5, 6, 1, 2])
         self.assertEqual(ip.gallery_indices(["yaw", "frontal", "frontal", "frontal", "frontal", "frontal"]),
                          [1, 2, 3, 4, 5])
+
+
+class FaceSizeCanvasTests(unittest.TestCase):
+    def test_place_on_canvas_center_pastes_smaller_image(self):
+        small = np.full((100, 200, 3), 180, dtype=np.uint8)
+        canvas = ip.place_on_canvas(small, (1280, 720))
+        self.assertEqual(canvas.shape, (720, 1280, 3))
+        self.assertTrue(np.all(canvas[310:410, 540:740] == 180))
+        self.assertEqual(int(canvas[0, 0, 0]), 0)
+        self.assertEqual(int(canvas[309, 540, 0]), 0)
+        self.assertEqual(int(canvas[410, 739, 0]), 0)
+
+    def test_place_on_canvas_center_crops_larger_image(self):
+        large = np.zeros((900, 1600, 3), dtype=np.uint8)
+        large[90:810, 160:1440] = 220
+        canvas = ip.place_on_canvas(large, (1280, 720))
+        self.assertEqual(canvas.shape, (720, 1280, 3))
+        self.assertTrue(np.all(canvas == 220))
+
+    def test_place_on_canvas_handles_mixed_dimensions(self):
+        tall = np.zeros((900, 400, 3), dtype=np.uint8)
+        tall[90:810, :] = 150
+        canvas = ip.place_on_canvas(tall, (1280, 720))
+        self.assertEqual(canvas.shape, (720, 1280, 3))
+        self.assertTrue(np.all(canvas[:, 440:840] == 150))
+        self.assertTrue(np.all(canvas[:, :440] == 0))
+        self.assertTrue(np.all(canvas[:, 840:] == 0))
+
+    def test_face_size_study_runs_detection_and_embedding_on_1280x720_canvas(self):
+        from experiments.identity_eval import build_mean_snapshot
+
+        seen_det_shapes: list[tuple[int, int]] = []
+        seen_emb_shapes: list[tuple[int, int]] = []
+
+        class RecordingDetector(FakeDetector):
+            def detect(self, image):
+                seen_det_shapes.append(image.shape[:2])
+                return super().detect(image)
+
+        class RecordingEncoder(FakeEncoder):
+            def embed_faces(self, image, detections):
+                seen_emb_shapes.append(image.shape[:2])
+                return super().embed_faces(image, detections)
+
+        snapshot = build_mean_snapshot({"Alice": [_axis(0)]})
+        rec = ip.ProbeRecord("Alice", "ID_1", "test", "frontal", 0, 1, "valid", _axis(0), 120.0,
+                             np.full((240, 320, 3), 200, dtype=np.uint8))
+        metrics, _ = ip.face_size_study([rec], snapshot, 0.5, RecordingDetector(), RecordingEncoder(), {"Alice": "ID_1"})
+        self.assertEqual(metrics["canvas_px"], [1280, 720])
+        self.assertEqual(seen_det_shapes, [(720, 1280)] * 4)
+        self.assertEqual(seen_emb_shapes, [(720, 1280)] * 3)  # 112, 64, 32 detected; 24 missed
 
 
 class AlignAblationTests(unittest.TestCase):
@@ -222,8 +275,11 @@ class EndToEndTests(unittest.TestCase):
         enroll = self._metrics("enroll")["identities"]
         self.assertEqual(enroll["ID_1"]["template_poses"], ["frontal", "yaw", "expression", "frontal", "yaw"])
 
-        sizes = self._metrics("face_size")["by_target_width_px"]
+        face_size = self._metrics("face_size")
+        self.assertEqual(face_size["canvas_px"], [1280, 720])
+        sizes = face_size["by_target_width_px"]
         self.assertEqual(sizes["112"]["detection_coverage"]["fraction"], "6/6")
+        self.assertEqual(sizes["112"]["correct_identification_rate"]["fraction"], "4/4")
         self.assertEqual(sizes["24"]["detection_coverage"]["fraction"], "0/6")
 
         a1 = self._metrics("align_ablation")

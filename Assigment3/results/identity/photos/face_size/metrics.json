@@ -14,8 +14,12 @@
     "c": 0.7082273364067078,
     "source": "val photos"
   },
-  "created_at": "2026-11-28T23:19:30+00:00",
+  "created_at": "2026-11-29T15:51:53+00:00",
   "min_original_face_width_px": 112.0,
+  "canvas_px": [
+    1280,
+    720
+  ],
   "by_target_width_px": {
     "112": {
       "target_width_px": 112,
@@ -164,21 +168,21 @@
       "enrolled_photos": 6,
       "unenrolled_photos": 3,
       "detection_coverage": {
-        "k": 9,
+        "k": 8,
         "n": 9,
-        "rate": 1.0,
-        "fraction": "9/9"
+        "rate": 0.8888888888888888,
+        "fraction": "8/9"
       },
       "failures": {
-        "no_face": 0,
+        "no_face": 1,
         "multiple_faces": 0,
         "embedding_failed": 0
       },
       "correct_identification_rate": {
-        "k": 6,
+        "k": 5,
         "n": 6,
-        "rate": 1.0,
-        "fraction": "6/6"
+        "rate": 0.8333333333333334,
+        "fraction": "5/6"
       },
       "wrong_identity_rate": {
         "k": 0,
@@ -188,9 +192,9 @@
       },
       "false_reject_on_detected": {
         "k": 0,
-        "n": 6,
+        "n": 5,
         "rate": 0.0,
-        "fraction": "0/6"
+        "fraction": "0/5"
       },
       "correct_rejection_rate": {
         "k": 3,

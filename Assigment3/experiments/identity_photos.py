@@ -14,7 +14,7 @@ One run, using the same rules and metric functions as experiments/identity_eval.
   2. fits tau = (b + c) / 2 on val photos only;
   3. evaluates the test photos at that fixed tau (overall, by condition, by person, FAR/FRR curve);
   4. compares templates from k = 1, 3, 5 enrollment photos and frontal-only vs mixed k = 5;
-  5. downscales large test faces to 112 / 64 / 32 / 24 px;
+  5. downscales large test faces to 112 / 64 / 32 / 24 px on a 1280x720 black canvas;
   6. A1 ablation on val photos: 5-point alignment vs a square box crop without alignment.
 Written results use ID_k / UNK_k pseudonyms only. With --apply it also writes the gallery and tau
 into the app, so live runs, system tests and the demo use the evaluated gallery and threshold.
@@ -75,6 +75,7 @@ POSE_ALIASES = {
 CONDITIONS = ("frontal", "yaw", "far", "dark", "occluded")
 UNSUPPORTED_EXT = {".heic", ".heif"}
 MIN_FACE_SIZE_WIDTH_PX = 112.0  # face-size study keeps only photos whose face is at least this wide
+FACE_SIZE_CANVAS = (1280, 720)  # (width, height) black canvas matching the 1280x720 camera frame
 TEMPLATE_MATCH_MIN_COSINE = 0.9999
 DEFAULT_OUTPUT = PROJECT_DIR / "results" / "identity" / "photos"
 DEFAULT_BIOMETRIC = PROJECT_DIR / "data" / "identity" / "photos_eval"
@@ -384,6 +385,23 @@ def enroll_count_study(
     return {"available_photos_by_subject": None, "by_k": by_k, "diversity_k5": diversity}, rows
 
 
+def place_on_canvas(image: np.ndarray, size: tuple[int, int] = FACE_SIZE_CANVAS) -> np.ndarray:
+    """Place image on a black (width, height) canvas: center-paste if smaller, center-crop if larger."""
+    canvas_w, canvas_h = size
+    h, w = image.shape[:2]
+    canvas = np.zeros((canvas_h, canvas_w, *image.shape[2:]), dtype=image.dtype)
+    if h <= canvas_h:
+        src_y, dst_y, copy_h = 0, (canvas_h - h) // 2, h
+    else:
+        src_y, dst_y, copy_h = (h - canvas_h) // 2, 0, canvas_h
+    if w <= canvas_w:
+        src_x, dst_x, copy_w = 0, (canvas_w - w) // 2, w
+    else:
+        src_x, dst_x, copy_w = (w - canvas_w) // 2, 0, canvas_w
+    canvas[dst_y:dst_y + copy_h, dst_x:dst_x + copy_w] = image[src_y:src_y + copy_h, src_x:src_x + copy_w]
+    return canvas
+
+
 def face_size_study(
     test: list[ProbeRecord], snapshot: GallerySnapshot, tau: float, detector, encoder, pseudonyms: dict[str, str],
 ) -> tuple[dict[str, object], list[dict[str, object]]]:
@@ -393,8 +411,10 @@ def face_size_study(
     for target in DEFAULT_TARGET_WIDTHS:
         tally = dict.fromkeys(("detected", "no_face", "multiple_faces", "embedding_failed", "correct_identified",
                                "wrong_identity", "false_reject", "correct_rejected", "false_accept"), 0)
+        enrolled_detected = 0
         for rec in reserved:
-            image, scale = resize_frame_to_target_face_width(rec.image, float(rec.face_width_px), float(target))
+            resized, scale = resize_frame_to_target_face_width(rec.image, float(rec.face_width_px), float(target))
+            image = place_on_canvas(resized, FACE_SIZE_CANVAS)
             dets = detector.detect(image)
             status, candidate, score, decision = "", None, None, None
             if not dets:
@@ -415,6 +435,8 @@ def face_size_study(
                     else:
                         status = "correct_rejected" if decision is None else "false_accept"
             tally[status] += 1
+            if status in ("correct_identified", "false_reject", "wrong_identity"):
+                enrolled_detected += 1
             rows.append({"target_width_px": target, "scale": scale, "subject_id": rec.subject_id,
                          "role": "enrolled" if rec.expected is not None else "unenrolled",
                          "photo_index": rec.photo_index, "detected_faces": len(dets),
@@ -433,11 +455,15 @@ def face_size_study(
             "failures": {k: tally[k] for k in ("no_face", "multiple_faces", "embedding_failed")},
             "correct_identification_rate": ratio(tally["correct_identified"], enrolled),
             "wrong_identity_rate": ratio(tally["wrong_identity"], enrolled),
-            "false_reject_on_detected": ratio(tally["false_reject"], enrolled),
+            "false_reject_on_detected": ratio(tally["false_reject"], enrolled_detected),
             "correct_rejection_rate": ratio(tally["correct_rejected"], unenrolled),
             "false_accept_rate": ratio(tally["false_accept"], unenrolled),
         }
-    return {"min_original_face_width_px": MIN_FACE_SIZE_WIDTH_PX, "by_target_width_px": by_width}, rows
+    return {
+        "min_original_face_width_px": MIN_FACE_SIZE_WIDTH_PX,
+        "canvas_px": list(FACE_SIZE_CANVAS),
+        "by_target_width_px": by_width,
+    }, rows
 
 
 def align_ablation(

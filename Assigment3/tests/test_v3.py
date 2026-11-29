@@ -368,13 +368,13 @@ class GuiControllerTests(unittest.TestCase):
     def test_enroll_calibrate_reload_delete_and_clear_without_tk(self):
         self.controller.refresh()
         self.assertEqual(self._result().identity_status, "Gallery is empty")
-        self.controller.enroll("0", "Bruno", consent=True, replace=False)
+        self.controller.enroll("0", "PersonA", consent=True, replace=False)
         enrolled = self._result()
-        self.assertEqual(enrolled.names, ("Bruno",))
+        self.assertEqual(enrolled.names, ("PersonA",))
         self.assertEqual(enrolled.identity_status, "Default threshold 0.400")
         self.assertTrue(self.sources[0].released)
 
-        self.controller.calibrate(0, ("Bruno",), 1, 1.0)
+        self.controller.calibrate(0, ("PersonA",), 1, 1.0)
         calibrated = self._result()
         self.assertEqual(calibrated.identity_status, "Validated threshold 0.500")
         self.assertEqual(load_settings(self.config).calibration.tau, 0.5)
@@ -390,7 +390,7 @@ class GuiControllerTests(unittest.TestCase):
         # Removing Ari restores exactly the calibrated gallery.
         self.controller.delete("Ari")
         deleted = self._result()
-        self.assertEqual(deleted.names, ("Bruno",))
+        self.assertEqual(deleted.names, ("PersonA",))
         self.assertEqual(deleted.identity_status, "Validated threshold 0.500")
         self.controller.clear()
         self.assertEqual(self._result().names, ())
@@ -421,9 +421,9 @@ class GuiControllerTests(unittest.TestCase):
         source.assert_not_called()
 
     def test_declined_recording_opens_no_camera_or_threshold(self):
-        self.controller.enroll("0", "Bruno", consent=True, replace=False)
+        self.controller.enroll("0", "PersonA", consent=True, replace=False)
         self._result()
-        self.controller.calibrate(0, ("Bruno",), 1, 1.0)
+        self.controller.calibrate(0, ("PersonA",), 1, 1.0)
         result = self._result(consent=False)
         self.assertEqual(result.message, "Calibration cancelled")
         self.assertEqual(self.cameras, [])
@@ -447,25 +447,25 @@ class GuiControllerTests(unittest.TestCase):
         self.detector.detect.side_effect = detect
         self.encoder.embed_crops.reset_mock()
         with patch("app.FrameSource", return_value=source):
-            self.controller.enroll("0", "Bruno", consent=True, replace=False)
+            self.controller.enroll("0", "PersonA", consent=True, replace=False)
             result = self._result()
-        self.assertEqual(result.names, ("Bruno",))
+        self.assertEqual(result.names, ("PersonA",))
         self.assertEqual(self.encoder.embed_crops.call_count, 5)
         self.assertEqual(call_index[0], len(times))
 
     def test_calibrate_files_uses_offline_videos_without_camera(self):
-        self.controller.enroll("0", "Bruno", consent=True, replace=False)
+        self.controller.enroll("0", "PersonA", consent=True, replace=False)
         self._result()
 
-        known_path = self.root / "known_bruno.mp4"
+        known_path = self.root / "known_PersonA.mp4"
         unknown_path = self.root / "unknown_guest.mp4"
         known_path.write_bytes(b"placeholder")
         unknown_path.write_bytes(b"placeholder")
 
         with self.assertRaisesRegex(ValueError, "only once"):
-            self.controller.calibrate_files([("Bruno", known_path)], [known_path])
+            self.controller.calibrate_files([("PersonA", known_path)], [known_path])
         with self.assertRaisesRegex(ValueError, "not found"):
-            self.controller.calibrate_files([("Bruno", known_path)], [self.root / "missing.mp4"])
+            self.controller.calibrate_files([("PersonA", known_path)], [self.root / "missing.mp4"])
 
         class OfflineVideo(FrameListSource):
             is_live = False
@@ -480,7 +480,7 @@ class GuiControllerTests(unittest.TestCase):
             return OfflineVideo((0.0, 0.5, 1.0), level=level)
 
         with patch("app.FrameSource", side_effect=fake_source):
-            self.controller.calibrate_files([("Bruno", known_path)], [unknown_path])
+            self.controller.calibrate_files([("PersonA", known_path)], [unknown_path])
             calibrated = self._result()
         self.assertEqual(self.cameras, [])
         self.assertEqual(calibrated.identity_status, "Validated threshold 0.500")

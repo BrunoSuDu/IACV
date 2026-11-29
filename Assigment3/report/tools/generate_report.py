@@ -22,7 +22,7 @@ from docx.text.paragraph import Paragraph
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
-TEMPLATE = ROOT.parent / "Assigment2" / "report" / "Reconhecimento de objetos e pesquisa de imagens.docx"
+TEMPLATE = ROOT / "report" / "tools" / "template.docx"
 TITLE = "Análise facial em tempo real e reconhecimento de identidade"
 OUT_DOCX = ROOT / "report" / f"{TITLE}.docx"
 AUDIT_JSON = ROOT / "report" / "tools" / "report_audit.json"
@@ -49,6 +49,7 @@ SOURCES = {
     "E0REL": "results/v2/affectnet_pad_selected/analysis/reliability.csv",
     "BTFERCSV": "results/splits/btfer.csv",
     "AFFCSV": "results/splits/affectnet.csv",
+    "AFFCACHE": "results/splits/affectnet_cache_metadata.json",
     "IDFIT": "results/identity/photos/fit_threshold/metrics.json",
     "IDENR": "results/identity/photos/enroll/metrics.json",
     "IDEV": "results/identity/photos/evaluate/metrics.json",
@@ -93,7 +94,7 @@ def fmt(raw: Any, kind: str) -> str:
     x = float(raw)
     if kind == "int":
         return f"{int(round(x)):,}".replace(",", NBSP)
-    if kind in ("f1", "f2", "f4"):
+    if kind in ("f1", "f2", "f4", "f6"):
         return group(f"{x:.{kind[1]}f}")
     if kind == "pct":
         return f"{x * 100:.1f}%".replace(".", ",")
@@ -300,11 +301,13 @@ class Report:
             self.after_table = False
         return para
 
-    def h1(self, text: str) -> None:
+    def h1(self, text: str, new_page: bool = False) -> None:
         global SECTION
         SECTION = text
         self.after_table = False
-        self.doc.add_paragraph(text, style="Heading 1")
+        para = self.doc.add_paragraph(text, style="Heading 1")
+        if new_page:
+            para.paragraph_format.page_break_before = True
 
     def h2(self, text: str) -> None:
         global SECTION
@@ -504,8 +507,8 @@ def build() -> None:
         f"FACE em que a revocação do SCRFD-10G sobe de {N('D3', 'detectors.scrfd_10g.height_bins[1].recall', 'f4')} para "
         f"{N('D3', 'detectors.scrfd_10g.height_bins[2].recall', 'f4')}, mas essa revocação mede rostos perdidos e não o "
         "erro dos atributos nos rostos detetados, e não o calibrámos por esse erro. Mantemos a comparação com a galeria "
-        "nos rostos pequenos porque o enunciado pede um nome ou Unknown em cada rosto detetado; na Parte 4, a "
-        "identificação continuou certa com rostos reduzidos a 24 px. O painel lateral liga e desliga cada módulo, escolhe o salto "
+        "nos rostos pequenos sobretudo porque o enunciado pede um nome ou Unknown em cada rosto detetado; na Parte 4, "
+        "os rostos detetados a 24 px num fotograma de 1280 × 720 continuaram a ser identificados corretamente. O painel lateral liga e desliga cada módulo, escolhe o salto "
         "de fotogramas, gere a galeria (Enroll, Calibrate, Delete e Clear gallery) e grava os cenários dos testes de "
         "sistema (Evaluation recording, Parte 6)."
     )
@@ -537,7 +540,9 @@ def build() -> None:
         f"{N('UTK', 'excluded.conflicting_duplicate_group', 'int')} imagens de grupos duplicados com rótulos "
         f"contraditórios. Dividimos o resto em 70/15/15, estratificado por faixa etária e género. Nas expressões usámos "
         f"as sete classes comuns ao AffectNet e ao BTFER e removemos contempt. Na deduplicação entre partições, o teste "
-        f"teve prioridade: no treino do AffectNet removemos "
+        f"teve prioridade: na validação do AffectNet removemos "
+        f"{N('EXP', 'partitions.affectnet_validation.excluded_by_reason.perceptual_duplicate', 'int')} duplicados "
+        f"percetuais próximos do teste, e no treino removemos "
         f"{N('EXP', 'partitions.affectnet_train.excluded_by_reason.exact_duplicate', 'int')} duplicados exatos e "
         f"{N('EXP', 'partitions.affectnet_train.excluded_by_reason.perceptual_duplicate', 'int')} percetuais. As partições "
         f"do pacote AffectNet do Kaggle não podem ser confirmadas como as oficiais, por isso os resultados intrabase "
@@ -563,7 +568,8 @@ def build() -> None:
     )
     R.p(
         "Os modelos da InsightFace (SCRFD, ArcFace e genderage) só podem ser usados em investigação não comercial "
-        "(InsightFace, s.d.). O YuNet e o FER+ do ONNX Model Zoo (ONNX, s.d.) têm licença MIT e os pesos ImageNet da MobileNetV3 vêm do torchvision (PyTorch, s.d.). O "
+        "(InsightFace, s.d.). O YuNet (OpenCV Zoo) e o FER+ (ONNX Model Zoo; ONNX, s.d.) têm licença MIT e os pesos "
+        "ImageNet da MobileNetV3 vêm do torchvision (PyTorch, s.d.). O "
         "README.md indica onde obter cada modelo."
     )
     R.p(
@@ -574,7 +580,7 @@ def build() -> None:
         f"e ONNX Runtime {N('PERF', 'environment.onnxruntime_version', 'str')}. Os tempos de deteção usam "
         f"{N('D4', 'num_images', 'int')} imagens fixas do WIDER val em memória, {N('D4', 'warmup_runs', 'int')} execuções "
         f"de aquecimento e {N('D4', 'timed_runs', 'int')} cronometradas, com o portátil em repouso e ligado à corrente; o "
-        f"ficheiro de resultados não regista estas condições. Antes da comparação do sistema completo (Parte 5), um "
+        f"ficheiro de resultados não regista estas condições. Antes da comparação do sistema completo (Parte 5, Etapa A), um "
         f"script verificou a carga: CPU a {N('PERF', 'environment.pre_run_cpu_5s_percent', 'pct_val')} nos 5 s "
         f"anteriores, GPU a {N('PERF', 'environment.gpu_util_percent', 'pct_val')} e bateria a "
         f"{N('PERF', 'environment.battery.percent', 'pct_val')}, ligada à corrente. Todos os limiares dos atributos foram escolhidos só com a validação; o teste serviu apenas para os reportar."
@@ -586,7 +592,8 @@ def build() -> None:
         f"semente 42. Os aumentos de dados são inversão horizontal (p = 0,5), variações de brilho, contraste e saturação "
         f"até 15% e translação e escala até 5%. O B2 treina até 30 épocas e para ao fim de 5 épocas sem melhorar o MAE "
         f"de validação. A perda do B2_regression soma o erro L1 da idade, com peso 0,1, e a entropia cruzada do género; "
-        f"o B2_groups usa a entropia cruzada das faixas no lugar do L1, com peso 1,0. O E1 treina 10 épocas com label smoothing de 0,1 "
+        f"o B2_groups usa a entropia cruzada das faixas no lugar do L1, com peso 1,0. Não afinámos estes "
+        f"hiperparâmetros nem os pesos das perdas. O E1 treina 10 épocas com label smoothing de 0,1 "
         f"e guarda a época com maior Macro-F1 de validação. Durante o treino, a validação usa recortes guardados em "
         f"JPEG; as avaliações das Partes 2 e 3 voltam a correr o modelo ONNX nas imagens originais. Por isso, os valores "
         f"de validação diferem um pouco: o MAE do B2_regression é {N('B2R', 'val_age.mae', 'f2')} anos nos recortes "
@@ -621,7 +628,8 @@ def build() -> None:
         "eliminar rostos sobrepostos em multidões, mas não testámos esta explicação."
     )
     R.table(
-        "AP em WIDER FACE val a 640 × 640 (score ≥ 0,02, NMS 0,4) e valores publicados pela InsightFace.",
+        "AP em WIDER FACE val a 640 × 640 (score ≥ 0,02, NMS 0,4) e valores publicados pela InsightFace, que não "
+        "publica valores para o YuNet.",
         ["Detetor", "Easy", "Medium", "Hard", "Publicado (E / M / H)"],
         [
             ["SCRFD-10G", N("D1", "detectors.scrfd_10g.ap.easy", "f4"), N("D1", "detectors.scrfd_10g.ap.medium", "f4"),
@@ -662,7 +670,9 @@ def build() -> None:
         + " ms mais rápido e tem mais "
         + D("a - b", "f4", a=("D2", "results[1].medium_ap"), b=("D2", "results[5].medium_ap"))
         + " de Medium AP. Ficámos com os dois pontos da fronteira com maior Medium AP, o SCRFD-10G@640 e o SCRFD-10G@480. "
-        "A aplicação usa o SCRFD-10G@640, o de maior Medium AP, e mantém-no se atingir 25 FPS com duas pessoas; caso "
+        "O enunciado pede tempo real, mas não fixa uma cadência; fixámos nós 25 FPS como objetivo, um pouco abaixo dos "
+        "30 fps a que a câmara capta. A aplicação usa o SCRFD-10G@640, o de maior Medium AP, e mantém-no se atingir "
+        "25 FPS com duas pessoas; caso "
         "contrário, passa ao SCRFD-10G@480. A medição e a decisão estão na Parte 5 (Etapa B). Para o ponto de operação "
         "usamos score ≥ 0,5 e NMS 0,4, os valores por omissão do SCRFD na InsightFace, sem os afinar no WIDER val."
     )
@@ -686,7 +696,8 @@ def build() -> None:
     )
     R.table(
         "Precisão e latência por resolução. AP com score ≥ 0,02; latência por imagem com score ≥ 0,5 (mediana / p95 em ms). "
-        "A última coluna indica em que fronteira de Pareto está cada configuração.",
+        "A última coluna indica em que fronteira de Pareto está cada configuração (— : em nenhuma). O YuNet só foi "
+        "medido na CPU.",
         ["Configuração", "Easy", "Medium", "Hard", "GPU (ms)", "CPU (ms)", "Pareto"],
         rows, [2.9, 1.6, 1.6, 1.6, 2.4, 2.6, 4.3],
     )
@@ -877,9 +888,9 @@ def build() -> None:
         f"Mostramos um intervalo de idade em vez de um só valor. Definimos q como um quantil do erro absoluto na "
         f"validação e mostramos [a − q, a + q], arredondado e sem valores negativos. Comparámos na validação quantis de "
         f"70% a 95%. Passar de 80% para 90% aumentou q de {N('TS', f'{A}[2].q_val', 'f2')} para "
-        f"{N('TS', f'{A}[4].q_val', 'f2')} anos, isto é, mais "
-        + D("b - a", "f2", a=("TS", f"{A}[2].q_val"), b=("TS", f"{A}[4].q_val"))
-        + " anos de cada lado, para cobrir mais "
+        f"{N('TS', f'{A}[4].q_val', 'f2')} anos, isto é, cerca de "
+        + D("b - a", "f1", a=("TS", f"{A}[2].q_val"), b=("TS", f"{A}[4].q_val"))
+        + " anos a mais de cada lado, para cobrir mais "
         + D("(b - a)*100", "f1", a=("TS", f"{A}[2].val_coverage"), b=("TS", f"{A}[4].val_coverage"))
         + f" pontos percentuais dos rostos; a 95%, q chega a {N('TS', f'{A}[5].q_val', 'f2')} anos. Escolhemos 80%: o "
         f"intervalo contém a idade anotada na maioria dos rostos e ainda é estreito o suficiente para ser útil no ecrã. "
@@ -948,7 +959,7 @@ def build() -> None:
     for i in range(5):
         trows.append([
             f"{N('TS', f'{B}[{i}].target_error_percent', 'int')}%" + (" (escolhida)" if i == 2 else ""),
-            N("TS", f"{B}[{i}].tau_g_val", "f4"),
+            N("TS", f"{B}[{i}].tau_g_val", "f6"),
             f"{N('TS', f'{B}[{i}].val_accepted', 'int')} / {N('TS', f'{B}[{i}].val_total', 'int')}",
             N("TS", f"{B}[{i}].val_accepted_errors", "int"),
             f"{N('TS', f'{B}[{i}].test_accepted', 'int')} / {N('TS', f'{B}[{i}].test_total', 'int')}",
@@ -972,9 +983,9 @@ def build() -> None:
         f"({N('P2', f'{br}.test_gender_by_race.Asian.accuracy', 'f4')} no B2_regression, face a "
         f"{N('P2', f'{br}.test_gender_by_race.Indian.accuracy', 'f4')}–{N('P2', f'{br}.test_gender_by_race.Black.accuracy', 'f4')} "
         f"nos outros grupos; {F('demo')}). No mesmo grupo, o MAE de idade foi o mais baixo "
-        f"({N('P2', f'{br}.test_age.by_race.Asian.mae', 'f2')} anos). No teste, "
+        f"({N('P2', f'{br}.test_age.by_race.Asian.mae', 'f2')} anos). No manifesto de teste, "
         + D("a/t", "pct", a=("UTKCSV", "test.Asian.age_le_2"), t=("UTKCSV", "test.Asian.total"))
-        + " das imagens do grupo Asian no manifesto de teste são de bebés até 2 anos, face a "
+        + " das imagens do grupo Asian são de bebés até 2 anos, face a "
         + D("a/t", "pct", a=("UTKCSV", "test.Black.age_le_2"), t=("UTKCSV", "test.Black.total"))
         + "–"
         + D("a/t", "pct", a=("UTKCSV", "test.Indian.age_le_2"), t=("UTKCSV", "test.Indian.total"))
@@ -995,14 +1006,28 @@ def build() -> None:
         f"{N('P2', f'{br}.test_gender_by_race.Others.accuracy', 'f4')}. Não fizemos a análise por grupo dentro de cada "
         f"faixa etária, por isso não separamos o efeito da idade do efeito do grupo."
     )
+    ic = f"{br}.test_imaging_conditions"
+    ic4 = lambda c: {k: ("P2", f"{ic}.{c}[{i}].mae") for i, k in enumerate("abcd")}
     R.p(
-        f"Fixámos na validação os quartis de quatro condições de imagem e medimos o MAE do B2_regression no teste. O "
-        f"erro mudou pouco com a altura do rosto ({N('P2', f'{br}.test_imaging_conditions.face_height_px[0].mae', 'f2')}–"
-        f"{N('P2', f'{br}.test_imaging_conditions.face_height_px[3].mae', 'f2')} anos) e com a assimetria dos cinco "
-        f"pontos, usada como indicador de pose. Foi mais alto nos recortes mais escuros "
-        f"({N('P2', f'{br}.test_imaging_conditions.crop_brightness[0].mae', 'f2')} vs. "
-        f"{N('P2', f'{br}.test_imaging_conditions.crop_brightness[3].mae', 'f2')} anos nos mais claros) e nos mais "
-        f"desfocados ({N('P2', f'{br}.test_imaging_conditions.laplacian_var[0].mae', 'f2')} anos)."
+        f"Fixámos na validação os quartis de quatro condições de imagem e medimos o MAE do B2_regression no teste. "
+        f"Entre os quartis, o MAE ficou entre "
+        + D("min(a, b, c, d)", "f2", **ic4("face_height_px")) + " e "
+        + D("max(a, b, c, d)", "f2", **ic4("face_height_px"))
+        + " anos na altura do rosto e entre "
+        + D("min(a, b, c, d)", "f2", **ic4("laplacian_var")) + " e "
+        + D("max(a, b, c, d)", "f2", **ic4("laplacian_var"))
+        + " anos no desfoque (variância do Laplaciano), com uma variação de cerca de "
+        + D("(max(a, b, c, d) - min(a, b, c, d) + max(e, f, g, h) - min(e, f, g, h)) / 2", "f1",
+            **{k: ("P2", f"{ic}.face_height_px[{i}].mae") for i, k in enumerate("abcd")},
+            **{k: ("P2", f"{ic}.laplacian_var[{i}].mae") for i, k in enumerate("efgh")})
+        + " anos entre quartis nos dois casos. Na assimetria dos cinco pontos, usada como indicador de pose, o MAE "
+        + "ficou entre "
+        + D("min(a, b, c, d)", "f2", **ic4("yaw_proxy")) + " e "
+        + D("max(a, b, c, d)", "f2", **ic4("yaw_proxy"))
+        + " anos. No brilho do recorte, o quartil mais escuro e o mais claro diferiram cerca de "
+        + D("a - b", "f1", a=("P2", f"{ic}.crop_brightness[0].mae"), b=("P2", f"{ic}.crop_brightness[3].mae"))
+        + f" anos ({N('P2', f'{ic}.crop_brightness[0].mae', 'f2')} vs. "
+        + f"{N('P2', f'{ic}.crop_brightness[3].mae', 'f2')} anos)."
     )
     R.figure("demo", "P2_test/demographic_fairness.png",
              "MAE de idade aparente e exatidão do rótulo de género por grupo étnico anotado no UTKFace (teste).", 15.0)
@@ -1031,7 +1056,11 @@ def build() -> None:
     R.p(
         f"Afinámos uma MobileNetV3-Large (E1) durante 10 épocas e escolhemos a época pelo Macro-F1 de validação. Ao "
         f"contrário do B2, fixámos o número de épocas à partida, sem paragem antecipada, para as três variantes terem o "
-        f"mesmo treino e diferirem só no que a ablação muda. Fizemos "
+        f"mesmo treino e diferirem só no que a ablação muda. No treino, {N('AFFCACHE', 'fallback_by_split.train', 'int')} das "
+        f"{N('EXP', 'partitions.affectnet_train.kept', 'int')} imagens não tiveram exatamente um rosto detetado "
+        f"({N('AFFCACHE', 'states_by_split.train.no_face', 'int')} sem rosto e "
+        f"{N('AFFCACHE', 'states_by_split.train.multiple_faces', 'int')} com vários rostos); essas imagens entraram no "
+        f"treino redimensionadas diretamente para 224 × 224, sem alinhamento. Fizemos "
         f"duas ablações (Tabela {t_abl}). Com pesos inversos à frequência, a classe disgust, a menos frequente no treino "
         f"({N('EXP', 'partitions.affectnet_train.kept_by_label.disgust', 'int')} imagens), recebeu peso "
         f"{N('E1W', 'class_weights.disgust', 'f4')}. O Macro-F1 passou de {N('E1U', 'val_classification.macro_f1', 'f4')} "
@@ -1040,16 +1069,18 @@ def build() -> None:
         + f" imagens corretas em {N('E1W', 'val_classification.count', 'int')}. A revocação de fear, sad e disgust subiu, "
         f"mas a de neutral desceu de {N('E1U', 'val_classification.per_class[0].recall', 'f4')} para "
         f"{N('E1W', 'val_classification.per_class[0].recall', 'f4')} e a de anger de "
-        f"{N('E1U', 'val_classification.per_class[6].recall', 'f4')} para {N('E1W', 'val_classification.per_class[6].recall', 'f4')}. "
-        f"Mantivemos os pesos pelo Macro-F1 e pelo menor erro entre as previsões aceites, sabendo que a diferença é pequena. "
+        f"{N('E1U', 'val_classification.per_class[6].recall', 'f4')} para {N('E1W', 'val_classification.per_class[6].recall', 'f4')}; "
+        f"a de happy quase não mudou ({N('E1U', 'val_classification.per_class[1].recall', 'f4')} para "
+        f"{N('E1W', 'val_classification.per_class[1].recall', 'f4')}). Mantivemos os pesos pelo Macro-F1 e pelo menor erro entre as previsões aceites, sabendo que a diferença é pequena. "
         f"Na variante escolhida, o Macro-F1 de validação ainda subia na última época ({F('e1_curves')}); mais épocas "
         f"podiam ajudar, mas não o testámos."
     )
     R.p(
         f"O alinhamento 224 × 224 com margem de 0,25 foi pensado para imagens completas, onde a margem guarda a testa, o "
         f"cabelo e o queixo (Parte 1). Nos recortes de 112 × 112 do AffectNet, essa margem cai em boa parte fora do "
-        f"recorte original. Preenchemos essa zona com zeros. Replicar os píxeis da borda baixou o Macro-F1 para "
-        f"{N('E1R', 'val_classification.macro_f1', 'f4')} e a revocação de disgust para "
+        f"recorte original. Preenchemos essa zona com zeros; em média, a região a zeros ocupa "
+        f"{N('AFFCACHE', 'black_border_frac_mean', 'pct')} da imagem de entrada. Replicar os píxeis da borda baixou o "
+        f"Macro-F1 para {N('E1R', 'val_classification.macro_f1', 'f4')} e a revocação de disgust para "
         f"{N('E1R', 'val_classification.per_class[5].recall', 'f4')}, por isso mantivemos os zeros. Esta comparação só "
         f"usa recortes com borda artificial. Na câmara, a mesma zona tem cabelo e fundo reais, que o E1 não viu no "
         f"treino nem nos testes; não medimos o efeito desta diferença."
@@ -1076,7 +1107,16 @@ def build() -> None:
         + D("-((-0.8*n)//1)", "int", n=("P3", f"{p1}.affectnet_val.classification.count"))
         + f".ª maior confiança entre as {N('P3', f'{p1}.affectnet_val.classification.count', 'int')} imagens de "
         f"validação, o que deu τ_e = {N('P3', f'{p1}.tau_expression_val', 'f4')} no E1 e "
-        f"{N('P3', f'{pe}.tau_expression_val', 'f4')} no E0. Não usámos a regra do género. Com sete classes, o E1 "
+        f"{N('P3', f'{pe}.tau_expression_val', 'f4')} no E0; não usámos a regra do género. Tal como no género, o "
+        f"teste congelado reutiliza os cinco "
+        f"pontos da cache com quatro casas decimais, enquanto a calibração da aplicação volta a detetar cada imagem. "
+        f"Por isso, no E1 o τ_e difere ligeiramente ({N('P3', f'{p1}.tau_expression_val', 'f6')} no teste congelado "
+        f"vs. {N('TS', 'sensitivity.C_expression_acceptance_ratio[2].tau_e_val', 'f6')} na calibração), o que muda "
+        f"em "
+        + D("a - b", "int", a=("P3", f"{p1}.affectnet_test.selective.accepted"),
+            b=("TS", "sensitivity.C_expression_acceptance_ratio[2].affectnet_test_accepted"))
+        + f" imagem o total aceite no AffectNet test ({N('P3', f'{p1}.affectnet_test.selective.accepted', 'int')} vs. "
+        f"{N('TS', 'sensitivity.C_expression_acceptance_ratio[2].affectnet_test_accepted', 'int')}). Com sete classes, o E1 "
         f"acertou em {N('P3', f'{p1}.affectnet_val.classification.accuracy', 'pct')} das imagens originais de "
         f"validação (a Tabela {t_abl} usa os recortes guardados no treino, como explicado na Secção 2). Com a regra do "
         f"género, uma meta de 5% aceitaria só {N('TS', 'sensitivity.D_expression_gender_error_rule[0].val_accepted', 'int')} "
@@ -1186,7 +1226,8 @@ def build() -> None:
     R.h1("Parte 4  Identificação em conjunto fechado")
     R.h2("Etapa A  Método")
     R.p(
-        f"Usamos o ArcFace w600k_mbf da InsightFace, sem treino, que produz um embedding de 512 dimensões com norma 1. "
+        f"Usamos o w600k_mbf da InsightFace, uma MobileFaceNet (Chen et al., 2018) treinada com a perda ArcFace, sem "
+        f"treino adicional. Produz um embedding de 512 dimensões com norma 1. "
         f"Cada pessoa registada é representada pela média de cinco embeddings, de novo com norma 1. A galeria aceita no "
         f"máximo 19 pessoas. Na identificação, calculamos a semelhança de cosseno com cada pessoa registada e mostramos o "
         f"nome da mais próxima só se a semelhança for pelo menos τ; caso contrário, mostramos Unknown."
@@ -1210,7 +1251,9 @@ def build() -> None:
     R.h2("Etapa B  Protocolo e limiar")
     R.p(
         "Cada voluntário tira fotografias com o próprio telemóvel, em três conjuntos separados. As fotografias de "
-        "registo incluem o rosto frontal, a cabeça rodada para cada lado e um sorriso, como pede o enunciado. As de "
+        "registo incluem o rosto frontal, a cabeça rodada para cada lado e um sorriso, sem variação de iluminação. "
+        "O enunciado pede também variação de iluminação no registo, mas não a incluímos; a baixa iluminação só "
+        "aparece nas fotografias de teste (condição \"pouca luz\"). As de "
         "validação servem apenas para fixar τ e incluem pessoas não registadas. As de teste estão separadas por "
         "condição: frontal, pose, distância, pouca luz e oclusão; as pessoas não registadas também aparecem no teste. "
         "Pedimos que a validação e o teste sejam fotografados noutro momento ou local, para não comparar fotografias "
@@ -1243,10 +1286,15 @@ def build() -> None:
         "com N; além disso, uma pessoa registada depois da calibração nunca foi uma amostra de validação. Por isso o τ "
         "fica ligado à configuração e à versão da galeria em que foi calibrado: registar, substituir ou eliminar "
         "qualquer pessoa devolve a aplicação ao limiar por omissão até nova calibração. Enquanto não houver um τ calibrado para "
-        "a configuração e a galeria atuais, a aplicação usa 0,40 e mostra o nome com a marca *default τ*, em âmbar. Com o τ fixado, as fotografias de registo permitem estudar o número de imagens (k = 1, 3 e 5, até 20 "
+        "a configuração e a galeria atuais, a aplicação usa 0,40 e mostra o nome com a marca *default τ*, em âmbar. Este "
+        "valor por omissão foi escolhido por nós durante o desenvolvimento, de forma conservadora para favorecer Unknown, e "
+        "não foi calibrado; serve só para pré-visualização. Com o τ fixado, as fotografias de registo permitem estudar o número de imagens (k = 1, 3 e 5, até 20 "
         "subconjuntos sorteados com semente 42) e a sua diversidade (cinco frontais ou o conjunto misto). As fotografias "
         "de teste frontais com o rosto de pelo menos 112 px de largura permitem estudar o tamanho do rosto: reduzimos a "
-        "imagem até o rosto ter 112, 64, 32 e 24 px de largura e voltamos a detetar e identificar."
+        "imagem até o rosto ter 112, 64, 32 e 24 px de largura (112 px é a entrada do ArcFace e 32 px o corte da análise "
+        "de atributos), colocamo-la centrada numa tela preta de 1280 × 720 e "
+        "voltamos a detetar e identificar. Assim, o detetor reduz a tela para 640 px, tal como faz com um fotograma da "
+        "câmara."
     )
     R.h2("Etapa C  Resultados")
     t_id = R.next_table()
@@ -1276,14 +1324,20 @@ def build() -> None:
         f"o sistema identificou corretamente todas as amostras das pessoas registadas e rejeitou todas as da pessoa "
         f"não registada, em todas as condições. A {F('farfrr')} mostra porquê: no teste, as falsas aceitações desaparecem com um τ muito "
         f"abaixo do escolhido e as falsas rejeições só começam bem acima dele, pelo que o τ fixado na validação fica "
-        f"no meio de um intervalo largo sem erros. O número de imagens de registo, a sua diversidade e a redução do "
-        f"rosto até 24 px também não produziram erros."
+        f"no meio de um intervalo largo sem erros. O número de imagens de registo e a sua diversidade também não "
+        f"produziram erros. No ensaio de tamanho do rosto, a deteção e a identificação não tiveram erros até 32 px. "
+        f"Aos 24 px, a deteção falhou em {N('IDFS', 'by_target_width_px.24.failures.no_face', 'int')} das "
+        f"{N('IDFS', 'by_target_width_px.24.total_photos', 'int')} fotografias, o que baixou a identificação correta "
+        f"para {N('IDFS', 'by_target_width_px.24.correct_identification_rate.fraction', 'str')}; nos "
+        f"{N('IDFS', 'by_target_width_px.24.detection_coverage.k', 'int')} rostos detetados, não houve erros de "
+        f"identificação nem falsas aceitações."
     )
     R.p(
         "Estes resultados não mostram que a identificação seja perfeita. Há só duas pessoas registadas e uma não "
         f"registada, e {N('IDEV', f'{ov}.valid_probes', 'int')} fotografias de teste, por isso nenhum erro observado "
-        "é compatível com uma taxa real de alguns por cento. Com tão poucas pessoas, a comparação entre k = 1, 3 e 5, "
-        "entre registo frontal e misto e entre tamanhos de rosto não consegue separar as variantes."
+        "é compatível com uma taxa real de alguns por cento. Com tão poucas pessoas, a comparação entre k = 1, 3 e 5 "
+        "e entre registo frontal e misto não consegue separar as variantes, e a amostra do ensaio de tamanho de rosto "
+        "também é demasiado pequena para estimar a taxa de falha aos 24 px."
     )
     R.table(
         "Identificação em conjunto fechado: galeria das fotografias de registo, τ fixado na validação, teste nas "
@@ -1303,7 +1357,7 @@ def build() -> None:
             ["Falsa aceitação", "Pessoa não registada com um nome", N("IDEV", f"{ov}.false_accept.fraction", "str")],
             ["Condições", "Frontal, pose, distância, pouca luz, oclusão (corretas; FA = falsas aceitações)", cond_txt],
             ["Registo", "k = 1, 3, 5 (média ± desvio da identificação correta); k = 5 só frontal vs. misto", k_txt],
-            ["Tamanho do rosto", "Fotografias frontais reduzidas até o rosto ter 112, 64, 32 e 24 px", fs_txt],
+            ["Tamanho do rosto", "Fotografias frontais reduzidas até o rosto ter 112, 64, 32 e 24 px (num fotograma de 1280 × 720)", fs_txt],
         ],
         [3.2, 5.6, 8.2], "LLL",
     )
@@ -1364,8 +1418,8 @@ def build() -> None:
         f"{N('PERF', f'{v}.F.resources.cpu_percent.peak', 'pct_val')} (soma dos "
         f"{N('PERF', 'environment.cpu_count_logical', 'int')} núcleos lógicos); a disputa pelos núcleos pode explicar a "
         f"diferença, mas não a isolámos. Sem GPU, a aplicação completa não corre em tempo real com seis rostos. Desligar "
-        f"módulos ou processar menos fotogramas reduz a carga, mas ainda não medimos quanto. A memória de GPU dada pelo NVML inclui outros processos "
-        f"({N('PERF', 'environment.gpu_mem_used_mib', 'f2')} MiB antes do ensaio), por isso não a usamos para comparar "
+        f"módulos ou processar menos fotogramas reduz a carga, mas ainda não medimos quanto. A utilização e a memória de GPU dadas pelo NVML referem-se a toda a placa e incluem outros processos "
+        f"({N('PERF', 'environment.gpu_mem_used_mib', 'f2')} MiB antes do ensaio); por isso não usamos a memória de GPU para comparar "
         f"variantes."
     )
     prow = []
@@ -1408,7 +1462,7 @@ def build() -> None:
         f"mostra a aplicação com a interface."
     )
     R.p(
-        f"O SCRFD-10G@640 processou {fps_lo} a {fps_hi} fotogramas/s, quase o dobro dos 25 FPS pedidos, e a deteção "
+        f"O SCRFD-10G@640 processou {fps_lo} a {fps_hi} fotogramas/s, acima dos 25 FPS da regra da Parte 1, e a deteção "
         f"continuou a ser a etapa mais cara. Seguindo a regra da Parte 1, mantivemos o SCRFD-10G@640 e não repetimos o "
         f"ensaio com o @480. A carga do portátil conta: na primeira reprodução dos cenários, com outras aplicações "
         f"abertas a usar a GPU, a mesma cena deu só {N('PROFALL', 'runs[3].headless_throughput_fps', 'f1')} "
@@ -1420,7 +1474,8 @@ def build() -> None:
         "A aplicação não segue os rostos, por isso medimos também a estabilidade das saídas. Usamos os primeiros 10 s da "
         "cena 1, em que uma só pessoa está sentada e parada, reproduzidos com salto 1. Contamos as mudanças de "
         "identidade, de género e de expressão por segundo entre fotogramas seguidos com saída válida, e o desvio-padrão "
-        "da idade estimada; os fotogramas sem deteção são contados à parte."
+        "da idade estimada; os fotogramas sem deteção são contados à parte. No género e na expressão, passar de uma "
+        "classe para uncertain, ou de uncertain para uma classe, também conta como mudança."
     )
     R.p(
         f"Com a pessoa parada, a identidade e o género não mudaram e a expressão mudou cerca de uma vez por segundo. O "
@@ -1437,10 +1492,8 @@ def build() -> None:
              f"{med3('headless_throughput_fps', 'f1')} fotogramas/s; total {med3('end_to_end_latency_ms.median', 'f2')} / "
              f"{med3('end_to_end_latency_ms.p95', 'f2')} ms (mediana / p95); deteção "
              f"{med3('stages_ms.detection.median', 'f2')} ms; CPU {med3('resources.cpu_percent.median', 'pct_val')}; GPU "
-             f"{med3('resources.gpu_percent.median', 'pct_val')}; RAM {med3('resources.memory_mib.median', 'int')} MiB; "
+             f"{med3('resources.gpu_percent.median', 'pct_val')} (toda a placa); RAM {med3('resources.memory_mib.median', 'int')} MiB; "
              f"memória da GPU {med3('resources.gpu_used_mib.median', 'int')} MiB (NVML, todos os processos)"],
-            ["Escolha do detetor", "SCRFD-10G@640; o @480 só se o @640 ficar abaixo de 25 FPS",
-             "SCRFD-10G@640, acima do objetivo de 25 FPS"],
             ["Estabilidade", "Primeiros 10 s da cena 1 (1 pessoa parada), salto 1",
              f"{N('STAB', 'processed_frames_in_window', 'int')} fotogramas, todos com 1 rosto; mudanças/s: identidade "
              f"{N('STAB', 'identity.flips_per_second', 'f2')}, género {N('STAB', 'gender_label.flips_per_second', 'f2')}, "
@@ -1456,43 +1509,34 @@ def build() -> None:
     t_sys6 = R.next_table()
     R.p(
         f"Gravámos os cinco cenários do enunciado com a câmara do portátil, através da opção Evaluation recording "
-        f"(Tabela {t_sys6}). Durante a gravação, a aplicação mostra o que os voluntários devem fazer em cada segmento e "
-        f"guarda os instantes, o número de pessoas e as identidades esperadas; estas são as anotações usadas na "
-        f"pontuação. Os cenários são independentes das fotografias da Parte 4, e a pessoa do cenário 5 não está na "
-        f"galeria. Antes de reproduzir, instalamos a galeria e o τ da Parte 4. Depois reproduzimos cada vídeo sem janela, "
-        f"com salto 1 e todos os módulos, e pontuamos o registo JSONL. Os rostos não detetados contam no denominador."
+        f"(Tabela {t_sys6}). A aplicação guarda, por segmento, os instantes, o número de pessoas e as identidades "
+        f"esperadas, que servem de anotação. Os cenários são independentes das fotografias da Parte 4, e a pessoa do "
+        f"cenário 5 não está na galeria. Com a galeria e o τ da Parte 4 instalados, reproduzimos cada vídeo sem janela, "
+        f"com salto 1 e todos os módulos, e pontuamos o registo JSONL; os rostos não detetados contam no denominador."
     )
     R.p(
-        "Não desenhámos caixas à mão. Nos cenários com uma pessoa, a única caixa do fotograma é o alvo. No cenário 1 "
-        "comparamos o número de caixas com o número de pessoas e, no cenário 2, contamos os fotogramas com caixas "
-        "enquanto o campo está vazio. No cenário 4 verificamos, em cada fotograma, se cada um dos dois nomes aparece e "
-        "se o mesmo nome aparece em dois rostos, o que faz falhar o cenário. Como a galeria só tem estas duas pessoas, "
-        "não pode aparecer um terceiro nome. Este método não deteta uma troca dos dois nomes entre si, nem o caso de um "
-        "rosto ficar Unknown enquanto o outro recebe o nome errado; isso exigiria caixas anotadas. Escolhemo-lo porque "
-        "anotar caixas em todos os fotogramas custaria muito mais tempo. "
-        "A demonstração é feita ao vivo, com a câmara do portátil, só com voluntários que a autorizaram."
+        "Não anotámos caixas, porque fazê-lo em todos os fotogramas custaria muito mais tempo. Nos cenários com uma "
+        "pessoa, a única caixa é o alvo; no cenário 4 verificamos se cada nome aparece e se o mesmo nome aparece em "
+        "dois rostos (a galeria só tem estas duas pessoas). Este método não deteta uma troca dos dois nomes, nem um "
+        "rosto Unknown enquanto o outro recebe o nome errado."
     )
     R.p(
-        "Fixámos os critérios antes de gravar e não os ajustámos aos resultados. No cenário 1, a entrada de P2 cria "
-        "alguns fotogramas com meio rosto visível, daí a margem de 15%. No cenário 2, qualquer caixa num campo vazio é "
-        "um falso positivo, por isso não há margem. O cenário 3 inclui de propósito perfil, distância e pouca luz: na "
-        "Parte 1, a revocação desceu nos rostos pequenos e os perfis próximos de 90° falharam, por isso o limite é mais "
-        "baixo e reportamos cada condição. No cenário 4, o nome só aparece se a deteção, o embedding e o τ validado "
-        "acertarem ao mesmo tempo, e a regra da Parte 4 põe o τ acima de todos os erros da validação, o que pode "
-        "rejeitar algumas identificações corretas; daí a margem de 20%. No cenário 5, o "
-        "enunciado pede Unknown em vez de uma correspondência forçada: a margem de 10% cobre só falhas de deteção e de "
-        "embedding, e uma única falsa aceitação com o τ validado (estado confirmed) faz falhar o cenário."
+        "Fixámos os critérios antes de gravar e não os ajustámos aos resultados. Cada margem cobre um caso previsto: "
+        "no cenário 1, os fotogramas com meio rosto quando P2 entra (15%); no cenário 3, os rostos pequenos e os perfis "
+        "próximos de 90°, onde a Parte 1 mostrou falhas (70%, reportado por condição); no cenário 4, a regra da Parte 4, "
+        "que põe o τ acima de todos os erros da validação e pode rejeitar identificações corretas (20%); no cenário 5, "
+        "só as falhas de deteção e de embedding (10%), porque o enunciado pede Unknown e uma única falsa aceitação com o "
+        "τ validado faz falhar o cenário. No cenário 2 não há margem: qualquer caixa num campo vazio é um falso positivo."
     )
     s2 = "scenarios[1]"
     R.p(
-        "No cenário 2, os instantes dos avisos não serviram como anotação. Entre o aviso e a saída do campo passam "
-        "alguns segundos, e o mesmo acontece, ao contrário, na entrada; com os instantes dos avisos, o cenário falhou "
+        "No cenário 2, os instantes dos avisos não serviram como anotação: P1 saiu alguns segundos depois do aviso e o "
+        "rosto entrou pouco antes dele, e o cenário falhava "
         f"com {N('SYSPT', f'{s2}.false_box_frames_after_leave', 'int')} de {N('SYSPT', f'{s2}.empty_frames', 'int')} "
-        "fotogramas \"vazios\" com caixa, mas em todos eles o rosto de P1 ainda estava, total ou parcialmente, no "
-        "campo. Por isso anotámos as fronteiras deste cenário fotograma a fotograma no vídeo, com uma regra fixada "
-        "antes de voltar a pontuar: o campo está vazio quando nenhuma parte do rosto é visível (o corpo pode estar), e "
-        "a pessoa está presente quando o rosto inteiro está dentro do campo. Os fotogramas em que o bordo superior "
-        "corta o rosto ficam numa transição que não é pontuada. O critério de aprovação não mudou."
+        "fotogramas \"vazios\" com caixa, todos com o rosto de P1 ainda, total ou parcialmente, no campo. Anotámos "
+        "por isso as fronteiras fotograma a fotograma, com uma regra fixada antes de voltar a pontuar: o campo está "
+        "vazio quando nenhuma parte do rosto é visível, a pessoa está presente quando o rosto inteiro está no campo, e "
+        "os fotogramas com o rosto cortado pelo bordo não são pontuados. O critério de aprovação não mudou."
     )
     s3 = "scenarios[2].conditions"
     s4 = "scenarios[3].per_person"
@@ -1505,13 +1549,11 @@ def build() -> None:
         f"({N('SYS', f'{s4}.{p}.confirmed_correct_rate', 'pct')}), Unknown {N('SYS', f'{s4}.{p}.unknown', 'int')}"
         for p in ("ID_1", "ID_2")) + f"; nome em dois rostos {N('SYS', 'scenarios[3].duplicate_name_frames', 'int')}"
     R.p(
-        f"Os cinco cenários passaram (Tabela {t_sys6}). O caso mais próximo do limite foi ID_1 no cenário 4: em "
+        f"Os cinco cenários passaram. O caso mais próximo do limite foi ID_1 no cenário 4: em "
         f"{N('SYS', f'{s4}.ID_1.unknown', 'int')} fotogramas a semelhança ficou abaixo de τ e o rosto apareceu como "
-        f"Unknown, enquanto ID_2 foi identificado em todos os fotogramas; nenhum nome apareceu em dois rostos. Nos "
-        f"registos, o candidato mais próximo nesses fotogramas foi sempre ID_1, o que indica que a semelhança desceu na "
-        f"câmara do portátil e não que as duas pessoas se confundiram. A diferença de imagem, pose ou iluminação face às "
-        f"fotografias de telemóvel do registo pode explicá-lo, mas não isolámos a causa. No cenário 5, a pessoa não registada nunca recebeu um nome. No cenário 3, a deteção cobriu "
-        f"todas as condições, mas a pose fez subir a fração de expressões marcadas como uncertain."
+        f"Unknown, mas o candidato mais próximo foi sempre ID_1. A semelhança desceu na câmara do portátil, sem confusão "
+        f"entre as duas pessoas; a diferença de imagem, pose ou iluminação face às fotografias de telemóvel pode "
+        f"explicá-lo, mas não isolámos a causa. No cenário 3, a pose fez subir as expressões marcadas como uncertain."
     )
     R.table(
         "Testes de sistema: guião, critério de aprovação e resultado. P1 e P2 são as duas pessoas registadas (ID_1 e "
@@ -1560,7 +1602,8 @@ def build() -> None:
         "com a pessoa parada (Parte 5). Rostos com menos de 32 px não recebem atributos, pelo que pessoas distantes "
         "aparecem sem idade, género nem expressão. O débito foi medido sem janela e é um limite superior da cadência "
         "no ecrã. A identificação é avaliada em fotografias de telemóvel, em geral "
-        "melhores do que a câmara do portátil, e com poucos voluntários; os cenários com a câmara só a verificam em "
+        "melhores do que a câmara do portátil, e com poucos voluntários, sem variação de iluminação nas fotografias "
+        "de registo; os cenários com a câmara só a verificam em "
         "duas pessoas registadas e uma não registada."
     )
     R.p(
@@ -1658,9 +1701,10 @@ def build() -> None:
                  a=("PROF4", "runs[0].headless_throughput_fps"), b=("PROF4", "runs[1].headless_throughput_fps"),
                  c=("PROF4", "runs[2].headless_throughput_fps"))
              + " fotogramas/s sem janela com duas pessoas, acima de 25.",
-             "—"],
+             f"Sem teste separado; no WIDER val, Medium AP {N('D2', 'results[2].medium_ap', 'f4')}."],
             ["Deteção só com CPU", "SCRFD-0.5G@640",
-             "Mais rápido e com mais AP do que o YuNet@640; mesmo código do SCRFD-10G.", "—"],
+             "Mais rápido e com mais AP do que o YuNet@640; mesmo código do SCRFD-10G.",
+             f"Sem teste separado; no WIDER val, Medium AP {N('D2', 'results[5].medium_ap', 'f4')}."],
             ["Idade e género", "B2_regression",
              f"Menor MAE na validação ({N('P2', f'{br}.val_summary.age_mae', 'f2')} anos, face a "
              f"{N('P2', f'{bg}.val_summary.age_mae', 'f2')} e {N('P2', f'{b0}.val_summary.age_mae', 'f2')}).",
@@ -1684,7 +1728,7 @@ def build() -> None:
     )
 
     # =======================================================================
-    R.h1("Referências")
+    R.h1("Referências", new_page=True)
     refs = [
         ("Barsoum, E., Zhang, C., Ferrer, C. C. e Zhang, Z. (2016). Training Deep Networks for Facial Expression "
          "Recognition with Crowd-Sourced Label Distribution. ICMI.", "https://arxiv.org/abs/1608.01041", "artigo"),

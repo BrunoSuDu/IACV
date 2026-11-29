@@ -48,6 +48,13 @@
   {
    "section": "2 Sistema e protocolo experimental",
    "source": "results/splits/expression_metrics.json",
+   "field": "partitions.affectnet_validation.excluded_by_reason.perceptual_duplicate",
+   "kind": "int",
+   "value": "7"
+  },
+  {
+   "section": "2 Sistema e protocolo experimental",
+   "source": "results/splits/expression_metrics.json",
    "field": "partitions.affectnet_train.excluded_by_reason.exact_duplicate",
    "kind": "int",
    "value": "103"
@@ -2359,8 +2366,8 @@
    "section": "Etapa C  Intervalo de idade e rejeição no género",
    "source": "results/threshold_sensitivity/metrics.json",
    "field": "sensitivity.B_gender_error_target[0].tau_g_val",
-   "kind": "f4",
-   "value": "1,0000"
+   "kind": "f6",
+   "value": "0,999995"
   },
   {
    "section": "Etapa C  Intervalo de idade e rejeição no género",
@@ -2415,8 +2422,8 @@
    "section": "Etapa C  Intervalo de idade e rejeição no género",
    "source": "results/threshold_sensitivity/metrics.json",
    "field": "sensitivity.B_gender_error_target[1].tau_g_val",
-   "kind": "f4",
-   "value": "0,9994"
+   "kind": "f6",
+   "value": "0,999396"
   },
   {
    "section": "Etapa C  Intervalo de idade e rejeição no género",
@@ -2471,8 +2478,8 @@
    "section": "Etapa C  Intervalo de idade e rejeição no género",
    "source": "results/threshold_sensitivity/metrics.json",
    "field": "sensitivity.B_gender_error_target[2].tau_g_val",
-   "kind": "f4",
-   "value": "0,9891"
+   "kind": "f6",
+   "value": "0,989082"
   },
   {
    "section": "Etapa C  Intervalo de idade e rejeição no género",
@@ -2527,8 +2534,8 @@
    "section": "Etapa C  Intervalo de idade e rejeição no género",
    "source": "results/threshold_sensitivity/metrics.json",
    "field": "sensitivity.B_gender_error_target[3].tau_g_val",
-   "kind": "f4",
-   "value": "0,8746"
+   "kind": "f6",
+   "value": "0,874632"
   },
   {
    "section": "Etapa C  Intervalo de idade e rejeição no género",
@@ -2583,8 +2590,8 @@
    "section": "Etapa C  Intervalo de idade e rejeição no género",
    "source": "results/threshold_sensitivity/metrics.json",
    "field": "sensitivity.B_gender_error_target[4].tau_g_val",
-   "kind": "f4",
-   "value": "0,5035"
+   "kind": "f6",
+   "value": "0,503534"
   },
   {
    "section": "Etapa C  Intervalo de idade e rejeição no género",
@@ -2687,20 +2694,6 @@
   {
    "section": "Etapa D  Diferenças entre grupos e condições de imagem",
    "source": "results/P2_test/metrics.json",
-   "field": "models.B2_regression.test_imaging_conditions.face_height_px[0].mae",
-   "kind": "f2",
-   "value": "4,50"
-  },
-  {
-   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
-   "source": "results/P2_test/metrics.json",
-   "field": "models.B2_regression.test_imaging_conditions.face_height_px[3].mae",
-   "kind": "f2",
-   "value": "5,03"
-  },
-  {
-   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
-   "source": "results/P2_test/metrics.json",
    "field": "models.B2_regression.test_imaging_conditions.crop_brightness[0].mae",
    "kind": "f2",
    "value": "4,98"
@@ -2711,13 +2704,6 @@
    "field": "models.B2_regression.test_imaging_conditions.crop_brightness[3].mae",
    "kind": "f2",
    "value": "4,26"
-  },
-  {
-   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
-   "source": "results/P2_test/metrics.json",
-   "field": "models.B2_regression.test_imaging_conditions.laplacian_var[0].mae",
-   "kind": "f2",
-   "value": "5,09"
   },
   {
    "section": "Etapa A  Dados e margem para a deteção",
@@ -2840,6 +2826,34 @@
   },
   {
    "section": "Etapa B  Treino e ablações",
+   "source": "results/splits/affectnet_cache_metadata.json",
+   "field": "fallback_by_split.train",
+   "kind": "int",
+   "value": "73"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/splits/expression_metrics.json",
+   "field": "partitions.affectnet_train.kept",
+   "kind": "int",
+   "value": "32 984"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/splits/affectnet_cache_metadata.json",
+   "field": "states_by_split.train.no_face",
+   "kind": "int",
+   "value": "21"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/splits/affectnet_cache_metadata.json",
+   "field": "states_by_split.train.multiple_faces",
+   "kind": "int",
+   "value": "52"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
    "source": "results/splits/expression_metrics.json",
    "field": "partitions.affectnet_train.kept_by_label.disgust",
    "kind": "int",
@@ -2900,6 +2914,27 @@
    "field": "val_classification.per_class[6].recall",
    "kind": "f4",
    "value": "0,5000"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_unweighted/val_metrics.json",
+   "field": "val_classification.per_class[1].recall",
+   "kind": "f4",
+   "value": "0,8600"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/E1_weighted/val_metrics.json",
+   "field": "val_classification.per_class[1].recall",
+   "kind": "f4",
+   "value": "0,8500"
+  },
+  {
+   "section": "Etapa B  Treino e ablações",
+   "source": "results/splits/affectnet_cache_metadata.json",
+   "field": "black_border_frac_mean",
+   "kind": "pct",
+   "value": "61,7%"
   },
   {
    "section": "Etapa B  Treino e ablações",
@@ -3061,6 +3096,34 @@
    "field": "models.E0_ferplus.tau_expression_val",
    "kind": "f4",
    "value": "0,6195"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.tau_expression_val",
+   "kind": "f6",
+   "value": "0,481173"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.C_expression_acceptance_ratio[2].tau_e_val",
+   "kind": "f6",
+   "value": "0,481176"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/P3_test/metrics.json",
+   "field": "models.E1_mobilenetv3.affectnet_test.selective.accepted",
+   "kind": "int",
+   "value": "2 202"
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "source": "results/threshold_sensitivity/metrics.json",
+   "field": "sensitivity.C_expression_acceptance_ratio[2].affectnet_test_accepted",
+   "kind": "int",
+   "value": "2 201"
   },
   {
    "section": "Etapa C  Avaliação intrabase e entre bases",
@@ -3746,14 +3809,14 @@
    "source": "results/identity/photos/face_size/metrics.json",
    "field": "by_target_width_px.24.detection_coverage.fraction",
    "kind": "str",
-   "value": "9/9"
+   "value": "8/9"
   },
   {
    "section": "Etapa C  Resultados",
    "source": "results/identity/photos/face_size/metrics.json",
    "field": "by_target_width_px.24.correct_identification_rate.fraction",
    "kind": "str",
-   "value": "6/6"
+   "value": "5/6"
   },
   {
    "section": "Etapa C  Resultados",
@@ -3775,6 +3838,34 @@
    "field": "identities.ID_1.usable",
    "kind": "int",
    "value": "9"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/face_size/metrics.json",
+   "field": "by_target_width_px.24.failures.no_face",
+   "kind": "int",
+   "value": "1"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/face_size/metrics.json",
+   "field": "by_target_width_px.24.total_photos",
+   "kind": "int",
+   "value": "9"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/face_size/metrics.json",
+   "field": "by_target_width_px.24.correct_identification_rate.fraction",
+   "kind": "str",
+   "value": "5/6"
+  },
+  {
+   "section": "Etapa C  Resultados",
+   "source": "results/identity/photos/face_size/metrics.json",
+   "field": "by_target_width_px.24.detection_coverage.k",
+   "kind": "int",
+   "value": "8"
   },
   {
    "section": "Etapa C  Resultados",
@@ -4765,6 +4856,20 @@
   },
   {
    "section": "5 Conclusões",
+   "source": "results/D2/metrics.json",
+   "field": "results[2].medium_ap",
+   "kind": "f4",
+   "value": "0,9346"
+  },
+  {
+   "section": "5 Conclusões",
+   "source": "results/D2/metrics.json",
+   "field": "results[5].medium_ap",
+   "kind": "f4",
+   "value": "0,8810"
+  },
+  {
+   "section": "5 Conclusões",
    "source": "results/P2_test/metrics.json",
    "field": "models.B2_regression.val_summary.age_mae",
    "kind": "f2",
@@ -5005,8 +5110,8 @@
   {
    "section": "Etapa C  Intervalo de idade e rejeição no género",
    "formula": "b - a",
-   "kind": "f2",
-   "value": "3,28",
+   "kind": "f1",
+   "value": "3,3",
    "raw": 3.284996414184569,
    "inputs": [
     {
@@ -5377,6 +5482,248 @@
    ]
   },
   {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "formula": "min(a, b, c, d)",
+   "kind": "f2",
+   "value": "4,50",
+   "raw": 4.497317638373464,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.face_height_px[0].mae"
+    },
+    {
+     "var": "b",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.face_height_px[1].mae"
+    },
+    {
+     "var": "c",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.face_height_px[2].mae"
+    },
+    {
+     "var": "d",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.face_height_px[3].mae"
+    }
+   ]
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "formula": "max(a, b, c, d)",
+   "kind": "f2",
+   "value": "5,03",
+   "raw": 5.025595813874276,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.face_height_px[0].mae"
+    },
+    {
+     "var": "b",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.face_height_px[1].mae"
+    },
+    {
+     "var": "c",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.face_height_px[2].mae"
+    },
+    {
+     "var": "d",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.face_height_px[3].mae"
+    }
+   ]
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "formula": "min(a, b, c, d)",
+   "kind": "f2",
+   "value": "4,57",
+   "raw": 4.571896548519767,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.laplacian_var[0].mae"
+    },
+    {
+     "var": "b",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.laplacian_var[1].mae"
+    },
+    {
+     "var": "c",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.laplacian_var[2].mae"
+    },
+    {
+     "var": "d",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.laplacian_var[3].mae"
+    }
+   ]
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "formula": "max(a, b, c, d)",
+   "kind": "f2",
+   "value": "5,09",
+   "raw": 5.08517627739583,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.laplacian_var[0].mae"
+    },
+    {
+     "var": "b",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.laplacian_var[1].mae"
+    },
+    {
+     "var": "c",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.laplacian_var[2].mae"
+    },
+    {
+     "var": "d",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.laplacian_var[3].mae"
+    }
+   ]
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "formula": "(max(a, b, c, d) - min(a, b, c, d) + max(e, f, g, h) - min(e, f, g, h)) / 2",
+   "kind": "f1",
+   "value": "0,5",
+   "raw": 0.520778952188437,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.face_height_px[0].mae"
+    },
+    {
+     "var": "b",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.face_height_px[1].mae"
+    },
+    {
+     "var": "c",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.face_height_px[2].mae"
+    },
+    {
+     "var": "d",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.face_height_px[3].mae"
+    },
+    {
+     "var": "e",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.laplacian_var[0].mae"
+    },
+    {
+     "var": "f",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.laplacian_var[1].mae"
+    },
+    {
+     "var": "g",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.laplacian_var[2].mae"
+    },
+    {
+     "var": "h",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.laplacian_var[3].mae"
+    }
+   ]
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "formula": "min(a, b, c, d)",
+   "kind": "f2",
+   "value": "4,63",
+   "raw": 4.630450877934731,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.yaw_proxy[0].mae"
+    },
+    {
+     "var": "b",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.yaw_proxy[1].mae"
+    },
+    {
+     "var": "c",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.yaw_proxy[2].mae"
+    },
+    {
+     "var": "d",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.yaw_proxy[3].mae"
+    }
+   ]
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "formula": "max(a, b, c, d)",
+   "kind": "f2",
+   "value": "4,87",
+   "raw": 4.873419726155077,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.yaw_proxy[0].mae"
+    },
+    {
+     "var": "b",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.yaw_proxy[1].mae"
+    },
+    {
+     "var": "c",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.yaw_proxy[2].mae"
+    },
+    {
+     "var": "d",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.yaw_proxy[3].mae"
+    }
+   ]
+  },
+  {
+   "section": "Etapa D  Diferenças entre grupos e condições de imagem",
+   "formula": "a - b",
+   "kind": "f1",
+   "value": "0,7",
+   "raw": 0.7210706154438702,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.crop_brightness[0].mae"
+    },
+    {
+     "var": "b",
+     "source": "results/P2_test/metrics.json",
+     "field": "models.B2_regression.test_imaging_conditions.crop_brightness[3].mae"
+    }
+   ]
+  },
+  {
    "section": "Etapa B  Treino e ablações",
    "formula": "a - b",
    "kind": "int",
@@ -5406,6 +5753,25 @@
      "var": "n",
      "source": "results/P3_test/metrics.json",
      "field": "models.E1_mobilenetv3.affectnet_val.classification.count"
+    }
+   ]
+  },
+  {
+   "section": "Etapa C  Avaliação intrabase e entre bases",
+   "formula": "a - b",
+   "kind": "int",
+   "value": "1",
+   "raw": 1.0,
+   "inputs": [
+    {
+     "var": "a",
+     "source": "results/P3_test/metrics.json",
+     "field": "models.E1_mobilenetv3.affectnet_test.selective.accepted"
+    },
+    {
+     "var": "b",
+     "source": "results/threshold_sensitivity/metrics.json",
+     "field": "sensitivity.C_expression_acceptance_ratio[2].affectnet_test_accepted"
     }
    ]
   },

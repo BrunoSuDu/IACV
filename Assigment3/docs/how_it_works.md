@@ -271,8 +271,8 @@ Tk 主线程负责控件、弹窗和显示。`GuiController` 不依赖 Tk，每�
 **怎么做**
 
 1. 在项目根目录用项目 Python 运行 `python app.py`。PowerShell 也可直接用 `.\.venv\Scripts\python.exe app.py`。输入摄像头编号，点 `Use camera`，或用 `Open video…` 选择视频。 [app.py:840](../app.py#L840) · [src/gui.py:1082](../src/gui.py#L1082)
-2. 点 `Enroll`，确认同意，单独入镜等到采满 5 个有效帧。注册后即可点 `Start` 识别。需要实测阈值时，再用 `Calibrate` 分别拍独立的已注册者和未注册者片段，只需在换模型或换场景时做一次。已注册者和未注册者都应单独出镜，以正脸为主、做轻微转头或表情变化。 [src/gui.py:1129](../src/gui.py#L1129) · [src/gui.py:1153](../src/gui.py#L1153)
-3. 底栏显示 `τ … default` 或定阈后的 `τ … validated` 时，点 `Start`，用独立于注册和定阈的新画面检查确认姓名、未注册者的 `Unknown` 和多人同框时标签是否贴对框。需要复核时先勾选 `Save replay log`。 [src/gui.py:829](../src/gui.py#L829) · [src/gui.py:1122](../src/gui.py#L1122) · [implementation_design.md:81](implementation_design.md#L81)
+2. 点 `Enroll`，确认同意，单独入镜等到采满 5 个有效帧。注册后即可点 `Start` 做开发预览，此时尚未为当前图库定阈，使用默认阈值 **0.40**，命中姓名以琥珀色显示为 `<name> (default τ)`。要得到经验证阈值，可用 `Calibrate` 分别拍独立的已注册者和未注册者片段（正式演示与系统评估使用下文“正式评估”中在照片验证集上拟合的 τ）。τ 与识别配置和图库版本绑定，更换模型配置，或对图库做任何注册、替换、删除，都会让当前 τ 失效并退回默认值 **0.40**，须重新定阈。录制时已注册者和未注册者都应单独出镜，以正脸为主、做轻微转头或表情变化。 [src/gui.py:1129](../src/gui.py#L1129) · [src/gui.py:1153](../src/gui.py#L1153)
+3. 底栏显示 `τ 0.400  default`（未定阈，命中显示琥珀色 `<name> (default τ)`，仅作开发预览）或定阈后的 `τ … validated`（命中显示绿色确认姓名）时，点 `Start`，用独立于注册和定阈的新画面检查姓名、未注册者的 `Unknown` 和多人同框时标签是否贴对框。需要复核时先勾选 `Save replay log`。 [src/gui.py:829](../src/gui.py#L829) · [src/gui.py:1122](../src/gui.py#L1122) · [implementation_design.md:81](implementation_design.md#L81)
 4. 点 `Stop` 后，用 `Delete` 或 `Clear gallery` 删模板。再按第 13 节清理本地视频和日志。 [src/gui.py:1125](../src/gui.py#L1125) · [src/gui.py:1142](../src/gui.py#L1142)
 
 **命令行备选**
@@ -286,7 +286,7 @@ Tk 主线程负责控件、弹窗和显示。`GuiController` 不依赖 Tk，每�
 
 CLI 的 `live` 可用 `I`、`G`、`E` 开关三模块，`A` 开关对齐预览，`M` 切镜像，`Q` 或 `Esc` 退出。用 `--no-gui --frame-step 1 --log 新文件.jsonl` 可做无窗口回放。属性定阈使用 `python -m experiments.calibrate_v2 utkface` 或 `python -m experiments.calibrate_v2 affectnet`，重跑加 `--output` 指向新目录，例如 `results/v2/affectnet_rerun`，定阈脚本会拒绝覆盖已有结果。 [app.py:53](../app.py#L53) · [app.py:200](../app.py#L200) · [app.py:515](../app.py#L515) · [experiments/calibrate_v2.py:131](../experiments/calibrate_v2.py#L131) · [experiments/calibrate_v2.py:224](../experiments/calibrate_v2.py#L224)
 
-**为什么**　注册后即可用默认阈值验收姓名和拒识；定阈是可选的，用来把公开基准给出的默认值换成本机实测值。用新画面验收可以检验规则在独立输入上的表现。CLI 的无窗口入口适合重复读片和保存日志。
+**为什么**　默认值 0.40 是开发阶段偏向拒识的保守默认值，不是公开基准给出的数值；未定阈（或图库变更导致 τ 失效）时用琥珀色 `<name> (default τ)` 提示结果未经当前图库验证，仅作开发预览。因为 1:N 开集识别中任何注册、替换或删除都会改变误接收行为，且新注册者从未作为验证探针出现，所以 τ 与图库版本绑定，图库一变就退回 0.40。正式演示使用照片验证集拟合、并与所装图库一起写入的 τ（见下文“正式评估”）；开发试用时可用 `Calibrate` 在独立验证片段上重定。用新画面验收可以检验规则在独立输入上的表现。CLI 的无窗口入口适合重复读片和保存日志。
 
 ### 正式评估（照片与场景）
 
@@ -294,7 +294,7 @@ CLI 的 `live` 可用 `I`、`G`、`E` 开关三模块，`A` 开关对齐预览�
 
 **怎么做**
 
-1. **身份照片。** 每人一个文件夹 `data/identity/photos/<名字>/`：`enroll/frontal|yaw|smile/`（有它才注册）、`val/`（只定 τ）、`test/frontal|yaw|far|dark|occluded/`。`experiments/identity_photos.py` 一次完成：注册照片按应用同一规则（单脸、短边 ≥ 56 px）取 5 张建模板，三种姿态轮流取；`val/` 上求 `b`、`c` 和 τ = (b+c)/2；`test/` 上按固定 τ 报 Rank-1、FAR/FRR、按条件和按人分组和 FAR/FRR 曲线；k = 1/3/5 注册张数（种子 42，至多 20 个子集）与全正脸 vs 混合；脸宽 112/64/32/24 px 缩放；`val/` 上的 A1 对齐消融。HEIC 会被拒绝，读图时应用 EXIF 方向。 [experiments/identity_photos.py](../experiments/identity_photos.py)
+1. **身份照片。** 每人一个文件夹 `data/identity/photos/<名字>/`：`enroll/frontal|yaw|smile/`（有它才注册）、`val/`（只定 τ）、`test/frontal|yaw|far|dark|occluded/`。`experiments/identity_photos.py` 一次完成：注册照片按应用同一规则（单脸、短边 ≥ 56 px）取 5 张建模板，三种姿态轮流取；`val/` 上求 `b`、`c` 和 τ = (b+c)/2；`test/` 上按固定 τ 报 Rank-1、FAR/FRR、按条件和按人分组和 FAR/FRR 曲线；k = 1/3/5 注册张数（种子 42，至多 20 个子集）与全正脸 vs 混合；脸宽 112/64/32/24 px 缩放并放在 1280×720 黑色画布上；`val/` 上的 A1 对齐消融。HEIC 会被拒绝，读图时应用 EXIF 方向。 [experiments/identity_photos.py](../experiments/identity_photos.py)
 2. **装进应用。** 加 `--apply` 时把同一图库写入 `gallery/`（有其他模板时需 `--replace-gallery`），把 τ 写入 `configs/app.toml`，逐人核对存入模板与评估模板的余弦 ≥ 0.9999，再写 `configs/frozen/identity_photos.toml`。不加时只出结果，不改应用。结果只用 ID_k / UNK_k，对照表在 `data/identity/photos_eval/`。
 3. **场景录制。** 点 `Evaluation recording`，从图库名单选 P1、P2，再填一名不在图库中的场景 5 志愿者。五段按脚本录制，**30 fps**，每段的起止时刻、应有人数和在场身份随录像写入 `data/identity/eval/<时间>/session.json`。填“测试时长”时为缩短的试录，单独放在 `_test/`。 [src/evaluation_capture.py](../src/evaluation_capture.py)
 4. **导出和计分。** `Export evaluation manifests` 生成 `identity_manifest.toml`、`scenarios_manifest.toml`、`stability_segment.json` 和 `run_commands.txt`。命令依次重新安装照片图库和 τ（与回放用同一配置）、无窗口步长 1 回放五段、`scenario_score --pseudonyms`（沿用照片评估的假名）和 `output_stability`（场景 1 前 10 s）。没有目标框时，单人场景以唯一的框为目标，场景 1、2 按框数计（场景 2 另报有人时缺框的帧数），场景 4 按每帧两个名字是否出现计，同一名字出现在两张脸上判失败；场景 5 中任何一张脸被确认成注册者都算误接收。场景 2 的进出边界是看视频逐帧标的：看不到脸的任何部分算无人，整张脸在画面内算有人，脸被边缘切掉的过渡帧不计分；按提示时间的原清单另存为 `scenarios_manifest.prompt_times.toml`。 [src/evaluation_manifests.py](../src/evaluation_manifests.py) · [experiments/scenario_score.py](../experiments/scenario_score.py)

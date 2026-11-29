@@ -56,24 +56,24 @@ class ResamplingTests(unittest.TestCase):
 class CameraCalibrationArgsTests(unittest.TestCase):
     def test_camera_options_default_and_repeat_known_names(self):
         args = parse_args([
-            "calibrate", "--source", "0", "--capture-known", "Bruno", "--capture-known", "Alice",
+            "calibrate", "--source", "0", "--capture-known", "PersonA", "--capture-known", "Alice",
             "--capture-unknown", "2",
         ])
-        self.assertEqual(args.capture_known, ["Bruno", "Alice"])
+        self.assertEqual(args.capture_known, ["PersonA", "Alice"])
         self.assertEqual((args.source, args.capture_unknown, args.seconds, args.countdown), (0, 2, 15, 3))
 
     def test_camera_and_file_modes_cannot_mix(self):
         stderr = io.StringIO()
         with contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as raised:
             parse_args([
-                "calibrate", "--known", "Bruno", "known.mp4", "--unknown", "unknown.mp4",
-                "--source", "0", "--capture-known", "Bruno", "--capture-unknown", "1",
+                "calibrate", "--known", "PersonA", "known.mp4", "--unknown", "unknown.mp4",
+                "--source", "0", "--capture-known", "PersonA", "--capture-unknown", "1",
             ])
         self.assertEqual(raised.exception.code, 2)
         self.assertIn("Camera mode cannot be combined", stderr.getvalue())
 
     def test_camera_requires_positive_unknown_count_and_valid_timing(self):
-        prefix = ["calibrate", "--source", "0", "--capture-known", "Bruno"]
+        prefix = ["calibrate", "--source", "0", "--capture-known", "PersonA"]
         for options, field in (
             (["--capture-unknown", "0"], "--capture-unknown"),
             (["--capture-unknown", "1", "--seconds", "0"], "--seconds"),
@@ -117,7 +117,7 @@ class CameraCalibrationTests(unittest.TestCase):
         self.config = self.root / "app.toml"
         self.config.write_text('[app]\ndevice = "cpu"\n', encoding="utf-8")
         self.gallery = self.root / "gallery"
-        Gallery(self.gallery).enroll("Bruno", [embedding(0)] * 5, "encoder")
+        Gallery(self.gallery).enroll("PersonA", [embedding(0)] * 5, "encoder")
         self.archive = self.root / "data" / "identity"
         self.log = self.root / "capture.jsonl"
         self.common_args = ["calibrate", "--config", str(self.config), "--gallery", str(self.gallery)]
@@ -135,7 +135,7 @@ class CameraCalibrationTests(unittest.TestCase):
             embedding(0 if image[-1, -1, 0] > 150 else 1)
         ]
 
-    def capture_args(self, name="Bruno"):
+    def capture_args(self, name="PersonA"):
         return self.common_args + [
             "--source", "0", "--capture-known", name, "--capture-unknown", "1",
             "--seconds", "1", "--countdown", "0.2", "--log", str(self.log),
@@ -183,7 +183,7 @@ class CameraCalibrationTests(unittest.TestCase):
         with patch("src.calibration_capture.draw_capture_status", wraps=draw_capture_status) as preview:
             self.assertEqual(main(self.capture_args()), 0)
         self.assertEqual(consent.call_count, 2)
-        self.assertIn("Bruno alone in front of the camera", consent.call_args_list[0].args[0])
+        self.assertIn("PersonA alone in front of the camera", consent.call_args_list[0].args[0])
         self.assertIn("unenrolled volunteer 1 alone in front of the camera", consent.call_args_list[1].args[0])
         self.assertIn((210, 32), mirrors)
         self.assertIn((115, 32), mirrors)
@@ -194,9 +194,9 @@ class CameraCalibrationTests(unittest.TestCase):
         self.assertEqual(session["status"], "completed")
         self.assertEqual((session["camera_index"], session["resolution"], session["fps"]), (0, [320, 192], 15))
         self.assertEqual(session["countdown_seconds"], 0.2)
-        self.assertEqual([clip["file"] for clip in session["clips"]], ["known_Bruno.mp4", "unknown_1.mp4"])
+        self.assertEqual([clip["file"] for clip in session["clips"]], ["known_PersonA.mp4", "unknown_1.mp4"])
         self.assertEqual([clip["role"] for clip in session["clips"]], ["known", "unknown"])
-        self.assertEqual([clip["name"] for clip in session["clips"]], ["Bruno", None])
+        self.assertEqual([clip["name"] for clip in session["clips"]], ["PersonA", None])
         for clip, expected_right in zip(session["clips"], (210, 115), strict=True):
             self.assertTrue(clip["consent_confirmed"])
             self.assertIsNotNone(datetime.fromisoformat(clip["started_at"]).tzinfo)
@@ -230,7 +230,7 @@ class CameraCalibrationTests(unittest.TestCase):
         config_after_capture = self.config.read_bytes()
         replay_log = self.root / "replay.jsonl"
         self.assertEqual(main(self.common_args + [
-            "--known", "Bruno", str(directory / "known_Bruno.mp4"),
+            "--known", "PersonA", str(directory / "known_PersonA.mp4"),
             "--unknown", str(directory / "unknown_1.mp4"), "--log", str(replay_log),
         ]), 0)
         self.assertEqual(self.read_log(replay_log), camera_log[1:])
@@ -249,8 +249,8 @@ class CameraCalibrationTests(unittest.TestCase):
         self.assertEqual(main(self.capture_args()), 130)
         directory, session = self.read_session()
         self.assertEqual(session["status"], "cancelled")
-        self.assertEqual([item["file"] for item in session["clips"]], ["known_Bruno.mp4"])
-        self.assertEqual(sorted(path.name for path in directory.iterdir()), ["known_Bruno.mp4", "session.json"])
+        self.assertEqual([item["file"] for item in session["clips"]], ["known_PersonA.mp4"])
+        self.assertEqual(sorted(path.name for path in directory.iterdir()), ["known_PersonA.mp4", "session.json"])
         self.assertEqual([row["type"] for row in self.read_log(self.log)], ["capture_session"])
         self.assertEqual(self.config.read_bytes(), original_config)
         self.encoder.embed_faces.assert_not_called()
@@ -259,7 +259,7 @@ class CameraCalibrationTests(unittest.TestCase):
     def test_same_second_sessions_use_different_directories(self):
         moment = datetime(2026, 11, 19, 12).astimezone()
         first = _new_session_directory(self.archive, moment)
-        previous_video = first / "known_Bruno.mp4"
+        previous_video = first / "known_PersonA.mp4"
         previous_video.write_bytes(b"previous archive")
         second = _new_session_directory(self.archive, moment)
         self.assertNotEqual(first, second)

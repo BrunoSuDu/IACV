@@ -36,7 +36,7 @@ def fmt(raw: Any, kind: str) -> str:
     x = float(raw)
     if kind == "int":
         return f"{int(round(x)):,}".replace(",", NBSP)
-    if kind in ("f1", "f2", "f4"):
+    if kind in ("f1", "f2", "f4", "f6"):
         return group(f"{x:.{kind[1]}f}")
     if kind == "pct":
         return f"{x * 100:.1f}%".replace(".", ",")

@@ -270,7 +270,7 @@ def enroll(
                 capture_start = timestamp + countdown
             ready = timestamp + 1e-9 >= capture_start
             detections = detector.detect(frame.image)
-            issue = enrollment_face_issue(detections, require_large_face=source.is_live or _commit_s1 is not None)
+            issue = enrollment_face_issue(detections, require_large_face=True)
             warning = None
             if issue in ("no_face", "multiple_faces"):
                 warning = "Only one person should be in frame."

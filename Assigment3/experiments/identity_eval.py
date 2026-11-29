@@ -1427,6 +1427,7 @@ def cmd_face_size(args: argparse.Namespace) -> int:
         no_face = 0
         multiple_faces = 0
         embedding_failed = 0
+        enrolled_detected = 0
         correct_identified = 0
         wrong_identity = 0
         false_reject = 0
@@ -1467,6 +1468,7 @@ def cmd_face_size(args: argparse.Namespace) -> int:
                         else:
                             wrong_identity += 1
                             status = "wrong_identity"
+                        enrolled_detected += 1
                     else:
                         if res.name is None:
                             correct_rejected += 1
@@ -1503,7 +1505,7 @@ def cmd_face_size(args: argparse.Namespace) -> int:
             },
             "correct_identification_rate": ratio_entry(correct_identified, total_enrolled),
             "wrong_identity_rate": ratio_entry(wrong_identity, total_enrolled),
-            "false_reject_on_detected": ratio_entry(false_reject, total_enrolled),
+            "false_reject_on_detected": ratio_entry(false_reject, enrolled_detected),
             "correct_rejection_rate": ratio_entry(correct_rejected, total_unenrolled),
             "false_accept_rate": ratio_entry(false_accept, total_unenrolled),
         }
