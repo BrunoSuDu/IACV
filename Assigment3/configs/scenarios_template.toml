@@ -1,6 +1,8 @@
 # Template scenario annotation file for experiments/scenario_score.py.
 # Copy to a local working file after recording clips and replace paths/timestamps with actual values.
-# Target-box CSV schema (optional per scenario, required for two_enrolled):
+# Segment start times are inclusive and end times are exclusive (end_exclusive = true), as in the exported
+# manifests, so a frame on a boundary belongs to exactly one segment.
+# Target-box CSV schema (optional; without boxes, two_enrolled scores name presence per frame):
 #   frame_index,x1,y1,x2,y2,identity,role,condition
 #   (identity is empty for unenrolled targets; role is "enrolled" or "unenrolled")
 
@@ -16,12 +18,14 @@ min_exact_count_rate = 0.85
   [[scenarios.segments]]
   start_s = 0.0
   end_s = 10.0
+  end_exclusive = true
   expected_count = 1
   present_identities = ["PersonA"]
 
   [[scenarios.segments]]
   start_s = 10.0
   end_s = 20.0
+  end_exclusive = true
   expected_count = 2
   present_identities = ["PersonA", "PersonB"]
 
@@ -36,12 +40,14 @@ max_false_box_frames = 0
   [[scenarios.segments]]
   start_s = 0.0
   end_s = 8.0
+  end_exclusive = true
   expected_count = 1
   present_identities = ["PersonA"]
 
   [[scenarios.segments]]
   start_s = 8.0
   end_s = 15.0
+  end_exclusive = true
   expected_count = 0
   present_identities = []
 
@@ -56,6 +62,7 @@ min_detection_coverage = 0.70
   [[scenarios.segments]]
   start_s = 0.0
   end_s = 8.0
+  end_exclusive = true
   expected_count = 1
   present_identities = ["PersonA"]
   condition = "pose"
@@ -63,6 +70,7 @@ min_detection_coverage = 0.70
   [[scenarios.segments]]
   start_s = 8.0
   end_s = 16.0
+  end_exclusive = true
   expected_count = 1
   present_identities = ["PersonA"]
   condition = "distance"
@@ -70,6 +78,7 @@ min_detection_coverage = 0.70
   [[scenarios.segments]]
   start_s = 16.0
   end_s = 24.0
+  end_exclusive = true
   expected_count = 1
   present_identities = ["PersonA"]
   condition = "light"
@@ -85,6 +94,7 @@ min_person_correct_rate = 0.80
   [[scenarios.segments]]
   start_s = 0.0
   end_s = 15.0
+  end_exclusive = true
   expected_count = 2
   present_identities = ["PersonA", "PersonB"]
 
@@ -99,5 +109,6 @@ min_rejection_rate = 0.90
   [[scenarios.segments]]
   start_s = 0.0
   end_s = 15.0
+  end_exclusive = true
   expected_count = 1
   present_identities = []

@@ -154,6 +154,7 @@ def _score_enter_leave(
     extra_boxes_on_present = 0
     counted_present_frames = 0
     extra_boxes_by_count = 0
+    missed_present_frames = 0
 
     for seg in scenario.get("segments", []):
         expected_count = int(seg["expected_count"])
@@ -164,6 +165,10 @@ def _score_enter_leave(
                 if len(faces) > 0:
                     false_box_frames += 1
             else:
+                # Reported only: the pass rule is about boxes on an empty field, but a run that never detects the
+                # person must not look clean, so frames with fewer boxes than people are counted.
+                if len(faces) < expected_count:
+                    missed_present_frames += 1
                 targets = targets_by_frame.get(int(row["frame_index"]))
                 if targets:
                     annotated_present_frames += 1
@@ -189,10 +194,12 @@ def _score_enter_leave(
         "false_box_frames_after_leave": false_box_frames,
         "annotated_present_frames": annotated_present_frames,
         "extra_boxes_on_present_frames": extra_boxes_on_present,
+        "missed_present_frames": missed_present_frames,
         "present_frames_method": present_method,
         "actual_summary": (
             f"empty false-box {false_box_frames}/{empty_frames}; "
-            f"extra boxes while present {extra_boxes_on_present} ({annotated_present_frames} frames)"
+            f"extra boxes while present {extra_boxes_on_present} ({annotated_present_frames} frames); "
+            f"present frames with a missing face {missed_present_frames}"
         ),
         "status": status,
     }
@@ -321,6 +328,7 @@ def _score_two_enrolled(
     scenario_name = str(scenario.get("name", "two_enrolled"))
     name_presence_segments = 0
     unexpected_names = 0
+    duplicate_name_frames = 0
 
     for seg_idx, seg in enumerate(scenario.get("segments", [])):
         expected_count = int(seg.get("expected_count", 2))
@@ -350,6 +358,9 @@ def _score_two_enrolled(
                 confirmed = [f.get("name") for f in faces if f.get("state") == "confirmed"]
                 provisional = [f.get("name") for f in faces if f.get("state") == "provisional"]
                 unexpected_names += sum(1 for name in confirmed if name not in present)
+                # The same name confirmed on two faces means one of them carries another person's name.
+                duplicated = len(confirmed) != len(set(confirmed))
+                duplicate_name_frames += int(duplicated)
                 for person in present:
                     b = per_person[person]
                     b["targets"] += 1
@@ -359,6 +370,9 @@ def _score_two_enrolled(
                     elif person in provisional:
                         b["matched"] += 1
                         b["provisional_correct"] += 1
+                    elif duplicated:
+                        b["matched"] += 1
+                        b["wrong_name"] += 1
                     elif len(faces) < len(present):
                         b["missed"] += 1
                     else:
@@ -434,14 +448,18 @@ def _score_two_enrolled(
     if unverified_segments:
         parts.append(f"{len(unverified_segments)} unverified segment(s) skipped")
     if name_presence_segments:
-        parts.append(f"name shown per frame, no target boxes; unexpected confirmed names {unexpected_names}")
-        if unexpected_names:
+        parts.append(
+            f"name shown per frame, no target boxes; unexpected confirmed names {unexpected_names}; "
+            f"frames with a name on two faces {duplicate_name_frames}"
+        )
+        if unexpected_names or duplicate_name_frames:
             status = "fail" if status == "pass" else status
     return {
         "per_person": results_by_person,
         "scoring_method": "name presence per frame (no target boxes; a swapped pair is not detected)"
         if name_presence_segments else "IoU match to target boxes",
         "unexpected_confirmed_names": unexpected_names,
+        "duplicate_name_frames": duplicate_name_frames,
         "verified_frames": verified_frames,
         "unverified_frames": unverified_frames,
         "unverified_segments": unverified_segments,
@@ -537,6 +555,12 @@ def _score_unenrolled(
                 correct_rejected += counters[1]
                 false_accept_confirmed += counters[2]
                 provisional_hits += counters[3]
+                # Only unenrolled people are in the field, so a name on any extra box is also a false accept.
+                for extra in faces[1:]:
+                    if extra.get("embedding_valid") is True and extra.get("state") == "confirmed":
+                        false_accept_confirmed += 1
+                    elif extra.get("embedding_valid") is True and extra.get("state") == "provisional":
+                        provisional_hits += 1
 
     rej_rate = _ratio(correct_rejected, targets_total)
     min_rate = float(scenario.get("min_rejection_rate", 0.90))

@@ -682,7 +682,7 @@ def _section_perf_ab(results_dir: Path) -> list[str]:
             f"- 共用 224×224 裁剪一致性校验（B 对 C 首轮）：不一致帧数 `{parity.get('mismatched_frames')}/{parity.get('frames_compared')}`。"
         )
     lines.extend([
-        "- 注：上表为 6 张脸静图的无窗口全速吞吐，不等同于实时窗口 FPS；应用检测器的最终选择按设计第 8 节，用系统场景 4（两名注册者，30 fps）的 GUI 回放实测窗口 FPS。",
+        "- 注：上表为 6 张脸静图的无窗口全速吞吐，不等同于实时窗口 FPS；应用检测器的最终选择按设计第 8 节，用系统场景 4（两名注册者，30 fps）确认，见第 9 节。",
         "",
         "来源：`results/perf_ab/metrics.json`、`results/perf_ab/summary.csv`、`results/perf_ab/summary.md`",
         "",

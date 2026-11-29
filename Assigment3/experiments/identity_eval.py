@@ -487,12 +487,14 @@ def _toml_literal(value: object) -> str:
     raise TypeError(f"Unsupported TOML literal: {value!r}")
 
 
-def _write_frozen_toml(path: Path, data: dict[str, object]) -> None:
-    lines = [
-        "# Frozen identity threshold and gallery configuration fitted exclusively on S2.",
-        "# Used unchanged for S3 formal evaluation, enroll-count, face-size, and A1 ablation.",
-        "",
-    ]
+FROZEN_HEADER_S2 = (
+    "# Frozen identity threshold and gallery configuration fitted exclusively on S2.",
+    "# Used unchanged for S3 formal evaluation, enroll-count, face-size, and A1 ablation.",
+)
+
+
+def _write_frozen_toml(path: Path, data: dict[str, object], header: tuple[str, ...] = FROZEN_HEADER_S2) -> None:
+    lines = [*header, ""]
     for key, val in data.items():
         lines.append(f"{key} = {_toml_literal(val)}")
     text = "\n".join(lines) + "\n"
@@ -541,6 +543,9 @@ def _plot_far_frr_curve(
     points: list[dict[str, float | None]],
     operating_tau: float,
     output_path: Path,
+    *,
+    title: str = "S3 threshold sensitivity (FAR / FRR vs tau)",
+    tau_label: str = "S2 operating tau",
 ) -> None:
     taus = [p["tau"] for p in points]
     fars = [p["far"] for p in points]
@@ -553,8 +558,8 @@ def _plot_far_frr_curve(
         ax.plot(taus, [v if v is not None else np.nan for v in fars], label="FAR (unenrolled)", color="#d62728", linewidth=2.0)
     if any(v is not None for v in frrs):
         ax.plot(taus, [v if v is not None else np.nan for v in frrs], label="FRR (enrolled)", color="#1f77b4", linewidth=2.0)
-    ax.axvline(operating_tau, color="#2ca02c", linestyle="--", linewidth=1.6, label=f"S2 operating tau = {operating_tau:.3f}")
-    ax.set_title("S3 Threshold Sensitivity (FAR / FRR vs tau)", fontsize=11)
+    ax.axvline(operating_tau, color="#2ca02c", linestyle="--", linewidth=1.6, label=f"{tau_label} = {operating_tau:.3f}")
+    ax.set_title(title, fontsize=11)
     ax.set_xlabel("Cosine similarity threshold (tau)", fontsize=10)
     ax.set_ylabel("Error rate", fontsize=10)
     ax.set_xlim(0.0, 1.0)

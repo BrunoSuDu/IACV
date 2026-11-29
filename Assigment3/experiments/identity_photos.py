@@ -58,6 +58,11 @@ from experiments.identity_eval import (
 )
 from src.app_config import DEFAULT_CONFIG, PROJECT_DIR, load_settings, save_calibration
 from src.attributes.models import square_box_crop
+
+FROZEN_HEADER_PHOTOS = (
+    "# Frozen identity threshold and gallery configuration fitted exclusively on the validation photos.",
+    "# Used unchanged for the test-photo evaluation, enroll-count, face-size, and A1 ablation.",
+)
 from src.gallery import MAX_ENROLLED, Gallery, GallerySnapshot
 from src.recognition import INPUT_SIZE, Probe, ThresholdFit, align_faces, choose_threshold, identify
 from src.video import IMAGE_EXT, imread
@@ -643,7 +648,10 @@ def run(args: argparse.Namespace) -> int:
     _write_deidentified_json(out / "enroll" / "metrics.json", {**common, "identities": enroll_summary}, raw_names)
     _write_deidentified_json(out / "evaluate" / "metrics.json", {**common, **test_metrics}, raw_names)
     _write_csv(out / "evaluate" / "probes.csv", test_rows, list(test_rows[0]) if test_rows else ["subject_id"])
-    _plot_far_frr_curve(curve, fit.tau, out / "evaluate" / "far_frr_curve.png")
+    _plot_far_frr_curve(
+        curve, fit.tau, out / "evaluate" / "far_frr_curve.png",
+        title="Test photos: FAR / FRR vs tau", tau_label="tau fitted on validation photos",
+    )
     _write_deidentified_json(out / "enroll_count" / "metrics.json", {**common, **count_metrics}, raw_names)
     _write_csv(out / "enroll_count" / "subsets.csv", count_rows,
                ["k", "trial_index", "rank1_rate", "correct_id_rate", "far", "frr"])
@@ -676,7 +684,7 @@ def run(args: argparse.Namespace) -> int:
             "identity_config_id": config_id, "encoder_id": encoder_id, "source": "phone photos (val split)",
             "detector": settings.detector, "detector_input_size": settings.input_size,
             "created_at": common["created_at"],
-        })
+        }, header=FROZEN_HEADER_PHOTOS)
         print(f"App gallery ({len(stored.names)} people) and tau written; frozen record -> {args.frozen}")
     else:
         print("Dry run: the app gallery and threshold were not changed. Add --apply to use them in the app.")

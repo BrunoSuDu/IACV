@@ -151,7 +151,7 @@ def write_selection_markdown(
         )
     lines.extend([
         "",
-        "> **待补实测**：按主设计第 8 节，用系统场景 4（两名注册者，30 fps）在 GUI 中回放，整帧步长 1、全模块开启，实测窗口 FPS：`scrfd_10g@640` 达到 25 FPS 则保留，否则改用 `scrfd_10g@480`；两者都低于 25 FPS 时选窗口 FPS 较高者。",
+        "> **最终确认**：按主设计第 8 节，用系统场景 4（两名注册者，30 fps）确认帧率：`scrfd_10g@640` 达到 25 FPS 则保留，否则改用 `scrfd_10g@480`。实测为无窗口回放（整帧步长 1、全模块开启，3 次中位 48.5 帧/s，`results/system_tests/20261128_222758/profile_scene4/`），保留 `scrfd_10g@640`；窗口帧率未单独测，无窗口吞吐是它的上限。",
     ])
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

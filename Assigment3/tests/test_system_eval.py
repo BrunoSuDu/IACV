@@ -340,6 +340,54 @@ class ScenarioScoreTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "without gaps"):
                 score_scenarios(cfg, root / "bad", load_pseudonym_file(pmap))
 
+    def test_scoring_without_boxes_catches_misses_duplicate_names_and_extra_face_accepts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            a = {"box": [0, 0, 50, 50], "state": "confirmed", "name": "PersonA", "embedding_valid": True}
+            b = {"box": [100, 0, 150, 50], "state": "confirmed", "name": "PersonB", "embedding_valid": True}
+            b_again = {"box": [0, 0, 50, 50], "state": "confirmed", "name": "PersonB", "embedding_valid": True}
+            unknown = {"box": [0, 0, 50, 50], "state": "unknown", "name": None, "embedding_valid": True}
+            _write_jsonl(root / "s2.jsonl", [
+                {"frame_index": 0, "source_time_s": 0.5, "processed": True, "faces": []},
+                {"frame_index": 1, "source_time_s": 1.5, "processed": True, "faces": []},  # person missed
+                {"frame_index": 2, "source_time_s": 2.5, "processed": True, "faces": [a]},
+            ])
+            _write_jsonl(root / "s4.jsonl", [
+                {"frame_index": i, "source_time_s": 0.1 + i, "processed": True, "calibration_state": "verified",
+                 "faces": faces}
+                for i, faces in enumerate([[a, b], [a, b], [a, b], [a, b], [b_again, b]])
+            ])
+            _write_jsonl(root / "s5.jsonl", [
+                {"frame_index": i, "source_time_s": 0.1 + i, "processed": True, "calibration_state": "verified",
+                 "faces": faces}
+                for i, faces in enumerate([[unknown]] * 9 + [[unknown, a]])
+            ])
+            cfg = root / "scenarios.toml"
+            cfg.write_text(
+                '[[scenarios]]\nname="S2"\ntype="enter_leave"\nlog="s2.jsonl"\nmax_false_box_frames=0\n'
+                '  [[scenarios.segments]]\n  start_s=0.0\n  end_s=1.0\n  expected_count=0\n'
+                '  [[scenarios.segments]]\n  start_s=1.0\n  end_s=3.0\n  expected_count=1\n'
+                '[[scenarios]]\nname="S4"\ntype="two_enrolled"\nlog="s4.jsonl"\nmin_person_correct_rate=0.8\n'
+                '  [[scenarios.segments]]\n  start_s=0.0\n  end_s=5.0\n  expected_count=2\n'
+                '  present_identities=["PersonA", "PersonB"]\n'
+                '[[scenarios]]\nname="S5"\ntype="unenrolled"\nlog="s5.jsonl"\nmin_rejection_rate=0.9\n'
+                '  [[scenarios.segments]]\n  start_s=0.0\n  end_s=10.0\n  expected_count=1\n',
+                encoding="utf-8",
+            )
+            report = {s["name"]: s for s in score_scenarios(cfg, root / "out")["scenarios"]}
+
+            self.assertEqual((report["S2"]["status"], report["S2"]["missed_present_frames"]), ("pass", 1))
+
+            s4 = report["S4"]
+            self.assertEqual(s4["duplicate_name_frames"], 1)
+            self.assertEqual(s4["per_person"]["PersonA"]["wrong_name"], 1)
+            self.assertEqual(s4["per_person"]["PersonB"]["confirmed_correct"], 5)
+            self.assertEqual(s4["status"], "fail")  # rates are 4/5 and 5/5, but one face carried the other's name
+
+            s5 = report["S5"]
+            self.assertEqual((s5["correct_rejected"], s5["false_accept_confirmed"]), (10, 1))
+            self.assertEqual(s5["status"], "fail")
+
     def test_multi_face_without_boxes_warns_and_marks_identity_segments_unverified(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

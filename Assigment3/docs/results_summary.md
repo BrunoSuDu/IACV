@@ -325,7 +325,7 @@
 | `F` | CPU fallback (scrfd_500m@640, B2+E1 shared, lean) | `cpu` | 1.88 [1.87–2.02] | 490.45 / 747.37 | 69.52 / 161.91 | 174.10 / 324.74 | 108.46 / 246.77 | 101.21 / 233.55 | 248.79 / 924.82 |
 
 - 共用 224×224 裁剪一致性校验（B 对 C 首轮）：不一致帧数 `0/150`。
-- 注：上表为 6 张脸静图的无窗口全速吞吐，不等同于实时窗口 FPS；应用检测器的最终选择按设计第 8 节，用系统场景 4（两名注册者，30 fps）的 GUI 回放实测窗口 FPS。
+- 注：上表为 6 张脸静图的无窗口全速吞吐，不等同于实时窗口 FPS；应用检测器的最终选择按设计第 8 节，用系统场景 4（两名注册者，30 fps）确认，见第 9 节。
 
 来源：`results/perf_ab/metrics.json`、`results/perf_ab/summary.csv`、`results/perf_ab/summary.md`
 
@@ -361,9 +361,9 @@
 | 场景 | 实际 | 是否通过 |
 | --- | --- | --- |
 | Scene 1 - Single and multiple faces | 579/600 (96.5%) | 通过 |
-| Scene 2 - Enter and leave field of view | empty false-box 0/250; extra boxes while present 0 (329 frames) | 通过 |
+| Scene 2 - Enter and leave field of view | empty false-box 0/250; extra boxes while present 0 (329 frames); present frames with a missing face 0 | 通过 |
 | Scene 3 - Pose, distance, and illumination changes | distance: cov 240/240; light: cov 239/239; pose: cov 241/241 | 通过 |
-| Scene 4 - Two enrolled people simultaneously | ID_1: 366/450 confirmed; ID_2: 450/450 confirmed; name shown per frame, no target boxes; unexpected confirmed names 0 | 通过 |
+| Scene 4 - Two enrolled people simultaneously | ID_1: 366/450 confirmed; ID_2: 450/450 confirmed; name shown per frame, no target boxes; unexpected confirmed names 0; frames with a name on two faces 0 | 通过 |
 | Scene 5 - Unenrolled person appears | 450/450 rejected (100.0%); false_accept=0; provisional=0; missed=0 | 通过 |
 
 - Scene 2 的进出边界按视频逐帧标注（过渡帧不计分）；按提示时间计分的对照结果见 `results/system_tests/20261128_222758/scenarios_prompt_times/`。

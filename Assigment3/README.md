@@ -341,7 +341,7 @@ data/identity/photos/
 - **scene4 80%**：要求检测、嵌入和经验证 τ 同时成立；验证 τ 优先保证零误接收，会拒掉一部分正确匹配，所以门槛低于纯检测。
 - **scene5 90% 且确认误识为 0**：作业要求未注册者显示 Unknown 而不是被强行匹配。10% 余量只容纳漏检和嵌入失败（计入分母），任何一次确认误识都判失败。
 
-计分不需要手工标框，代价是三处近似：scene3 的覆盖率把画面里任意一个框算作目标；scene4 按每帧两个名字是否出现计分，发现不了两人名字互换；scene5 在单人场景取分数最高的框作为目标。需要更严格的结果时，用 `experiments/annotate_boxes.py` 补目标框。
+计分不需要手工标框，代价是三处近似：scene3 的覆盖率把画面里任意一个框算作目标；scene4 按每帧两个名字是否出现计分，发现不了两人名字互换；scene5 在单人场景取分数最高的框作为目标，其余框上出现任何注册者名字都算误接收。scene2 另报有人时缺框的帧数，scene4 同一名字出现在两张脸上判失败。需要更严格的结果时，用 `experiments/annotate_boxes.py` 补目标框。
 
 4. 录完后再打开 `Evaluation recording`，点 `Export evaluation manifests`。会话目录里会生成 `identity_manifest.toml`、`scenarios_manifest.toml`、`stability_segment.json` 和 `run_commands.txt`。
 5. 在项目根目录按顺序执行 `run_commands.txt` 里的命令：重新安装照片图库和 τ，用 `app.py live --no-gui --frame-step 1` 回放五个场景，`scenario_score` 计分（不需要手工标框；`--pseudonyms` 沿用照片评估的假名），`output_stability` 统计 scene1 前 10 s。结果写入 `results/system_tests/<时间>/`。
@@ -382,7 +382,7 @@ data/identity/photos/
 - 参与注册或录制的志愿者须先阅读并确认知情同意书：[docs/consent_form.md](docs/consent_form.md)。
 - **本地存储位置**：注册别名与均值模板保存在本地 `gallery/templates.sqlite3`（启用 SQLite `secure_delete`，不保存注册原图）；志愿者照片保存在 `data/identity/photos/`，名字与假名对照表保存在 `data/identity/photos_eval/`；场景录像、会话清单和回放日志保存在 `data/identity/eval/`；校准视频保存在 `data/identity/`；GUI 回放与定阈日志保存在 `results/v1/` 与 `results/v3/`。以上目录均被 `.gitignore` 排除，不随代码或结果提交。
 - **评估结果去标识**：`results/identity/photos/` 与 `results/system_tests/` 中的结果只使用 ID_k / UNK_k 假名，写入 `metrics.json` 前会检查有没有遗漏的真名；报告中不使用人脸图像。
-- **删除流程**：在 GUI 中点击 `Delete` / `Clear gallery`，或运行 `app.py delete --name <ALIAS>` / `app.py clear` 删除模板；课程演示与评估结束后，手工删除 `data/identity/` 下的照片、对照表和录像会话目录，以及 `results/v1/`、`results/v3/` 下含别名或个人回放记录的日志。演示视频按同意书中志愿者同意的范围使用，结束后一并删除。
+- **删除流程**：在 GUI 中点击 `Delete` / `Clear gallery`，或运行 `app.py delete --name <ALIAS>` / `app.py clear` 删除模板；课程演示与评估结束后，手工删除 `data/identity/` 下的照片、对照表和录像会话目录，以及 `results/v1/`、`results/v3/` 下含别名或个人回放记录的日志。演示在现场进行，不录制演示视频；如另行录制，只按同意书中志愿者同意的范围使用，结束后一并删除。
 - **用途边界**：本应用仅限受控课程教学演示与实验评估，**不得用于监控、考勤、门禁或任何会产生实质后果的自动化决策**。
 
 ## 相关文档

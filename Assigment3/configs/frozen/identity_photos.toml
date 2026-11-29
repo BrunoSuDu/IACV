@@ -1,5 +1,5 @@
-# Frozen identity threshold and gallery configuration fitted exclusively on S2.
-# Used unchanged for S3 formal evaluation, enroll-count, face-size, and A1 ablation.
+# Frozen identity threshold and gallery configuration fitted exclusively on the validation photos.
+# Used unchanged for the test-photo evaluation, enroll-count, face-size, and A1 ablation.
 
 tau = 0.3977555073797703
 b = 0.0872836783528328

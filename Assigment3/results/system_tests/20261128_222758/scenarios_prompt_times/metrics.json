@@ -22,8 +22,9 @@
       "false_box_frames_after_leave": 101,
       "annotated_present_frames": 240,
       "extra_boxes_on_present_frames": 0,
+      "missed_present_frames": 0,
       "present_frames_method": "count (no target boxes)",
-      "actual_summary": "empty false-box 101/360; extra boxes while present 0 (240 frames)",
+      "actual_summary": "empty false-box 101/360; extra boxes while present 0 (240 frames); present frames with a missing face 0",
       "status": "fail"
     },
     {
@@ -106,11 +107,12 @@
       },
       "scoring_method": "name presence per frame (no target boxes; a swapped pair is not detected)",
       "unexpected_confirmed_names": 0,
+      "duplicate_name_frames": 0,
       "verified_frames": 450,
       "unverified_frames": 0,
       "unverified_segments": [],
       "warnings": [],
-      "actual_summary": "ID_1: 366/450 confirmed; ID_2: 450/450 confirmed; name shown per frame, no target boxes; unexpected confirmed names 0",
+      "actual_summary": "ID_1: 366/450 confirmed; ID_2: 450/450 confirmed; name shown per frame, no target boxes; unexpected confirmed names 0; frames with a name on two faces 0",
       "status": "pass"
     },
     {
