@@ -132,7 +132,9 @@ def score(args) -> int:
             h, wd = img.shape[:2]
             gt = read_labels(ANN / "labels" / f"{Path(r.image).stem}.txt", wd, h)
             d = det(img)
-            for k in ("all", r.scenario):
+            # "day": everything except the night video, a known failure (no night training data)
+            keys = ("all", r.scenario) if "night" in r.scenario else ("all", "day", r.scenario)
+            for k in keys:
                 scorers.setdefault(k, DetectionScorer(args.op_conf)).add(d.xyxy, d.conf, gt)
         for k, sc in scorers.items():
             rows.append({"model": name, "imgsz": int(sz), "scenario": k, **sc.summary()})

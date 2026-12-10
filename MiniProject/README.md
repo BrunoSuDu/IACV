@@ -9,8 +9,7 @@ Planned pipeline:
 `Video frame → stabilisation (register to scene reference frame) → vehicle detection → multi-object tracking → gate/zone events in reference coordinates → counts, origin–destination matrix, travel and waiting times → overlays and reports`
 
 Status: Task 1 (scene configuration and stabilisation) and Task 2 (vehicle detection) are
-implemented; the detector evaluation on manually labelled video frames awaits the labels.
-Tasks 3–7 follow.
+done. Tasks 3–7 follow.
 
 ---
 
@@ -270,7 +269,9 @@ crossings and other painted stripes reach that size and become false positives. 
 roundabout 2, P falls from 0.93 at 640 px to 0.26 at 1280 px
 ([figure](results/T2/raivd_rb2_scale_640_vs_1280.jpg)). The input size is therefore a
 per-scene setting. For video_002 (cars about 63 px in the frame, about 31 px at 960) it is
-960: the same recall as 640 with better localisation, for 0.8 ms more per frame.
+960: on RAIVD it has the recall of 640 with better localisation, and on the labelled
+video_002 frames below it finds more vehicles than 640 with fewer false boxes, for 0.8 ms more per
+frame.
 
 **Latency** ([results/T2/speed.csv](results/T2/speed.csv)): 300 consecutive 1920×1080
 frames of video_002, batch 1, FP16 on the RTX 3070 Ti Laptop. "pre" is letterbox resize and
@@ -303,16 +304,48 @@ at 1280 px on the left, fine-tuned model at 960 px on the right):
 
 **Course videos, quantitative.** Fourteen frames from ten conditions (002 overcast and sunny,
 003, 006, 012, 004, 005, 007 night, 009, 013) were exported with pre-labels from the
-fine-tuned detector. They are corrected by hand with [tools/annotate.py](tools/annotate.py);
-labels go to [annotations/detection/](annotations/detection/). Pre-labelling can pull box
-placement towards the model, which matters little at IoU 0.5 (the threshold that matters for
-counting) but more for AP at IoU 0.75 and above. Then:
+fine-tuned detector and corrected by hand with [tools/annotate.py](tools/annotate.py);
+the labels are in [annotations/detection/](annotations/detection/). Scoring:
 
 ```powershell
 .venv\Scripts\python.exe experiments\t2_video_eval.py score --models models\yolo26s.pt@1280 models\yolo26s_960.pt@640 models\yolo26s_960.pt@960 models\yolo26s_960.pt@1280
 ```
 
-Results: pending the manual labels.
+Results ([results/T2/video_eval.csv](results/T2/video_eval.csv)): 182 labelled vehicles,
+179 of them in the 12 daytime frames and 3 in the 2 night frames. P, R and the count error
+are at confidence 0.25 and IoU 0.5; the count error is the mean absolute difference per
+frame between the number of boxes and the number of labelled vehicles (about 15 per frame).
+
+| Model | Input | Day AP50 | Day P | Day R | Day false boxes | Day count error | video_002: found / 65 (false boxes) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| YOLO26-s, COCO | 1280 | 0.736 | 0.965 | 0.464 | 3 | 7.8 | 2 (0) |
+| YOLO26-s, fine-tuned | 640 | 0.937 | 0.925 | 0.894 | 13 | 1.0 | 55 (10) |
+| YOLO26-s, fine-tuned (**used**) | 960 | 0.963 | 0.954 | 0.933 | 8 | 1.0 | 58 (3) |
+| YOLO26-s, fine-tuned | 1280 | 0.981 | 0.896 | 0.967 | 20 | 1.7 | 62 (5) |
+
+- The COCO model finds 2 of the 65 vehicles in video_002 and none in 004; its 46% daytime
+  recall comes from 003, 005, 006, 009 and 013.
+- At 960 px all 7 misses on video_002 are vehicles parked off the carriageway (one car in a
+  garden, missed in all four frames, and cars in yards and a car park); every vehicle on the
+  roads is found. Such vehicles never cross a gate. The other daytime misses are a car on a
+  road in 003, a car parked in a driveway in 004, a car cut by the image border in 009, and a
+  red van and a grey car in 013.
+- The 8 daytime false boxes at 960 px are painted markings (two zebra crossings, a painted
+  island, a kerb island in a car park), a pedestrian, a grey box in a field (two frames) and
+  the trailer of a camper van, detected apart from the van. The label covers van and
+  trailer as one vehicle; the tracker and counter must not count the trailer twice.
+- 1280 px finds 4 more of the parked vehicles on video_002 but makes 12 more false boxes on
+  the daytime frames (mostly zebra crossings and other road marks, plus a manhole cover,
+  wheelie bins, part of a roof and a duplicate box) and costs 4 ms more
+  per frame. 640 px misses more and makes more false boxes. 960 px stays.
+- Night: the 960 px model finds 1 of the 3 cars and makes 6 false boxes on road studs and
+  zebra crossings, which confirms the failure described above.
+- Pre-label bias: 167 of the 182 final boxes are pre-labels of the 960 px model left
+  unchanged, so its true positives match the labels with a median IoU of 1.0. AP at IoU
+  0.75 and above would compare the other models against the 960 px model's own boxes, so
+  it is not used (daytime AP50:95 in the CSV is 0.95 for 960 px against 0.78 and 0.87 for 640
+  and 1280 px for this reason). At IoU 0.5 the effect is small, but borderline objects kept from
+  the pre-labels may still favour the 960 px model slightly.
 
 ---
 
