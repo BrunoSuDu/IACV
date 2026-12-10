@@ -1,0 +1,77 @@
+# Scene configuration for video_002 (Task 1).
+# Coordinates are pixels of the reference frame (x right, y down, origin top-left).
+# The four arms are named by their position in the reference frame: T(op), L(eft), R(ight), B(ottom).
+
+[video]
+path = "data/videos/video_002.mp4"
+# The video is an edited compilation: three continuous shots [start, end) separated by hard
+# cuts, after a 5 s dark intro and before an end card (experiments/t1_inspect_videos.py).
+# Shot 1 is overcast; shot 2 starts overcast and turns sunny (long hard shadows from about
+# frame 15000); shot 3 is sunny. Each shot is processed as
+# an independent sequence (tracks and timings never span a cut).
+segments = [[149, 9759], [9760, 17814], [17816, 21424]]
+# Zones below were drawn on this frame, stored next to this file.
+reference_frame = 300
+reference_image = "video_002_ref.jpg"
+# Left-hand traffic (UK): entry lanes are on the left of each arm, circulation is clockwise.
+traffic = "left"
+
+[stabilization]
+# Similarity transform, registered every 15th frame (0.5 s) and held in between: holding adds
+# ~0.15 px median error at the gates, and cuts the cost to ~3 ms/frame on average
+# (results/T1/video_002_stabilization.json).
+enabled = true
+model = "similarity"
+work_width = 960
+n_features = 3000
+interval = 15
+min_inliers = 40
+
+[scale]
+# Provisional: a typical car (~4.4 m) spans ~63 px here. Refined later from detections.
+meters_per_pixel = 0.070
+
+[ring]
+# Circulatory carriageway: annulus between the central island (with its chevron kerb) and
+# the outer kerb.
+center = [955, 565]
+r_inner = 150
+r_outer = 262
+
+[roi]
+# Roads of the roundabout and its four arms, up to the frame border. Detections outside are
+# discarded (parking lots, gardens, the unrelated road in the top-right corner).
+polygon = [
+  [790, 0], [1010, 0], [1150, 330], [1240, 460], [1500, 540], [1920, 580],
+  [1920, 720], [1540, 715], [1250, 775], [1120, 830], [1090, 870], [1035, 1080],
+  [815, 1080], [795, 820], [700, 725], [300, 705], [0, 700],
+  [0, 510], [250, 505], [500, 470], [690, 380], [755, 280],
+]
+
+# Each gate: entry_line = give-way line across the entry lanes; exit_line = across the exit
+# lanes just outside the ring; queue = entry approach upstream of the give-way line.
+# Crossing directions are derived from the ring centre, so line point order does not matter.
+
+[[gates]]
+name = "T"
+entry_line = [[956, 300], [1137, 369]]
+exit_line = [[766, 275], [850, 275]]
+queue = [[906, 0], [1000, 0], [1052, 205], [1137, 369], [956, 300], [944, 187]]
+
+[[gates]]
+name = "L"
+entry_line = [[697, 405], [684, 530]]
+exit_line = [[645, 612], [645, 686]]
+queue = [[0, 522], [250, 515], [500, 497], [600, 452], [697, 405], [684, 530], [540, 574], [300, 598], [0, 602]]
+
+[[gates]]
+name = "R"
+entry_line = [[1216, 655], [1165, 780]]
+exit_line = [[1300, 493], [1300, 592]]
+queue = [[1216, 655], [1560, 636], [1920, 640], [1920, 708], [1600, 702], [1400, 712], [1260, 745], [1165, 780]]
+
+[[gates]]
+name = "B"
+entry_line = [[812, 808], [920, 836]]
+exit_line = [[995, 870], [1082, 870]]
+queue = [[812, 808], [920, 836], [920, 1080], [832, 1080], [818, 900]]

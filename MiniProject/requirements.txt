@@ -1,0 +1,18 @@
+# CUDA 13.0 build of PyTorch (same build as Assignment 3).
+# Tested on an NVIDIA GeForce RTX 3070 Ti Laptop GPU.
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.0+cu130
+torchvision==0.29.0+cu130
+
+# CPU-only fallback: replace the two lines above with
+# torch==2.14.0
+# torchvision==0.29.0
+
+ultralytics==8.4.230
+lap==0.5.14
+opencv-python==5.0.0.93
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.2
+matplotlib==3.11.2
+tqdm==4.70.1

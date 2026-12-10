@@ -1,0 +1,21 @@
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Videos and datasets (course videos, RAIVD, VisDrone): never committed
+/data/
+
+# Model weights (pretrained and fine-tuned)
+models/
+*.pt
+*.onnx
+*.engine
+
+# Generated outputs: keep only small metric files, tables and figures
+results/**/*.mp4
+results/**/*.avi
+results/**/*.npz
+results/**/frames/
+results/**/*.log

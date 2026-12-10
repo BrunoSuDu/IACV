@@ -1,0 +1,15 @@
+image,video,frame,scenario
+data/annotation_frames/video_002_002551.png,video_002.mp4,2551,002 overcast
+data/annotation_frames/video_002_007356.png,video_002.mp4,7356,002 overcast
+data/annotation_frames/video_002_015800.png,video_002.mp4,15800,"002 sunny, hard shadows"
+data/annotation_frames/video_002_019620.png,video_002.mp4,19620,"002 sunny, hard shadows"
+data/annotation_frames/video_003_008342.png,video_003.mp4,8342,003 UK roundabout
+data/annotation_frames/video_006_008864.png,video_006.mp4,8864,006 single long shot
+data/annotation_frames/video_006_026592.png,video_006.mp4,26592,006 single long shot
+data/annotation_frames/video_012_001106.png,video_012.mp4,1106,012 rotating camera
+data/annotation_frames/video_004_000587.png,video_004.mp4,587,"004 high altitude, tiny vehicles"
+data/annotation_frames/video_005_000259.png,video_005.mp4,259,"005 dense, 720p"
+data/annotation_frames/video_007_000787.png,video_007.mp4,787,007 night
+data/annotation_frames/video_007_001769.png,video_007.mp4,1769,007 night
+data/annotation_frames/video_009_000175.png,video_009.mp4,175,"009 4K portrait, dense"
+data/annotation_frames/video_013_flip_000898.png,video_013_flip.mp4,898,013 multi-roundabout junction
