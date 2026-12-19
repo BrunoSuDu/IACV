@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import argparse
 import sys
-import time
 from pathlib import Path
 
 import cv2
@@ -38,6 +37,7 @@ def main() -> int:
     ap.add_argument("--scene", default="configs/scenes/video_002.toml")
     ap.add_argument("--frames", type=int, default=300)
     ap.add_argument("--device", default="0")
+    ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args()
 
     scene = load_scene(ROOT / args.scene)
@@ -74,15 +74,15 @@ def main() -> int:
                   f"  {row['fps']:5.1f} FPS  {row['dets_per_frame']:.1f} dets")
 
     new = pd.DataFrame(rows)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    if OUT.exists():
-        old = pd.read_csv(OUT)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    if args.out.exists():
+        old = pd.read_csv(args.out)
         keys = ["model", "imgsz", "device"]
         old["device"] = old["device"].astype(str)
         old = old.merge(new[keys], on=keys, how="left", indicator=True)
         new = pd.concat([old[old["_merge"] == "left_only"].drop(columns="_merge"), new], ignore_index=True)
-    new.to_csv(OUT, index=False, float_format="%.2f")
-    print(f"wrote {OUT}")
+    new.to_csv(args.out, index=False, float_format="%.2f")
+    print(f"wrote {args.out}")
     return 0
 
 

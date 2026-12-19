@@ -1,0 +1,5 @@
+track_id,segment,frame_prev,frame_curr,dt_frames,step_px,speed_px_f,area_ratio,cx_ref,cy_ref,reason
+477,2,18367,18368,1,27.2,27.21,1.77,107.3,595.7,pos_jump
+477,2,18386,18387,1,37.2,37.16,1.94,165.6,588.6,pos_jump
+477,2,18442,18443,1,26.6,26.61,1.61,338.1,563.4,pos_jump
+477,2,18454,18455,1,34.0,34.02,1.92,381.4,556.5,pos_jump

@@ -1,0 +1,27 @@
+video,frame,scenario,model,boxes,median_conf,ms
+video_002.mp4,4954,"UK 4-arm, overcast shot",yolo26s-obb@1280,21,0.723,7178.627
+video_002.mp4,4954,"UK 4-arm, overcast shot",yolo26s_960@1280,22,0.893,365.368
+video_003.mp4,8342,"UK, long sequence",yolo26s-obb@1280,13,0.667,180.573
+video_003.mp4,8342,"UK, long sequence",yolo26s_960@1280,19,0.895,35.710
+video_004.mp4,587,"high altitude, tiny vehicles",yolo26s-obb@1280,8,0.693,25.577
+video_004.mp4,587,"high altitude, tiny vehicles",yolo26s_960@1280,12,0.878,23.887
+video_005.mp4,259,"dense traffic, 720p",yolo26s-obb@1280,9,0.630,27.194
+video_005.mp4,259,"dense traffic, 720p",yolo26s_960@1280,18,0.780,24.417
+video_006.mp4,17728,single 20 min shot,yolo26s-obb@1280,16,0.714,29.288
+video_006.mp4,17728,single 20 min shot,yolo26s_960@1280,19,0.876,28.134
+video_007.mp4,1278,"night, 50 fps",yolo26s-obb@1280,0,,24.612
+video_007.mp4,1278,"night, 50 fps",yolo26s_960@1280,15,0.470,23.124
+video_009.mp4,175,"4K portrait, dense",yolo26s-obb@1280,2,0.505,50.206
+video_009.mp4,175,"4K portrait, dense",yolo26s_960@1280,10,0.806,26.953
+video_012.mp4,4473,rotating camera,yolo26s-obb@1280,0,,40.050
+video_012.mp4,4473,rotating camera,yolo26s_960@1280,1,0.680,35.390
+video_013_flip.mp4,898,multi-roundabout junction,yolo26s-obb@1280,25,0.708,27.785
+video_013_flip.mp4,898,multi-roundabout junction,yolo26s_960@1280,30,0.890,26.790
+video_001_Crop.mp4,398,short clip,yolo26s-obb@1280,2,0.442,26.657
+video_001_Crop.mp4,398,short clip,yolo26s_960@1280,8,0.850,21.872
+video_000.mp4,452,portrait 720p,yolo26s-obb@1280,3,0.835,22.839
+video_000.mp4,452,portrait 720p,yolo26s_960@1280,6,0.811,20.016
+video_008.mp4,225,"portrait, bright",yolo26s-obb@1280,9,0.529,32.802
+video_008.mp4,225,"portrait, bright",yolo26s_960@1280,10,0.846,81.717
+video_002.mp4,18500,"UK 4-arm, sunny (shot 3), long hard shadows",yolo26s-obb@1280,11,0.714,31.691
+video_002.mp4,18500,"UK 4-arm, sunny (shot 3), long hard shadows",yolo26s_960@1280,11,0.877,14.388

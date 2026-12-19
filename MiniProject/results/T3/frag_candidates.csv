@@ -1,0 +1,4 @@
+segment,track_a,track_b,f_end_a,f_start_b,dt_frames,dt_s,dist_static_px,dist_extrap_px,x_end_a,y_end_a,dur_a_s,dur_b_s,a_stationary
+0,209,221,8585,8636,51,1.702,0.8,4.5,1558.4,635.4,16.12,37.44,True
+1,443,445,17262,17311,49,1.635,4.1,22.2,252.1,530.9,2.57,6.74,False
+2,508,520,19875,19923,48,1.602,129.8,68.7,836.3,445.4,10.78,0.53,False

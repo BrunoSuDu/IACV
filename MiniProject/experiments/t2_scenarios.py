@@ -58,9 +58,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", required=True, help="weights@imgsz")
     ap.add_argument("--conf", type=float, default=0.25)
+    ap.add_argument("--out", type=Path, default=ROOT / "results" / "T2" / "scenarios")
     args = ap.parse_args()
 
-    out_dir = ROOT / "results" / "T2" / "scenarios"
+    out_dir = args.out
     (out_dir / "frames").mkdir(parents=True, exist_ok=True)
     detectors = []
     for spec in args.models:

@@ -1,0 +1,5 @@
+segment,track_ids,gate,t_queue_join,observed_s,slow_at_cut
+0,245,T,324.490833,1.101100,True
+2,544,T,702.168133,12.645967,False
+2,550,L,710.476433,4.337667,False
+2,552,L,710.843467,3.970633,False

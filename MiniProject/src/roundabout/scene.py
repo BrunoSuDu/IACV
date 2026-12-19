@@ -6,7 +6,7 @@ top-left corner). Time is frame_index / fps; the supplied videos have a constant
 from __future__ import annotations
 
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import cv2
@@ -79,6 +79,7 @@ class Scene:
     roi: np.ndarray
     ring: Ring
     gates: list[Gate]
+    detection: dict = field(default_factory=dict)   # detector weights and input size for this scene
 
     @property
     def start_frame(self) -> int:
@@ -129,6 +130,7 @@ def load_scene(path: str | Path) -> Scene:
         roi=_poly(cfg["roi"]["polygon"]),
         ring=Ring(np.asarray(ring["center"], dtype=np.float64), float(ring["r_inner"]), float(ring["r_outer"])),
         gates=gates,
+        detection=cfg.get("detection", {}),
     )
     _check_geometry(scene)
     return scene

@@ -141,9 +141,9 @@ def score(args) -> int:
         s = scorers["all"].summary()
         print(f"{name:24s} {sz:>5s}  AP50={s['AP50']:.3f} AP50-95={s['AP50_95']:.3f} "
               f"P={s['P']:.3f} R={s['R']:.3f} count MAE={s['count_mae']:.2f}")
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows).to_csv(OUT, index=False, float_format="%.4f")
-    print(f"wrote {OUT}")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(args.out, index=False, float_format="%.4f")
+    print(f"wrote {args.out}")
     return 0
 
 
@@ -158,6 +158,7 @@ def main() -> int:
     s = sub.add_parser("score")
     s.add_argument("--models", nargs="+", required=True, help="weights@imgsz")
     s.add_argument("--op-conf", type=float, default=0.25)
+    s.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args()
     return export(args) if args.cmd == "export" else score(args)
 

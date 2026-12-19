@@ -1,7 +1,7 @@
 """Run the vehicle detector on every frame of a scene's shots and cache the boxes.
 
-    python tools/detect_video.py configs/scenes/video_002.toml --weights models/yolo26s_960.pt
-    python tools/detect_video.py configs/scenes/video_002.toml --weights ... --render 0:900
+    python tools/detect_video.py configs/scenes/video_002.toml
+    python tools/detect_video.py configs/scenes/video_002.toml --imgsz 960 --render 0:900
 
 Writes results/T2/dets/<scene>__<model>_<imgsz>.npz with flat arrays
     frame (M,) int32, xyxy (M,4) float32, conf (M,) float32
@@ -37,8 +37,8 @@ def model_name(weights: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("scene")
-    ap.add_argument("--weights", required=True)
-    ap.add_argument("--imgsz", type=int, default=960)
+    ap.add_argument("--weights", default=None, help="default: [detection] weights of the scene")
+    ap.add_argument("--imgsz", type=int, default=None, help="default: [detection] imgsz of the scene")
     ap.add_argument("--conf", type=float, default=0.1,
                     help="low on purpose: the tracker decides what to keep (ByteTrack uses low-score boxes)")
     ap.add_argument("--render", default=None, help="a:b frame offsets to render as MP4")
@@ -46,6 +46,8 @@ def main() -> int:
     args = ap.parse_args()
 
     scene = load_scene(ROOT / args.scene)
+    args.weights = args.weights or scene.detection.get("weights", "models/yolo26s_960.pt")
+    args.imgsz = args.imgsz or int(scene.detection.get("imgsz", 960))
     det = Detector(args.weights, imgsz=args.imgsz, conf=args.conf)
     out_dir = ROOT / "results" / "T2" / "dets"
     out_dir.mkdir(parents=True, exist_ok=True)

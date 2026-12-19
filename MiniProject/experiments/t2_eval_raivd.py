@@ -51,6 +51,7 @@ def main() -> int:
     ap.add_argument("--op-conf", type=float, default=0.25)
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--tag", default="", help="suffix for the model name in the table")
+    ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args()
 
     images = sorted((DATA / "images" / args.split).glob("*.jpg"))
@@ -85,15 +86,15 @@ def main() -> int:
                   f"({len(images) / dt:.0f} img/s incl. loading)")
 
     new = pd.DataFrame(rows)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    if OUT.exists():
-        old = pd.read_csv(OUT)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    if args.out.exists():
+        old = pd.read_csv(args.out)
         keys = ["model", "imgsz", "split", "subset"]
         old = old.merge(new[keys], on=keys, how="left", indicator=True)
         old = old[old["_merge"] == "left_only"].drop(columns="_merge")
         new = pd.concat([old, new], ignore_index=True)
-    new.sort_values(["split", "subset", "model", "imgsz"]).to_csv(OUT, index=False, float_format="%.4f")
-    print(f"wrote {OUT}")
+    new.sort_values(["split", "subset", "model", "imgsz"]).to_csv(args.out, index=False, float_format="%.4f")
+    print(f"wrote {args.out}")
     return 0
 
 

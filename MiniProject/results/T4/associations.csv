@@ -1,0 +1,11 @@
+segment,action,primary,secondary,evidence,gap_s,distance_px
+0,duplicate,70,90,nested_box,,
+0,stitch,10,32,approach_L,5.372033,92.317032
+1,duplicate,344,346,nested_box,,
+1,duplicate,344,348,nested_box,,
+1,stitch,414,435,approach_L,12.045367,24.471254
+2,duplicate,477,479,nested_box,,
+2,duplicate,506,508,coupled_trailer,,
+2,duplicate,506,520,coupled_trailer,,
+2,stitch,477,483,approach_L,2.836167,202.788085
+2,stitch,483,490,ring,2.035367,178.343378

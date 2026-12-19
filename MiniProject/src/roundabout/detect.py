@@ -6,6 +6,8 @@ and the evaluation code do not depend on Ultralytics result objects.
 A COCO-pretrained model is reduced to one "vehicle" class by keeping the COCO vehicle ids
 and running class-agnostic NMS, so a van scored as both "car" and "truck" yields one box.
 A model fine-tuned on RAIVD already has the single class `vehicle`.
+DOTAv1 OBB predictions retain their corners for drawing and use clipped horizontal
+envelopes for the same IoU evaluation as the horizontal detectors.
 """
 from __future__ import annotations
 
@@ -19,17 +21,27 @@ import numpy as np
 COCO_VEHICLE_IDS = (1, 2, 3, 5, 7)
 
 
+def dota_vehicle_ids(names):
+    labels = {"large vehicle", "small vehicle"}
+    ids = tuple(i for i, name in names.items() if name.lower().replace("-", " ") in labels)
+    if len(ids) != 2:
+        raise ValueError("expected DOTAv1 vehicle labels or explicit classes")
+    return ids
+
+
 @dataclass
 class Detections:
     xyxy: np.ndarray  # (N, 4) float32, pixels of the input frame
     conf: np.ndarray  # (N,) float32
     cls: np.ndarray   # (N,) int, class id of the model (0 for the RAIVD model)
+    corners: np.ndarray | None = None  # (N, 4, 2), OBB only
 
     def __len__(self) -> int:
         return len(self.conf)
 
     def filter(self, keep: np.ndarray) -> "Detections":
-        return Detections(self.xyxy[keep], self.conf[keep], self.cls[keep])
+        return Detections(self.xyxy[keep], self.conf[keep], self.cls[keep],
+                          None if self.corners is None else self.corners[keep])
 
     @property
     def centers(self) -> np.ndarray:
@@ -61,6 +73,8 @@ class Detector:
         self.is_coco = len(names) == 80 and names.get(2) == "car"
         if self.classes is None and self.is_coco:
             self.classes = COCO_VEHICLE_IDS
+        elif self.classes is None and self.model.task == "obb":
+            self.classes = dota_vehicle_ids(names)
         try:
             import torch
             if not torch.cuda.is_available():
@@ -77,12 +91,20 @@ class Detector:
 
     @staticmethod
     def _to_detections(res) -> Detections:
-        b = res.boxes
+        b = res.obb if res.obb is not None else res.boxes
         if b is None or len(b) == 0:
             return Detections.empty()
-        return Detections(b.xyxy.cpu().numpy().astype(np.float32),
+        corners = None
+        if res.obb is not None:
+            corners = b.xyxyxyxy.cpu().numpy().astype(np.float32)
+            h, w = res.orig_shape
+            boxes = np.column_stack((corners.min(1), corners.max(1)))
+            np.clip(boxes, 0, [w, h, w, h], out=boxes)
+        else:
+            boxes = b.xyxy.cpu().numpy().astype(np.float32)
+        return Detections(boxes,
                           b.conf.cpu().numpy().astype(np.float32),
-                          b.cls.cpu().numpy().astype(int))
+                          b.cls.cpu().numpy().astype(int), corners)
 
     def __call__(self, frame: np.ndarray, **overrides) -> Detections:
         """Detect vehicles in one BGR frame. Timings of the call are left in `last_ms`."""

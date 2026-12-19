@@ -1,0 +1,93 @@
+{
+  "scene": "video_002",
+  "n_frames": 21272,
+  "fps": 29.97002997002997,
+  "stabilisation_cache": {
+    "registrations_attempted": 1423,
+    "registrations_failed": 4,
+    "avg_ms_per_frame": 4.829,
+    "reg_median_ms": 70.05
+  },
+  "camera_motion": {
+    "step_15f_median_px": 0.6043,
+    "step_15f_p95_px": 1.4837,
+    "step_15f_maxpt_median_px": 0.8345,
+    "per_frame_rate_median_px": 0.0403,
+    "per_frame_rate_p95_px": 0.0989,
+    "per_frame_rate_max_px": 0.2293
+  },
+  "vehicle_motion_all_roi_conf05": {
+    "n_pairs": 290666,
+    "disp_px": {
+      "p10": 0.0088,
+      "p25": 1.5,
+      "p50": 2.6846,
+      "p75": 3.3958,
+      "p95": 4.7434,
+      "p99": 6.0117
+    },
+    "iou": {
+      "p1": 0.7755,
+      "p5": 0.8095,
+      "p10": 0.8263,
+      "p25": 0.8554,
+      "p50": 0.8929
+    }
+  },
+  "vehicle_motion_moving_ge1p5px": {
+    "n_pairs": 220629,
+    "share_pct": 75.9,
+    "disp_px": {
+      "p10": 1.6771,
+      "p25": 2.3051,
+      "p50": 3.0233,
+      "p75": 3.7687,
+      "p95": 4.9324,
+      "p99": 6.0467
+    },
+    "iou": {
+      "p1": 0.7679,
+      "p5": 0.803,
+      "p10": 0.8194,
+      "p25": 0.8458,
+      "p50": 0.875
+    }
+  },
+  "roi_filtering": {
+    "margin_0px": {
+      "kept_all": 319518,
+      "total_all": 432374,
+      "kept_pct": 73.9,
+      "kept_conf_ge_0_5": 291422
+    },
+    "margin_5px": {
+      "kept_all": 321272,
+      "total_all": 432374,
+      "kept_pct": 74.3,
+      "kept_conf_ge_0_5": 292077
+    },
+    "margin_10px": {
+      "kept_all": 322451,
+      "total_all": 432374,
+      "kept_pct": 74.58,
+      "kept_conf_ge_0_5": 292436
+    },
+    "margin_15px": {
+      "kept_all": 323414,
+      "total_all": 432374,
+      "kept_pct": 74.8,
+      "kept_conf_ge_0_5": 292698
+    }
+  },
+  "task2_detector_ms_diagnostic": {
+    "mean_ms": 35.32,
+    "median_ms": 32.27,
+    "p95_ms": 67.46,
+    "frame0_cold_start_ms": 3821.52,
+    "first_600_mean_ms": 25.71,
+    "first_600_excl_f0_mean_ms": 19.37,
+    "after_600_mean_ms": 35.6,
+    "after_600_median_ms": 32.54,
+    "after_600_p95_ms": 67.77
+  }
+}

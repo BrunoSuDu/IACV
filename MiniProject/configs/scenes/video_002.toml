@@ -27,6 +27,12 @@ n_features = 3000
 interval = 15
 min_inliers = 40
 
+[detection]
+# Input size is a per-scene setting. 1280 px rather than 960: on the full video, 960 px drops
+# cars waiting at the give-way lines for seconds (results/T3/input_size_comparison.csv).
+weights = "models/yolo26s_960.pt"
+imgsz = 1280
+
 [scale]
 # Provisional: a typical car (~4.4 m) spans ~63 px here. Refined later from detections.
 meters_per_pixel = 0.070
@@ -60,9 +66,10 @@ queue = [[906, 0], [1000, 0], [1052, 205], [1137, 369], [956, 300], [944, 187]]
 
 [[gates]]
 name = "L"
-entry_line = [[697, 405], [684, 530]]
+# Extend to the outer kerb to include the left-turn lane towards T.
+entry_line = [[699, 386], [684, 530]]
 exit_line = [[645, 612], [645, 686]]
-queue = [[0, 522], [250, 515], [500, 497], [600, 452], [697, 405], [684, 530], [540, 574], [300, 598], [0, 602]]
+queue = [[0, 522], [250, 515], [500, 497], [600, 452], [699, 386], [684, 530], [540, 574], [300, 598], [0, 602]]
 
 [[gates]]
 name = "R"

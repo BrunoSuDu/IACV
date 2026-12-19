@@ -53,11 +53,16 @@ def draw_detections(img: np.ndarray, dets, min_conf: float = 0.0, color=(255, 0,
     """Draw detection boxes (a `Detections`), with the score above each box."""
     out = img.copy()
     scale = max(img.shape[:2]) / 1920
-    for (x1, y1, x2, y2), c in zip(dets.xyxy, dets.conf):
+    for i, ((x1, y1, x2, y2), c) in enumerate(zip(dets.xyxy, dets.conf)):
         if c < min_conf:
             continue
         p1, p2 = (int(x1), int(y1)), (int(x2), int(y2))
-        cv2.rectangle(out, p1, p2, color, max(1, round(thickness * scale)), cv2.LINE_AA)
+        width = max(1, round(thickness * scale))
+        if dets.corners is None:
+            cv2.rectangle(out, p1, p2, color, width, cv2.LINE_AA)
+        else:
+            cv2.polylines(out, [dets.corners[i].round().astype(np.int32)], True,
+                          color, width, cv2.LINE_AA)
         if show_conf:
             cv2.putText(out, f"{c:.2f}", (p1[0], p1[1] - 3), cv2.FONT_HERSHEY_SIMPLEX,
                         0.45 * scale, color, max(1, round(scale)), cv2.LINE_AA)
