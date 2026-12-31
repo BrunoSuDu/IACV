@@ -16,6 +16,37 @@ from roundabout.live import LiveTraffic
 from roundabout.scene import load_scene
 
 
+def passage(number, gate, time):
+    """One vehicle seen only at its entry, usable both as a label and as a system journey."""
+    return dict(
+        vehicle_idx=number,
+        journey_id=number,
+        track_ids=str(number),
+        entry_gate=gate,
+        exit_gate=np.nan,
+        t_entry=time,
+        t_exit=np.nan,
+        t_queue_join=np.nan,
+        wait_known=1,
+        wait_s=0.0,
+    )
+
+
+class PairingTests(unittest.TestCase):
+    def test_simultaneous_entries_are_not_swapped(self):
+        truth = pd.DataFrame([passage(1, "T", 10.00), passage(2, "R", 10.12)])
+        system = pd.DataFrame([passage(1, "T", 10.11), passage(2, "R", 10.02)])
+        result, _, _ = score(truth, system, ["T", "R"])
+        self.assertEqual((result["matched"], result["entry_correct_mean"]), (2, 1.0))
+
+    def test_wrong_gate_is_still_paired_and_counted(self):
+        truth = pd.DataFrame([passage(1, "T", 10.0), passage(2, "R", 20.0)])
+        system = pd.DataFrame([passage(1, "R", 10.1), passage(2, "R", 20.1)])
+        result, _, _ = score(truth, system, ["T", "R"])
+        self.assertEqual((result["matched"], result["missed"]), (2, 0))
+        self.assertEqual(result["entry_correct_mean"], 0.5)
+
+
 class TrafficTests(unittest.TestCase):
     def test_blind_log_and_mismatch(self):
         row = dict(vehicle_idx=1, segment=0)

@@ -2,6 +2,8 @@
 
 import argparse
 from collections import defaultdict, deque
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
 import sys
 from time import perf_counter as clock
@@ -20,6 +22,7 @@ from roundabout.scene import load_scene
 from roundabout.stabilize import Stabilizer, transform_points
 from roundabout.track import TRACK_COLUMNS, filter_detections_roi, save_tracks
 from roundabout.track_viz import draw_tracks_frame
+from roundabout.video import read_ahead
 from track_video import make_tracker
 
 DEMOS = [(10800, 11700, "overcast"), (18300, 20100, "sunny")]
@@ -83,78 +86,82 @@ def main():
     stab = Stabilizer(
         scene.load_reference(), **{k: v for k, v in scene.stabilization.items() if k != "enabled"}
     )
+    stabilised = scene.stabilization.get("enabled", True)
+    worker = ThreadPoolExecutor(1)
     writers, rows, events, times = {}, [], [], []
     stop = False
     started = clock()
     try:
         for seg, (start, end) in enumerate(scene.segments):
-            cap.set(cv2.CAP_PROP_POS_FRAMES, start)
             tracker.reset()
             stab.reset()
             live = LiveTraffic(scene, fps)
             tails = defaultdict(lambda: deque(maxlen=round(3 * fps)))
-            for f in range(start, end):
+            # Decoding runs ahead in one thread. Registration and detection need only the current
+            # frame, so they run side by side. Tracking and counting stay strictly in order.
+            with closing(read_ahead(cap, start, end)) as frames:
                 t0 = clock()
-                ok, img = cap.read()
-                if not ok:
-                    raise IOError(f"decode failed at {f}")
-                t1 = clock()
-                H = stab.update(img)[0] if scene.stabilization.get("enabled", True) else np.eye(3)
-                t2 = clock()
-                det = detector(img)
-                t3 = clock()
-                boxes, scores, _ = filter_detections_roi(det.xyxy, det.conf, H, scene.roi, margin_px=5)
-                active = tracker.update(f, boxes, scores)
-                t4 = clock()
-                hits = []
-                if active:
-                    points = np.array([(tr.xyxy[:2] + tr.xyxy[2:]) * 0.5 for tr in active])
-                    for tr, raw, (x, y) in zip(
-                        active, points, transform_points(H, points).astype(np.float32).tolist()
-                    ):
-                        tails[tr.track_id].append(raw)
-                        rows.append((seg, f, f / fps, tr.track_id, *tr.xyxy, x, y, tr.score, tr.matched))
-                        if tr.matched:
-                            hits.append((tr.track_id, x, y, tr.xyxy, tr.score))
-                live.update(f, hits)
-                t5 = clock()
-                destinations = [args.mp4] if args.mp4 else []
-                if args.demos:
-                    destinations.extend(out / f"{name}.mp4" for a, b, name in DEMOS if a <= f < b)
-                if destinations or args.show:
-                    vis = overlay(img, live, active, tails, H, f, seg)
-                    for path in destinations:
-                        if path not in writers:
-                            path.parent.mkdir(parents=True, exist_ok=True)
-                            writer = cv2.VideoWriter(
-                                str(path), cv2.VideoWriter_fourcc(*"mp4v"), fps, size
-                            )
-                            if not writer.isOpened():
-                                raise IOError(path)
-                            writers[path] = writer
-                        writers[path].write(vis)
-                    if args.show:
-                        cv2.imshow("Roundabout", vis)
-                        stop = cv2.waitKey(1) & 255 in (27, ord("q"))
-                times.append(
-                    (
-                        f,
-                        seg,
-                        int(bool(destinations or args.show)),
-                        *np.diff([t0, t1, t2, t3, t4, t5, clock()]) * 1000,
+                for f, img in frames:
+                    t1 = clock()
+                    pending = worker.submit(stab.update, img) if stabilised else None
+                    det = detector(img)
+                    t2 = clock()
+                    H = pending.result()[0] if stabilised else np.eye(3)
+                    t3 = clock()
+                    boxes, scores, _ = filter_detections_roi(det.xyxy, det.conf, H, scene.roi, margin_px=5)
+                    active = tracker.update(f, boxes, scores)
+                    t4 = clock()
+                    hits = []
+                    if active:
+                        points = np.array([(tr.xyxy[:2] + tr.xyxy[2:]) * 0.5 for tr in active])
+                        for tr, raw, (x, y) in zip(
+                            active, points, transform_points(H, points).astype(np.float32).tolist()
+                        ):
+                            tails[tr.track_id].append(raw)
+                            rows.append((seg, f, f / fps, tr.track_id, *tr.xyxy, x, y, tr.score, tr.matched))
+                            if tr.matched:
+                                hits.append((tr.track_id, x, y, tr.xyxy, tr.score))
+                    live.update(f, hits)
+                    t5 = clock()
+                    destinations = [args.mp4] if args.mp4 else []
+                    if args.demos:
+                        destinations.extend(out / f"{name}.mp4" for a, b, name in DEMOS if a <= f < b)
+                    if destinations or args.show:
+                        vis = overlay(img, live, active, tails, H, f, seg)
+                        for path in destinations:
+                            if path not in writers:
+                                path.parent.mkdir(parents=True, exist_ok=True)
+                                writer = cv2.VideoWriter(
+                                    str(path), cv2.VideoWriter_fourcc(*"mp4v"), fps, size
+                                )
+                                if not writer.isOpened():
+                                    raise IOError(path)
+                                writers[path] = writer
+                            writers[path].write(vis)
+                        if args.show:
+                            cv2.imshow("Roundabout", vis)
+                            stop = cv2.waitKey(1) & 255 in (27, ord("q"))
+                    times.append(
+                        (
+                            f,
+                            seg,
+                            int(bool(destinations or args.show)),
+                            *np.diff([t0, t1, t2, t3, t4, t5, clock()]) * 1000,
+                        )
                     )
-                )
-                if len(times) % 1000 == 0:
-                    print(
-                        f"{len(times)} frames at {len(times) / (clock() - started):.2f} FPS", flush=True
-                    )
-                if stop or (args.limit and len(times) >= args.limit):
-                    stop = True
-                    break
+                    if len(times) % 1000 == 0:
+                        print(
+                            f"{len(times)} frames at {len(times) / (clock() - started):.2f} FPS", flush=True
+                        )
+                    if stop or (args.limit and len(times) >= args.limit):
+                        stop = True
+                        break
+                    t0 = clock()
             events.extend((seg, *event) for event in live.events)
             if stop:
                 break
     finally:
+        worker.shutdown()
         cap.release()
         for writer in writers.values():
             writer.release()
@@ -164,7 +171,7 @@ def main():
     df = pd.DataFrame(rows, columns=TRACK_COLUMNS)
     df.attrs["fps"] = fps
     timing = pd.DataFrame(
-        times, columns="frame segment rendered read stab detect roi_track analytics draw_write".split()
+        times, columns="frame segment rendered read detect stab roi_track analytics draw_write".split()
     )
     timing["total"] = timing.iloc[:, 3:].sum(axis=1)
     timing["block"] = np.arange(len(times)) // 1000

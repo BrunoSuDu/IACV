@@ -7,8 +7,9 @@ each entry. The integrated pipeline processes frames in order and uses a static 
 Pipeline:
 `Video frame → stabilisation (register to scene reference frame) → vehicle detection → multi-object tracking → gate/zone events in reference coordinates → counts, origin–destination matrix, travel and waiting times → overlays and reports`
 
-Status: Tasks 1–5 and the integrated pipeline are implemented. The blind evaluation tools
-are ready. Manual passage annotations and ground-truth traffic scores are pending.
+Status: Tasks 1–5 and the integrated pipeline are implemented and were run on two
+roundabouts. Section 8 evaluates 223 manually logged passages in three clips. The
+largest discrepancies concern whether slow-moving vehicles had started waiting.
 
 ---
 
@@ -161,7 +162,8 @@ Cost (CPU, 900 consecutive frames) and registration success (the 355 sampled fra
 
 Registering every frame would take 42 ms, more than the 33 ms frame period. The camera
 moves slowly, so holding the transform for 15 frames (0.5 s) adds only 0.15 px median error
-while the average cost falls to about 3 ms per frame.
+while the average cost falls to about 3 ms per frame. These times need the OpenCV threads,
+which importing Ultralytics switches off (Section 9).
 
 ---
 
@@ -556,10 +558,9 @@ within 2 s. *ID-switch candidates* are sudden jumps in position or size.
   on proxy metrics. A 2 s buffer gives nearly the same result but relies on longer predictions.
 
 **Runtime.** The tracker alone takes 0.66 ms per frame on the CPU. Measured one by one, detection at
-1280 px (13.7 ms), stabilisation (about 3 ms) and tracking add up to about 17 ms. In a first trial of
-the whole chain on the laptop, with other programs open, a frame took about 60 ms instead, at both
-input sizes. The cause is not known yet, so real-time operation is not claimed here; it is
-measured in Task 7.
+1280 px (13.7 ms), stabilisation (about 3 ms) and tracking add up to about 17 ms. A first trial of
+the whole chain took about 60 ms per frame instead. Section 9 explains the difference and gives
+the speed of the integrated pipeline.
 
 ### Visual inspection and limitations
 
@@ -577,8 +578,8 @@ Annotated frames: [4954](results/T3/video_002_bytetrack_f004954.jpg) (overcast),
   All 21 were checked: the same object is on both sides of each gap.
 - **ID-switch candidates (4)** ([figure](results/T3/inspect_id_switches.jpg)): all are the flatbed
   lorry, whose box alternates between the cab and the whole vehicle. The identity does not
-  change. Only flagged cases were inspected, so this does not prove that no switch exists; that
-  needs the ground truth of Task 6.
+  change. Only flagged cases were inspected. Ruling out ID switches would require
+  frame-level identity annotations beyond the passage logs in Section 8.
 - **Stationary tracks (39)** ([figure](results/T3/inspect_stationary.jpg)): 21 are the same
   pedestrian refuge on arm R, at (1559, 636), detected as a vehicle for 366 s in total. It lies on
   the edge of the R queue zone, so Task 4 must count a wait only for tracks that move and cross
@@ -666,7 +667,7 @@ second. Each pair was visually inspected.
 
 There are 454 complete journeys, 11 missing entries and 12 missing exits. Task 3's 431
 border-to-border tracks used a different criterion. A car already visible on an approach
-at a cut can still cross both gates. These are system estimates pending manual evaluation.
+at a cut can still cross both gates. Section 8 evaluates a subset of these system estimates.
 
 [Flow check](results/T4/balance.csv) uses the polygon joining gate endpoints around
 the centre. This covers the road between the circular lane and the exit lines. It counts
@@ -707,7 +708,7 @@ after excluding them.
 At 0.25, 0.50, 0.75, 1.00 and 1.25 m/s, 55, 60, 66, 69 and 75 vehicles qualified.
 Mean delays were 2.64, 2.95, 3.19, 3.39 and 3.61 s. We chose the lower end of the
 0.5–1 m/s range to target near-stops while allowing small centre fluctuations.
-This operational definition still requires validation against human observations.
+Section 8 compares this operational definition with the manual assessments.
 
 | Gate | Entries with wait | Exits | Mean wait (s) | Stopped | Mean if stopped (s) | Unflagged | Unflagged mean (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -729,20 +730,36 @@ Its logarithmic scale shows both busy lanes and long stops. Missing boxes reduce
 
 ## 8. Task 6 — Blind evaluation protocol
 
-**Pending manual labels.** Detection metrics are in Section 4. No ground-truth
-traffic scores or identity metrics are claimed. Use the same video and reference
-geometry. These commands start the operator interface and should be run when the
-annotator is ready.
+**Manual reference.** One annotator recorded [three passage lists](annotations/journeys/)
+using the video and the same gate geometry as the system. The files are preserved as
+received. To reproduce the results, run only the scoring and analysis commands below.
+Use a separate copy for new annotations because the annotation tool autosaves edits.
 
 ```powershell
+# Optional re-annotation in a separate copy
 .venv\Scripts\python.exe tools\annotate_journeys.py 0
 .venv\Scripts\python.exe tools\annotate_journeys.py 2
+.venv\Scripts\python.exe tools\annotate_journeys.py 0 --scene video_003
+# Score them against the saved system journeys
 .venv\Scripts\python.exe tools\score_journeys.py
+.venv\Scripts\python.exe tools\score_journeys.py --scene video_003
+.venv\Scripts\python.exe experiments\t6_summary.py
+.venv\Scripts\python.exe experiments\t6_review.py
 ```
 
-The [annotation tool](tools/annotate_journeys.py) uses the overcast interval
-[3000, 6596) and sunny interval [17816, 21412), about 120 s each. Only video,
-frame number, time, scene geometry and your own annotations are visible. Registration
+| Clip | Frames | Length | Why it was chosen |
+| --- | --- | --- | --- |
+| video_002, shot 0 | [3000, 6596) | 120 s | Overcast, ordinary traffic with queues |
+| video_002, shot 2 | [17816, 21412) | 120 s | Sunny, long hard shadows, long vehicles |
+| video_003, shot 0 | [4500, 8096) | 120 s | A different roundabout and road layout |
+
+The waiting-speed threshold was selected on shot 1 of video_002, which is not annotated.
+video_003 tests transfer to another scene: only its geometry, scale and segment were
+configured, and every detector, tracker and journey parameter was kept from video_002. The
+system journeys of all three clips were produced before any label was available.
+
+In the [annotation tool](tools/annotate_journeys.py) only video, frame number, time,
+scene geometry and your own annotations are visible. Registration
 uses the first frame of each 15-frame block for repeatable seeking. Model boxes,
 IDs and inferred events remain hidden. Use one row per physical vehicle. Include
 one-sided crossings at clip boundaries and treat a vehicle and its trailer as one.
@@ -751,6 +768,7 @@ one-sided crossings at clip boundaries and treat a vehicle and its trailer as on
 | --- | --- |
 | Space, minus, plus | Play or pause and adjust target speed from 0.125x to 4x |
 | Comma, period | Back or forward one frame |
+| j, k | Back or forward 15 frames (half a second), the window of the waiting-speed test |
 | Less than, greater than | Back or forward about one second |
 | n, [ or ] | Start a new vehicle or select a previous or next row |
 | t, l, r, b | Mark the first frame with the vehicle centre across the entry line |
@@ -760,7 +778,7 @@ one-sided crossings at clip boundaries and treat a vehicle and its trailer as on
 | x, Esc | Clear the selected record or quit |
 
 Use `?` for a queue already in progress at clip start. Marks autosave to
-`annotations/journeys/video_002_<segment>.csv`. Repeating a mark replaces that field.
+`annotations/journeys/<scene>_<segment>.csv`. Repeating a mark replaces that field.
 On reopening, select saved rows with the bracket keys. Review any queue-only rows before
 scoring. When the wait is unknown, the crossing can still be scored.
 
@@ -768,12 +786,77 @@ scoring. When the wait is unknown, the crossing can still be scored.
 Signed errors are system counts minus manual counts. OD error sums absolute
 differences over all cells. For gate agreement and timing, one-to-one assignment
 minimizes absolute time differences averaged over shared crossings within 0.75 s.
-A single shared event incurs an extra 0.1 s in the assignment cost. Gate names are
-withheld from matching so wrong assignments remain observable. Inspect ambiguous
-simultaneous events in `results/T6/matches_*.csv`. The output includes denominators
+A single shared event incurs an extra 0.1 s in the assignment cost, and a different gate
+0.25 s. Only times decide whether a pair is allowed, so a vehicle with the wrong gate is
+still paired and counted as an error. The gate term prevents swaps between vehicles that
+cross different gates at almost the same moment. It was set before any label was available,
+on synthetic labels made from the system journeys with 0.05 to 0.2 s of timing noise.
+Matching on time alone produced up to 0.8 false entry errors per clip there. With the gate
+term there were none, and all four wrong gates injected per clip were still found. Inspect ambiguous
+simultaneous events in `results/T6/matches_*.csv` (`results/video_003/T6/` for video_003). The output includes denominators
 and matched-only travel and wait MAE. Compare single-ID complete matches with all
 complete manual passages as a continuity proxy. This cannot identify every ID switch.
 Box-level MOT labelling and IDF1, MOTA and HOTA are deferred.
+
+### Results against the manual reference
+
+The [summary](results/T6/summary.csv) pools individual observations. Counts include
+one-sided journeys. Travel requires both crossings in both records. Waiting requires
+a known manual wait and a matched entry with a system estimate.
+
+| Clip | Manual rows | System rows | Matched | Entries manual / system | Exits manual / system | Travel MAE, s (n) | Wait MAE, s (n) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| video_002, shot 0 | 88 | 89 | 88 | 83 / 84 | 85 / 85 | 0.038 (80) | 0.885 (81) |
+| video_002, shot 2 | 81 | 81 | 80 | 79 / 78 | 76 / 76 | 0.052 (73) | 0.725 (78) |
+| video_003, shot 0 | 54 | 54 | 54 | 51 / 51 | 52 / 52 | 0.037 (49) | 0.424 (51) |
+| Total | 223 | 224 | 222 | 213 / 213 | 213 / 213 | 0.043 (202) | 0.714 (210) |
+
+**Counts and routes.** Two opposite entry errors cancel in the totals. Of the 24
+clip-by-gate counts (four gates, two directions, three clips), 22 agree exactly.
+Mean absolute count error is 2/24 = 0.083 vehicles per cell. All 12 exit counts agree.
+The OD absolute errors sum to one vehicle, a missing L to R passage in shot 2.
+See the per-cell comparisons for [shot 0](results/T6/errors_0.csv),
+[shot 2](results/T6/errors_2.csv) and [the second roundabout](results/video_003/T6/errors_0.csv).
+
+**Gate assignment and tracking.** The 212 comparable entries and 212 comparable
+exits all have the correct gate among matched pairs. Of 203 complete manual journeys,
+202 have a complete single-ID system match (99.5%). This proxy cannot detect a change
+of identity within an ID. For 52 matched pairs at least one side had multiple eligible
+partners. [Removing the gate term](results/T6/pairing_sensitivity.csv) leaves all
+pairings unchanged at 0.75 s, 0.50 s and 0.25 s. This check addresses possible bias
+from using gate agreement to rank candidates. It does not supply independent MOT labels.
+
+**Visual checks.** The [crossing examples](results/T6/crossing_review.jpg) show the
+following cases in the original footage registered to the scene reference.
+
+- Shot 0, manual vehicles 58 and 60 are distinct cars entering T side by side at
+  approximately frame 5974. Both records were retained.
+- Shot 0, the system places track 168 at T at frame 6594.32, just before the last
+  annotated frame (6595). The car is close to the line at the clip boundary.
+  Full-shot processing can confirm a crossing using subsequent frames.
+- Shot 2, vehicle 52 is a flatbed lorry. The system loses its L entry during a gap.
+  The R exit for track 490 follows the cab around frame 18828. The manual record
+  follows the whole vehicle at frame 18858, about 1.01 s later. This exceeds the
+  matching tolerance. It accounts for one unmatched row on each side in shot 2.
+  A 1.25 s tolerance pairs the exits but cannot recover the entry. The primary scores
+  retain the original tolerance and both original files.
+
+**Waiting.** Two manual entries have unknown waits and one has no matched entry.
+For the remaining 210 entries the manual mean is 3.773 s and the system mean is
+3.361 s (signed bias −0.412 s). The absolute error at the 90th percentile is 2.408 s.
+Of 93 manually waiting vehicles, 72 were also classified as waiting and 21 received
+zero. Two more received a positive estimate despite a manual zero. Both sources
+recorded zero for 115 vehicles. Restricting the comparison to all 93 manual waits,
+including missed waits, raises MAE to 1.460 s. The system underestimates delay on
+average, especially for the sunny L approach (−1.067 s over 24 comparable entries).
+
+The [wait comparison](results/T6/wait_comparison.png), [gate means](results/T6/gate_waits.csv)
+and [individual errors](results/T6/wait_pairs.csv) use the same paired sample.
+The [wait examples](results/T6/wait_review.jpg) show creeping vehicles and a car near
+the image edge. A human judging movement visually may mark the start of queuing
+differently from the fixed speed threshold. Partial boxes can also shift the measured
+centre. One annotator, a provisional scale and only two roundabouts limit generalisation.
+No labels were adjusted and the speed threshold was kept fixed after evaluation.
 
 ---
 
@@ -790,7 +873,8 @@ Box-level MOT labelling and IDF1, MOTA and HOTA are deferred.
 
 [The pipeline](tools/run_pipeline.py) reads raw video and a static reference. It runs
 registration, 1280 px detection at confidence 0.1, ROI filtering and ByteTrack on each
-shot. It does not read predictions or registration caches. All live state resets at cuts.
+shot. A background thread decodes up to four frames ahead, and registration runs beside
+detection because both need only the current frame. Tracking and counting stay in order. It does not read predictions or registration caches. All live state resets at cuts.
 The [online counters](src/roundabout/live.py) use the same gate state as Task 4,
 reconsider a fragment when 30 px of displacement supports a link and test for duplicates
 using observations available at crossing confirmation. Queue size is the number of
@@ -815,38 +899,85 @@ generation are excluded.
 
 ### Full-run check on video_002
 
-The integrated command processed all 21,272 shot frames in 1,520.81 s (13.99 FPS),
-including export of 2,700 frames. This is below the source rate of 29.97 FPS.
+The integrated command processed all 21,272 shot frames, including export of 2,700 frames.
 The [verification table](results/T7/consistency.csv) pairs all 931 live crossings with
 the offline reference, with a maximum difference below 0.000016 frame from timestamp
 rounding. All 466 waits agree at CSV precision. The final journeys, associations,
 balance, gate counts, OD travel statistics and censored waits are identical to the
-offline CSVs. This establishes reproducibility on this input. Ground-truth accuracy
-still requires the blind labels. See the [overcast](results/T7/overcast.jpg) and
+offline CSVs. This establishes reproducibility on this input. Section 8 separately
+assesses performance against manual labels. See the [overcast](results/T7/overcast.jpg) and
 [sunny](results/T7/sunny.jpg) preview frames.
 
-| Frame group | Frames | Read | Stabilise | Detect | ROI and track | Analytics | Draw and encode | Total ms/frame |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Without rendering | 18,572 | 6.75 | 17.41 | 38.06 | 3.57 | 0.66 | 0.01 | 66.46 |
-| With MP4 export | 2,700 | 7.11 | 19.29 | 41.07 | 3.55 | 0.68 | 33.73 | 105.43 |
+### Speed
 
-Detection and periodic registration account for most time even without rendering.
-For unrendered frames the median total is 40.56 ms and p95 is 229.46 ms. Registration
-is held on most frames but reaches 189.80 ms at p95. The timing gap cannot be
-explained by tracking and statistics alone.
+The first full run reached 13.99 FPS, less than half the source rate of 29.97 FPS. Its
+per-frame log showed a median of 228 ms per registration, against 42 ms in Task 1.
+
+- **Cause.** Importing Ultralytics calls `cv2.setNumThreads(0)`, which limits OpenCV to one
+  thread in the whole process. Task 1 never imported it, so the separate benchmark missed it.
+  [Detector](src/roundabout/detect.py) now restores the previous setting.
+- **Parallel stages.** Decoding, registration and detection used to wait for each other.
+  They release the Python lock, so threads are enough and no result is delayed or reordered.
+
+The [paired comparison](results/T7/latency.csv) runs the three variants on the same 180
+frames, forward and then in reverse order. All return identical transforms and boxes.
+
+| Front end (decode, register, detect) | Registration (ms) | Mean (ms/frame) | p95 (ms) | FPS |
+| --- | ---: | ---: | ---: | ---: |
+| Serial, one OpenCV thread (before) | 113 / 107 | 37.1 / 35.8 | 132.6 / 124.6 | 26.9 / 28.0 |
+| Serial, OpenCV threads restored | 26 / 25 | 29.4 / 29.7 | 44.7 / 49.4 | 34.0 / 33.7 |
+| Parallel (**used**) | 27 / 26 | 26.5 / 27.7 | 31.0 / 33.8 | 37.8 / 36.1 |
+
+Repeating the full run changed none of the 303,809 rows of the track table and took 940 s
+(22.63 FPS) instead of 1,521 s. The [profile](results/T7/profile.csv), in ms per frame:
+
+| Frame group | Frames | Wait for frame | Detect | Wait for registration | ROI and track | Analytics | Draw and encode | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Without rendering | 18,572 | 0.07 | 37.30 | 0.44 | 3.30 | 0.61 | 0.01 | 41.73 |
+| With MP4 export | 2,700 | 0.03 | 33.75 | 0.22 | 2.37 | 0.47 | 23.97 | 60.82 |
+
+Detection is now the only large stage, and its time depends on what else uses the GPU. The
+laptop was running a 3D game and other GPU programs during this run. Up to frame 20,109 the
+pipeline took 43.2 ms per frame (23 FPS). From there detection fell from about 37 to 20 ms,
+at about the time the game's memory use dropped. The last 1,115 frames took 22.6 ms (44 FPS,
+p95 30.6 ms), and 98% of them stayed within the 33.4 ms frame period. The pipeline therefore
+keeps up with 30 FPS video on this laptop when the GPU is free, but not when it is shared. A
+full run on an idle machine has not been measured. Exporting MP4 costs a further 24 ms per
+frame and is not real-time.
 
 ```powershell
 .venv\Scripts\python.exe experiments/t7_latency.py
 ```
 
-The [paired diagnostic](results/T7/latency.csv) repeats frames 449–538 in forward
-and reverse **mode order**, always decoding the video chronologically. It keeps
-confidence at 0.1 and excludes tracking and rendering. With frames in memory the two
-passes take 26.08 and 25.85 ms/frame. Reading during inference raises total time to
-39.45 and 57.58 ms. Adding periodic registration gives 63.97 and 60.17 ms.
-Even the detector call itself changes duration between modes. The underlying source
-of run-to-run variability remains unresolved. Separate stage benchmarks therefore
-cannot support a real-time claim.
+### Second roundabout: video_003
+
+The same pipeline ran on frames [4200, 8396) of video_003 (140 s). Only the scene file
+[video_003.toml](configs/scenes/video_003.toml) is new ([geometry](results/video_003/scene.jpg)).
+
+```powershell
+.venv\Scripts\python.exe tools/run_pipeline.py configs/scenes/video_003.toml --out results/video_003/T7
+.venv\Scripts\python.exe tools/analyse_journeys.py configs/scenes/video_003.toml --tracks results/video_003/T7/tracks.npz --out results/video_003
+.venv\Scripts\python.exe experiments/t7_verify.py --out results/video_003/T7 --reference results/video_003
+```
+
+There are 60 [complete journeys](results/video_003/T4/journeys.csv), 2 without an entry
+(already on the ring at the start) and 3 without an exit (still on the ring at the end). The
+[flow check](results/video_003/T4/balance.csv) has a residual of 0. All 125 live crossings
+and 63 waits match the final analysis. One [duplicate box](results/video_003/T4/review.jpg)
+around a van was suppressed and no track needed stitching. Two work vans parked on the L arm
+are tracked but never counted ([preview](results/video_003/T7/preview.jpg)).
+
+| Gate | Entries | Exits | Mean wait (s) | Stopped | Mean if stopped (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| T | 19 | 8 | 2.86 | 4 | 13.58 |
+| R | 10 | 9 | 2.31 | 4 | 5.76 |
+| B | 12 | 25 | 0.55 | 2 | 3.27 |
+| L | 22 | 20 | 0.00 | 0 | – |
+
+Only 10 vehicles stop, so this clip tests counts and gate assignment better than waiting
+time. Section 8 scores the central 120 s of this run. See also the
+[trajectories](results/video_003/T5/trajectories.jpg) and the
+[heat map](results/video_003/T5/dwell.jpg).
 
 ---
 

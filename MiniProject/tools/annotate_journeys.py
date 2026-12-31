@@ -16,6 +16,7 @@ from roundabout.stabilize import Stabilizer
 from roundabout.viz import draw_scene
 
 CLIPS = {0: (3000, 6596), 2: (17816, 21412)}
+SCENE_CLIPS = {"video_002": CLIPS, "video_003": {0: (4500, 8096)}}
 FIELDS = "segment vehicle_idx entry_gate exit_gate t_queue_join t_entry t_exit wait_known".split()
 
 
@@ -44,18 +45,23 @@ def mark(row, key, time):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("segment", type=int, choices=CLIPS)
+    parser.add_argument("segment", type=int)
+    parser.add_argument("--scene", choices=SCENE_CLIPS, default="video_002")
     args = parser.parse_args()
     seg = args.segment
-    start, stop = CLIPS[seg]
-    scene = load_scene(ROOT / "configs/scenes/video_002.toml")
-    path = ROOT / f"annotations/journeys/video_002_{seg}.csv"
+    if seg not in SCENE_CLIPS[args.scene]:
+        parser.error(f"No clip for {args.scene} segment {seg}")
+    start, stop = SCENE_CLIPS[args.scene][seg]
+    scene = load_scene(ROOT / f"configs/scenes/{args.scene}.toml")
+    path = ROOT / f"annotations/journeys/{scene.name}_{seg}.csv"
     records = []
     if path.exists():
         with path.open(encoding="utf8") as file:
             records = list(csv.DictReader(file))
     cap = cv2.VideoCapture(str(scene.video_path))
     fps = cap.get(cv2.CAP_PROP_FPS)
+    if not cap.isOpened() or cap.get(cv2.CAP_PROP_FRAME_COUNT) < stop or abs(fps - 29.97) > .05:
+        parser.error(f"Check the original course video at {scene.video_path}")
     options = {k: v for k, v in scene.stabilization.items() if k != "enabled"}
     stab = Stabilizer(scene.load_reference(), **options)
     # Register each visited block independently so rereading an earlier frame is deterministic.
@@ -91,7 +97,7 @@ def main():
             row = records[cursor]
             panel = cv2.copyMakeBorder(view, 100, 0, 0, 0, cv2.BORDER_CONSTANT)
             text = [
-                f"Shot {seg}   Frame {frame} / {stop - 1}   {frame / fps:.3f}s   {rate:g}x   Vehicle {row['vehicle_idx']}",
+                f"{scene.name}   Shot {seg}   Frame {frame} / {stop - 1}   {frame / fps:.3f}s   {rate:g}x   Vehicle {row['vehicle_idx']}   j / k  -15 / +15 frames",
                 "    ".join(f"{k} {row.get(k, '-')}" for k in FIELDS[2:]),
                 "Space play   , . step   - + speed   n new   [ ] select   t l r b enter   SHIFT exit   q join   0 no wait   ? unknown   x delete   Esc save",
             ]
@@ -113,9 +119,9 @@ def main():
                 playing = not playing
             elif ch in "+=-":
                 rate = min(4.0, max(0.125, rate * (0.5 if ch == "-" else 2)))
-            elif ch in ",.<>":
+            elif ch in ",.<>jk":
                 playing = False
-                step = {",": -1, ".": 1, "<": -round(fps), ">": round(fps)}[ch]
+                step = {",": -1, ".": 1, "<": -round(fps), ">": round(fps), "j": -15, "k": 15}[ch]
                 frame = min(stop - 1, max(start, frame + step))
             elif ch in "[]":
                 cursor = (cursor + (1 if ch == "]" else -1)) % len(records)

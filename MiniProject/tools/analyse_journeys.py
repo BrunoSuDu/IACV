@@ -168,7 +168,8 @@ def main():
     matrix = matrix.loc[scene.gate_names, scene.gate_names]
     matrix.to_csv(t5 / "od.csv")
     sensitivity = []
-    for threshold in (0.25, 0.5, 0.75, 1.0, 1.25):
+    # The threshold was selected on shot 1 of video_002. A single-shot scene has no such table.
+    for threshold in (0.25, 0.5, 0.75, 1.0, 1.25) if len(scene.segments) > 1 else ():
         sample, _ = delays(scene, tracks[tracks.segment == 1], raw[raw.segment == 1], threshold)
         w = sample.wait_s.dropna().astype(float)
         sensitivity.append(
@@ -188,9 +189,10 @@ def main():
         (counts, t5 / "gates.csv"),
         (pending, t5 / "censored.csv"),
         (od, t5 / "travel.csv"),
-        (pd.DataFrame(sensitivity), t5 / "sensitivity.csv"),
     ]:
         table.to_csv(file, index=False, float_format="%.6f")
+    if sensitivity:
+        pd.DataFrame(sensitivity).to_csv(t5 / "sensitivity.csv", index=False, float_format="%.6f")
     print(
         data.status.value_counts(),
         balances.to_string(index=False),

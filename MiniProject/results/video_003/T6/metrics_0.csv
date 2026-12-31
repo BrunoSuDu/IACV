@@ -1,0 +1,2 @@
+truth,system,matched,missed,extra,ambiguous,od_l1,complete_truth,single_id_matches,entry_correct_n,entry_correct_mean,exit_correct_n,exit_correct_mean,travel_abs_s_n,travel_abs_s_mean,wait_abs_s_n,wait_abs_s_mean
+54,54,54,0,0,10,0,49,49,51,1.0,52,1.0,49,0.03716471428571175,51,0.42406023529411824

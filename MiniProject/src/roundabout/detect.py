@@ -15,6 +15,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import cv2
 import numpy as np
 
 # bicycle, car, motorcycle, bus, truck (RAIVD's "cycle" class covers bicycles and motorbikes)
@@ -66,7 +67,11 @@ class Detector:
     last_ms: dict = field(default_factory=dict, init=False)
 
     def __post_init__(self) -> None:
+        # Importing Ultralytics limits OpenCV to one thread for the whole process, which makes
+        # the registration of the stabiliser several times slower. Restore the previous setting.
+        threads = cv2.getNumThreads()
         from ultralytics import YOLO
+        cv2.setNumThreads(threads)
 
         self.model = YOLO(str(self.weights))
         names = self.model.names

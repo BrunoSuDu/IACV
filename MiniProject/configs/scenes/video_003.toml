@@ -1,0 +1,61 @@
+# Cross-scene evaluation clip with 300 context frames at either end.
+[video]
+path = "data/videos/video_003.mp4"
+segments = [[4200, 8396]]
+reference_frame = 4500
+reference_image = "video_003_ref.jpg"
+traffic = "left"
+
+[stabilization]
+enabled = true
+model = "similarity"
+work_width = 960
+n_features = 3000
+interval = 15
+min_inliers = 40
+
+[detection]
+weights = "models/yolo26s_960.pt"
+imgsz = 1280
+
+[scale]
+# Provisional 4.4 m car spanning about 47 px.
+meters_per_pixel = 0.094
+
+[ring]
+center = [875, 482]
+r_inner = 204
+r_outer = 330
+
+[roi]
+polygon = [
+ [90,0], [350,0], [560,114], [750,148], [1020,98], [1240,0], [1490,0],
+ [1290,191], [1220,367], [1220,485], [1350,688], [1550,884], [1830,1080],
+ [1470,1080], [1210,904], [1030,832], [752,836], [523,900], [280,1080],
+ [0,1080], [230,870], [448,641], [524,534], [524,410], [350,208]
+]
+
+# Keyboard order clockwise from upper left: T, R, B, L.
+[[gates]]
+name = "T"
+entry_line = [[729,168],[638,258]]
+exit_line = [[515,211],[427,285]]
+queue = [[185,0],[288,0],[466,100],[588,150],[729,168],[638,258],[484,190]]
+
+[[gates]]
+name = "R"
+entry_line = [[1126,277],[1200,365]]
+exit_line = [[1100,163],[1055,93]]
+queue = [[1126,277],[1226,126],[1360,0],[1440,0],[1310,126],[1245,229],[1200,365]]
+
+[[gates]]
+name = "B"
+entry_line = [[1097,714],[966,800]]
+exit_line = [[1214,695],[1282,602]]
+queue = [[1097,714],[1300,810],[1638,1080],[1510,1080],[1290,930],[1110,833],[966,800]]
+
+[[gates]]
+name = "L"
+entry_line = [[546,546],[603,650]]
+exit_line = [[575,788],[612,866]]
+queue = [[546,546],[603,650],[500,789],[317,930],[155,1080],[36,1080],[300,855],[468,669]]

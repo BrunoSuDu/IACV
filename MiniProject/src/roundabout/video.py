@@ -1,6 +1,8 @@
 """Video reading helpers."""
 from __future__ import annotations
 
+import queue
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -43,6 +45,47 @@ def read_frame(path: str | Path, index: int) -> np.ndarray:
     if not ok:
         raise IndexError(f"cannot read frame {index} of {path}")
     return frame
+
+
+def read_ahead(cap, start: int, end: int, depth: int = 4):
+    """Yield (index, frame) for [start, end) in order, decoding in a background thread.
+
+    At most `depth` decoded frames wait in memory. Close the generator (contextlib.closing)
+    before using or releasing `cap` again."""
+    frames, halt = queue.Queue(depth), threading.Event()
+
+    def put(item) -> None:
+        while not halt.is_set():
+            try:
+                frames.put(item, timeout=0.1)
+                return
+            except queue.Full:
+                pass
+
+    def decode() -> None:
+        try:
+            cap.set(cv2.CAP_PROP_POS_FRAMES, start)
+            for f in range(start, end):
+                ok, img = cap.read()
+                if not ok:
+                    raise IOError(f"decode failed at {f}")
+                put((f, img))
+                if halt.is_set():
+                    return
+        except Exception as error:  # handed to the consumer, which would otherwise wait forever
+            put((None, error))
+
+    worker = threading.Thread(target=decode, daemon=True)
+    worker.start()
+    try:
+        for _ in range(start, end):
+            f, img = frames.get()
+            if f is None:
+                raise img
+            yield f, img
+    finally:
+        halt.set()
+        worker.join()
 
 
 def frame_differences(path: str | Path, size: tuple[int, int] = (160, 90)) -> tuple[np.ndarray, np.ndarray]:

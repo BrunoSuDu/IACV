@@ -1,4 +1,4 @@
-"""Evaluate absolute-time passage logs without matching on the gate being scored."""
+"""Evaluate absolute-time passage logs. Gates never decide whether a pair is allowed."""
 
 import argparse
 
@@ -7,11 +7,11 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
 
-from annotate_journeys import CLIPS, ROOT, load_scene
+from annotate_journeys import CLIPS, SCENE_CLIPS, ROOT, load_scene
 
 
-def window(table, seg, fps):
-    start, stop = CLIPS[seg]
+def window(table, seg, fps, clips=CLIPS):
+    start, stop = clips[seg]
     a = table[table.segment == seg].copy()
     for event in ("entry", "exit"):
         col = "t_" + event
@@ -20,8 +20,12 @@ def window(table, seg, fps):
     return a.dropna(subset=["t_entry", "t_exit"], how="all").reset_index(drop=True)
 
 
-def score(gt, pred, gates, tol=0.75):
-    """Report unpaired counts and OD, then pair by times alone inside a tolerance."""
+def score(gt, pred, gates, tol=0.75, gate_penalty=0.25):
+    """Report unpaired counts and OD, then pair vehicles whose times agree inside a tolerance.
+
+    Times alone decide which pairs are allowed, so a wrong gate is still paired and counted.
+    `gate_penalty` (seconds) only ranks the allowed pairs: it stops two vehicles that cross
+    different gates at almost the same moment from being swapped."""
     errors = []
     for kind, cols in [
         ("entry", ["entry_gate"]),
@@ -45,14 +49,18 @@ def score(gt, pred, gates, tol=0.75):
             )
     cost = np.zeros((len(gt), len(pred)))
     shared = np.zeros_like(cost)
+    mismatch = np.zeros_like(cost)
     for col in ["t_entry", "t_exit"]:
         diff = np.abs(gt[col].to_numpy(float)[:, None] - pred[col].to_numpy(float)[None, :])
         shared += np.isfinite(diff)
         cost += np.nan_to_num(diff, nan=0)
+        gate = col.replace("t_", "") + "_gate"
+        differs = gt[gate].to_numpy(object)[:, None] != pred[gate].to_numpy(object)[None, :]
+        mismatch += np.isfinite(diff) & differs
     cost = np.where(shared > 0, cost / np.maximum(shared, 1), np.inf)
     cost[cost > tol] = 1e6
     # Prefer matches supported by both events when a one-sided alternative is close.
-    cost += (shared == 1) * 0.1
+    cost += (shared == 1) * 0.1 + gate_penalty * mismatch / np.maximum(shared, 1)
     pairs = []
     for i, j in zip(*linear_sum_assignment(cost)):
         if cost[i, j] >= 1e6:
@@ -128,19 +136,30 @@ def score(gt, pred, gates, tol=0.75):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--segment", type=int, nargs="+", choices=CLIPS, default=list(CLIPS))
+    parser.add_argument("--scene", choices=SCENE_CLIPS, default="video_002")
+    parser.add_argument("--segment", type=int, nargs="+")
     args = parser.parse_args()
-    scene = load_scene(ROOT / "configs/scenes/video_002.toml")
+    clips = SCENE_CLIPS[args.scene]
+    segments = args.segment or list(clips)
+    if not set(segments).issubset(clips):
+        parser.error("Invalid segment for the selected scene")
+    scene = load_scene(ROOT / f"configs/scenes/{args.scene}.toml")
     cap = cv2.VideoCapture(str(scene.video_path))
     fps = cap.get(cv2.CAP_PROP_FPS)
     cap.release()
     if fps <= 0:
         parser.error(f"cannot obtain frame rate from {scene.video_path}")
-    pred = pd.read_csv(ROOT / "results/T4/journeys.csv")
-    output = ROOT / "results/T6"
+    base = ROOT / "results"
+    if scene.name != "video_002":
+        base = base / scene.name
+    predictions = base / "T4/journeys.csv"
+    if not predictions.exists():
+        parser.error(f"Missing system journeys: {predictions}")
+    pred = pd.read_csv(predictions)
+    output = base / "T6"
     output.mkdir(parents=True, exist_ok=True)
-    for seg in args.segment:
-        path = ROOT / f"annotations/journeys/video_002_{seg}.csv"
+    for seg in segments:
+        path = ROOT / f"annotations/journeys/{scene.name}_{seg}.csv"
         if not path.exists():
             parser.error(f"blind annotations required: {path}")
         gt = pd.read_csv(path)
@@ -158,7 +177,7 @@ def main():
         for event in ("entry", "exit"):
             if (gt["t_" + event].notna() != gt[event + "_gate"].isin(scene.gate_names)).any():
                 parser.error(f"check {event} gate/time pairs")
-        stats, errors, pairs = score(window(gt, seg, fps), window(pred, seg, fps), scene.gate_names)
+        stats, errors, pairs = score(window(gt, seg, fps, clips), window(pred, seg, fps, clips), scene.gate_names)
         print(seg, stats)
         for name, table in [("metrics", pd.DataFrame([stats])), ("errors", errors), ("matches", pairs)]:
             table.to_csv(output / f"{name}_{seg}.csv", index=False)

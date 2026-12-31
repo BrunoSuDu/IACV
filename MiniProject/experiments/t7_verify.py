@@ -68,11 +68,14 @@ def compare(reference, stream, name):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "results/T7")
+    parser.add_argument(
+        "--reference", type=Path, default=ROOT / "results", help="folder with the T4 and T5 tables"
+    )
     args = parser.parse_args()
     out = args.out
     with np.load(out / "tracks.npz") as data:
         fps = float(data["fps"].item())
-    reference = pd.read_csv(ROOT / "results/T4/journeys.csv")
+    reference = pd.read_csv(args.reference / "T4/journeys.csv")
     final = pd.read_csv(out / "journeys.csv")
     live = pd.read_csv(out / "live.csv")
     tables = [
@@ -88,12 +91,12 @@ def main():
             a[["max_frame_delta", "max_wait_delta_s"]].max().to_dict(),
         )
     for name, folder in (("journeys", "T4"), ("gates", "T5"), ("travel", "T5")):
-        old = pd.read_csv(ROOT / f"results/{folder}/{name}.csv")
+        old = pd.read_csv(args.reference / f"{folder}/{name}.csv")
         new = pd.read_csv(out / f"{name}.csv")
         print(name, "equal at CSV precision", old.equals(new))
     with np.load(out / "timings.npz") as data:
         timing = pd.DataFrame(dict(data))
-    stages = "read stab detect roi_track analytics draw_write total".split()
+    stages = "read detect stab roi_track analytics draw_write total".split()
     print("Frames", len(timing), "mean FPS", 1000 / timing.total.mean())
     for rendered, a in timing.groupby("rendered"):
         print("Rendered", rendered, "frames", len(a))
